@@ -1,0 +1,791 @@
+[
+  {
+    "name": "Kudlu Theertha Falls",
+    "name_kn": "ಕೂಡ್ಲು ತೀರ್ಥ ಜಲಪಾತ",
+    "slug": "kudlu-theertha-falls",
+    "alternateNames": [
+      "Kudlu Falls",
+      "Sita Falls"
+    ],
+    "district": "Udupi",
+    "taluk": "Hebri",
+    "region": "Coastal",
+    "latitude": 13.4281,
+    "longitude": 75.0494,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Secluded 126-foot forest cascade plunging into a sacred emerald pool along the Western Ghats foothills near Hebri.",
+    "detailed_description": "Hidden deep inside lush Someshwara rainforests near Hebri, Kudlu Theertha requires a tranquil 3 km jungle walk over swaying bamboo bridges and mossy boulders.",
+    "image": "/images/destinations/kudlu-theertha-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru International Airport (75 km).",
+      "rail": "Udupi Railway Station (42 km).",
+      "road": "42 km east of Udupi via Hebri and Nadpalu."
+    },
+    "local_food": [
+      "Neer Dosa",
+      "Pathrode",
+      "Kokum Juice"
+    ],
+    "best_time_notes": "August to December when jungle streams flow clear and vibrant.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Agumbe",
+        "distanceKm": 22,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Udupi",
+        "distanceKm": 42,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Barkana Falls",
+    "name_kn": "ಬರ್ಕಣ ಜಲಪಾತ",
+    "slug": "barkana-falls",
+    "alternateNames": [
+      "Barkana"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Tirthahalli",
+    "region": "Malnad",
+    "latitude": 13.4958,
+    "longitude": 75.0631,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Dramatic 850-foot rainforest waterfall of the Seetha River tucked inside Agumbe’s misty Western Ghats valley.",
+    "detailed_description": "Named after the mouse deer ('barka'), Barkana Falls is one of India's tallest cascades, visible from a panoramic jungle watchpoint amid leech-rich evergreen canopy.",
+    "image": "/images/destinations/barkana-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (105 km).",
+      "rail": "Udupi (56 km) or Shivamogga (98 km).",
+      "road": "10 km trek from Agumbe village (forest checkpost permission needed)."
+    },
+    "local_food": [
+      "Kashaya",
+      "Akki Rotti",
+      "Jackfruit Kadubu"
+    ],
+    "best_time_notes": "August to December; post-monsoon mist parts for sweeping gorge views.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Agumbe",
+        "distanceKm": 7,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Onake Abbi Falls",
+        "distanceKm": 8,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Onake Abbi Falls",
+    "name_kn": "ಒನಕೆ ಅಬ್ಬಿ ಜಲಪಾತ",
+    "slug": "onake-abbi-falls",
+    "alternateNames": [
+      "Onake Abbi"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Tirthahalli",
+    "region": "Malnad",
+    "latitude": 13.5236,
+    "longitude": 75.0981,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Slender 400-foot rainforest cascade shaped like a traditional wooden grain-pounding pestle ('onake') near Agumbe.",
+    "detailed_description": "Reached via a thrilling 4 km hike through mossy rainforest trails, Onake Abbi drops vertically down a sheer cliff face with a thrilling top-of-falls viewpoint.",
+    "image": "/images/destinations/onake-abbi-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (102 km).",
+      "rail": "Udupi (55 km).",
+      "road": "6 km from Agumbe bus stand plus a guided forest trek."
+    },
+    "local_food": [
+      "Malnad Filter Coffee",
+      "Pathrode",
+      "Neer Dosa"
+    ],
+    "best_time_notes": "July to November.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Agumbe",
+        "distanceKm": 4,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Barkana Falls",
+        "distanceKm": 8,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Bisle Ghat",
+    "name_kn": "ಬಿಸ್ಲೆ ಘಾಟ್",
+    "slug": "bisle-ghat",
+    "alternateNames": [
+      "Bisle Viewpoint",
+      "Bisle Reserve Forest"
+    ],
+    "district": "Hassan",
+    "taluk": "Sakleshpur",
+    "region": "Malnad",
+    "latitude": 12.7176,
+    "longitude": 75.6873,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Dramatic rainforest viewpoint overlooking Pushpagiri, Kumara Parvatha, and Dodda Betta mountain ranges.",
+    "detailed_description": "Located along the quiet forest corridor linking Sakleshpur and Kukke Subramanya, Bisle Beauty Spot frames deep green valleys where clouds swirl past wild elephants.",
+    "image": "/images/destinations/bisle-ghat.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (120 km).",
+      "rail": "Subrahmanya Road (35 km) or Sakleshpur (50 km).",
+      "road": "260 km from Bengaluru via Sakleshpur and Vanagur."
+    },
+    "local_food": [
+      "Akki Rotti",
+      "Koli Saaru",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "August to January for misty mountain vistas.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kumara Parvatha",
+        "distanceKm": 12,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Sakleshpur",
+        "distanceKm": 42,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Kigga",
+    "name_kn": "ಕಿಗ್ಗ",
+    "slug": "kigga",
+    "alternateNames": [
+      "Rishyashringeshwara Temple",
+      "Sirimane"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Sringeri",
+    "region": "Malnad",
+    "latitude": 13.4139,
+    "longitude": 75.1828,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Tranquil Malnad hamlet famed for the ancient Rishyashringeshwara rain-god shrine and nearby Sirimane Falls.",
+    "detailed_description": "Nestled amidst arecanut groves 9 km from Sringeri, Kigga features an ornate Shivalinga bearing the horn of Sage Rishyashringa and serves as a trailhead toward Narasimha Parvata.",
+    "image": "/images/destinations/kigga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (110 km).",
+      "rail": "Udupi (78 km).",
+      "road": "9 km west of Sringeri."
+    },
+    "local_food": [
+      "Malnad Rice Meals",
+      "Jackfruit Fritters",
+      "Kashaya"
+    ],
+    "best_time_notes": "August to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Sringeri",
+        "distanceKm": 9,
+        "category": "Temples"
+      },
+      {
+        "name": "Agumbe",
+        "distanceKm": 20,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Manjarabad Fort",
+    "name_kn": "ಮಂಜರಾಬಾದ್ ಕೋಟೆ",
+    "slug": "manjarabad-fort",
+    "alternateNames": [
+      "Star Fort Sakleshpur"
+    ],
+    "district": "Hassan",
+    "taluk": "Sakleshpur",
+    "region": "Malnad",
+    "latitude": 12.9182,
+    "longitude": 75.7604,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Unique eight-pointed star-shaped hilltop stone fort built by Tipu Sultan in 1792 above misty Shiradi Ghat.",
+    "detailed_description": "Designed along Vauban European military geometry, Manjarabad Fort's octagonal laterite-and-granite walls conceal rainwater cisterns, powder magazines, and sweeping Western Ghats views.",
+    "image": "/images/destinations/manjarabad-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (125 km).",
+      "rail": "Sakleshpur Railway Station (6 km).",
+      "road": "6 km south of Sakleshpur town right off NH-75."
+    },
+    "local_food": [
+      "Neer Dosa",
+      "Akki Rotti",
+      "Estate Coffee"
+    ],
+    "best_time_notes": "August to February; fog often blankets the fort ('manju' means fog in Kannada).",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Sakleshpur",
+        "distanceKm": 6,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Bisle Ghat",
+        "distanceKm": 38,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Mandalpatti",
+    "name_kn": "ಮಂಡಲಪಟ್ಟಿ",
+    "slug": "mandalpatti",
+    "alternateNames": [
+      "Mugilu Pete",
+      "Mandalpatti Peak"
+    ],
+    "district": "Kodagu",
+    "taluk": "Madikeri",
+    "region": "Malnad",
+    "latitude": 12.5484,
+    "longitude": 75.7014,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2600,
+    "short_description": "Wind-swept Kodagu ridge above the clouds reached by rugged 4x4 jeep trails across Pushpagiri forests.",
+    "detailed_description": "Known locally as Mugilu Pete (Market of Clouds), Mandalpatti offers 360-degree sunrise panoramas over rolling shola hills north of Madikeri.",
+    "image": "/images/destinations/mandalpatti.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kannur Airport (105 km) or Mysuru Airport (135 km).",
+      "rail": "Mysuru Junction (135 km).",
+      "road": "20 km north of Madikeri via Abbey Falls junction (4x4 jeep required for final climb)."
+    },
+    "local_food": [
+      "Coorg Black Coffee",
+      "Hot Corn",
+      "Pandi Curry"
+    ],
+    "best_time_notes": "September to February at sunrise (6:00–8:30 AM).",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Abbey Falls",
+        "distanceKm": 13,
+        "category": "Adventure"
+      },
+      {
+        "name": "Madikeri (Coorg)",
+        "distanceKm": 20,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Tadiandamol",
+    "name_kn": "ತಡಿಯಂಡಮೋಳ್",
+    "slug": "tadiandamol",
+    "alternateNames": [
+      "Thadiyandamol Peak",
+      "Kakkabe"
+    ],
+    "district": "Kodagu",
+    "taluk": "Virajpet",
+    "region": "Malnad",
+    "latitude": 12.2167,
+    "longitude": 75.6089,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2400,
+    "short_description": "Kodagu’s highest peak at 1,748 meters rising from Nalknad Palace through shola meadows and misty ridges.",
+    "detailed_description": "A moderately challenging day trek starting near the 18th-century Nalknad Palace in Kakkabe, leading past Big Rock to panoramic ridge views.",
+    "image": "/images/destinations/tadiandamol.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kannur Airport (85 km).",
+      "rail": "Mysuru Junction (140 km).",
+      "road": "35 km south of Madikeri via Napoklu and Kakkabe."
+    },
+    "local_food": [
+      "Kadambuttu",
+      "Noolputtu",
+      "Coorg Honey"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Madikeri (Coorg)",
+        "distanceKm": 35,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Talacauvery",
+        "distanceKm": 38,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Kumara Parvatha",
+    "name_kn": "ಕುಮಾರ ಪರ್ವತ",
+    "slug": "kumara-parvatha",
+    "alternateNames": [
+      "Pushpagiri",
+      "KP Trek"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Kadaba",
+    "region": "Coastal",
+    "latitude": 12.6625,
+    "longitude": 75.6869,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2300,
+    "short_description": "Legendary 1,712-meter Western Ghats trek rising behind Kukke Subramanya through Bhattaramane and Shesha Parvata.",
+    "detailed_description": "Revered as Karnataka’s ultimate endurance ridge climb, Kumara Parvatha transitions from dense rainforest canopy to dramatic exposed volcanic peaks.",
+    "image": "/images/destinations/kumara-parvatha.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (108 km).",
+      "rail": "Subrahmanya Road (14 km).",
+      "road": "Trailhead begins directly at Kukke Subramanya."
+    },
+    "local_food": [
+      "Bhattaramane Rice & Sambar",
+      "Neer Dosa",
+      "Tender Coconut"
+    ],
+    "best_time_notes": "October to January (forest trek pass required).",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kukke Subramanya",
+        "distanceKm": 8,
+        "category": "Temples"
+      },
+      {
+        "name": "Bisle Ghat",
+        "distanceKm": 12,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Magod Falls",
+    "name_kn": "ಮಾಗೋಡು ಜಲಪಾತ",
+    "slug": "magod-falls",
+    "alternateNames": [
+      "Magodu Falls",
+      "Bedti Falls"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Yellapur",
+    "region": "Malnad",
+    "latitude": 14.8592,
+    "longitude": 74.7568,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Two-tiered 200-meter waterfall of the Bedti River roaring down a deep Sahyadri forest canyon near Yellapur.",
+    "detailed_description": "Pair Magod Falls with nearby Jenukallu Gudda sunset rock and Kavadikere Lake for a peaceful Uttara Kannada nature retreat.",
+    "image": "/images/destinations/magod-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (85 km).",
+      "rail": "Hubballi Junction (85 km).",
+      "road": "17 km from Yellapur off NH-52."
+    },
+    "local_food": [
+      "Yellapur Todadevu",
+      "Tambuli",
+      "Kokum Drink"
+    ],
+    "best_time_notes": "July to December.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Dandeli",
+        "distanceKm": 52,
+        "category": "Adventure"
+      },
+      {
+        "name": "Yana",
+        "distanceKm": 46,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Gudavi Bird Sanctuary",
+    "name_kn": "ಗುಡವಿ ಪಕ್ಷಿಧಾಮ",
+    "slug": "gudavi-bird-sanctuary",
+    "alternateNames": [
+      "Gudavi"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Soraba",
+    "region": "Malnad",
+    "latitude": 14.4368,
+    "longitude": 75.0258,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Serene seasonal wetland sanctuary in Soraba hosting over 200 species of nesting herons, ibises, and storks.",
+    "detailed_description": "Encircling Gudavi Lake amid Malnad deciduous groves, wooden viewing towers let birders spot black-headed ibis, white spoonbills, and whistling ducks.",
+    "image": "/images/destinations/gudavi-bird-sanctuary.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (88 km) or Hubballi Airport (115 km).",
+      "rail": "Sagara Jambagaru (42 km).",
+      "road": "16 km from Soraba and 13 km from Banavasi."
+    },
+    "local_food": [
+      "Malnad Akki Rotti",
+      "Avalakki",
+      "Buttermilk"
+    ],
+    "best_time_notes": "June to December during breeding and nesting season.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Banavasi",
+        "distanceKm": 13,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Jog Falls",
+        "distanceKm": 42,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Banavasi",
+    "name_kn": "ಬನವಾಸಿ",
+    "slug": "banavasi",
+    "alternateNames": [
+      "Madhukeshwara Temple",
+      "Kadamba Capital"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Sirsi",
+    "region": "Malnad",
+    "latitude": 14.5364,
+    "longitude": 75.0169,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Karnataka’s oldest recorded temple town and 4th-century capital of the Kadamba dynasty on the Varada River.",
+    "detailed_description": "Home to the 9th-century Madhukeshwara Temple, carved stone cot (Shilamantapa), and famous sweet Banavasi pineapples celebrated by poet Pampa.",
+    "image": "/images/destinations/banavasi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (105 km).",
+      "rail": "Haveri (55 km) or Sagara (48 km).",
+      "road": "23 km southeast of Sirsi."
+    },
+    "local_food": [
+      "Banavasi Pineapple",
+      "Todadevu",
+      "Malnad Meals"
+    ],
+    "best_time_notes": "October to February; Kadambotsava cultural festival is held in winter.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Gudavi Bird Sanctuary",
+        "distanceKm": 13,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Unchalli Falls",
+        "distanceKm": 44,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Sannati",
+    "name_kn": "ಸನ್ನತಿ",
+    "slug": "sannati",
+    "alternateNames": [
+      "Kanaganahalli",
+      "Chandralamba Temple"
+    ],
+    "district": "Kalaburagi",
+    "taluk": "Chittapur",
+    "region": "North Karnataka",
+    "latitude": 17.1361,
+    "longitude": 76.9056,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Ancient Satavahana Buddhist Maha Stupa site and Ashokan rock edicts along the Bhima River.",
+    "detailed_description": "At Kanaganahalli near Sannati, archaeologists uncovered the only surviving inscribed limestone portrait of Emperor Ashoka alongside Chandralamba Shakti shrine.",
+    "image": "/images/destinations/sannati.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kalaburagi Airport (65 km).",
+      "rail": "Nalwar (18 km) or Wadi Junction (30 km).",
+      "road": "60 km south of Kalaburagi via Chittapur."
+    },
+    "local_food": [
+      "Jowar Bhakri",
+      "Tur Dal Curry",
+      "Mirchi Bhajji"
+    ],
+    "best_time_notes": "November to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kalaburagi",
+        "distanceKm": 60,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Mahakuta",
+    "name_kn": "ಮಹಾಕೂಟ",
+    "slug": "mahakuta",
+    "alternateNames": [
+      "Mahakuteshwara Temple",
+      "Dakshina Kashi Mahakuta"
+    ],
+    "district": "Bagalkot",
+    "taluk": "Badami",
+    "region": "North Karnataka",
+    "latitude": 15.9369,
+    "longitude": 75.7364,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "6th-century Chalukyan temple complex centered around a crystal-clear natural mountain spring tank.",
+    "detailed_description": "Hidden in a shaded banyan valley between Badami and Pattadakal, Mahakuta shelters 15+ early Nagara and Dravida stone shrines fed by the Vishnu Pushkarni spring.",
+    "image": "/images/destinations/mahakuta.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (115 km).",
+      "rail": "Badami Railway Station (14 km).",
+      "road": "14 km east of Badami."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Shenga Chutney",
+      "Buttermilk"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Badami",
+        "distanceKm": 14,
+        "category": "Heritage"
+      },
+      {
+        "name": "Pattadakal",
+        "distanceKm": 10,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Gajendragad",
+    "name_kn": "ಗಜೇಂದ್ರಗಡ",
+    "slug": "gajendragad",
+    "alternateNames": [
+      "Kalakaleshwara Temple",
+      "Gajendragad Fort"
+    ],
+    "district": "Gadag",
+    "taluk": "Gajendragad",
+    "region": "North Karnataka",
+    "latitude": 15.7381,
+    "longitude": 75.9711,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Red-hilltop Maratha citadel and cliff-carved Kalakaleshwara cave shrine framed by wind turbines.",
+    "detailed_description": "Overlooking the plains between Gadag and Badami, Gajendragad pairs a scenic hilltop fort walk with the sacred Dakshina Kashi rock shrine.",
+    "image": "/images/destinations/gajendragad.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (110 km).",
+      "rail": "Gadag Junction (55 km).",
+      "road": "55 km northeast of Gadag and 42 km from Badami."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Kadak Rotti",
+      "Girmit"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Aihole",
+        "distanceKm": 35,
+        "category": "Heritage"
+      },
+      {
+        "name": "Lakkundi",
+        "distanceKm": 46,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Bhimgad",
+    "name_kn": "ಭೀಮಗಡ ವನ್ಯಜೀವಿ ಅಭಯಾರಣ್ಯ",
+    "slug": "bhimgad",
+    "alternateNames": [
+      "Bhimgad Wildlife Sanctuary",
+      "Bhimgad Fort"
+    ],
+    "district": "Belagavi",
+    "taluk": "Khanapur",
+    "region": "North Karnataka",
+    "latitude": 15.5889,
+    "longitude": 74.2944,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2900,
+    "short_description": "Pristine Western Ghats sanctuary near Khanapur safeguarding limestone Barapede caves, Mahadayi headwaters, and Vajra Falls.",
+    "detailed_description": "Protecting rare Wroughton's free-tailed bats and Bengal tigers along the Goa-Karnataka Sahyadri crest, Bhimgad offers secluded forest treks and ruined Maratha ramparts.",
+    "image": "/images/destinations/bhimgad.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Belagavi Airport (58 km) or Goa Airport (95 km).",
+      "rail": "Khanapur (25 km) or Belagavi (48 km).",
+      "road": "48 km southwest of Belagavi via Jamboti and Hemmadaga."
+    },
+    "local_food": [
+      "Belagavi Kunda",
+      "Jowar Bhakri",
+      "Kokum Solkadhi"
+    ],
+    "best_time_notes": "October to February (forest entry permit required).",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Belagavi",
+        "distanceKm": 48,
+        "category": "Heritage"
+      },
+      {
+        "name": "Dandeli",
+        "distanceKm": 55,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Kabbaladurga",
+    "name_kn": "ಕಬ್ಬಾಳದುರ್ಗ",
+    "slug": "kabbaladurga",
+    "alternateNames": [
+      "Kabbala Betta"
+    ],
+    "district": "Ramanagara",
+    "taluk": "Kanakapura",
+    "region": "Bengaluru region",
+    "latitude": 12.5019,
+    "longitude": 77.2914,
+    "category": "Offbeat",
+    "isOffbeat": true,
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1500,
+    "short_description": "Steep granite dome trek south of Bengaluru crowned by Kabbalamma shrine and sweeping Kanakapura hill views.",
+    "detailed_description": "Popular for misty dawn climbs, Kabbaladurga features ancient Tipu-era prison fort ruins and rock-cut steps overlooking Channapatna valleys.",
+    "image": "/images/destinations/kabbaladurga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (110 km).",
+      "rail": "Channapatna (22 km).",
+      "road": "80 km southwest of Bengaluru via Kanakapura and Kabbalu."
+    },
+    "local_food": [
+      "Ragi Mudde",
+      "Thatte Idli",
+      "Tender Coconut"
+    ],
+    "best_time_notes": "October to February; avoid wet monsoon days on smooth granite slopes.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Mekedatu",
+        "distanceKm": 32,
+        "category": "Adventure"
+      },
+      {
+        "name": "Channapatna",
+        "distanceKm": 22,
+        "category": "Heritage"
+      }
+    ]
+  }
+]

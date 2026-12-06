@@ -1,0 +1,124 @@
+// ==============================================================================
+// Domain Constants for Karnataka Tourism & Resort Booking Platform
+// ==============================================================================
+
+const ROLES = Object.freeze({
+  CUSTOMER: 'customer',
+  RESORT_OWNER: 'resort_owner',
+  ADMIN: 'admin',
+});
+
+const OWNER_APPROVAL_STATUS = Object.freeze({
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+});
+
+const RESORT_APPROVAL_STATUS = Object.freeze({
+  PENDING: 'pending',
+  APPROVED: 'approved',
+  REJECTED: 'rejected',
+});
+
+// Karnataka's 5 tourism macro-regions used across search, filtering, and analytics
+const KARNATAKA_REGIONS = Object.freeze([
+  'Coastal',
+  'Malnad',
+  'North Karnataka',
+  'Old Mysore',
+  'Bengaluru region',
+]);
+
+// Destination categories required across Home & Filter UI
+const DESTINATION_CATEGORIES = Object.freeze([
+  'Heritage',
+  'Wildlife',
+  'Beaches',
+  'Hill Stations',
+  'Temples',
+  'Adventure',
+  'Offbeat',
+]);
+
+const BUDGET_LEVELS = Object.freeze(['budget', 'mid-range', 'luxury']);
+
+const SEASONS = Object.freeze(['Winter', 'Summer', 'Monsoon', 'All Year']);
+
+// Booking lifecycle statuses (includes "confirmed - payment pending" for Pay at Property)
+const BOOKING_STATUS = Object.freeze({
+  PENDING: 'pending',
+  CONFIRMED: 'confirmed',
+  CONFIRMED_PAY_AT_PROPERTY: 'confirmed - payment pending',
+  CANCELLED: 'cancelled',
+  COMPLETED: 'completed',
+  REFUNDED: 'refunded',
+});
+
+const PAYMENT_METHODS = Object.freeze([
+  'upi',
+  'UPI',
+  'card',
+  'netbanking',
+  'wallet',
+  'pay_at_property',
+]);
+
+const PAYMENT_STATUS = Object.freeze({
+  CREATED: 'created',
+  AUTHORIZED: 'authorized',
+  CAPTURED: 'captured',
+  SUCCESS: 'SUCCESS',
+  PAY_AT_PROPERTY: 'pay_at_property',
+  FAILED: 'failed',
+  REFUNDED: 'refunded',
+  PARTIALLY_REFUNDED: 'partially_refunded',
+});
+
+// All 31 official districts of Karnataka (including Vijayanagara carved out in 2021)
+const KARNATAKA_DISTRICTS = Object.freeze([
+  'Bagalkot',
+  'Ballari',
+  'Belagavi',
+  'Bengaluru Rural',
+  'Bengaluru Urban',
+  'Bidar',
+  'Chamarajanagar',
+  'Chikkaballapur',
+  'Chikkamagaluru',
+  'Chitradurga',
+  'Dakshina Kannada',
+  'Davanagere',
+  'Dharwad',
+  'Gadag',
+  'Hassan',
+  'Haveri',
+  'Kalaburagi',
+  'Kodagu',
+  'Kolar',
+  'Koppal',
+  'Mandya',
+  'Mysuru',
+  'Raichur',
+  'Ramanagara',
+  'Shivamogga',
+  'Tumakuru',
+  'Udupi',
+  'Uttara Kannada',
+  'Vijayanagara',
+  'Vijayapura',
+  'Yadgir',
+]);
+
+module.exports = {
+  ROLES,
+  OWNER_APPROVAL_STATUS,
+  RESORT_APPROVAL_STATUS,
+  KARNATAKA_REGIONS,
+  DESTINATION_CATEGORIES,
+  BUDGET_LEVELS,
+  SEASONS,
+  BOOKING_STATUS,
+  PAYMENT_METHODS,
+  PAYMENT_STATUS,
+  KARNATAKA_DISTRICTS,
+};

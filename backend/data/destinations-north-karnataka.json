@@ -1,0 +1,1717 @@
+[
+  {
+    "name": "Hampi",
+    "name_kn": "ಹಂಪಿ",
+    "slug": "hampi",
+    "alternateNames": [
+      "Vijayanagara",
+      "Hospet",
+      "Hosapete"
+    ],
+    "district": "Vijayanagara",
+    "taluk": "Hosapete",
+    "region": "North Karnataka",
+    "latitude": 15.335,
+    "longitude": 76.46,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "UNESCO World Heritage ruined capital of the Vijayanagara Empire amid surreal granite boulder landscapes.",
+    "detailed_description": "Hampi stretches across the Tungabhadra river valley with 14th-century stone chariots, Virupaksha Temple, Vittala Temple musical pillars, and royal enclosures.",
+    "image": "/images/destinations/hampi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Jindal Vijayanagar Airport (VDY, 40 km) or Hubballi Airport (HBX, 165 km).",
+      "rail": "Hosapete Junction (HPT, 13 km) connected to Bengaluru, Hubballi, and Hyderabad.",
+      "road": "Well connected via NH-50 and NH-67; 340 km from Bengaluru."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Ennegayi",
+      "Bisi Bele Bath",
+      "Mango Tree Banana Lassi"
+    ],
+    "best_time_notes": "October to February brings pleasant mornings for cycling between ruins; Hampi Utsav is held in winter.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Anegundi",
+        "distanceKm": 6,
+        "category": "Heritage"
+      },
+      {
+        "name": "Daroji Bear Sanctuary",
+        "distanceKm": 22,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Tungabhadra Dam",
+        "distanceKm": 16,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Badami",
+    "name_kn": "ಬಾದಾಮಿ",
+    "slug": "badami",
+    "alternateNames": [
+      "Vatapi"
+    ],
+    "district": "Bagalkot",
+    "taluk": "Badami",
+    "region": "North Karnataka",
+    "latitude": 15.9149,
+    "longitude": 75.6768,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "6th-century Chalukyan rock-cut sandstone cave temples overlooking emerald Agastya Lake.",
+    "detailed_description": "Once the regal capital Vatapi of the Early Chalukyas, Badami showcases four ornate cliffside cave temples, Bhutanatha shrines, and hilltop fort ruins.",
+    "image": "/images/destinations/badami.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 105 km) or Belagavi Airport (IXG, 150 km).",
+      "rail": "Badami Railway Station (BDM, 5 km) on the Hubballi-Solapur line.",
+      "road": "Accessible via SH-14 and NH-218 from Hubballi (105 km)."
+    },
+    "local_food": [
+      "Jolada Rotti Oota",
+      "Shenga Chutney",
+      "Dharwad Peda"
+    ],
+    "best_time_notes": "October to March is ideal; red sandstone cliffs glow warmly at sunset.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Pattadakal",
+        "distanceKm": 22,
+        "category": "Heritage"
+      },
+      {
+        "name": "Aihole",
+        "distanceKm": 35,
+        "category": "Heritage"
+      },
+      {
+        "name": "Banashankari Temple",
+        "distanceKm": 5,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Aihole",
+    "name_kn": "ಐಹೊಳೆ",
+    "slug": "aihole",
+    "alternateNames": [
+      "Ayyavole",
+      "Aryapura"
+    ],
+    "district": "Bagalkot",
+    "taluk": "Hungund",
+    "region": "North Karnataka",
+    "latitude": 16.0189,
+    "longitude": 75.8842,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Cradle of Indian temple architecture with over 120 Chalukyan stone shrines along the Malaprabha River.",
+    "detailed_description": "Famous for the apsidal Durga Temple, Lad Khan Temple, and Meguti Jain Temple, Aihole was an experimental workshop of early Deccan temple styles.",
+    "image": "/images/destinations/aihole.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (135 km).",
+      "rail": "Badami Railway Station (35 km) or Bagalkot (45 km).",
+      "road": "Regular KSRTC buses from Badami and Ilkal."
+    },
+    "local_food": [
+      "North Karnataka Thali",
+      "Mirchi Bhajji",
+      "Ragi Mudde"
+    ],
+    "best_time_notes": "November to February offers cool mornings for walking the heritage complex.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Pattadakal",
+        "distanceKm": 14,
+        "category": "Heritage"
+      },
+      {
+        "name": "Badami",
+        "distanceKm": 35,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Pattadakal",
+    "name_kn": "ಪಟ್ಟದಕಲ್ಲು",
+    "slug": "pattadakal",
+    "alternateNames": [
+      "Raktapura"
+    ],
+    "district": "Bagalkot",
+    "taluk": "Badami",
+    "region": "North Karnataka",
+    "latitude": 15.9489,
+    "longitude": 75.8158,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "UNESCO World Heritage coronation site of the Chalukyas blending Nagara and Dravida temple forms.",
+    "detailed_description": "Set along the Malaprabha River, Pattadakal features the grand Virupaksha, Mallikarjuna, and Sangameshwara temples carved in honey-colored sandstone.",
+    "image": "/images/destinations/pattadakal.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (125 km).",
+      "rail": "Badami Railway Station (22 km).",
+      "road": "22 km east of Badami on well-paved state highway."
+    },
+    "local_food": [
+      "Sajje Rotti",
+      "Pundi Palya",
+      "Holige"
+    ],
+    "best_time_notes": "October to February; also hosts the Pattadakal Dance Festival in January.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Badami",
+        "distanceKm": 22,
+        "category": "Heritage"
+      },
+      {
+        "name": "Aihole",
+        "distanceKm": 14,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Vijayapura",
+    "name_kn": "ವಿಜಯಪುರ",
+    "slug": "vijayapura",
+    "alternateNames": [
+      "Bijapur"
+    ],
+    "district": "Vijayapura",
+    "taluk": "Vijayapura",
+    "region": "North Karnataka",
+    "latitude": 16.8302,
+    "longitude": 75.71,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Home to the iconic Gol Gumbaz whispering gallery and majestic Adil Shahi monuments.",
+    "detailed_description": "Vijayapura preserves Deccan Sultanate architecture including Gol Gumbaz—one of the world's largest unsupported domes—Ibrahim Rauza, Bara Kaman, and Malik-e-Maidan.",
+    "image": "/images/destinations/vijayapura.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Belagavi Airport (205 km) or Kalaburagi Airport (160 km).",
+      "rail": "Vijayapura Railway Station (BJP) with direct trains from Bengaluru and Mumbai.",
+      "road": "Located on NH-50 and NH-52; 520 km from Bengaluru."
+    },
+    "local_food": [
+      "Khara Mandakki",
+      "Jolada Rotti",
+      "Bijapur Grape Juice",
+      "Kunda"
+    ],
+    "best_time_notes": "November to February avoids the intense Deccan summer heat.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Almatti Dam",
+        "distanceKm": 62,
+        "category": "Adventure"
+      },
+      {
+        "name": "Kudala Sangama",
+        "distanceKm": 95,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kalaburagi",
+    "name_kn": "ಕಲಬುರಗಿ",
+    "slug": "kalaburagi",
+    "alternateNames": [
+      "Gulbarga"
+    ],
+    "district": "Kalaburagi",
+    "taluk": "Kalaburagi",
+    "region": "North Karnataka",
+    "latitude": 17.3297,
+    "longitude": 76.8343,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Historic Bahmani capital featuring Gulbarga Fort, Jama Masjid, and Sharana Basaveshwara Temple.",
+    "detailed_description": "Kalaburagi blends 14th-century Bahmani forts, Persian-inspired domes, Sufi dargahs like Khwaja Bande Nawaz, and revered Veerashaiva heritage.",
+    "image": "/images/destinations/kalaburagi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kalaburagi Airport (GBI, 12 km) with flights from Bengaluru.",
+      "rail": "Kalaburagi Junction (KLBG) on the Mumbai-Chennai/Hyderabad trunk line.",
+      "road": "620 km from Bengaluru via NH-44 and NH-150."
+    },
+    "local_food": [
+      "Tahari",
+      "Jowar Bhakri",
+      "Kalaburagi Tur Dal Meals"
+    ],
+    "best_time_notes": "October to February is comfortable for fort exploration.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Bidar",
+        "distanceKm": 115,
+        "category": "Heritage"
+      },
+      {
+        "name": "Sannati Buddhist Site",
+        "distanceKm": 65,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Bidar",
+    "name_kn": "ಬೀದರ್",
+    "slug": "bidar",
+    "alternateNames": [
+      "Bidare"
+    ],
+    "district": "Bidar",
+    "taluk": "Bidar",
+    "region": "North Karnataka",
+    "latitude": 17.9104,
+    "longitude": 77.5199,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2300,
+    "short_description": "Hilltop laterite fort city famed for Bidriware silver-inlay crafts, karez aqueducts, and Guru Nanak Jhira.",
+    "detailed_description": "Perched on a Deccan plateau edge, Bidar boasts the expansive Bidar Fort, Mahmud Gawan Madrasa, Bahmani Tombs at Ashtoor, and Gurudwara Nanak Jhira Sahib.",
+    "image": "/images/destinations/bidar.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bidar Airport (IXX) or Rajiv Gandhi International Airport Hyderabad (145 km).",
+      "rail": "Bidar Railway Station (BIDR) connected to Bengaluru and Hyderabad.",
+      "road": "140 km northwest of Hyderabad via NH-65."
+    },
+    "local_food": [
+      "Kalyani Biryani",
+      "Jowar Roti",
+      "Bidar Sweet Khova"
+    ],
+    "best_time_notes": "October to February; Bidar Utsav celebrates local music and Bidri art.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Basavakalyan",
+        "distanceKm": 80,
+        "category": "Heritage"
+      },
+      {
+        "name": "Narasimha Jhira Cave Temple",
+        "distanceKm": 4,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Belagavi",
+    "name_kn": "ಬೆಳಗಾವಿ",
+    "slug": "belagavi",
+    "alternateNames": [
+      "Belgaum",
+      "Venugrama"
+    ],
+    "district": "Belagavi",
+    "taluk": "Belagavi",
+    "region": "North Karnataka",
+    "latitude": 15.8497,
+    "longitude": 74.4977,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3000,
+    "short_description": "Pleasant Sahyadri gateway known for Belgaum Fort, Kamal Basadi, Kunda sweets, and nearby waterfalls.",
+    "detailed_description": "Nestled near the Western Ghats escarpment, Belagavi pairs historic fort walls and 12th-century Chalukyan Jain temples with lush monsoon treks.",
+    "image": "/images/destinations/belagavi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Belagavi Airport (IXG, 12 km) with daily flights to Bengaluru, Mumbai, and Delhi.",
+      "rail": "Belagavi Railway Station (BGM) on the Pune-Bengaluru rail corridor.",
+      "road": "Directly on NH-48 (Golden Quadrilateral), 500 km from Bengaluru."
+    },
+    "local_food": [
+      "Belagavi Kunda",
+      "Mandige",
+      "Goli Bhajji",
+      "Jolada Rotti"
+    ],
+    "best_time_notes": "July to February; monsoon turns surrounding Jamboti and Amboli hills emerald.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Gokak Falls",
+        "distanceKm": 65,
+        "category": "Adventure"
+      },
+      {
+        "name": "Kittur Fort",
+        "distanceKm": 46,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Dharwad",
+    "name_kn": "ಧಾರವಾಡ",
+    "slug": "dharwad",
+    "alternateNames": [
+      "Dharwar"
+    ],
+    "district": "Dharwad",
+    "taluk": "Dharwad",
+    "region": "North Karnataka",
+    "latitude": 15.4589,
+    "longitude": 75.0078,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Cultural and Hindustani classical music capital of Karnataka, celebrated for Dharwad Peda.",
+    "detailed_description": "Home to Karnatak University, Sadhankeri Park, and legendary Hindustani vocal gharanas, Dharwad offers serene heritage neighborhoods and Malnad fringes.",
+    "image": "/images/destinations/dharwad.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 18 km).",
+      "rail": "Dharwad Railway Station (DWR) served by Vande Bharat and Shatabdi trains.",
+      "road": "On NH-48 between Hubballi (20 km) and Belagavi (75 km)."
+    },
+    "local_food": [
+      "Dharwad Peda",
+      "Girmit",
+      "Mirchi Bhajji",
+      "Jolada Rotti"
+    ],
+    "best_time_notes": "July to February offers breezy weather.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Hubballi",
+        "distanceKm": 20,
+        "category": "Temples"
+      },
+      {
+        "name": "Dandeli",
+        "distanceKm": 58,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Hubballi",
+    "name_kn": "ಹುಬ್ಬಳ್ಳಿ",
+    "slug": "hubballi",
+    "alternateNames": [
+      "Hubli",
+      "Rayara Hubballi"
+    ],
+    "district": "Dharwad",
+    "taluk": "Hubballi",
+    "region": "North Karnataka",
+    "latitude": 15.3647,
+    "longitude": 75.124,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2800,
+    "short_description": "Bustling North Karnataka hub housing the 11th-century Chandramouleshwara Temple and Siddharoodha Math.",
+    "detailed_description": "Hubballi combines Chalukyan sculptural heritage at Unkal's Chandramouleshwara Temple, Unkal Lake sunsets, Nrupatunga Betta, and easy access to Hampi and Badami.",
+    "image": "/images/destinations/hubballi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 8 km) connects major Indian metros.",
+      "rail": "Hubballi Junction (UBL) is South Western Railway's major hub.",
+      "road": "410 km northwest of Bengaluru via NH-48."
+    },
+    "local_food": [
+      "Girmit & Mirchi",
+      "Uttara Karnataka Meals",
+      "Dharwad Peda"
+    ],
+    "best_time_notes": "October to February is best for sightseeing.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Dharwad",
+        "distanceKm": 20,
+        "category": "Heritage"
+      },
+      {
+        "name": "Gadag",
+        "distanceKm": 58,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Gadag",
+    "name_kn": "ಗದಗ",
+    "slug": "gadag",
+    "alternateNames": [
+      "Kratuka",
+      "Betageri"
+    ],
+    "district": "Gadag",
+    "taluk": "Gadag",
+    "region": "North Karnataka",
+    "latitude": 15.4319,
+    "longitude": 75.6355,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Home to the intricately carved Kalyani Chalukya Trikuteshwara Temple and Veeranarayana shrine.",
+    "detailed_description": "Gadag celebrates the pinnacle of Kalyani Chalukya soapstone artistry alongside Bhishma Lake and the Magadi Bird Sanctuary nearby.",
+    "image": "/images/destinations/gadag.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (65 km).",
+      "rail": "Gadag Junction (GDG) with frequent trains to Hubballi, Hampi, and Bengaluru.",
+      "road": "60 km east of Hubballi via NH-67."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Kadak Rotti",
+      "Brinjal Ennegayi"
+    ],
+    "best_time_notes": "November to February; Magadi Bird Sanctuary hosts migratory bar-headed geese in winter.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Lakkundi",
+        "distanceKm": 12,
+        "category": "Heritage"
+      },
+      {
+        "name": "Dambal Dodda Basappa Temple",
+        "distanceKm": 22,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Lakkundi",
+    "name_kn": "ಲಕ್ಕುಂಡಿ",
+    "slug": "lakkundi",
+    "alternateNames": [
+      "Lokkigundi"
+    ],
+    "district": "Gadag",
+    "taluk": "Gadag",
+    "region": "North Karnataka",
+    "latitude": 15.3886,
+    "longitude": 75.7186,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Historic village of 50 ancient Kalyani Chalukya temples and ornate stepped stone tanks (kalyanis).",
+    "detailed_description": "Famous for the Kasivisvesvara Temple, Nanneshwara Temple, and Musukina Bavi stepwell, Lakkundi showcases exquisite lathe-turned soapstone pillars.",
+    "image": "/images/destinations/lakkundi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (75 km).",
+      "rail": "Gadag Junction (12 km).",
+      "road": "Just off NH-67 between Gadag and Koppal."
+    },
+    "local_food": [
+      "Rural Karnataka Rotti Meal",
+      "Buttermilk",
+      "Shenga Holige"
+    ],
+    "best_time_notes": "October to February; Lakkundi Utsav showcases classical arts.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Gadag",
+        "distanceKm": 12,
+        "category": "Temples"
+      },
+      {
+        "name": "Koppal",
+        "distanceKm": 48,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Anegundi",
+    "name_kn": "ಆನೆಗುಂದಿ",
+    "slug": "anegundi",
+    "alternateNames": [
+      "Kishkindha",
+      "Anegondi"
+    ],
+    "district": "Koppal",
+    "taluk": "Gangavathi",
+    "region": "North Karnataka",
+    "latitude": 15.3514,
+    "longitude": 76.4919,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Older than Hampi across the Tungabhadra River, famed for Anjanadri Hill and banana-fiber crafts.",
+    "detailed_description": "Mythological Kishkindha, Anegundi features ancient cave paintings at Onake Kindi, Pampa Sarovar, Chintamani Temple, and quiet heritage village homestays.",
+    "image": "/images/destinations/anegundi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Jindal Vijayanagar Airport (45 km).",
+      "rail": "Hosapete Junction (18 km) or Gangavathi.",
+      "road": "Cross the Tungabhadra via Bukkasagara bridge or coracle from Hampi."
+    },
+    "local_food": [
+      "Ragi Dosa",
+      "Jolada Rotti",
+      "Organic Banana Dishes"
+    ],
+    "best_time_notes": "October to February for climbing the 575 steps of Anjanadri Betta at sunrise.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Hampi",
+        "distanceKm": 6,
+        "category": "Heritage"
+      },
+      {
+        "name": "Sanapur Lake",
+        "distanceKm": 5,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Koppal",
+    "name_kn": "ಕೊಪ್ಪಳ",
+    "slug": "koppal",
+    "alternateNames": [
+      "Kopana Nagara"
+    ],
+    "district": "Koppal",
+    "taluk": "Koppal",
+    "region": "North Karnataka",
+    "latitude": 15.3474,
+    "longitude": 76.1548,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Ancient Jain pilgrimage center featuring Ashokan rock edicts, Koppal Fort, and Kinhal wooden toys.",
+    "detailed_description": "Koppal houses the Gavimath and Palkigundu Ashokan edicts from 3rd century BCE, a dramatic granite hill fort, and nearby Kinhal toy-making artisans.",
+    "image": "/images/destinations/koppal.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (115 km).",
+      "rail": "Koppal Railway Station (KBL) on the Hubballi-Ballari line.",
+      "road": "On NH-67 between Gadag and Hosapete."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Kharabath",
+      "Mandakki Oggarane"
+    ],
+    "best_time_notes": "November to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Hampi",
+        "distanceKm": 38,
+        "category": "Heritage"
+      },
+      {
+        "name": "Lakkundi",
+        "distanceKm": 48,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Raichur",
+    "name_kn": "ರಾಯಚೂರು",
+    "slug": "raichur",
+    "alternateNames": [
+      "Rachur"
+    ],
+    "district": "Raichur",
+    "taluk": "Raichur",
+    "region": "North Karnataka",
+    "latitude": 16.2076,
+    "longitude": 77.3463,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Historic Doab fort city between the Krishna and Tungabhadra rivers with Kakatiya and Bahmani forts.",
+    "detailed_description": "Raichur Fort built in 1294 CE commands panoramic views from Balaha Hissar hill, complemented by Maski Ashokan inscriptions and Ek Minar Mosque.",
+    "image": "/images/destinations/raichur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hyderabad Airport (195 km) or Kalaburagi Airport (155 km).",
+      "rail": "Raichur Junction (RC) on the Bengaluru-Mumbai main rail route.",
+      "road": "410 km north of Bengaluru via NH-44 and NH-167."
+    },
+    "local_food": [
+      "Sona Masuri Rice Meals",
+      "Mirchi Bhajji",
+      "Jolada Rotti"
+    ],
+    "best_time_notes": "November to February; summers are hot across the Doab plains.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Hampi",
+        "distanceKm": 145,
+        "category": "Heritage"
+      },
+      {
+        "name": "Naradagadde",
+        "distanceKm": 32,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Daroji Bear Sanctuary",
+    "name_kn": "ದರೋಜಿ ಕರಡಿ ಧಾಮ",
+    "slug": "daroji-bear-sanctuary",
+    "alternateNames": [
+      "Daroji Sloth Bear Sanctuary"
+    ],
+    "district": "Ballari",
+    "taluk": "Sandur",
+    "region": "North Karnataka",
+    "latitude": 15.2764,
+    "longitude": 76.5418,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3200,
+    "short_description": "Asia's first sloth bear sanctuary spread across rugged rocky scrubland near Hampi.",
+    "detailed_description": "Established to conserve Indian sloth bears, Daroji offers elevated watchtowers at Karadikallu Gudda where bears, leopards, and star tortoises emerge in late afternoon.",
+    "image": "/images/destinations/daroji-bear-sanctuary.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Jindal Vijayanagar Airport (25 km).",
+      "rail": "Hosapete Junction (26 km) or Ballari Junction (45 km).",
+      "road": "22 km south of Hampi via Kamalapura."
+    },
+    "local_food": [
+      "Campfire North Karnataka Thali",
+      "Jolada Rotti"
+    ],
+    "best_time_notes": "August to April; best sightings occur between 2:30 PM and 5:30 PM.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Hampi",
+        "distanceKm": 22,
+        "category": "Heritage"
+      },
+      {
+        "name": "Sandur Hills",
+        "distanceKm": 25,
+        "category": "Hill Stations"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Gokak Falls",
+    "name_kn": "ಗೋಕಾಕ್ ಜಲಪಾತ",
+    "slug": "gokak-falls",
+    "alternateNames": [
+      "Gokak"
+    ],
+    "district": "Belagavi",
+    "taluk": "Gokak",
+    "region": "North Karnataka",
+    "latitude": 16.1912,
+    "longitude": 74.7776,
+    "category": "Adventure",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Dramatic 52-meter horseshoe waterfall on the Ghataprabha River with a historic suspension bridge.",
+    "detailed_description": "Often nicknamed the Niagara of India during monsoon, Gokak Falls plunges over sandstone cliffs beside a 201-meter pedestrian hanging bridge and an 1887 hydroelectric station.",
+    "image": "/images/destinations/gokak-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Belagavi Airport (70 km).",
+      "rail": "Gokak Road Railway Station (10 km).",
+      "road": "65 km northeast of Belagavi."
+    },
+    "local_food": [
+      "Gokak Karadantu",
+      "Jolada Rotti",
+      "Kunda"
+    ],
+    "best_time_notes": "July to October for roaring monsoon cascades.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Belagavi",
+        "distanceKm": 65,
+        "category": "Heritage"
+      },
+      {
+        "name": "Godchinmalki Falls",
+        "distanceKm": 16,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kudala Sangama",
+    "name_kn": "ಕೂಡಲ ಸಂಗಮ",
+    "slug": "kudala-sangama",
+    "alternateNames": [
+      "Kudalasangama"
+    ],
+    "district": "Bagalkot",
+    "taluk": "Hungund",
+    "region": "North Karnataka",
+    "latitude": 16.2039,
+    "longitude": 76.0695,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Sacred confluence of the Krishna and Malaprabha rivers and final resting place of Saint Basavanna.",
+    "detailed_description": "Kudala Sangama is a revered spiritual center of the Lingayat tradition featuring the Aikya Mantapa submerged under a conical concrete dome and Chalukyan Sangameshwara temple.",
+    "image": "/images/destinations/kudala-sangama.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (155 km).",
+      "rail": "Almatti Railway Station (25 km) or Bagalkot (55 km).",
+      "road": "15 km off NH-50 near Almatti."
+    },
+    "local_food": [
+      "Dasoha Prasad Meals",
+      "Jolada Rotti",
+      "Shenga Chutney"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Almatti Dam",
+        "distanceKm": 24,
+        "category": "Adventure"
+      },
+      {
+        "name": "Aihole",
+        "distanceKm": 32,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kittur Fort",
+    "name_kn": "ಕಿತ್ತೂರು ಕೋಟೆ",
+    "slug": "kittur-fort",
+    "alternateNames": [
+      "Kittur",
+      "Rani Chennamma Fort"
+    ],
+    "district": "Belagavi",
+    "taluk": "Kittur",
+    "region": "North Karnataka",
+    "latitude": 15.6012,
+    "longitude": 74.7897,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "17th-century citadel of Rani Chennamma, hero of Karnataka's earliest resistance against colonial rule.",
+    "detailed_description": "Located along the Dharwad-Belagavi highway, Kittur Fort preserves palace foundations, watchtowers, and an archaeological museum honoring Kittur Rani Chennamma.",
+    "image": "/images/destinations/kittur-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Belagavi Airport (42 km) or Hubballi Airport (45 km).",
+      "rail": "Dharwad Railway Station (32 km).",
+      "road": "Directly on NH-48 between Dharwad and Belagavi."
+    },
+    "local_food": [
+      "Belagavi Kunda",
+      "Dharwad Peda",
+      "Girmit"
+    ],
+    "best_time_notes": "October to February; Kittur Utsav is celebrated every October.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Dharwad",
+        "distanceKm": 32,
+        "category": "Heritage"
+      },
+      {
+        "name": "Belagavi",
+        "distanceKm": 46,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": true
+  },
+  {
+    "name": "Basavakalyan",
+    "name_kn": "ಬಸವಕಲ್ಯಾಣ",
+    "slug": "basavakalyan",
+    "alternateNames": [
+      "Kalyani"
+    ],
+    "district": "Bidar",
+    "taluk": "Basavakalyan",
+    "region": "North Karnataka",
+    "latitude": 17.8744,
+    "longitude": 76.9502,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Medieval Kalyani Chalukya capital and birthplace of the 12th-century Anubhava Mantapa reform movement.",
+    "detailed_description": "Known historically as Kalyani, Basavakalyan houses a grand red-stone fort, the towering 108-foot Basaveshwara statue, and reconstructed Anubhava Mantapa.",
+    "image": "/images/destinations/basavakalyan.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kalaburagi Airport (85 km).",
+      "rail": "Bidar (80 km) or Kalaburagi (80 km).",
+      "road": "Right on NH-65 connecting Solapur and Hyderabad."
+    },
+    "local_food": [
+      "Jowar Bhakri",
+      "Urad Dal Papad",
+      "Basavakalyan Pedha"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Bidar",
+        "distanceKm": 80,
+        "category": "Heritage"
+      },
+      {
+        "name": "Kalaburagi",
+        "distanceKm": 82,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Almatti Dam",
+    "name_kn": "ಆಲಮಟ್ಟಿ ಅಣೆಕಟ್ಟು",
+    "slug": "almatti-dam",
+    "alternateNames": [
+      "Lal Bahadur Shastri Reservoir"
+    ],
+    "district": "Vijayapura",
+    "taluk": "Basavana Bagewadi",
+    "region": "North Karnataka",
+    "latitude": 16.3316,
+    "longitude": 75.8878,
+    "category": "Adventure",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Massive hydroelectric dam across the Krishna River surrounded by Rock Garden, Mughal Gardens, and fountains.",
+    "detailed_description": "Almatti Dam bursts into full splendor post-monsoon with illuminated musical fountains, manicured terraced gardens, and panoramic reservoir views.",
+    "image": "/images/destinations/almatti-dam.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (145 km).",
+      "rail": "Almatti Railway Station (4 km).",
+      "road": "On NH-50 between Vijayapura and Hungund."
+    },
+    "local_food": [
+      "Mirchi Bhajji",
+      "Jolada Rotti",
+      "Sugar Cane Juice"
+    ],
+    "best_time_notes": "August to January when crest gates are open and gardens bloom.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kudala Sangama",
+        "distanceKm": 24,
+        "category": "Temples"
+      },
+      {
+        "name": "Vijayapura",
+        "distanceKm": 62,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Savadatti Yellamma Temple",
+    "name_kn": "ಸವದತ್ತಿ ಯಲ್ಲಮ್ಮ ದೇವಸ್ಥಾನ",
+    "slug": "savadatti-yellamma",
+    "alternateNames": [
+      "Saundatti",
+      "Renuka Devi Temple"
+    ],
+    "district": "Belagavi",
+    "taluk": "Savadatti",
+    "region": "North Karnataka",
+    "latitude": 15.7445,
+    "longitude": 75.1181,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1500,
+    "short_description": "Revered hilltop Shakti pilgrimage shrine perched atop Siddhachal Hill overlooking Malaprabha Reservoir.",
+    "detailed_description": "Built in classic Chalukya-Rashtrakuta style on Siddhachal Parvata, Savadatti attracts devotees across Karnataka and Maharashtra alongside Parasgad Fort.",
+    "image": "/images/destinations/savadatti-yellamma.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (52 km).",
+      "rail": "Dharwad (38 km) or Hubballi (52 km).",
+      "road": "Well connected from Dharwad and Belagavi via state highways."
+    },
+    "local_food": [
+      "Prasada Meals",
+      "Jolada Rotti",
+      "Holige"
+    ],
+    "best_time_notes": "October to March; avoid peak full-moon festival crowds if seeking quiet visits.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Dharwad",
+        "distanceKm": 38,
+        "category": "Heritage"
+      },
+      {
+        "name": "Naviluteertha Dam",
+        "distanceKm": 11,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Gol Gumbaz",
+    "name_kn": "ಗೋಲ್ ಗುಂಬಜ್",
+    "slug": "gol-gumbaz",
+    "alternateNames": [
+      "Gol Gumbad Bijapur",
+      "Whispering Gallery Bijapur"
+    ],
+    "district": "Vijayapura",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 16.8302,
+    "longitude": 75.736,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "17th-century Adil Shahi mausoleum famous for its vast unsupported dome and acoustic whispering gallery.",
+    "detailed_description": "Monument of Mohammed Adil Shah completed in 1656 CE, standing as the signature architectural marvel of Vijayapura.",
+    "image": "/images/destinations/gol-gumbaz.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Vijayapura",
+        "distanceKm": 2,
+        "category": "Heritage"
+      },
+      {
+        "name": "Ibrahim Rauza",
+        "distanceKm": 4,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Ibrahim Rauza",
+    "name_kn": "ಇಬ್ರಾಹಿಂ ರೋಜಾ",
+    "slug": "ibrahim-rauza",
+    "alternateNames": [
+      "Ibrahim Roza Bijapur"
+    ],
+    "district": "Vijayapura",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 16.8226,
+    "longitude": 75.6947,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Finely proportioned twin tomb-and-mosque complex commissioned by Ibrahim Adil Shah II.",
+    "detailed_description": "Celebrated for carved stone lattices, minarets, and symmetrical sandstone gardens on the western edge of Vijayapura.",
+    "image": "/images/destinations/ibrahim-rauza.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Gol Gumbaz",
+        "distanceKm": 4,
+        "category": "Heritage"
+      },
+      {
+        "name": "Vijayapura",
+        "distanceKm": 3,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Unkal Lake",
+    "name_kn": "ಉಣಕಲ್ ಕೆರೆ",
+    "slug": "unkal-lake",
+    "alternateNames": [
+      "Unakal Lake Hubballi"
+    ],
+    "district": "Dharwad",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.3792,
+    "longitude": 75.1103,
+    "category": "Offbeat",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Peaceful lake and garden promenade in Hubballi with a Swami Vivekananda island monument.",
+    "detailed_description": "Century-old reservoir supplying Hubballi’s skyline with pleasant sunset walkways along PB Road.",
+    "image": "/images/destinations/unkal-lake.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Hubballi",
+        "distanceKm": 4,
+        "category": "Heritage"
+      },
+      {
+        "name": "Dharwad",
+        "distanceKm": 17,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Itagi Bhimambika Temple",
+    "name_kn": "ಇಟಗಿ ಭೀಮಾಂಬಿಕಾ ದೇವಸ್ಥಾನ",
+    "slug": "itagi-bhimambika",
+    "alternateNames": [
+      "Itagi Bhimambika",
+      "Mahadeva Temple Itagi"
+    ],
+    "district": "Koppal",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.466,
+    "longitude": 76.008,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Historic village near Kuknur famed for the Chalukyan Mahadeva Temple and revered Bhimambika shrine.",
+    "detailed_description": "Preserves ornate Kalyani Chalukya soapstone carvings celebrated by inscriptions as Devalaya Chakravarti.",
+    "image": "/images/destinations/itagi-bhimambika.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Koppal",
+        "distanceKm": 24,
+        "category": "Heritage"
+      },
+      {
+        "name": "Lakkundi",
+        "distanceKm": 28,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Dambal",
+    "name_kn": "ಡಂಬಳ",
+    "slug": "dambal",
+    "alternateNames": [
+      "Doddabasappa Temple Dambal"
+    ],
+    "district": "Gadag",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.3016,
+    "longitude": 75.7743,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Home to the 12th-century stellate Doddabasappa Temple featuring a 24-pointed star plan.",
+    "detailed_description": "Masterpiece of Kalyani Chalukya geometry located southeast of Gadag near Lakkundi.",
+    "image": "/images/destinations/dambal.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Lakkundi",
+        "distanceKm": 13,
+        "category": "Heritage"
+      },
+      {
+        "name": "Gadag",
+        "distanceKm": 22,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Shiggaon",
+    "name_kn": "ಶಿಗ್ಗಾಂವ",
+    "slug": "shiggaon",
+    "alternateNames": [
+      "Utsav Rock Garden Shiggaon"
+    ],
+    "district": "Haveri",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 14.9905,
+    "longitude": 75.2223,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Cultural gateway town in Haveri district near Gotagodi’s rural sculpture park and saint heritage sites.",
+    "detailed_description": "Known for Utsav Rock Garden’s open-air folk art installations along the Pune-Bengaluru corridor.",
+    "image": "/images/destinations/shiggaon.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Bankapura",
+        "distanceKm": 12,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Hubballi",
+        "distanceKm": 42,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Galaganath",
+    "name_kn": "ಗಳಗನಾಥ",
+    "slug": "galaganath",
+    "alternateNames": [
+      "Galageshwara Temple"
+    ],
+    "district": "Haveri",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 14.8722,
+    "longitude": 75.6303,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "11th-century Kalyani Chalukya Galageshwara Temple at the Varada-Tungabhadra river confluence.",
+    "detailed_description": "Built beside calm riverbanks in Haveri district with tiered stepped shikharas and carved Nandi mandapa.",
+    "image": "/images/destinations/galaganath.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Bankapura",
+        "distanceKm": 42,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Bankapura",
+    "name_kn": "ಬಂಕಾಪುರ",
+    "slug": "bankapura",
+    "alternateNames": [
+      "Bankapura Peacock Sanctuary",
+      "Nagareshwara Temple Bankapura"
+    ],
+    "district": "Haveri",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 14.9183,
+    "longitude": 75.2636,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Protected peacock sanctuary inside historic Bankapura Fort ruins alongside the carved Nagareshwara Temple.",
+    "detailed_description": "Combines hundreds of free-roaming Indian peafowls with 12th-century 60-pillared Chalukyan stone halls.",
+    "image": "/images/destinations/bankapura.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Shiggaon",
+        "distanceKm": 12,
+        "category": "Heritage"
+      },
+      {
+        "name": "Tarakeshwara Temple (Hanagal)",
+        "distanceKm": 23,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Tarakeshwara Temple (Hanagal)",
+    "name_kn": "ತಾರಕೇಶ್ವರ ದೇವಸ್ಥಾನ (ಹಾನಗಲ್)",
+    "slug": "tarakeshwara-temple-hanagal",
+    "alternateNames": [
+      "Hanagal",
+      "Hangal Tarakeshwara Temple"
+    ],
+    "district": "Haveri",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 14.7706,
+    "longitude": 75.1277,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "12th-century Kadamba-Chalukya stone temple in Hanagal celebrated for its stepped lotus ceiling.",
+    "detailed_description": "Massive granite and soapstone sanctuary near the Dharma river showcasing finely carved octagonal domes.",
+    "image": "/images/destinations/tarakeshwara-temple-hanagal.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Bankapura",
+        "distanceKm": 23,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Banavasi",
+        "distanceKm": 32,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Kanakagiri",
+    "name_kn": "ಕನಕಗಿರಿ",
+    "slug": "kanakagiri",
+    "alternateNames": [
+      "Kanakachalapathi Temple"
+    ],
+    "district": "Koppal",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.5681,
+    "longitude": 76.4252,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Historic temple town north of Gangavathi famed for the Kanakachalapathi Temple and stepwell.",
+    "detailed_description": "Built by local rulers in the Vijayanagara tradition with tall sculpted pillars and royal water tanks.",
+    "image": "/images/destinations/kanakagiri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Anegundi",
+        "distanceKm": 28,
+        "category": "Heritage"
+      },
+      {
+        "name": "Koppal",
+        "distanceKm": 39,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Yadgir Fort",
+    "name_kn": "ಯಾದಗಿರಿ ಕೋಟೆ",
+    "slug": "yadgir-fort",
+    "alternateNames": [
+      "Yadgiri Fort"
+    ],
+    "district": "Yadgir",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 16.7745,
+    "longitude": 77.1376,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Granite monolith hill fort rising above Yadgir town with Yadavas, Bahmani, and Adil Shahi ramparts.",
+    "detailed_description": "Features rock cisterns, bastions, cannons, and wide views across northeastern Karnataka’s rocky plains.",
+    "image": "/images/destinations/yadgir-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Kalaburagi",
+        "distanceKm": 80,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Sandur",
+    "name_kn": "ಸಂಡೂರು",
+    "slug": "sandur",
+    "alternateNames": [
+      "Kumaraswamy Temple Sandur"
+    ],
+    "district": "Ballari",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.0888,
+    "longitude": 76.5446,
+    "category": "Hill Stations",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Bowl-shaped iron-rich green valley near Hampi housing the forested Kumaraswamy Temple.",
+    "detailed_description": "Historically ruled by the Ghorpade family, Sandur valleys feature dry-deciduous hill forests south of Hospet.",
+    "image": "/images/destinations/sandur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Hampi",
+        "distanceKm": 36,
+        "category": "Heritage"
+      },
+      {
+        "name": "Daroji Bear Sanctuary",
+        "distanceKm": 26,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Toranagallu",
+    "name_kn": "ತೋರಣಗಲ್ಲು",
+    "slug": "toranagallu",
+    "alternateNames": [
+      "Tornagallu"
+    ],
+    "district": "Ballari",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.1973,
+    "longitude": 76.6708,
+    "category": "Offbeat",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "short_description": "Deccan rocky settlement positioned between Ballari and Hampi overlooking Daroji’s boulder hills.",
+    "detailed_description": "Gateway town linking Vidyanagar airport, Daroji Bear Sanctuary, and Hampi’s heritage plains.",
+    "image": "/images/destinations/toranagallu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Daroji Bear Sanctuary",
+        "distanceKm": 15,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Hampi",
+        "distanceKm": 32,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Ballari Fort",
+    "name_kn": "ಬಳ್ಳಾರಿ ಕೋಟೆ",
+    "slug": "ballari-fort",
+    "alternateNames": [
+      "Bellary Fort",
+      "Balahari"
+    ],
+    "district": "Ballari",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.1489,
+    "longitude": 76.9125,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Two-tiered fort atop granite Bellary Gudda originally built by Hanumappa Nayaka and reinforced by Hyder Ali.",
+    "detailed_description": "Crowning the massive rocky hill in central Ballari with upper citadel gates, cisterns, and bastion walls.",
+    "image": "/images/destinations/ballari-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Daroji Bear Sanctuary",
+        "distanceKm": 32,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Tungabhadra Dam",
+    "name_kn": "ತುಂಗಭದ್ರಾ ಅಣೆಕಟ್ಟು",
+    "slug": "tungabhadra-dam",
+    "alternateNames": [
+      "TB Dam",
+      "Hosapete Dam",
+      "Pampa Sagar"
+    ],
+    "district": "Vijayanagara",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.2634,
+    "longitude": 76.3324,
+    "category": "Heritage",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Massive stone dam built across the Tungabhadra river near Hosapete with landscaped gardens.",
+    "detailed_description": "One of South India’s premier irrigation projects creating the vast Pampa Sagar reservoir just southwest of Hampi.",
+    "image": "/images/destinations/tungabhadra-dam.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Hampi",
+        "distanceKm": 16,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Virupapur Gadde",
+    "name_kn": "ವಿರೂಪಾಪುರ ಗಡ್ಡೆ",
+    "slug": "virupapur-gadde",
+    "alternateNames": [
+      "Hippie Island Hampi",
+      "Virapapur Gadde"
+    ],
+    "district": "Koppal",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 15.3446,
+    "longitude": 76.4622,
+    "category": "Offbeat",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Rustic river island north of the Tungabhadra river surrounded by paddy fields and giant granite boulders.",
+    "detailed_description": "Facing Hampi bazaar across the Tungabhadra near Anegundi and Sanapur Lake, noted for sunset boulder views.",
+    "image": "/images/destinations/virupapur-gadde.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Hampi",
+        "distanceKm": 2,
+        "category": "Heritage"
+      },
+      {
+        "name": "Anegundi",
+        "distanceKm": 6,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Santhebennur Pushkarani",
+    "name_kn": "ಸಂತೆಬೆನ್ನೂರು ಪುಷ್ಕರಿಣಿ",
+    "slug": "santhebennur-pushkarani",
+    "alternateNames": [
+      "Santhebennur Kalyani",
+      "Davanagere"
+    ],
+    "district": "Davanagere",
+    "taluk": "",
+    "region": "North Karnataka",
+    "latitude": 14.1707,
+    "longitude": 76.0085,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Monumental Nayaka-era stepped temple tank with eight carved stone pavilions in Davanagere district.",
+    "detailed_description": "Built in the late 16th century with granite steps and central Vasanta Mantapa beside historic mosques and shrines.",
+    "image": "/images/destinations/santhebennur-pushkarani.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Chitradurga Fort",
+        "distanceKm": 44,
+        "category": "Heritage"
+      }
+    ]
+  }
+]

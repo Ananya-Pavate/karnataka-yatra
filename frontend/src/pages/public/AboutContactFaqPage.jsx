@@ -1,0 +1,275 @@
+// ==============================================================================
+// About, Contact (Enquiry Form + WhatsApp), FAQs & Travel Tips Page
+// ==============================================================================
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { MessageCircle, HelpCircle, Compass, Send, Camera } from 'lucide-react';
+import api from '../../api/client';
+
+const PHOTO_CREDITS = [
+  {
+    place: 'Hampi, Vijayanagara',
+    photographer: 'Ingo Mehling',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hampi_-_Hemakuta_Hill,_Virupaksha_Temple.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    place: 'Mysore Palace, Mysuru',
+    photographer: 'Hari R',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mysore_Palace_(1).jpg',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+  },
+  {
+    place: 'Jog Falls, Shivamogga',
+    photographer: 'Nikhilb239',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jog_Falls_05092016.jpg',
+    license: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+  },
+  {
+    place: 'Gokarna, Uttara Kannada',
+    photographer: 'Photos Worldwide',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:1-Halfmoon_beach_Gokarna_Karnatak_India.jpg',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+  },
+  {
+    place: 'Coorg, Kodagu',
+    photographer: 'Jyotirmoy',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tadiandamol_Valley,_Western_Ghats.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    place: 'Badami, Bagalkot',
+    photographer: 'Ravimgpm',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Bhutanatha_group_of_temples,_Badami.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    place: 'Chikmagaluru, Chikkamagaluru',
+    photographer: 'RakeshRaju M',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mullayanagiri,_Chikmagalur_district_of_Karnataka.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'How does the 48-hour cancellation & refund policy work?',
+    a: 'Cancel at least 48 hours before your check-in date for a 100% refund. Cancellations within 48 hours of check-in receive a 50% partial refund processed directly to your Razorpay payment method.',
+  },
+  {
+    q: 'Can I book a resort without paying online upfront?',
+    a: 'Yes! Resorts supporting Pay at Property let you lock your room instantly with status "confirmed - payment pending" and pay directly at check-in.',
+  },
+  {
+    q: 'What happens if my online payment fails or times out?',
+    a: 'Pending bookings are automatically cancelled after 15 minutes and the reserved rooms are released back into live inventory. If Razorpay captures payment during a dropped connection, our server webhook automatically confirms your booking.',
+  },
+  {
+    q: 'Who can leave resort reviews?',
+    a: 'Only verified guests who have completed a stay at that resort can publish resort reviews, ensuring authentic traveler feedback.',
+  },
+];
+
+const TRAVEL_TIPS = [
+  'Best Season: October–March is comfortable across Hampi, Badami, Mysuru, and Coastal beaches; July–September transforms Malnad waterfalls (Jog, Abbey, Unchalli).',
+  'Ghats & Forests: Book Karnataka Ecotourism / Bandipur safari slots in advance on weekends and carry valid photo ID.',
+  'Language: Kannada is spoken statewide alongside English and Hindi in major hubs—try a warm "Namaskara!" when arriving.',
+  'Getting Around: KSRTC Airavat buses and South Western Railway / Konkan Railway connect places across Karnataka reliably.',
+];
+
+export default function AboutContactFaqPage() {
+  const location = useLocation();
+  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
+  const [statusMsg, setStatusMsg] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (location.pathname === '/credits' || location.hash === '#photo-credits') {
+      const el = document.getElementById('photo-credits');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [location.pathname, location.hash]);
+
+  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '919845000000';
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setStatusMsg('');
+    try {
+      const { data } = await api.post('/content/enquiries', form);
+      setStatusMsg(data.message);
+      setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+    } catch (err) {
+      setStatusMsg(err.response?.data?.message || 'Unable to submit enquiry.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-12">
+      {/* About Banner */}
+      <section className="rounded-3xl bg-hampi-900 p-8 text-white">
+        <span className="text-xs font-bold uppercase tracking-widest text-mysore-400">About Karnataka Yatra</span>
+        <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold">
+          Built Exclusively for Exploring Karnataka
+        </h1>
+        <p className="mt-3 max-w-3xl text-sm sm:text-base text-hampi-100 leading-relaxed">
+          From the granite boulders of Hampi and UNESCO Hoysala shrines to Misty Coorg coffee estates and Arabian Sea cliffs in Gokarna, Karnataka Yatra connects travelers across Karnataka with verified local resorts and region-aware discovery.
+        </p>
+      </section>
+
+      <div className="grid gap-8 lg:grid-cols-2">
+        {/* Contact & WhatsApp */}
+        <section className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-sm">
+          <h2 className="font-serif text-2xl font-bold text-hampi-900">Contact & Trip Enquiry</h2>
+          <p className="mt-1 text-xs text-hampi-700">Need a custom itinerary or resort assistance? Message us directly.</p>
+
+          <form onSubmit={handleSubmit} className="mt-5 space-y-3 text-sm">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="Your Name"
+                className="rounded-xl border border-hampi-200 px-3.5 py-2.5"
+              />
+              <input
+                type="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="Email Address"
+                className="rounded-xl border border-hampi-200 px-3.5 py-2.5"
+              />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                placeholder="Phone Number"
+                className="rounded-xl border border-hampi-200 px-3.5 py-2.5"
+              />
+              <input
+                value={form.subject}
+                onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                placeholder="Subject (e.g. Hampi 3-Day Trip)"
+                className="rounded-xl border border-hampi-200 px-3.5 py-2.5"
+              />
+            </div>
+            <textarea
+              required
+              rows={4}
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              placeholder="Tell us your preferred dates, region, or resort..."
+              className="w-full rounded-xl border border-hampi-200 p-3.5"
+            />
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="flex items-center gap-2 rounded-xl bg-hampi-900 px-5 py-2.5 text-xs font-bold text-mysore-400 hover:bg-hampi-700"
+              >
+                <Send className="h-4 w-4" /> {submitting ? 'Sending...' : 'Send Enquiry'}
+              </button>
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello Karnataka Yatra team, I have a travel enquiry.')}`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 rounded-xl bg-ghats-500 px-5 py-2.5 text-xs font-bold text-white hover:bg-ghats-700"
+              >
+                <MessageCircle className="h-4 w-4" /> WhatsApp Travel Desk
+              </a>
+            </div>
+            {statusMsg && <p className="text-xs font-semibold text-ghats-700">{statusMsg}</p>}
+          </form>
+        </section>
+
+        {/* Travel Tips & FAQs */}
+        <section className="space-y-6">
+          <div className="rounded-3xl border border-hampi-200 bg-white p-6 shadow-sm">
+            <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+              <Compass className="h-5 w-5 text-ghats-700" /> Karnataka Travel Tips
+            </h2>
+            <ul className="mt-3 space-y-2 text-xs sm:text-sm text-hampi-700 list-disc pl-5">
+              {TRAVEL_TIPS.map((tip, i) => (
+                <li key={i}>{tip}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-3xl border border-hampi-200 bg-white p-6 shadow-sm space-y-3">
+            <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+              <HelpCircle className="h-5 w-5 text-mysore-700" /> Frequently Asked Questions
+            </h2>
+            {FAQS.map((item) => (
+              <details key={item.q} className="rounded-xl bg-hampi-50 p-3.5 text-xs sm:text-sm">
+                <summary className="cursor-pointer font-bold text-hampi-900">{item.q}</summary>
+                <p className="mt-2 text-hampi-700">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Photo Credits Section */}
+      <section id="photo-credits" className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-sm">
+        <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-hampi-900">
+          <Camera className="h-5 w-5 text-ghats-700" /> Photo Credits
+        </h2>
+        <p className="mt-1 text-xs text-hampi-700">
+          Landing page hero photographs are sourced from Wikimedia Commons under open licences (also documented in <code>IMAGE_CREDITS.md</code>).
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-hampi-200 text-hampi-700">
+                <th className="py-2 pr-3">Place & District</th>
+                <th className="py-2 pr-3">Photographer</th>
+                <th className="py-2 pr-3">Source</th>
+                <th className="py-2">Licence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PHOTO_CREDITS.map((c) => (
+                <tr key={c.place} className="border-b border-hampi-100">
+                  <td className="py-2 pr-3 font-semibold text-hampi-900">{c.place}</td>
+                  <td className="py-2 pr-3 text-hampi-800">{c.photographer}</td>
+                  <td className="py-2 pr-3">
+                    <a
+                      href={c.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-ghats-700 underline hover:text-ghats-900"
+                    >
+                      Wikimedia Commons
+                    </a>
+                  </td>
+                  <td className="py-2">
+                    <a
+                      href={c.licenseUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-hampi-800 underline hover:text-hampi-900"
+                    >
+                      {c.license}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}

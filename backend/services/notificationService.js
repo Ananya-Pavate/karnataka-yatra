@@ -1,0 +1,486 @@
+// ==============================================================================
+// Unified Notification Orchestrator
+// Persists in-app alerts in MongoDB, sends HTML emails (+ PDF invoices via PDFKit),
+// and invokes extensible SMS/WhatsApp adapters (MSG91 / Twilio).
+// ==============================================================================
+const Notification = require('../models/Notification');
+const User = require('../models/User');
+const { ROLES } = require('../config/constants');
+const env = require('../config/env');
+const { sendEmail } = require('./emailService');
+const { sendSms, sendWhatsApp } = require('./smsWhatsappService');
+const { generateBookingInvoicePdf } = require('../utils/pdfInvoice');
+
+const fmtDate = (d) =>
+  new Date(d).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const fmtInr = (amt) => `₹${Number(amt || 0).toLocaleString('en-IN')}`;
+
+/**
+ * Create a DB Notification and dispatch email (+ optional SMS/WhatsApp).
+ */
+const dispatchNotification = async ({
+  recipientUser,
+  recipientRole,
+  type,
+  title,
+  message,
+  emailSubject,
+  emailHtml,
+  attachments = [],
+  relatedBooking,
+  relatedResort,
+  metadata = {},
+}) => {
+  if (!recipientUser?._id) return null;
+
+  const notification = await Notification.create({
+    recipient: recipientUser._id,
+    recipientRole,
+    type,
+    title,
+    message,
+    relatedBooking,
+    relatedResort,
+    metadata,
+    channels: {
+      inApp: { sent: true, sentAt: new Date() },
+    },
+  });
+
+  // Dispatch Email
+  if (recipientUser.email) {
+    const emailRes = await sendEmail({
+      to: recipientUser.email,
+      subject: emailSubject || title,
+      html:
+        emailHtml ||
+        `<div style="font-family:sans-serif;max-width:600px;margin:auto;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden">
+          <div style="background:#3E2723;color:#F5C451;padding:16px 24px"><h2 style="margin:0">Karnataka Yatra</h2></div>
+          <div style="padding:24px;color:#1f2937"><h3>${title}</h3><p>${message}</p></div>
+        </div>`,
+      text: message,
+      attachments,
+    });
+
+    notification.channels.email = {
+      sent: emailRes.sent,
+      sentAt: emailRes.sent ? new Date() : undefined,
+      error: emailRes.error || '',
+    };
+  }
+
+  // Optional SMS / WhatsApp dispatch (if user opted in & provider configured)
+  if (recipientUser.phone && recipientUser.notificationPreferences?.sms) {
+    const smsRes = await sendSms({ phone: recipientUser.phone, message: `${title}: ${message}` });
+    notification.channels.sms = {
+      sent: smsRes.sent,
+      provider: smsRes.provider,
+      sentAt: smsRes.sent ? new Date() : undefined,
+    };
+  }
+
+  if (recipientUser.phone && recipientUser.notificationPreferences?.whatsapp) {
+    const waRes = await sendWhatsApp({ phone: recipientUser.phone, message: `${title}: ${message}` });
+    notification.channels.whatsapp = {
+      sent: waRes.sent,
+      provider: waRes.provider,
+      sentAt: waRes.sent ? new Date() : undefined,
+    };
+  }
+
+  await notification.save();
+  return notification;
+};
+
+/**
+ * Fetch all active Admin users (falls back to adminNotificationEmail if needed).
+ */
+const getAdminUsers = async () => {
+  return User.find({ role: ROLES.ADMIN, isActive: true }).select(
+    'name email phone notificationPreferences'
+  );
+};
+
+/**
+ * Notify Customer (with PDF Invoice), Resort Owner, and Admins when an online
+ * Razorpay booking is confirmed.
+ */
+const notifyBookingConfirmed = async (booking, payment, resort, room) => {
+  try {
+    const [customer, owner, admins] = await Promise.all([
+      User.findById(booking.customer),
+      User.findById(booking.owner),
+      getAdminUsers(),
+    ]);
+
+    const pdfBuffer = await generateBookingInvoicePdf({ booking, resort, room, payment });
+    const datesLabel = `${fmtDate(booking.checkInDate)} to ${fmtDate(booking.checkOutDate)}`;
+    const totalStr = fmtInr(booking.priceBreakdown.totalAmount);
+
+    // 1. Customer notification + PDF invoice email
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_CONFIRMED',
+        title: `Booking Confirmed: ${booking.bookingCode}`,
+        message: `Your stay at ${resort?.name || 'Resort'} (${room?.name || 'Room'}) from ${datesLabel} is confirmed! Total paid: ${totalStr}.`,
+        emailSubject: `Booking Confirmed (${booking.bookingCode}) — ${resort?.name || 'Karnataka Yatra'}`,
+        emailHtml: `
+          <div style="font-family:sans-serif;max-width:620px;margin:auto;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden">
+            <div style="background:#3E2723;color:#F5C451;padding:20px 24px">
+              <h2 style="margin:0">Karnataka Yatra</h2>
+              <p style="margin:4px 0 0;color:#F5EFE6;font-size:13px">Booking Confirmation & Tax Invoice Attached</p>
+            </div>
+            <div style="padding:24px;color:#1f2937">
+              <p>Namaskara <strong>${booking.guestDetails.name}</strong>,</p>
+              <p>Your reservation <strong>${booking.bookingCode}</strong> at <strong>${resort?.name}</strong> (${resort?.district}) is confirmed.</p>
+              <ul>
+                <li><strong>Room:</strong> ${room?.name} (${room?.roomType}) × ${booking.roomsBooked}</li>
+                <li><strong>Dates:</strong> ${datesLabel} (${booking.nights} nights)</li>
+                <li><strong>Guests:</strong> ${booking.guestsCount}</li>
+                <li><strong>Total Paid:</strong> ${totalStr} (Payment ID: ${payment?.razorpayPaymentId || booking.bookingCode})</li>
+              </ul>
+              <p>Your PDF confirmation and invoice are attached to this email.</p>
+            </div>
+          </div>`,
+        attachments: [
+          {
+            filename: `Karnataka-Yatra-Invoice-${booking.bookingCode}.pdf`,
+            content: pdfBuffer,
+            contentType: 'application/pdf',
+          },
+        ],
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: { bookingCode: booking.bookingCode, totalAmount: booking.priceBreakdown.totalAmount },
+      });
+    }
+
+    // 2. Resort Owner alert (guest name, phone, dates, room type, guests, amount)
+    if (owner) {
+      const ownerMsg = `New confirmed booking ${booking.bookingCode} — Guest: ${booking.guestDetails.name} (${booking.guestDetails.phone}), Room: ${room?.name} (${room?.roomType}) × ${booking.roomsBooked}, Guests: ${booking.guestsCount}, Dates: ${datesLabel}, Total: ${totalStr} (Your Payout: ${fmtInr(booking.priceBreakdown.ownerPayout)}).`;
+
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_CONFIRMED',
+        title: `New Booking: ${booking.bookingCode} (${resort?.name})`,
+        message: ownerMsg,
+        emailSubject: `New Confirmed Booking ${booking.bookingCode} — ${booking.guestDetails.name}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          guestName: booking.guestDetails.name,
+          guestPhone: booking.guestDetails.phone,
+          dates: datesLabel,
+          roomType: `${room?.name} (${room?.roomType})`,
+          guestsCount: booking.guestsCount,
+          amount: booking.priceBreakdown.totalAmount,
+          ownerPayout: booking.priceBreakdown.ownerPayout,
+        },
+      });
+    }
+
+    // 3. Admin alerts (full booking + payment breakdown)
+    const adminMsg = `Booking ${booking.bookingCode} confirmed at ${resort?.name} (${resort?.district}). Guest: ${booking.guestDetails.name} (${booking.guestDetails.phone}), Dates: ${datesLabel}, Total: ${totalStr}, Commission (${booking.priceBreakdown.commissionPercent}%): ${fmtInr(booking.priceBreakdown.platformCommission)}, Payment ID: ${payment?.razorpayPaymentId || payment?.razorpayOrderId}.`;
+
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'BOOKING_CONFIRMED',
+        title: `Booking Confirmed: ${booking.bookingCode}`,
+        message: adminMsg,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          paymentId: payment?.razorpayPaymentId,
+          totalAmount: booking.priceBreakdown.totalAmount,
+          platformCommission: booking.priceBreakdown.platformCommission,
+        },
+      });
+    }
+
+    if (admins.length === 0 && env.adminNotificationEmail) {
+      await sendEmail({
+        to: env.adminNotificationEmail,
+        subject: `Booking Confirmed: ${booking.bookingCode}`,
+        html: `<p>${adminMsg}</p>`,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyBookingConfirmed error:', error.message);
+  }
+};
+
+/**
+ * Notify Customer, Owner, and Admins on "Pay at Property" booking.
+ */
+const notifyPayAtPropertyBooking = async (booking, resort, room) => {
+  try {
+    const [customer, owner, admins] = await Promise.all([
+      User.findById(booking.customer),
+      User.findById(booking.owner),
+      getAdminUsers(),
+    ]);
+
+    const datesLabel = `${fmtDate(booking.checkInDate)} to ${fmtDate(booking.checkOutDate)}`;
+    const totalStr = fmtInr(booking.priceBreakdown.totalAmount);
+
+    const pdfBuffer = await generateBookingInvoicePdf({
+      booking,
+      resort,
+      room,
+      payment: { status: 'pay_at_property' },
+    });
+
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_PAY_AT_PROPERTY',
+        title: `Reservation Confirmed (Pay at Property): ${booking.bookingCode}`,
+        message: `Your stay at ${resort?.name} (${room?.name}) from ${datesLabel} is reserved. Please pay ${totalStr} at the property upon check-in.`,
+        attachments: [
+          {
+            filename: `Karnataka-Yatra-Reservation-${booking.bookingCode}.pdf`,
+            content: pdfBuffer,
+            contentType: 'application/pdf',
+          },
+        ],
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+      });
+    }
+
+    if (owner) {
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_PAY_AT_PROPERTY',
+        title: `Pay-at-Property Booking: ${booking.bookingCode}`,
+        message: `Guest: ${booking.guestDetails.name} (${booking.guestDetails.phone}), Room: ${room?.name} (${room?.roomType}) × ${booking.roomsBooked}, Guests: ${booking.guestsCount}, Dates: ${datesLabel}, Collect at Property: ${totalStr}.`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+      });
+    }
+
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'BOOKING_PAY_AT_PROPERTY',
+        title: `Pay-at-Property Booking: ${booking.bookingCode}`,
+        message: `${resort?.name} booked by ${booking.guestDetails.name} (${booking.guestDetails.phone}) for ${datesLabel}. Amount due at property: ${totalStr}.`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyPayAtPropertyBooking error:', error.message);
+  }
+};
+
+/**
+ * Notify Customer, Owner, and Admins on booking cancellation.
+ */
+const notifyBookingCancelled = async (booking, refundInfo) => {
+  try {
+    const [customer, owner, admins] = await Promise.all([
+      User.findById(booking.customer),
+      User.findById(booking.owner),
+      getAdminUsers(),
+    ]);
+
+    const refundText =
+      refundInfo?.refundAmount > 0
+        ? `Refund of ${fmtInr(refundInfo.refundAmount)} initiated (${refundInfo.policyApplied}).`
+        : `${refundInfo?.policyApplied || 'No refund applicable'}.`;
+
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_CANCELLED',
+        title: `Booking Cancelled: ${booking.bookingCode}`,
+        message: `Your booking at ${booking.resort?.name || 'resort'} has been cancelled. ${refundText}`,
+        relatedBooking: booking._id,
+        relatedResort: booking.resort?._id,
+      });
+    }
+
+    if (owner) {
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_CANCELLED',
+        title: `Booking Cancelled: ${booking.bookingCode}`,
+        message: `Guest ${booking.guestDetails?.name} cancelled booking ${booking.bookingCode} (${fmtDate(booking.checkInDate)} – ${fmtDate(booking.checkOutDate)}). Rooms released.`,
+        relatedBooking: booking._id,
+        relatedResort: booking.resort?._id,
+      });
+    }
+
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'BOOKING_CANCELLED',
+        title: `Booking Cancelled: ${booking.bookingCode}`,
+        message: `Booking ${booking.bookingCode} cancelled. ${refundText}`,
+        relatedBooking: booking._id,
+        relatedResort: booking.resort?._id,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyBookingCancelled error:', error.message);
+  }
+};
+
+/**
+ * Notify Customer, Owner, and Admins when Admin processes a refund.
+ */
+const notifyBookingRefunded = async (booking, payment) => {
+  try {
+    const [customer, owner, admins] = await Promise.all([
+      User.findById(booking.customer),
+      User.findById(booking.owner),
+      getAdminUsers(),
+    ]);
+
+    const msg = `Refund of ${fmtInr(payment.refundAmount)} processed for booking ${booking.bookingCode} (Refund Ref: ${payment.refundId}).`;
+
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_REFUNDED',
+        title: `Refund Processed: ${booking.bookingCode}`,
+        message: msg,
+        relatedBooking: booking._id,
+        relatedResort: booking.resort,
+      });
+    }
+    if (owner) {
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_REFUNDED',
+        title: `Booking Refunded: ${booking.bookingCode}`,
+        message: msg,
+        relatedBooking: booking._id,
+        relatedResort: booking.resort,
+      });
+    }
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'BOOKING_REFUNDED',
+        title: `Refund Logged: ${booking.bookingCode}`,
+        message: msg,
+        relatedBooking: booking._id,
+        relatedResort: booking.resort,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyBookingRefunded error:', error.message);
+  }
+};
+
+/**
+ * Notify Admins when a new Resort Owner registers or submits a new Resort.
+ */
+const notifyOwnerRegistered = async (ownerUser) => {
+  try {
+    const admins = await getAdminUsers();
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'OWNER_REGISTERED',
+        title: `New Resort Owner Registration: ${ownerUser.ownerProfile?.businessName || ownerUser.name}`,
+        message: `${ownerUser.name} (${ownerUser.email}, ${ownerUser.phone}) registered as a Resort Owner in ${ownerUser.ownerProfile?.district || 'Karnataka'} and awaits approval.`,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyOwnerRegistered error:', error.message);
+  }
+};
+
+const notifyOwnerReviewed = async (ownerUser, status) => {
+  try {
+    await dispatchNotification({
+      recipientUser: ownerUser,
+      recipientRole: ROLES.RESORT_OWNER,
+      type: status === 'approved' ? 'OWNER_APPROVED' : 'OWNER_REJECTED',
+      title: `Resort Owner Account ${status === 'approved' ? 'Approved' : 'Rejected'}`,
+      message:
+        status === 'approved'
+          ? 'Congratulations! Your resort owner account has been approved. You can now list properties and manage rooms.'
+          : `Your resort owner registration was rejected: ${ownerUser.ownerProfile?.rejectionReason || 'Contact admin'}.`,
+    });
+  } catch (error) {
+    console.error('[NotificationService] notifyOwnerReviewed error:', error.message);
+  }
+};
+
+const notifyResortRegistered = async (resort, ownerUser) => {
+  try {
+    const admins = await getAdminUsers();
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'RESORT_REGISTERED',
+        title: `New Resort Pending Approval: ${resort.name}`,
+        message: `${ownerUser.name} submitted "${resort.name}" in ${resort.district} (${resort.region}) for listing approval.`,
+        relatedResort: resort._id,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyResortRegistered error:', error.message);
+  }
+};
+
+const notifyResortReviewed = async (resort, status) => {
+  try {
+    const ownerUser = resort.owner?._id ? resort.owner : await User.findById(resort.owner);
+    if (!ownerUser) return;
+
+    await dispatchNotification({
+      recipientUser: ownerUser,
+      recipientRole: ROLES.RESORT_OWNER,
+      type: status === 'approved' ? 'RESORT_APPROVED' : 'RESORT_REJECTED',
+      title: `Resort ${status === 'approved' ? 'Approved' : 'Rejected'}: ${resort.name}`,
+      message:
+        status === 'approved'
+          ? `Your property "${resort.name}" is now live on Karnataka Yatra and accepting bookings!`
+          : `Your property "${resort.name}" was rejected: ${resort.rejectionReason || 'Please update details'}.`,
+      relatedResort: resort._id,
+    });
+  } catch (error) {
+    console.error('[NotificationService] notifyResortReviewed error:', error.message);
+  }
+};
+
+module.exports = {
+  dispatchNotification,
+  notifyBookingConfirmed,
+  notifyPayAtPropertyBooking,
+  notifyBookingCancelled,
+  notifyBookingRefunded,
+  notifyOwnerRegistered,
+  notifyOwnerReviewed,
+  notifyResortRegistered,
+  notifyResortReviewed,
+};

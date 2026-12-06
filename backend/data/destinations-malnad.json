@@ -1,0 +1,1807 @@
+[
+  {
+    "name": "Madikeri (Coorg)",
+    "name_kn": "ಮಡಿಕೇರಿ (ಕೊಡಗು)",
+    "slug": "madikeri-coorg",
+    "alternateNames": [
+      "Coorg",
+      "Kodagu",
+      "Mercara",
+      "Madikeri"
+    ],
+    "district": "Kodagu",
+    "taluk": "Madikeri",
+    "region": "Malnad",
+    "latitude": 12.4244,
+    "longitude": 75.7382,
+    "category": "Hill Stations",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 4200,
+    "short_description": "Misty coffee-scented hill town of Kodagu famed for Raja's Seat, Madikeri Fort, and spice estates.",
+    "detailed_description": "Known as the Scotland of India, Madikeri blends rolling Arabica coffee plantations, Omkareshwara Temple, orange orchards, and warm Kodava hospitality.",
+    "image": "/images/destinations/madikeri-coorg.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kannur Airport (90 km), Mysuru Airport (120 km), or Mangaluru Airport (140 km).",
+      "rail": "Mysuru Junction (118 km) or Hassan (105 km).",
+      "road": "265 km from Bengaluru via Mysuru and Kushalnagar (NH-275)."
+    },
+    "local_food": [
+      "Pandi Curry",
+      "Kadambuttu",
+      "Noolputtu",
+      "Bamboo Shoot Curry",
+      "Coorg Coffee"
+    ],
+    "best_time_notes": "October to March for crisp misty mornings; July–August for lush monsoon estates.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Abbey Falls",
+        "distanceKm": 8,
+        "category": "Adventure"
+      },
+      {
+        "name": "Dubare Elephant Camp",
+        "distanceKm": 32,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Talacauvery",
+        "distanceKm": 44,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Chikmagaluru",
+    "name_kn": "ಚಿಕ್ಕಮಗಳೂರು",
+    "slug": "chikmagaluru",
+    "alternateNames": [
+      "Chikmagalur",
+      "Chikkamagaluru",
+      "Coffee Land"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Chikkamagaluru",
+    "region": "Malnad",
+    "latitude": 13.3161,
+    "longitude": 75.772,
+    "category": "Hill Stations",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 4000,
+    "short_description": "Birthplace of Indian coffee cradled in Western Ghats peaks, estate homestays, and cascading streams.",
+    "detailed_description": "Surrounded by Mullayanagiri and Baba Budangiri ranges, Chikmagaluru offers aromatic coffee plantation trails, Coffee Museum, and serene Malnad resorts.",
+    "image": "/images/destinations/chikmagaluru.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (150 km) or Shivamogga Airport (95 km).",
+      "rail": "Chikkamagaluru Railway Station (CMGR) or Kadur Junction (40 km).",
+      "road": "245 km from Bengaluru via Hassan and Belur."
+    },
+    "local_food": [
+      "Akki Rotti",
+      "Koli Saaru",
+      "Malnad Kadubu",
+      "Estate Filter Coffee"
+    ],
+    "best_time_notes": "September to March; coffee blossom season in March/April scents the valleys.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Mullayanagiri",
+        "distanceKm": 22,
+        "category": "Adventure"
+      },
+      {
+        "name": "Baba Budangiri",
+        "distanceKm": 33,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Bhadra",
+        "distanceKm": 38,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Mullayanagiri",
+    "name_kn": "ಮುಳ್ಳಯ್ಯನಗಿರಿ",
+    "slug": "mullayanagiri",
+    "alternateNames": [
+      "Mullayangiri Peak"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Chikkamagaluru",
+    "region": "Malnad",
+    "latitude": 13.3909,
+    "longitude": 75.7212,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2400,
+    "short_description": "Karnataka's highest peak at 1,930 meters, offering cloud-piercing ridges and a sacred summit shrine.",
+    "detailed_description": "Part of the Baba Budangiri Chandra Drona hill range, Mullayanagiri rewards trekkers and drivers with dramatic wind-swept grasslands above the clouds.",
+    "image": "/images/destinations/mullayanagiri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (170 km).",
+      "rail": "Chikkamagaluru (22 km) or Kadur (60 km).",
+      "road": "22 km winding mountain road from Chikmagaluru via Sarpadari."
+    },
+    "local_food": [
+      "Hot Maggie & Bhajji",
+      "Estate Coffee",
+      "Akki Rotti"
+    ],
+    "best_time_notes": "September to February for clear sunrise views; heavy mist during July–August.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Baba Budangiri",
+        "distanceKm": 14,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Chikmagaluru",
+        "distanceKm": 22,
+        "category": "Hill Stations"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kemmangundi",
+    "name_kn": "ಕೆಮ್ಮಣ್ಣುಗುಂಡಿ",
+    "slug": "kemmangundi",
+    "alternateNames": [
+      "KR Hills",
+      "Krishnarajendra Hill Station"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Tarikere",
+    "region": "Malnad",
+    "latitude": 13.5476,
+    "longitude": 75.7544,
+    "category": "Hill Stations",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3200,
+    "short_description": "Former summer retreat of Maharaja Krishnaraja Wadiyar IV surrounded by Z-Point ridges and Hebbe Falls.",
+    "detailed_description": "Set at 1,434m inside the Baba Budan range, Kemmangundi features manicured rose gardens, Raj Bhavan sunset viewpoints, and Shola forest treks.",
+    "image": "/images/destinations/kemmangundi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (65 km).",
+      "rail": "Tarikere (35 km) or Birur (42 km).",
+      "road": "275 km from Bengaluru via Birur and Lingadahalli."
+    },
+    "local_food": [
+      "Malnad Thali",
+      "Ragi Dosa",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "September to March; Z-Point morning trek offers sweeping valley views.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Hebbe Falls",
+        "distanceKm": 10,
+        "category": "Adventure"
+      },
+      {
+        "name": "Bhadra",
+        "distanceKm": 26,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Sakleshpur",
+    "name_kn": "ಸಕಲೇಶಪುರ",
+    "slug": "sakleshpur",
+    "alternateNames": [
+      "Sakleshpura",
+      "Manjarabad"
+    ],
+    "district": "Hassan",
+    "taluk": "Sakleshpur",
+    "region": "Malnad",
+    "latitude": 12.9442,
+    "longitude": 75.7866,
+    "category": "Hill Stations",
+    "best_season": "Monsoon",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3600,
+    "short_description": "Cardamom and pepper hills featuring star-shaped Manjarabad Fort and misty Bisle Ghat treks.",
+    "detailed_description": "Perched along the Shiradi Ghat corridor, Sakleshpur charms visitors with Tipu Sultan's 1792 Manjarabad Fort, misty railway bridges, and plantation homestays.",
+    "image": "/images/destinations/sakleshpur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (130 km).",
+      "rail": "Sakleshpur Railway Station (SKLR) on the scenic Hassan-Mangaluru Ghat line.",
+      "road": "220 km west of Bengaluru on NH-75."
+    },
+    "local_food": [
+      "Neer Dosa",
+      "Bamboo Shoot Curry",
+      "Akki Rotti",
+      "Koli Saaru"
+    ],
+    "best_time_notes": "July to February; monsoon brings lush emerald valleys and waterfalls.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Bisle Ghat Viewpoint",
+        "distanceKm": 42,
+        "category": "Adventure"
+      },
+      {
+        "name": "Belur",
+        "distanceKm": 35,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Agumbe",
+    "name_kn": "ಆಗುಂಬೆ",
+    "slug": "agumbe",
+    "alternateNames": [
+      "Cherrapunji of the South",
+      "Malgudi"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Tirthahalli",
+    "region": "Malnad",
+    "latitude": 13.5086,
+    "longitude": 75.0956,
+    "category": "Hill Stations",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2500,
+    "short_description": "Rainforest village famous for Arabian Sea sunset viewpoints, King Cobra research, and Malgudi Days heritage.",
+    "detailed_description": "Receiving some of India's heaviest rainfall, Agumbe protects pristine lowland rainforests, Someshwara Wildlife Sanctuary, and Dodda Mane homestay.",
+    "image": "/images/destinations/agumbe.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (100 km) or Shivamogga Airport (95 km).",
+      "rail": "Udupi (52 km) or Shivamogga (90 km).",
+      "road": "355 km from Bengaluru via Shivamogga and Tirthahalli."
+    },
+    "local_food": [
+      "Kashaya",
+      "Pathrode",
+      "Neer Dosa",
+      "Jackfruit Kadubu"
+    ],
+    "best_time_notes": "October to February for clear sea sunsets; June–September for dramatic monsoon rains.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Sringeri",
+        "distanceKm": 27,
+        "category": "Temples"
+      },
+      {
+        "name": "Kundadri Hills",
+        "distanceKm": 18,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Jog Falls",
+    "name_kn": "ಜೋಗ ಜಲಪಾತ",
+    "slug": "jog-falls",
+    "alternateNames": [
+      "Gerusoppa Falls",
+      "Jogada Gundi"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Sagara",
+    "region": "Malnad",
+    "latitude": 14.2294,
+    "longitude": 74.8124,
+    "category": "Adventure",
+    "best_season": "Monsoon",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2900,
+    "short_description": "India's second-highest plunge waterfall where the Sharavathi River drops 253 meters in four roaring cascades.",
+    "detailed_description": "Raja, Roarer, Rocket, and Rani plunge straight down a sheer rock gorge into the Sharavathi valley, offering viewing decks and base-gorge treks.",
+    "image": "/images/destinations/jog-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (105 km) or Hubballi Airport (130 km).",
+      "rail": "Talguppa (16 km) or Sagara Jambagaru (30 km).",
+      "road": "395 km from Bengaluru via Shivamogga and Sagara (NH-69)."
+    },
+    "local_food": [
+      "Malnad Meals",
+      "Todadevu",
+      "Halasina Hannu Chips"
+    ],
+    "best_time_notes": "July to November when the Sharavathi surges in full monsoon glory.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Honnavar",
+        "distanceKm": 58,
+        "category": "Beaches"
+      },
+      {
+        "name": "Unchalli Falls",
+        "distanceKm": 52,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Sringeri",
+    "name_kn": "ಶೃಂಗೇರಿ",
+    "slug": "sringeri",
+    "alternateNames": [
+      "Shringeri",
+      "Sharada Peetham"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Sringeri",
+    "region": "Malnad",
+    "latitude": 13.4167,
+    "longitude": 75.2528,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Serene Tunga riverbank spiritual seat founded by Adi Shankaracharya in the 8th century.",
+    "detailed_description": "Home to the Hoysala-era Vidyashankara Temple with twelve zodiac pillars and Sri Sharadamba Temple nestled amid Western Ghats hills.",
+    "image": "/images/destinations/sringeri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (105 km).",
+      "rail": "Udupi (80 km) or Shivamogga (105 km).",
+      "road": "335 km from Bengaluru via Hassan, Chikmagaluru, and Balehonnur."
+    },
+    "local_food": [
+      "Temple Annaprasadam",
+      "Neer Dosa",
+      "Gojjavalakki"
+    ],
+    "best_time_notes": "September to March; Navaratri celebrations draw classical scholars and devotees.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Agumbe",
+        "distanceKm": 27,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Horanadu",
+        "distanceKm": 35,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Shivamogga",
+    "name_kn": "ಶಿವಮೊಗ್ಗ",
+    "slug": "shivamogga",
+    "alternateNames": [
+      "Shimoga"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Shivamogga",
+    "region": "Malnad",
+    "latitude": 13.9299,
+    "longitude": 75.5681,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2400,
+    "short_description": "Gateway to Malnad on the Tunga River with Shivappa Nayaka Palace, lion safari, and waterfalls.",
+    "detailed_description": "Once ruled by the Keladi Nayakas, Shivamogga offers easy access to Sakrebyle Elephant Camp, Tyavarekoppa Lion & Tiger Safari, and Mandagadde Bird Sanctuary.",
+    "image": "/images/destinations/shivamogga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (RQY, 15 km) with flights to Bengaluru and Hyderabad.",
+      "rail": "Shivamogga Town (SMET) connected to Bengaluru and Mysuru.",
+      "road": "285 km from Bengaluru via Tumakuru and Arsikere (NH-69)."
+    },
+    "local_food": [
+      "Avalakki",
+      "Malnad Akki Rotti",
+      "Midigayi Pickle"
+    ],
+    "best_time_notes": "August to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Sakrebyle Elephant Camp",
+        "distanceKm": 14,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Bhadra",
+        "distanceKm": 34,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kudremukh",
+    "name_kn": "ಕುದುರೆಮುಖ",
+    "slug": "kudremukh",
+    "alternateNames": [
+      "Kuduremukha",
+      "Kudremukh National Park"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Kalasa",
+    "region": "Malnad",
+    "latitude": 13.2189,
+    "longitude": 75.2528,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3100,
+    "short_description": "Iconic horse-face shaped Western Ghats summit surrounded by rolling shola meadows and forest streams.",
+    "detailed_description": "Kudremukh National Park protects one of the richest tropical evergreen forests in the Western Ghats, offering Karnataka's favorite ridge trek.",
+    "image": "/images/destinations/kudremukh.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (105 km).",
+      "rail": "Mangaluru Junction (110 km).",
+      "road": "335 km from Bengaluru via Belur, Mudigere, and Kalasa."
+    },
+    "local_food": [
+      "Kalasa Malnad Meals",
+      "Jackfruit Payasa",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "October to February for dry grassy trails and misty valleys (trek permits required).",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Horanadu",
+        "distanceKm": 22,
+        "category": "Temples"
+      },
+      {
+        "name": "Hanuman Gundi Falls",
+        "distanceKm": 18,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Dandeli",
+    "name_kn": "ದಾಂಡೇಲಿ",
+    "slug": "dandeli",
+    "alternateNames": [
+      "Kali Tiger Reserve",
+      "Dandeli Wildlife Sanctuary"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Dandeli",
+    "region": "Malnad",
+    "latitude": 15.2361,
+    "longitude": 74.6173,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3800,
+    "short_description": "Adventure capital on the Kali River famous for white-water rafting, hornbill spotting, and jungle camps.",
+    "detailed_description": "Enveloped by Kali Tiger Reserve, Dandeli pairs thrilling Grade II-III river rapids, kayaking, and coracle rides with Syntheri Rocks and Kavala Caves.",
+    "image": "/images/destinations/dandeli.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (72 km) or Belagavi Airport (95 km).",
+      "rail": "Alnavar Junction (35 km) or Hubballi Junction (72 km).",
+      "road": "460 km from Bengaluru via Hubballi and Haliyal."
+    },
+    "local_food": [
+      "Campfire Fish Curry",
+      "Jolada Rotti",
+      "Kokum Juice"
+    ],
+    "best_time_notes": "October to May for river rafting and wildlife safaris.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Syntheri Rocks",
+        "distanceKm": 32,
+        "category": "Adventure"
+      },
+      {
+        "name": "Dharwad",
+        "distanceKm": 58,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Yana",
+    "name_kn": "ಯಾಣ",
+    "slug": "yana",
+    "alternateNames": [
+      "Yana Rocks",
+      "Bhairaveshwara Shikhara"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Kumta",
+    "region": "Malnad",
+    "latitude": 14.5889,
+    "longitude": 74.5606,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Towering black karst limestone monoliths hidden deep inside Sahyadri evergreen forests.",
+    "detailed_description": "Bhairaveshwara Shikhara (120m) and Mohini Shikhara (90m) rise dramatically from jungle trails, housing a sacred cave shrine beneath jagged rock spires.",
+    "image": "/images/destinations/yana.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (130 km) or Goa Dabolim Airport (165 km).",
+      "rail": "Kumta Railway Station (42 km).",
+      "road": "45 km from Sirsi and 40 km from Kumta."
+    },
+    "local_food": [
+      "Todadevu",
+      "Tambuli",
+      "Kokum Rasam"
+    ],
+    "best_time_notes": "October to March; slippery trails during heavy monsoon.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Gokarna",
+        "distanceKm": 55,
+        "category": "Beaches"
+      },
+      {
+        "name": "Unchalli Falls",
+        "distanceKm": 40,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Bhadra",
+    "name_kn": "ಭದ್ರಾ ವನ್ಯಜೀವಿ ಅಭಯಾರಣ್ಯ",
+    "slug": "bhadra",
+    "alternateNames": [
+      "Bhadra Wildlife Sanctuary",
+      "Bhadra Tiger Reserve",
+      "Muthodi"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Chikkamagaluru",
+    "region": "Malnad",
+    "latitude": 13.6869,
+    "longitude": 75.6368,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "luxury",
+    "estimatedDailyCostInr": 7200,
+    "short_description": "Scenic tiger reserve cradling the Bhadra Reservoir islands, famous for river terns, gaurs, and bamboo groves.",
+    "detailed_description": "Offering both jeep safaris at Muthodi and serene boat safaris on Bhadra Backwaters (River Tern Lodge), Bhadra is a haven for birders and wildlife lovers.",
+    "image": "/images/destinations/bhadra.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (35 km).",
+      "rail": "Tarikere (22 km) or Shivamogga (34 km).",
+      "road": "265 km from Bengaluru via Kadur and Tarikere."
+    },
+    "local_food": [
+      "Malnad Curry",
+      "Ragi Mudde",
+      "Estate Coffee"
+    ],
+    "best_time_notes": "October to May; March–May brings thousands of river terns nesting on reservoir islands.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Kemmangundi",
+        "distanceKm": 26,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Shivamogga",
+        "distanceKm": 34,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Abbey Falls",
+    "name_kn": "ಅಬ್ಬೆ ಜಲಪಾತ",
+    "slug": "abbey-falls",
+    "alternateNames": [
+      "Abbi Falls"
+    ],
+    "district": "Kodagu",
+    "taluk": "Madikeri",
+    "region": "Malnad",
+    "latitude": 12.4567,
+    "longitude": 75.7168,
+    "category": "Adventure",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Picturesque 70-foot waterfall cascading amidst private coffee and cardamom plantations near Madikeri.",
+    "detailed_description": "A short scenic walk through spice estates leads to a hanging bridge directly facing the roaring white plunge of Abbey Falls.",
+    "image": "/images/destinations/abbey-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kannur Airport (95 km).",
+      "rail": "Mysuru Junction (125 km).",
+      "road": "8 km north of Madikeri town."
+    },
+    "local_food": [
+      "Coorg Honey",
+      "Spiced Black Coffee",
+      "Pandi Curry"
+    ],
+    "best_time_notes": "July to December for full flow.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Madikeri (Coorg)",
+        "distanceKm": 8,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Mandalpatti",
+        "distanceKm": 19,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Dubare Elephant Camp",
+    "name_kn": "ದುಬಾರೆ ಆನೆ ಶಿಬಿರ",
+    "slug": "dubare-elephant-camp",
+    "alternateNames": [
+      "Dubare",
+      "Kaveri Elephant Camp"
+    ],
+    "district": "Kodagu",
+    "taluk": "Kushalnagar",
+    "region": "Malnad",
+    "latitude": 12.3694,
+    "longitude": 75.9022,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3500,
+    "short_description": "Riverside forest camp on the banks of the Kaveri where visitors observe trained Asiatic elephants and raft.",
+    "detailed_description": "Managed along the Kaveri riverbank near Kushalnagar, Dubare blends morning elephant interaction sessions with still-water rafting and riverfront cottages.",
+    "image": "/images/destinations/dubare-elephant-camp.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (95 km).",
+      "rail": "Mysuru Junction (95 km).",
+      "road": "15 km from Kushalnagar and 32 km from Madikeri."
+    },
+    "local_food": [
+      "Kadambuttu",
+      "Coorg Pork/Veg Curry",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "September to March; morning sessions run 9:00 AM–11:00 AM.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Madikeri (Coorg)",
+        "distanceKm": 32,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Namdroling Monastery Bylakuppe",
+        "distanceKm": 18,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Talacauvery",
+    "name_kn": "ತಲಕಾವೇರಿ",
+    "slug": "talacauvery",
+    "alternateNames": [
+      "Talakaveri",
+      "Bhagamandala"
+    ],
+    "district": "Kodagu",
+    "taluk": "Madikeri",
+    "region": "Malnad",
+    "latitude": 12.3853,
+    "longitude": 75.4926,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Sacred origin of the Kaveri River perched in the misty Brahmagiri Hills of Kodagu.",
+    "detailed_description": "At 1,276m elevation, a small kundike spring marks the birthplace of the Kaveri, with a stairway ascending Brahmagiri peak for panoramic Western Ghats views.",
+    "image": "/images/destinations/talacauvery.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kannur Airport (115 km).",
+      "rail": "Mysuru Junction (160 km).",
+      "road": "44 km west of Madikeri via Bhagamandala."
+    },
+    "local_food": [
+      "Akki Otti",
+      "Paputtu",
+      "Coorg Honey"
+    ],
+    "best_time_notes": "October to March; Tula Sankramana in mid-October draws thousands of pilgrims.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Madikeri (Coorg)",
+        "distanceKm": 44,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Abbey Falls",
+        "distanceKm": 46,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Horanadu",
+    "name_kn": "ಹೊರನಾಡು",
+    "slug": "horanadu",
+    "alternateNames": [
+      "Annapoorneshwari Temple Horanadu"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Kalasa",
+    "region": "Malnad",
+    "latitude": 13.2711,
+    "longitude": 75.3442,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Lush valley shrine of Goddess Annapoorneshwari along the Bhadra River, renowned for endless hospitality.",
+    "detailed_description": "Surrounded by emerald tea and coffee hills near Kalasa, Horanadu welcomes every visitor with traditional sanctified meals throughout the day.",
+    "image": "/images/destinations/horanadu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (125 km).",
+      "rail": "Hassan (135 km) or Mangaluru (130 km).",
+      "road": "315 km from Bengaluru via Belur, Mudigere, and Kalasa."
+    },
+    "local_food": [
+      "Temple Annaprasadam",
+      "Neer Dosa",
+      "Payasa"
+    ],
+    "best_time_notes": "All year; post-monsoon misty valleys (Aug–Jan) are especially scenic.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kudremukh",
+        "distanceKm": 22,
+        "category": "Adventure"
+      },
+      {
+        "name": "Sringeri",
+        "distanceKm": 35,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Baba Budangiri",
+    "name_kn": "ಬಾಬಾ ಬುಡನ್ ಗಿರಿ",
+    "slug": "baba-budangiri",
+    "alternateNames": [
+      "Datta Peetha",
+      "Chandra Drona Parvatha"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Chikkamagaluru",
+    "region": "Malnad",
+    "latitude": 13.4342,
+    "longitude": 75.7745,
+    "category": "Hill Stations",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Crescent-shaped mountain ridge where India's first coffee beans were planted, sacred to Hindus and Muslims.",
+    "detailed_description": "Rising to 1,895 meters, Baba Budangiri offers dramatic cliffside drives, Manikyadhara Falls, and historic cave shrines amidst swirling clouds.",
+    "image": "/images/destinations/baba-budangiri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (180 km).",
+      "rail": "Chikkamagaluru (33 km).",
+      "road": "33 km north of Chikmagaluru via Kaimara."
+    },
+    "local_food": [
+      "Hot Filter Coffee",
+      "Bhajji",
+      "Akki Rotti"
+    ],
+    "best_time_notes": "September to February; rare Neelakurinji flowers bloom once every 12 years.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Mullayanagiri",
+        "distanceKm": 14,
+        "category": "Adventure"
+      },
+      {
+        "name": "Hebbe Falls",
+        "distanceKm": 24,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Hebbe Falls",
+    "name_kn": "ಹೆಬ್ಬೆ ಜಲಪಾತ",
+    "slug": "hebbe-falls",
+    "alternateNames": [
+      "Dodda Hebbe",
+      "Chikka Hebbe"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "Tarikere",
+    "region": "Malnad",
+    "latitude": 13.5419,
+    "longitude": 75.7242,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2900,
+    "short_description": "168-meter two-tiered forest waterfall inside Bhadra reserve reached by exhilarating 4x4 jeep trails.",
+    "detailed_description": "Surrounded by dense coffee estates and herbal mountain streams, Hebbe Falls splits into Dodda Hebbe and Chikka Hebbe cascades.",
+    "image": "/images/destinations/hebbe-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (70 km).",
+      "rail": "Tarikere (42 km).",
+      "road": "10 km off-road forest jeep trail from Kemmangundi."
+    },
+    "local_food": [
+      "Malnad Rice & Sambar",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "October to February when forest jeep routes are open and safe.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kemmangundi",
+        "distanceKm": 10,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Baba Budangiri",
+        "distanceKm": 24,
+        "category": "Hill Stations"
+      }
+    ],
+    "isOffbeat": true
+  },
+  {
+    "name": "Kodachadri",
+    "name_kn": "ಕೊಡಚಾದ್ರಿ",
+    "slug": "kodachadri",
+    "alternateNames": [
+      "Kodachadri Peak",
+      "Mookambika Wildlife Sanctuary"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Hosanagara",
+    "region": "Malnad",
+    "latitude": 13.8569,
+    "longitude": 74.8722,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2500,
+    "short_description": "Dramatic 1,343m Western Ghats summit overlooking the Arabian Sea with Hidlumane Falls and Sarvajna Peetha.",
+    "detailed_description": "Declared a Natural Heritage Site, Kodachadri anchors Karnataka's classic backpacker trek past Hidlumane waterfalls to Adi Shankaracharya's meditation shrine.",
+    "image": "/images/destinations/kodachadri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (145 km) or Shivamogga Airport (115 km).",
+      "rail": "Kundapura (60 km) or Shivamogga (115 km).",
+      "road": "38 km from Kollur via Nagodi and Nittur."
+    },
+    "local_food": [
+      "Malnad Homestay Meals",
+      "Neer Dosa",
+      "Kashaya"
+    ],
+    "best_time_notes": "September to January for golden sunset vistas stretching toward the Arabian Sea.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Kollur",
+        "distanceKm": 38,
+        "category": "Temples"
+      },
+      {
+        "name": "Jog Falls",
+        "distanceKm": 58,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": true
+  },
+  {
+    "name": "Sakrebyle Elephant Camp",
+    "name_kn": "ಸಕ್ರೆಬೈಲು ಆನೆ ಶಿಬಿರ",
+    "slug": "sakrebyle-elephant-camp",
+    "alternateNames": [
+      "Sakrebailu"
+    ],
+    "district": "Shivamogga",
+    "taluk": "Shivamogga",
+    "region": "Malnad",
+    "latitude": 13.8342,
+    "longitude": 75.5126,
+    "category": "Wildlife",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Eco-tourism elephant training camp on the Tunga River backwaters where visitors watch morning elephant baths.",
+    "detailed_description": "Located 14 km from Shivamogga along the Tirthahalli road, Sakrebyle cares for rescued and captive camp elephants in natural riverside forests.",
+    "image": "/images/destinations/sakrebyle-elephant-camp.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (24 km).",
+      "rail": "Shivamogga Town (14 km).",
+      "road": "14 km southwest of Shivamogga on NH-169."
+    },
+    "local_food": [
+      "Malnad Breakfast",
+      "Avalakki",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "Visit between 8:30 AM and 11:00 AM daily when elephants bathe in the Tunga River.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Shivamogga",
+        "distanceKm": 14,
+        "category": "Heritage"
+      },
+      {
+        "name": "Gajanur Dam",
+        "distanceKm": 4,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Unchalli Falls",
+    "name_kn": "ಉಂಚಳ್ಳಿ ಜಲಪಾತ",
+    "slug": "unchalli-falls",
+    "alternateNames": [
+      "Lushington Falls",
+      "Keppa Joga"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Siddapur",
+    "region": "Malnad",
+    "latitude": 14.4079,
+    "longitude": 74.7429,
+    "category": "Adventure",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Thundering 116-meter plunge waterfall of the Aghanashini River hidden inside dense Sirsi rainforests.",
+    "detailed_description": "Discovered in 1845 by District Collector J.D. Lushington, Unchalli Falls earns the local name Keppa Joga for its deafening monsoon roar.",
+    "image": "/images/destinations/unchalli-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (135 km).",
+      "rail": "Kumta (55 km) or Talguppa (48 km).",
+      "road": "35 km from Sirsi via Heggarne."
+    },
+    "local_food": [
+      "Todadevu",
+      "Jackfruit Papad",
+      "Sirsi Kokum Drink"
+    ],
+    "best_time_notes": "August to December when the forest gorge is vibrant green.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Yana",
+        "distanceKm": 40,
+        "category": "Adventure"
+      },
+      {
+        "name": "Jog Falls",
+        "distanceKm": 52,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Raja's Seat",
+    "name_kn": "ರಾಜಾಸ್ ಸೀಟ್",
+    "slug": "rajas-seat",
+    "alternateNames": [
+      "Rajas Seat",
+      "Madikeri Viewpoint"
+    ],
+    "district": "Kodagu",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 12.4143,
+    "longitude": 75.7366,
+    "category": "Hill Stations",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Landscaped hilltop garden pavilion in Madikeri overlooking misty valleys and Western Ghats ridges.",
+    "detailed_description": "Historic viewpoint traditionally associated with Kodagu rulers, offering panoramic vistas of forested hills and valleys from Madikeri town.",
+    "image": "/images/destinations/rajas-seat.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Madikeri (Coorg)",
+        "distanceKm": 1,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Abbey Falls",
+        "distanceKm": 8,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Iruppu Falls",
+    "name_kn": "ಇರುಪ್ಪು ಜಲಪಾತ",
+    "slug": "iruppu-falls",
+    "alternateNames": [
+      "Irupu Falls",
+      "Lakshmana Tirtha Falls"
+    ],
+    "district": "Kodagu",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 11.969,
+    "longitude": 75.9838,
+    "category": "Adventure",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Cascading waterfall along the Lakshmana Tirtha river in the Brahmagiri hills of southern Kodagu.",
+    "detailed_description": "Surrounded by evergreen forests near the Nagarhole border and Rameshwara Temple, Iruppu Falls surges dramatically during the southwest monsoon.",
+    "image": "/images/destinations/iruppu-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Nagarhole",
+        "distanceKm": 25,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Chelavara Falls",
+    "name_kn": "ಚೆಲವಾರ ಜಲಪಾತ",
+    "slug": "chelavara-falls",
+    "alternateNames": [
+      "Emme Pare Falls"
+    ],
+    "district": "Kodagu",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 12.2266,
+    "longitude": 75.6673,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Hidden tortoise-rock waterfall nestled among coffee estates near Cheyyandane in Kodagu.",
+    "detailed_description": "Fed by a tributary of the Kaveri, Chelavara Falls plunges over a distinctive tortoise-shaped rock formation amid dense Malnad foliage.",
+    "image": "/images/destinations/chelavara-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Tadiandamol",
+        "distanceKm": 12,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Madikeri (Coorg)",
+        "distanceKm": 33,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Mallalli Falls",
+    "name_kn": "ಮಲ್ಲಳ್ಳಿ ಜಲಪಾತ",
+    "slug": "mallalli-falls",
+    "alternateNames": [
+      "Kumaradhara Falls Mallalli"
+    ],
+    "district": "Kodagu",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 12.6626,
+    "longitude": 75.7347,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Two-tiered Kumaradhara river waterfall located at the foothills of Pushpagiri near Somwarpet.",
+    "detailed_description": "Set within lush northern Kodagu valleys, Mallalli Falls drops into a misty gorge framed by the Pushpagiri range.",
+    "image": "/images/destinations/mallalli-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Kumara Parvatha",
+        "distanceKm": 14,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Mandalpatti",
+        "distanceKm": 32,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Nisargadhama",
+    "name_kn": "ನಿಸರ್ಗಧಾಮ",
+    "slug": "nisargadhama",
+    "alternateNames": [
+      "Cauvery Nisargadhama",
+      "Kaveri Nisargadhama"
+    ],
+    "district": "Kodagu",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 12.448,
+    "longitude": 75.9317,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Forested river island formed by the Kaveri river near Kushalnagar, lined with bamboo groves.",
+    "detailed_description": "Accessed via a hanging footbridge across the Kaveri, Cauvery Nisargadhama features teak, sandalwood, and dense bamboo thickets.",
+    "image": "/images/destinations/nisargadhama.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Namdroling Monastery (Bylakuppe)",
+        "distanceKm": 6,
+        "category": "Temples"
+      },
+      {
+        "name": "Dubare Elephant Camp",
+        "distanceKm": 14,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Harangi Dam",
+    "name_kn": "ಹಾರಂಗಿ ಅಣೆಕಟ್ಟು",
+    "slug": "harangi-dam",
+    "alternateNames": [
+      "Harangi Reservoir"
+    ],
+    "district": "Kodagu",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 12.4922,
+    "longitude": 75.9044,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Calm masonry reservoir across the Harangi river near Kushalnagar surrounded by Kodagu hills.",
+    "detailed_description": "Built across a tributary of the Kaveri river near Hudgur village, Harangi Reservoir offers serene backwater scenery.",
+    "image": "/images/destinations/harangi-dam.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Nisargadhama",
+        "distanceKm": 9,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Dubare Elephant Camp",
+        "distanceKm": 19,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Z Point",
+    "name_kn": "ಝಡ್ ಪಾಯಿಂಟ್ (ಕೆಮ್ಮಣ್ಣುಗುಂಡಿ)",
+    "slug": "z-point",
+    "alternateNames": [
+      "Z Point Kemmangundi"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 13.5335,
+    "longitude": 75.764,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Dramatic grassy ridge above Kemmangundi offering sweeping shola valley and Western Ghats sunrise views.",
+    "detailed_description": "Positioned along the Baba Budangiri range near Kemmangundi, Z Point looks out over layered green ridges and deep gorges.",
+    "image": "/images/destinations/z-point.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Kemmangundi",
+        "distanceKm": 4,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Hebbe Falls",
+        "distanceKm": 10,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Manikyadhara Falls",
+    "name_kn": "ಮಾಣಿಕ್ಯಧಾರಾ ಜಲಪಾತ",
+    "slug": "manikyadhara-falls",
+    "alternateNames": [
+      "Manikyadhara"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 13.431,
+    "longitude": 75.7475,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Pearl-like hill cascade descending the misty slopes near Baba Budangiri in the Chandra Drona hills.",
+    "detailed_description": "Named for water droplets shimmering like pearls against the dark cliffside, Manikyadhara sits amid high-altitude shola grasslands.",
+    "image": "/images/destinations/manikyadhara-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Baba Budangiri",
+        "distanceKm": 3,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Mullayanagiri",
+        "distanceKm": 18,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Kalhatti Falls",
+    "name_kn": "ಕಲ್ಹತ್ತಿ ಜಲಪಾತ",
+    "slug": "kalhatti-falls",
+    "alternateNames": [
+      "Kallathigiri Falls",
+      "Kalhatgiri Falls"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 13.5446,
+    "longitude": 75.7924,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Waterfall cascading beside the ancient Veerabhadreshwara Temple at Kalahasti near Kemmangundi.",
+    "detailed_description": "Dropping down stepped rock ledges from the Chandra Drona hills right behind a historic stone temple entrance.",
+    "image": "/images/destinations/kalhatti-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Kemmangundi",
+        "distanceKm": 10,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Kalasa",
+    "name_kn": "ಕಳಸ",
+    "slug": "kalasa",
+    "alternateNames": [
+      "Kalaseshwara Temple"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 13.2377,
+    "longitude": 75.3679,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Scenic Malnad temple town on the Bhadra river, celebrated for the hilltop Kalaseshwara Temple.",
+    "detailed_description": "Surrounded by areca palms and coffee hills near Horanadu and Kudremukh, Kalasa is a revered Shaiva centre.",
+    "image": "/images/destinations/kalasa.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Horanadu",
+        "distanceKm": 8,
+        "category": "Temples"
+      },
+      {
+        "name": "Kudremukh",
+        "distanceKm": 22,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Ayyanakere",
+    "name_kn": "ಅಯ್ಯನಕೆರೆ",
+    "slug": "ayyanakere",
+    "alternateNames": [
+      "Ayyanakere Lake"
+    ],
+    "district": "Chikkamagaluru",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 13.4437,
+    "longitude": 75.9227,
+    "category": "Offbeat",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Ancient scenic lake near Sakarayapatna framed by pyramid-like Baba Budangiri hills at sunrise.",
+    "detailed_description": "Built centuries ago in Chikkamagaluru district, Ayyanakere reflects surrounding peaks including Shakunagiri.",
+    "image": "/images/destinations/ayyanakere.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Chikmagaluru",
+        "distanceKm": 22,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Baba Budangiri",
+        "distanceKm": 28,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Honnemaradu",
+    "name_kn": "ಹೊನ್ನೆಮರಡು",
+    "slug": "honnemaradu",
+    "alternateNames": [
+      "Honnemaradu Backwaters"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 14.1795,
+    "longitude": 74.8825,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Quiet village overlooking the Linganamakki backwaters near Sagara, known for islands and kayaking camps.",
+    "detailed_description": "Perched above the expansive Sharavathi backwaters near Jog Falls, Honnemaradu combines tranquil lake views with forested hills.",
+    "image": "/images/destinations/honnemaradu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Jog Falls",
+        "distanceKm": 24,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Linganamakki Dam",
+        "distanceKm": 12,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Linganamakki Dam",
+    "name_kn": "ಲಿಂಗನಮಕ್ಕಿ ಅಣೆಕಟ್ಟು",
+    "slug": "linganamakki-dam",
+    "alternateNames": [
+      "Linganamakki Reservoir"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 14.1742,
+    "longitude": 74.8442,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Vast reservoir built across the Sharavathi river upstream of Jog Falls in Shivamogga’s Malnad forest belt.",
+    "detailed_description": "Feeding Karnataka’s major hydroelectric station, Linganamakki sits surrounded by dense rainforest islets.",
+    "image": "/images/destinations/linganamakki-dam.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Jog Falls",
+        "distanceKm": 9,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Honnemaradu",
+        "distanceKm": 12,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Sharavathi Valley",
+    "name_kn": "ಶರಾವತಿ ಕಣಿವೆ",
+    "slug": "sharavathi-valley",
+    "alternateNames": [
+      "Sharavathi Wildlife Sanctuary"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 14.2055,
+    "longitude": 74.7625,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Biodiverse Western Ghats evergreen forest sanctuary sheltering lion-tailed macaques along the Sharavathi gorge.",
+    "detailed_description": "Stretching across thick Malnad canopy near Jog Falls, Sharavathi Valley preserves rare rainforest flora and endemic wildlife.",
+    "image": "/images/destinations/sharavathi-valley.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Jog Falls",
+        "distanceKm": 12,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Keladi",
+    "name_kn": "ಕೆಳದಿ",
+    "slug": "keladi",
+    "alternateNames": [
+      "Rameshwara Temple Keladi"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 14.2211,
+    "longitude": 75.0191,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Early capital of the Keladi Nayakas featuring the intricately carved Rameshwara Temple and museum.",
+    "detailed_description": "Located near Sagara, Keladi blends Hoysala and Dravidian stonework along with historical Nayaka dynasty relics.",
+    "image": "/images/destinations/keladi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Ikkeri",
+        "distanceKm": 11,
+        "category": "Heritage"
+      },
+      {
+        "name": "Jog Falls",
+        "distanceKm": 32,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Ikkeri",
+    "name_kn": "ಇಕ್ಕೇರಿ",
+    "slug": "ikkeri",
+    "alternateNames": [
+      "Aghoreshwara Temple Ikkeri"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 14.1292,
+    "longitude": 75.0131,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Granite Aghoreshwara Temple built by the Keladi Nayaka rulers amid quiet green fields near Sagara.",
+    "detailed_description": "Renowned for its spacious courtyard, carved Nandi pavilion, and Keladi-era architectural synthesis.",
+    "image": "/images/destinations/ikkeri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Keladi",
+        "distanceKm": 11,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Kundadri Hills",
+    "name_kn": "ಕುಂದಾದ್ರಿ ಬೆಟ್ಟ",
+    "slug": "kundadri-hills",
+    "alternateNames": [
+      "Kundadri Jain Temple"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 13.5539,
+    "longitude": 75.167,
+    "category": "Hill Stations",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Monolithic stone hilltop near Agumbe crowned by a serene 17th-century Parshwanatha Jain temple.",
+    "detailed_description": "Famous for sunrise mist rolling across emerald Western Ghats forests and twin natural rock-cut ponds beside the temple.",
+    "image": "/images/destinations/kundadri-hills.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Agumbe",
+        "distanceKm": 16,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Kudlu Theertha Falls",
+        "distanceKm": 18,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Sigandur",
+    "name_kn": "ಸಿಗಂದೂರು",
+    "slug": "sigandur",
+    "alternateNames": [
+      "Sigandur Chowdeshwari Temple"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 14.0725,
+    "longitude": 74.8558,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Revered Sri Chowdeshwari Temple reached across the scenic Linganamakki backwaters near Sagara.",
+    "detailed_description": "Set amidst lush Malnad backwaters, Sigandur combines spiritual heritage with ferry crossings over calm waters.",
+    "image": "/images/destinations/sigandur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Linganamakki Dam",
+        "distanceKm": 18,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Kollur",
+        "distanceKm": 38,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Kavaledurga",
+    "name_kn": "ಕವಲೇದುರ್ಗ ಕೋಟೆ",
+    "slug": "kavaledurga",
+    "alternateNames": [
+      "Kavaledurga Fort"
+    ],
+    "district": "Shivamogga",
+    "taluk": "",
+    "region": "Malnad",
+    "latitude": 13.7192,
+    "longitude": 75.1189,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "9th-century forested hill fort fortified by the Keladi Nayakas near Thirthahalli.",
+    "detailed_description": "Multi-walled laterite and granite citadel climbing through Malnad woods to an ancient Shikhara-topped Shiva shrine.",
+    "image": "/images/destinations/kavaledurga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Agumbe",
+        "distanceKm": 28,
+        "category": "Hill Stations"
+      }
+    ]
+  }
+]

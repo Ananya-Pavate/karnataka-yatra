@@ -1,0 +1,1694 @@
+[
+  {
+    "name": "Udupi",
+    "name_kn": "ಉಡುಪಿ",
+    "slug": "udupi",
+    "alternateNames": [
+      "Udipi",
+      "Sri Krishna Matha"
+    ],
+    "district": "Udupi",
+    "taluk": "Udupi",
+    "region": "Coastal",
+    "latitude": 13.3409,
+    "longitude": 74.7421,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2400,
+    "short_description": "Renowned coastal temple city famous for Sri Krishna Matha, Ashta Mathas, and iconic Udupi vegetarian cuisine.",
+    "detailed_description": "Founded by Dvaita philosopher Sri Madhvacharya in the 13th century, Udupi pairs sacred temple rituals and Car Street markets with pristine Arabian Sea beaches.",
+    "image": "/images/destinations/udupi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru International Airport (IXE, 58 km).",
+      "rail": "Udupi Railway Station (UD) on the scenic Konkan Railway.",
+      "road": "400 km from Bengaluru via Shiradi or Charmadi Ghat; 55 km north of Mangaluru on NH-66."
+    },
+    "local_food": [
+      "Udupi Masala Dosa",
+      "Goli Baje",
+      "Neer Dosa",
+      "Gadbad Ice Cream",
+      "Patrode"
+    ],
+    "best_time_notes": "October to March; Paryaya festival in January every alternate year is vibrant.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Malpe",
+        "distanceKm": 6,
+        "category": "Beaches"
+      },
+      {
+        "name": "Kapu",
+        "distanceKm": 15,
+        "category": "Beaches"
+      },
+      {
+        "name": "St. Mary's Island",
+        "distanceKm": 10,
+        "category": "Beaches"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Mangaluru",
+    "name_kn": "ಮಂಗಳೂರು",
+    "slug": "mangaluru",
+    "alternateNames": [
+      "Mangalore",
+      "Kudla",
+      "Kodiyal"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Mangaluru",
+    "region": "Coastal",
+    "latitude": 12.9141,
+    "longitude": 74.856,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3200,
+    "short_description": "Vibrant coastal port city celebrated for Panambur Beach, Mangaladevi Temple, Tiger Dance, and Mangalorean seafood.",
+    "detailed_description": "Set where the Netravati and Gurupura rivers meet the Arabian Sea, Mangaluru blends colonial chapels like St. Aloysius, coastal cuisine, and golden shores.",
+    "image": "/images/destinations/mangaluru.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru International Airport (IXE, 13 km) with domestic and international flights.",
+      "rail": "Mangaluru Central (MAQ) and Mangaluru Junction (MAJN).",
+      "road": "352 km west of Bengaluru via Hassan and Sakleshpur (NH-75)."
+    },
+    "local_food": [
+      "Kori Rotti",
+      "Neer Dosa",
+      "Mangalore Buns",
+      "Ghee Roast",
+      "Pabbas Gadbad"
+    ],
+    "best_time_notes": "October to February for mild coastal evenings.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Tannirbhavi Beach",
+        "distanceKm": 9,
+        "category": "Beaches"
+      },
+      {
+        "name": "Kudroli Gokarnanatheshwara Temple",
+        "distanceKm": 3,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Gokarna",
+    "name_kn": "ಗೋಕರ್ಣ",
+    "slug": "gokarna",
+    "alternateNames": [
+      "Gokarn"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Kumta",
+    "region": "Coastal",
+    "latitude": 14.5479,
+    "longitude": 74.3188,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3000,
+    "short_description": "Bohemian coastal pilgrimage town uniting the sacred Mahabaleshwara Temple with crescent beaches and cliffside treks.",
+    "detailed_description": "Framed by palm-fringed headlands, Gokarna connects ancient Atmalinga temple lanes with iconic beach-hopping trails across Kudle, Om, Half Moon, and Paradise beaches.",
+    "image": "/images/destinations/gokarna.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Goa Dabolim Airport (140 km) or Hubballi Airport (150 km).",
+      "rail": "Gokarna Road Railway Station (GOK, 9 km) or Kumta (32 km).",
+      "road": "485 km from Bengaluru via Hubballi and Ankola."
+    },
+    "local_food": [
+      "Seafood Platter",
+      "Kokum Soda",
+      "Wood-fired Beach Cafe Pizzas",
+      "Buns"
+    ],
+    "best_time_notes": "October to March for pleasant beach camping and coastal trekking.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Om Beach",
+        "distanceKm": 5,
+        "category": "Beaches"
+      },
+      {
+        "name": "Mirjan Fort",
+        "distanceKm": 22,
+        "category": "Heritage"
+      },
+      {
+        "name": "Yana",
+        "distanceKm": 55,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Murudeshwar",
+    "name_kn": "ಮುರುಡೇಶ್ವರ",
+    "slug": "murudeshwar",
+    "alternateNames": [
+      "Murdeshwar",
+      "Murudeshwara"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Bhatkal",
+    "region": "Coastal",
+    "latitude": 14.0942,
+    "longitude": 74.4845,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2800,
+    "short_description": "Dramatic Arabian Sea peninsula crowned by a 123-foot Shiva statue and towering 20-story Raja Gopura.",
+    "detailed_description": "Bounded by water on three sides at Kanduka Giri, Murudeshwar pairs monumental temple architecture with snorkeling trips to Netrani Island.",
+    "image": "/images/destinations/murudeshwar.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (155 km) or Goa Airport (195 km).",
+      "rail": "Murudeshwar Railway Station (MRDW, 3 km) on Konkan Railway.",
+      "road": "Directly off NH-66 coastal highway, 465 km from Bengaluru."
+    },
+    "local_food": [
+      "Neer Dosa",
+      "Bhatkal Biryani",
+      "Coastal Fish Curry"
+    ],
+    "best_time_notes": "October to May; crystal clear seas for Netrani scuba diving.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Netrani Island",
+        "distanceKm": 19,
+        "category": "Adventure"
+      },
+      {
+        "name": "Honnavar",
+        "distanceKm": 25,
+        "category": "Beaches"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kollur",
+    "name_kn": "ಕೊಲ್ಲೂರು",
+    "slug": "kollur",
+    "alternateNames": [
+      "Mookambika Temple",
+      "Kollur Mookambika"
+    ],
+    "district": "Udupi",
+    "taluk": "Byndoor",
+    "region": "Coastal",
+    "latitude": 13.864,
+    "longitude": 74.814,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Revered foothills pilgrimage center of Goddess Mookambika beside the Souparnika River and Kodachadri.",
+    "detailed_description": "Cradled by Mookambika Wildlife Sanctuary, Kollur's centuries-old shrine celebrates Vidyarambham traditions and serves as base for Kodachadri treks.",
+    "image": "/images/destinations/kollur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (130 km).",
+      "rail": "Byndoor Mookambika Road (BYNR, 28 km) or Kundapura (38 km).",
+      "road": "420 km from Bengaluru via Shivamogga or Kundapura."
+    },
+    "local_food": [
+      "Temple Kashaya",
+      "Udupi Meals",
+      "Banana Fritters"
+    ],
+    "best_time_notes": "September to March; Navaratri festival is especially auspicious.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kodachadri",
+        "distanceKm": 38,
+        "category": "Adventure"
+      },
+      {
+        "name": "Maravanthe",
+        "distanceKm": 32,
+        "category": "Beaches"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Karwar",
+    "name_kn": "ಕಾರವಾರ",
+    "slug": "karwar",
+    "alternateNames": [
+      "Rabindranath Tagore Beach",
+      "Devbagh"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Karwar",
+    "region": "Coastal",
+    "latitude": 14.8136,
+    "longitude": 74.1297,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3200,
+    "short_description": "Tranquil coastal town at the Kali River estuary that inspired Tagore's poetry, featuring Devbagh and Warship Museum.",
+    "detailed_description": "At Karnataka's northern coastal tip, Karwar offers calm bay waters, INS Chapal Warship Museum, Sadashivgad Fort, and island dolphin cruises.",
+    "image": "/images/destinations/karwar.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Goa Dabolim Airport (90 km).",
+      "rail": "Karwar Railway Station (KAWR) on Konkan Railway.",
+      "road": "520 km from Bengaluru via Hubballi and Yellapur (NH-52/NH-66)."
+    },
+    "local_food": [
+      "Karwar Fish Thali",
+      "Tisryo Clams",
+      "Solkadhi",
+      "Patoli"
+    ],
+    "best_time_notes": "October to March for island kayaking and calm Arabian Sea waters.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Gokarna",
+        "distanceKm": 58,
+        "category": "Beaches"
+      },
+      {
+        "name": "Sadashivgad Fort",
+        "distanceKm": 5,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Maravanthe",
+    "name_kn": "ಮರವಂತೆ",
+    "slug": "maravanthe",
+    "alternateNames": [
+      "Maravanthe Beach"
+    ],
+    "district": "Udupi",
+    "taluk": "Byndoor",
+    "region": "Coastal",
+    "latitude": 13.7024,
+    "longitude": 74.6426,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2700,
+    "short_description": "Breathtaking coastal highway stretch flanked by the Arabian Sea on one side and Suparnika River on the other.",
+    "detailed_description": "One of India's most photogenic drives, Maravanthe places golden beach sands just meters across NH-66 from serene coconut-lined backwaters.",
+    "image": "/images/destinations/maravanthe.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (110 km).",
+      "rail": "Kundapura (18 km) or Byndoor (14 km).",
+      "road": "Directly along NH-66 between Kundapura and Byndoor."
+    },
+    "local_food": [
+      "Kundapura Chicken Curry",
+      "Neer Dosa",
+      "Fresh Coconut Water"
+    ],
+    "best_time_notes": "October to March for glowing Arabian Sea sunsets.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Kollur",
+        "distanceKm": 32,
+        "category": "Temples"
+      },
+      {
+        "name": "Murudeshwar",
+        "distanceKm": 52,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Malpe",
+    "name_kn": "ಮಲ್ಪೆ",
+    "slug": "malpe",
+    "alternateNames": [
+      "Malpe Beach",
+      "Sea Walk"
+    ],
+    "district": "Udupi",
+    "taluk": "Udupi",
+    "region": "Coastal",
+    "latitude": 13.3526,
+    "longitude": 74.7016,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2400,
+    "short_description": "Lively golden beach harbor in Udupi offering water sports, Sea Walk jetty, and ferries to St. Mary's Island.",
+    "detailed_description": "Malpe Beach combines wide clean sands, parasailing and jet-skiing, colorful fishing trawlers, and quick ferry access to basaltic island formations.",
+    "image": "/images/destinations/malpe.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (62 km).",
+      "rail": "Udupi Railway Station (9 km).",
+      "road": "6 km west of Udupi city center."
+    },
+    "local_food": [
+      "Anjal Rava Fry",
+      "Udupi Masala Dosa",
+      "Charmuri"
+    ],
+    "best_time_notes": "October to May when boat ferries to St. Mary's Island operate.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "St. Mary's Island",
+        "distanceKm": 6,
+        "category": "Beaches"
+      },
+      {
+        "name": "Udupi",
+        "distanceKm": 6,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kapu",
+    "name_kn": "ಕಾಪು",
+    "slug": "kapu",
+    "alternateNames": [
+      "Kaup",
+      "Kaup Lighthouse"
+    ],
+    "district": "Udupi",
+    "taluk": "Kapu",
+    "region": "Coastal",
+    "latitude": 13.2244,
+    "longitude": 74.7367,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Scenic rocky beach crowned by a 1901 black-and-white lighthouse and ruined fort overlooking the sea.",
+    "detailed_description": "Certified with Blue Flag recognition, Kapu Beach lets visitors climb the 27-meter historic lighthouse between 5:00 PM and 6:00 PM for panoramic sunset views.",
+    "image": "/images/destinations/kapu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (44 km).",
+      "rail": "Udupi Railway Station (15 km).",
+      "road": "Just off NH-66 between Mangaluru and Udupi."
+    },
+    "local_food": [
+      "Tuluva Fish Fry",
+      "Neer Dosa",
+      "Goli Baje"
+    ],
+    "best_time_notes": "October to March; arrive by 4:30 PM for lighthouse entry.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Udupi",
+        "distanceKm": 15,
+        "category": "Temples"
+      },
+      {
+        "name": "Malpe",
+        "distanceKm": 16,
+        "category": "Beaches"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Dharmasthala",
+    "name_kn": "ಧರ್ಮಸ್ಥಳ",
+    "slug": "dharmasthala",
+    "alternateNames": [
+      "Manjunatheshwara Temple"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Belthangady",
+    "region": "Coastal",
+    "latitude": 12.9506,
+    "longitude": 75.3831,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "800-year-old Sri Manjunatheshwara pilgrimage town celebrated for charity, Bahubali hill, and vintage car museum.",
+    "detailed_description": "Set along the Netravati River amidst Western Ghats foothills, Dharmasthala showcases unique religious harmony, Manjusha Museum, and free community dining.",
+    "image": "/images/destinations/dharmasthala.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (65 km).",
+      "rail": "Mangaluru Junction (70 km) or Subrahmanya Road (55 km).",
+      "road": "300 km from Bengaluru via Hassan and Charmadi/Shiradi Ghat."
+    },
+    "local_food": [
+      "Temple Annadana Meals",
+      "Mangalore Buns",
+      "Kadubu"
+    ],
+    "best_time_notes": "All year; Lakshadeepotsava in November/December illuminates the town.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kukke Subramanya",
+        "distanceKm": 56,
+        "category": "Temples"
+      },
+      {
+        "name": "Moodabidri",
+        "distanceKm": 46,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kukke Subramanya",
+    "name_kn": "ಕುಕ್ಕೆ ಸುಬ್ರಹ್ಮಣ್ಯ",
+    "slug": "kukke-subramanya",
+    "alternateNames": [
+      "Subramanya",
+      "Kukke Subrahmanya"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Kadaba",
+    "region": "Coastal",
+    "latitude": 12.6626,
+    "longitude": 75.6156,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Sacred Kumara Parvata valley shrine beside the Kumaradhara River, revered for Naga worship and rainforest treks.",
+    "detailed_description": "Surrounded by evergreen ghats, Kukke Subramanya welcomes pilgrims year-round and serves as the trailhead for the iconic Kumara Parvata trek.",
+    "image": "/images/destinations/kukke-subramanya.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (105 km).",
+      "rail": "Subrahmanya Road Railway Station (SBHR, 12 km).",
+      "road": "280 km from Bengaluru via Sakleshpur and Gundya."
+    },
+    "local_food": [
+      "Temple Meals",
+      "Jackfruit Fritters",
+      "Neer Dosa"
+    ],
+    "best_time_notes": "September to March; Subramanya Shashti in November/December.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Dharmasthala",
+        "distanceKm": 56,
+        "category": "Temples"
+      },
+      {
+        "name": "Sakleshpur",
+        "distanceKm": 54,
+        "category": "Hill Stations"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Honnavar",
+    "name_kn": "ಹೊನ್ನಾವರ",
+    "slug": "honnavar",
+    "alternateNames": [
+      "Honavar",
+      "Sharavathi Backwaters"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Honnavar",
+    "region": "Coastal",
+    "latitude": 14.2797,
+    "longitude": 74.4446,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2300,
+    "short_description": "Serene coastal estuary town offering Sharavathi mangrove boardwalks, backwater boating, and Eco Beach.",
+    "detailed_description": "Honnavar delights nature lovers with the elevated Kandla Mangrove Boardwalk, Kasarkod Blue Flag Eco Beach, and traditional wooden boat cruises.",
+    "image": "/images/destinations/honnavar.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (180 km) or Hubballi Airport (155 km).",
+      "rail": "Honnavar Railway Station (HNA) on Konkan Railway.",
+      "road": "Located on NH-66 between Kundapura and Kumta."
+    },
+    "local_food": [
+      "Karavali Fish Curry",
+      "Pathrode",
+      "Kokum Sherbet"
+    ],
+    "best_time_notes": "October to March for mangrove kayaking and backwater sunsets.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Apsarakonda",
+        "distanceKm": 9,
+        "category": "Beaches"
+      },
+      {
+        "name": "Murudeshwar",
+        "distanceKm": 25,
+        "category": "Temples"
+      },
+      {
+        "name": "Jog Falls",
+        "distanceKm": 58,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "St. Mary's Island",
+    "name_kn": "ಸೇಂಟ್ ಮೇರಿಸ್ ದ್ವೀಪ",
+    "slug": "st-marys-island",
+    "alternateNames": [
+      "Coconut Island",
+      "Tonsepaar"
+    ],
+    "district": "Udupi",
+    "taluk": "Udupi",
+    "region": "Coastal",
+    "latitude": 13.3792,
+    "longitude": 74.6728,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Geological marvel off Malpe famous for rare hexagonal columnar basalt lava formations.",
+    "detailed_description": "Declared a National Geological Monument, St. Mary's Island features 88-million-year-old volcanic basalt pillars washed by turquoise Arabian Sea waves.",
+    "image": "/images/destinations/st-marys-island.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (65 km).",
+      "rail": "Udupi Railway Station (10 km).",
+      "road": "25-minute ferry ride from Malpe Jetty."
+    },
+    "local_food": [
+      "Malpe Ice Gola",
+      "Udupi Snacks"
+    ],
+    "best_time_notes": "October to May (island ferries closed during monsoon June–September).",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Malpe",
+        "distanceKm": 6,
+        "category": "Beaches"
+      },
+      {
+        "name": "Udupi",
+        "distanceKm": 10,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Om Beach",
+    "name_kn": "ಓಂ ಬೀಚ್",
+    "slug": "om-beach",
+    "alternateNames": [
+      "Om Beach Gokarna"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Kumta",
+    "region": "Coastal",
+    "latitude": 14.5194,
+    "longitude": 74.3228,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2900,
+    "short_description": "Twin-crescent shore naturally shaped like the sacred 'Om' symbol, famed for beach shacks and kayaking.",
+    "detailed_description": "Connected via coastal cliff trails to Kudle and Half Moon beaches, Om Beach offers banana boat rides, paddleboarding, and dreamy sunsets.",
+    "image": "/images/destinations/om-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Goa Airport (145 km).",
+      "rail": "Gokarna Road (12 km).",
+      "road": "5 km from Gokarna town."
+    },
+    "local_food": [
+      "Coastal Seafood Thali",
+      "Banana Pancakes",
+      "Fresh Lime Soda"
+    ],
+    "best_time_notes": "October to March.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Gokarna",
+        "distanceKm": 5,
+        "category": "Beaches"
+      },
+      {
+        "name": "Mirjan Fort",
+        "distanceKm": 23,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Mirjan Fort",
+    "name_kn": "ಮಿರ್ಜಾನ್ ಕೋಟೆ",
+    "slug": "mirjan-fort",
+    "alternateNames": [
+      "Pepper Queen Fort"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Kumta",
+    "region": "Coastal",
+    "latitude": 14.4876,
+    "longitude": 74.4214,
+    "category": "Heritage",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "16th-century moss-draped laterite coastal fort associated with Queen Chennabhairadevi of Gersoppa.",
+    "detailed_description": "Built along the Aghanashini River, Mirjan Fort's double-walled bastions, secret passageways, and moats turn emerald green every monsoon.",
+    "image": "/images/destinations/mirjan-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Hubballi Airport (140 km).",
+      "rail": "Kumta Railway Station (11 km).",
+      "road": "Just off NH-66 between Kumta and Gokarna."
+    },
+    "local_food": [
+      "Kumta Fish Meal",
+      "Neer Dosa",
+      "Tender Coconut"
+    ],
+    "best_time_notes": "July to January; monsoon moss makes the laterite walls surreal.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Gokarna",
+        "distanceKm": 22,
+        "category": "Beaches"
+      },
+      {
+        "name": "Yana",
+        "distanceKm": 35,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": true
+  },
+  {
+    "name": "Apsarakonda",
+    "name_kn": "ಅಪ್ಸರಕೊಂಡ",
+    "slug": "apsarakonda",
+    "alternateNames": [
+      "Apsarakonda Falls",
+      "Apsarakonda Beach"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Honnavar",
+    "region": "Coastal",
+    "latitude": 14.2342,
+    "longitude": 74.4525,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Cliffside coastal park combining a serene forest waterfall, Pandava caves, and secluded sunset beach.",
+    "detailed_description": "Meaning 'Pond of Angels', Apsarakonda pairs a gentle hillside waterfall beside ancient sea caves with sweeping cliff views over Kasarkod coast.",
+    "image": "/images/destinations/apsarakonda.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (175 km).",
+      "rail": "Honnavar (9 km).",
+      "road": "8 km south of Honnavar off NH-66."
+    },
+    "local_food": [
+      "Honnavar Seafood",
+      "Todadevu",
+      "Kokum Drink"
+    ],
+    "best_time_notes": "August to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Honnavar",
+        "distanceKm": 9,
+        "category": "Beaches"
+      },
+      {
+        "name": "Murudeshwar",
+        "distanceKm": 19,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Netrani Island",
+    "name_kn": "ನೇತ್ರಾಣಿ ದ್ವೀಪ",
+    "slug": "netrani-island",
+    "alternateNames": [
+      "Pigeon Island",
+      "Netrani Scuba"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Bhatkal",
+    "region": "Coastal",
+    "latitude": 14.0176,
+    "longitude": 74.3282,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "luxury",
+    "estimatedDailyCostInr": 5500,
+    "short_description": "Heart-shaped coral island 19 km off Murudeshwar, Karnataka's premier scuba diving and snorkeling site.",
+    "detailed_description": "Surrounded by clear turquoise waters teeming with parrotfish, butterflyfish, eels, and coral reefs, Netrani attracts certified divers from across India.",
+    "image": "/images/destinations/netrani-island.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (155 km to Murudeshwar).",
+      "rail": "Murudeshwar Railway Station (3 km to jetty).",
+      "road": "1-hour boat charter from Murudeshwar Beach."
+    },
+    "local_food": [
+      "Murudeshwar Coastal Meals",
+      "Bhatkal Biryani"
+    ],
+    "best_time_notes": "October to May when sea visibility exceeds 15 meters.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Murudeshwar",
+        "distanceKm": 19,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": true
+  },
+  {
+    "name": "Karkala Gommateshwara",
+    "name_kn": "ಕಾರ್ಕಳ ಗೊಮ್ಮಟೇಶ್ವರ",
+    "slug": "karkala-gommateshwara",
+    "alternateNames": [
+      "Karkala Bahubali",
+      "Chaturmukha Basadi"
+    ],
+    "district": "Udupi",
+    "taluk": "Karkala",
+    "region": "Coastal",
+    "latitude": 13.2145,
+    "longitude": 74.999,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "42-foot monolithic Bahubali statue carved in 1432 CE alongside the symmetrical Chaturmukha Basadi.",
+    "detailed_description": "Set atop a smooth granite hillock surrounded by Ramasamudra Lake, Karkala preserves centuries of Jain heritage and St. Lawrence Minor Basilica at Attur.",
+    "image": "/images/destinations/karkala-gommateshwara.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (45 km).",
+      "rail": "Udupi (38 km) or Mangaluru (52 km).",
+      "road": "38 km southeast of Udupi on NH-169."
+    },
+    "local_food": [
+      "Karkala Kaju Dishes",
+      "Neer Dosa",
+      "Pathrode"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Moodabidri",
+        "distanceKm": 18,
+        "category": "Heritage"
+      },
+      {
+        "name": "Udupi",
+        "distanceKm": 38,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Moodabidri",
+    "name_kn": "ಮೂಡುಬಿದಿರೆ",
+    "slug": "moodabidri",
+    "alternateNames": [
+      "Moodbidri",
+      "Thousand Pillar Temple",
+      "Saavira Kambada Basadi"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Moodabidri",
+    "region": "Coastal",
+    "latitude": 13.0686,
+    "longitude": 74.9963,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Jain Kashi of South India renowned for the 15th-century Saavira Kambada Basadi where no two pillars match.",
+    "detailed_description": "Built in 1430 CE, the Thousand Pillar Temple showcases exquisite Vijayanagara-coastal granite carvings, brass bronze idols, and peaceful palm groves.",
+    "image": "/images/destinations/moodabidri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (28 km).",
+      "rail": "Mangaluru Central (35 km).",
+      "road": "34 km northeast of Mangaluru on NH-169."
+    },
+    "local_food": [
+      "Moodabidri Jasmine Sweets",
+      "Goli Baje",
+      "Neer Dosa"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Karkala Gommateshwara",
+        "distanceKm": 18,
+        "category": "Heritage"
+      },
+      {
+        "name": "Mangaluru",
+        "distanceKm": 34,
+        "category": "Beaches"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Tannirbhavi Beach",
+    "name_kn": "ತಣ್ಣೀರುಬಾವಿ ಬೀಚ್",
+    "slug": "tannirbhavi-beach",
+    "alternateNames": [
+      "Tannirbavi"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Mangaluru",
+    "region": "Coastal",
+    "latitude": 12.8914,
+    "longitude": 74.8126,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Golden palm-lined shoreline across Gurupura estuary featuring the coastal Tree Park and sunset views.",
+    "detailed_description": "Reachable by a quick ferry from Sultan Battery or by road via Panambur, Tannirbhavi offers wide uncrowded sands and lifeguarded promenades.",
+    "image": "/images/destinations/tannirbhavi-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (18 km).",
+      "rail": "Mangaluru Central (10 km).",
+      "road": "9 km from Mangaluru city or ferry across Gurupura River."
+    },
+    "local_food": [
+      "Charmuri",
+      "Gadbad",
+      "Fish Fry"
+    ],
+    "best_time_notes": "October to March; ideal for quiet evening walks.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Mangaluru",
+        "distanceKm": 9,
+        "category": "Beaches"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kudroli Gokarnanatheshwara Temple",
+    "name_kn": "ಕುದ್ರೋಳಿ ಗೋಕರ್ಣನಾಥೇಶ್ವರ ದೇವಸ್ಥಾನ",
+    "slug": "kudroli-gokarnanatheshwara-temple",
+    "alternateNames": [
+      "Kudroli Temple"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Mangaluru",
+    "region": "Coastal",
+    "latitude": 12.8781,
+    "longitude": 74.8318,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Golden-roofed Chola-style temple in Mangaluru consecrated by Narayana Guru, famous for Mangaluru Dasara.",
+    "detailed_description": "Renovated with glistening golden gopurams and marble corridors, Kudroli becomes the dazzling centerpiece of the illuminated Mangaluru Dasara procession.",
+    "image": "/images/destinations/kudroli-gokarnanatheshwara-temple.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (15 km).",
+      "rail": "Mangaluru Central (3 km).",
+      "road": "In central Mangaluru city."
+    },
+    "local_food": [
+      "Mangalore Buns",
+      "Pabbas Ice Cream",
+      "Kori Rotti"
+    ],
+    "best_time_notes": "October for Mangaluru Dasara illuminations; pleasant year-round.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Mangaluru",
+        "distanceKm": 3,
+        "category": "Beaches"
+      },
+      {
+        "name": "Tannirbhavi Beach",
+        "distanceKm": 6,
+        "category": "Beaches"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kudle Beach",
+    "name_kn": "ಕುಡ್ಲೆ ಬೀಚ್",
+    "slug": "kudle-beach",
+    "alternateNames": [
+      "Kudle Gokarna"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.5349,
+    "longitude": 74.3164,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Crescent-shaped palm-fringed bay in Gokarna known for tranquil sunsets and coastal cliff trails.",
+    "detailed_description": "Set south of Gokarna main town along the coastal headland connecting Gokarna Beach and Om Beach.",
+    "image": "/images/destinations/kudle-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Om Beach",
+        "distanceKm": 2,
+        "category": "Beaches"
+      },
+      {
+        "name": "Gokarna",
+        "distanceKm": 3,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Half Moon Beach",
+    "name_kn": "ಹಾಫ್ ಮೂನ್ ಬೀಚ್",
+    "slug": "half-moon-beach",
+    "alternateNames": [
+      "Gokarna Half Moon Beach"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.5137,
+    "longitude": 74.3315,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Secluded rocky cove reached on foot over coastal cliffs beyond Om Beach in Gokarna.",
+    "detailed_description": "Small crescent bay framed by dark granite boulders and calm Arabian Sea waves.",
+    "image": "/images/destinations/half-moon-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Om Beach",
+        "distanceKm": 2,
+        "category": "Beaches"
+      },
+      {
+        "name": "Paradise Beach",
+        "distanceKm": 1,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Paradise Beach",
+    "name_kn": "ಪ್ಯಾರಡೈಸ್ ಬೀಚ್",
+    "slug": "paradise-beach",
+    "alternateNames": [
+      "Full Moon Beach Gokarna"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.5091,
+    "longitude": 74.3372,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Quiet unspoiled cove south of Half Moon Beach along the rocky Gokarna headland.",
+    "detailed_description": "Known locally as Full Moon Beach, reachable via coastal footpath or local fishing boat from Belekan.",
+    "image": "/images/destinations/paradise-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Half Moon Beach",
+        "distanceKm": 1,
+        "category": "Beaches"
+      },
+      {
+        "name": "Om Beach",
+        "distanceKm": 3,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Sadashivgad",
+    "name_kn": "ಸದಾಶಿವಗಡ ಕೋಟೆ",
+    "slug": "sadashivgad",
+    "alternateNames": [
+      "Sadashivgad Fort",
+      "Kali River Bridge Karwar"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.8415,
+    "longitude": 74.1294,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Coastal hilltop fort overlooking the confluence of the Kali river and Arabian Sea just north of Karwar.",
+    "detailed_description": "Built by Sonda rulers and home to a Durga Devi temple perched above the dramatic Kali estuary.",
+    "image": "/images/destinations/sadashivgad.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Karwar",
+        "distanceKm": 5,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Sathodi Falls",
+    "name_kn": "ಸಾತೋಡಿ ಜಲಪಾತ",
+    "slug": "sathodi-falls",
+    "alternateNames": [
+      "Sathoddi Falls"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.9963,
+    "longitude": 74.5973,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Rectangular cascade deep inside Yellapur forests near the Kali river backwaters.",
+    "detailed_description": "Fed by forest streams merging toward Kodasalli Dam backwaters, often called the mini Niagara of Uttara Kannada.",
+    "image": "/images/destinations/sathodi-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Yellapur",
+        "distanceKm": 25,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Magod Falls",
+        "distanceKm": 42,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Sirsi",
+    "name_kn": "ಶಿರಸಿ",
+    "slug": "sirsi",
+    "alternateNames": [
+      "Marikamba Temple Sirsi"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.6196,
+    "longitude": 74.8354,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Forested spice-and-arecanut town famous for Sri Marikamba Temple and Sahasralinga waterfalls nearby.",
+    "detailed_description": "Heartland of Uttara Kannada’s ghats, serving as a base for Banavasi, Yana, Unchalli Falls, and Sahasralinga.",
+    "image": "/images/destinations/sirsi.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Banavasi",
+        "distanceKm": 23,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Yana",
+        "distanceKm": 42,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Idagunji",
+    "name_kn": "ಇಡಗುಂಜಿ",
+    "slug": "idagunji",
+    "alternateNames": [
+      "Idagunji Mahaganapathi Temple"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.2319,
+    "longitude": 74.5142,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Coastal pilgrimage village housing the ancient Sri Vinayaka Devaru temple near Honnavar.",
+    "detailed_description": "One of Karnataka’s celebrated coastal Ganesha shrines positioned between Honnavar and Murudeshwar.",
+    "image": "/images/destinations/idagunji.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Honnavar",
+        "distanceKm": 14,
+        "category": "Beaches"
+      },
+      {
+        "name": "Murudeshwar",
+        "distanceKm": 18,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Yellapur",
+    "name_kn": "ಯಲ್ಲಾಪುರ",
+    "slug": "yellapur",
+    "alternateNames": [
+      "Yellapura"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.9628,
+    "longitude": 74.7128,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Verdant Sahyadri forest town surrounded by waterfalls including Sathodi, Magod, and Kavadi Kere.",
+    "detailed_description": "Situated along the Hubballi-Karwar ghat highway amid dense evergreen and moist deciduous timberlands.",
+    "image": "/images/destinations/yellapur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Magod Falls",
+        "distanceKm": 18,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Sathodi Falls",
+        "distanceKm": 25,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Jenukallu Gudda",
+    "name_kn": "ಜೇನುಕಲ್ಲು ಗುಡ್ಡ",
+    "slug": "jenukallu-gudda",
+    "alternateNames": [
+      "Sunset Point Yellapur"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 14.9061,
+    "longitude": 74.7897,
+    "category": "Offbeat",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Forested ridge near Yellapur and Magod Falls overlooking Bedti river valleys at dusk.",
+    "detailed_description": "Quiet vantage ridge set in the Western Ghats overlooking terraced valleys and Bedti gorge.",
+    "image": "/images/destinations/jenukallu-gudda.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Magod Falls",
+        "distanceKm": 6,
+        "category": "Offbeat"
+      },
+      {
+        "name": "Yellapur",
+        "distanceKm": 16,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Kodi Bengre",
+    "name_kn": "ಕೋಡಿ ಬೆಂಗ್ರೆ (ಡೆಲ್ಟಾ ಬೀಚ್)",
+    "slug": "kodi-bengre",
+    "alternateNames": [
+      "Delta Beach Udupi",
+      "Kemmannu Hanging Bridge"
+    ],
+    "district": "Udupi",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 13.4148,
+    "longitude": 74.6897,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Scenic coastal peninsula where the Swarna river meets the Arabian Sea north of Malpe.",
+    "detailed_description": "Known as Delta Beach, featuring narrow palm-lined seafront lanes and backwater views near Kemmannu.",
+    "image": "/images/destinations/kodi-bengre.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Malpe",
+        "distanceKm": 9,
+        "category": "Beaches"
+      },
+      {
+        "name": "Udupi",
+        "distanceKm": 14,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Panambur Beach",
+    "name_kn": "ಪಣಂಬೂರು ಬೀಚ್",
+    "slug": "panambur-beach",
+    "alternateNames": [
+      "Panambur Mangaluru"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 12.9422,
+    "longitude": 74.8012,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Wide golden beachfront north of Mangaluru known for evening sea breezes and annual kite events.",
+    "detailed_description": "Positioned alongside the New Mangalore Port breakwater with lifeguards and accessible promenades.",
+    "image": "/images/destinations/panambur-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Mangaluru",
+        "distanceKm": 10,
+        "category": "Beaches"
+      },
+      {
+        "name": "Tannirbhavi Beach",
+        "distanceKm": 6,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Someshwar Beach",
+    "name_kn": "ಸೋಮೇಶ್ವರ ಬೀಚ್",
+    "slug": "someshwar-beach",
+    "alternateNames": [
+      "Rudra Shile Beach",
+      "Someshwara Mangaluru"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 12.7885,
+    "longitude": 74.8482,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Dramatic rocky shoreline south of Ullal known for massive boulders and the seaside Someshwara Temple.",
+    "detailed_description": "Celebrated for large rock formations called Rudra Shile overlooking crashing Arabian Sea surf.",
+    "image": "/images/destinations/someshwar-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Ullal",
+        "distanceKm": 3,
+        "category": "Beaches"
+      },
+      {
+        "name": "Mangaluru",
+        "distanceKm": 14,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Ullal",
+    "name_kn": "ಉಳ್ಳಾಲ",
+    "slug": "ullal",
+    "alternateNames": [
+      "Ullal Beach",
+      "Abbakka Fort Ullal"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 12.8058,
+    "longitude": 74.8559,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Historic coastal town south of the Netravati river associated with Queen Abbakka and quiet palm beaches.",
+    "detailed_description": "Combines casuarina-lined shores, heritage remnants of Rani Abbakka Chowta, and coastal fisheries.",
+    "image": "/images/destinations/ullal.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Someshwar Beach",
+        "distanceKm": 3,
+        "category": "Beaches"
+      },
+      {
+        "name": "Mangaluru",
+        "distanceKm": 11,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Kundapura",
+    "name_kn": "ಕುಂದಾಪುರ",
+    "slug": "kundapura",
+    "alternateNames": [
+      "Kodi Beach Kundapura",
+      "Kundapur"
+    ],
+    "district": "Udupi",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 13.6213,
+    "longitude": 74.6915,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Coastal river-estuary town framed by Kodi Beach sea walks, backwaters, and Kundeshwara Temple.",
+    "detailed_description": "Surrounded on three sides by the Panchagangavali rivers and Arabian Sea shores along NH-66.",
+    "image": "/images/destinations/kundapura.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Maravanthe",
+        "distanceKm": 17,
+        "category": "Beaches"
+      },
+      {
+        "name": "Anegudde",
+        "distanceKm": 10,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Barkur",
+    "name_kn": "ಬಾರಕೂರು",
+    "slug": "barkur",
+    "alternateNames": [
+      "Barakuru",
+      "Barkur Fort"
+    ],
+    "district": "Udupi",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 13.4671,
+    "longitude": 74.7493,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Ancient Alupa coastal capital along the Seetha river studded with stone shrines and fort ruins.",
+    "detailed_description": "Once a bustling medieval Tuluva port city with Chowlikere Ganapathi, Panchalingeshwara Temple, and quiet village lanes.",
+    "image": "/images/destinations/barkur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Udupi",
+        "distanceKm": 16,
+        "category": "Temples"
+      },
+      {
+        "name": "Kundapura",
+        "distanceKm": 20,
+        "category": "Beaches"
+      }
+    ]
+  },
+  {
+    "name": "Anegudde",
+    "name_kn": "ಆನೆಗುಡ್ಡೆ ವಿನಾಯಕ ದೇವಸ್ಥಾನ",
+    "slug": "anegudde",
+    "alternateNames": [
+      "Kumbhashi",
+      "Anegudde Vinayaka Temple"
+    ],
+    "district": "Udupi",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 13.5248,
+    "longitude": 74.7176,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Revered hillock shrine to Sri Vinayaka at Kumbhashi along coastal Karnataka’s Parashurama Srishti circuit.",
+    "detailed_description": "Located near Kundapura on NH-66, Anegudde draws pilgrims traveling between Udupi and Kollur.",
+    "image": "/images/destinations/anegudde.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Kundapura",
+        "distanceKm": 10,
+        "category": "Beaches"
+      },
+      {
+        "name": "Barkur",
+        "distanceKm": 9,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Baindur Beach",
+    "name_kn": "ಬೈಂದೂರು ಬೀಚ್ (ಒತ್ತಿನೆಣೆ)",
+    "slug": "baindur-beach",
+    "alternateNames": [
+      "Byndoor Beach",
+      "Ottinene Beach",
+      "Someshwara Beach Byndoor"
+    ],
+    "district": "Udupi",
+    "taluk": "",
+    "region": "Coastal",
+    "latitude": 13.8615,
+    "longitude": 74.6186,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Cliff-framed beach and sunset viewpoint at Ottinene overlooking the Arabian Sea near Kollur.",
+    "detailed_description": "Quieter northern Udupi coastline combining red laterite headlands, river estuaries, and sunset shores.",
+    "image": "/images/destinations/baindur-beach.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Maravanthe",
+        "distanceKm": 19,
+        "category": "Beaches"
+      },
+      {
+        "name": "Kollur",
+        "distanceKm": 28,
+        "category": "Temples"
+      }
+    ]
+  }
+]

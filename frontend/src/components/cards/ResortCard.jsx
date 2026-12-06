@@ -1,0 +1,117 @@
+// ==============================================================================
+// Stay / Resort Card Component
+// Displays name, type/group, Sample listing label, nearest destination &
+// Haversine distance, price per night, rating, amenities, photo/gradient,
+// wishlist toggle, and "Book now" CTA.
+// ==============================================================================
+import { Link, useNavigate } from 'react-router-dom';
+import { MapPin, Star, Heart, ShieldCheck, Navigation } from 'lucide-react';
+import ImageWithFallback from '../common/ImageWithFallback';
+import { useAuth } from '../../context/AuthContext';
+
+export default function ResortCard({ resort }) {
+  const { isWishlisted, toggleWishlist } = useAuth();
+  const navigate = useNavigate();
+  const saved = isWishlisted('resort', resort._id);
+
+  const handleWishlist = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const res = await toggleWishlist('resort', resort._id);
+    if (res?.requiresAuth) navigate('/login');
+  };
+
+  return (
+    <Link
+      to={`/resorts/${resort.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hampi-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <div className="relative h-48 shrink-0 overflow-hidden bg-hampi-100">
+        <ImageWithFallback
+          src={resort.images?.[0]?.url}
+          title={resort.name}
+          subtitle={`${resort.district} • ${resort.propertyType}`}
+          region={resort.region}
+          alt={resort.images?.[0]?.alt || `${resort.name} in ${resort.district}, Karnataka`}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          <span className="rounded-full bg-hampi-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-mysore-400">
+            {resort.propertyType}
+          </span>
+          {resort.isSampleListing && (
+            <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-hampi-900">
+              {resort.sampleLabel || 'Sample listing'}
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleWishlist}
+          aria-label={`Save ${resort.name} to wishlist`}
+          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-hampi-900 shadow hover:bg-white"
+        >
+          <Heart className={`h-4 w-4 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
+        </button>
+
+        {typeof resort.distanceKm === 'number' && (
+          <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-full bg-ghats-700/90 px-2.5 py-0.5 text-[10px] font-bold text-white">
+            <Navigation className="h-3 w-3" />
+            {resort.distanceKm > 25
+              ? `Stays nearby (${resort.distanceKm} km away)`
+              : `${resort.distanceKm} km away`}
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-serif text-lg font-bold text-hampi-900 group-hover:text-hampi-700">
+            {resort.name}
+          </h3>
+          <span className="flex items-center gap-1 rounded-lg bg-mysore-100 px-2 py-0.5 text-xs font-bold text-hampi-900 shrink-0">
+            <Star className="h-3.5 w-3.5 fill-mysore-500 text-mysore-500" />
+            {resort.averageRating || 4.5}
+          </span>
+        </div>
+
+        <p className="mt-1 flex items-center gap-1 text-xs text-hampi-700">
+          <MapPin className="h-3.5 w-3.5 text-hampi-500 shrink-0" />
+          {resort.nearestDestinationName
+            ? `Near ${resort.nearestDestinationName} • ${resort.district}`
+            : `${resort.district} • ${resort.region}`}
+        </p>
+
+        {resort.amenities?.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap gap-1">
+            {resort.amenities.slice(0, 3).map((am) => (
+              <span key={am} className="rounded bg-hampi-50 px-2 py-0.5 text-[10px] font-medium text-hampi-700">
+                {am}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {resort.supportsPayAtProperty && (
+          <p className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-ghats-700">
+            <ShieldCheck className="h-3 w-3" /> Pay at Property available
+          </p>
+        )}
+
+        <div className="mt-auto flex items-center justify-between border-t border-hampi-100 pt-3 mt-3">
+          <div>
+            <span className="text-[11px] text-hampi-500 block">From</span>
+            <span className="text-base font-bold text-hampi-900">
+              ₹{resort.startingPricePerNight?.toLocaleString('en-IN')}
+            </span>
+            <span className="text-xs text-hampi-700"> / night</span>
+          </div>
+          <span className="rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
+            Book now
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}

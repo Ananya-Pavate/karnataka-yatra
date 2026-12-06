@@ -1,0 +1,1206 @@
+[
+  {
+    "name": "Lalbagh",
+    "name_kn": "ಲಾಲ್‌ಬಾಗ್ ಸಸ್ಯೋದ್ಯಾನ",
+    "slug": "lalbagh",
+    "alternateNames": [
+      "Lalbagh Botanical Garden",
+      "Bengaluru",
+      "Bangalore"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru South",
+    "region": "Bengaluru region",
+    "latitude": 12.9507,
+    "longitude": 77.5848,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2500,
+    "short_description": "240-acre historic botanical garden commissioned by Hyder Ali, featuring the Glass House and 3,000-million-year-old rock.",
+    "detailed_description": "Completed by Tipu Sultan and expanded in the Victorian era, Lalbagh hosts bi-annual Republic Day and Independence Day flower shows amidst century-old trees.",
+    "image": "/images/destinations/lalbagh.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kempegowda International Airport Bengaluru (BLR, 38 km).",
+      "rail": "KSR Bengaluru City Junction (5 km) or Lalbagh Metro Station (Green Line).",
+      "road": "Central South Bengaluru via JC Road or Double Road."
+    },
+    "local_food": [
+      "MTR Masala Dosa",
+      "Filter Coffee",
+      "Kesari Bath",
+      "Idli Vada"
+    ],
+    "best_time_notes": "Early mornings year-round; January and August for the famous flower shows.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Cubbon Park",
+        "distanceKm": 4,
+        "category": "Heritage"
+      },
+      {
+        "name": "Tipu Sultan's Summer Palace",
+        "distanceKm": 2,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Cubbon Park",
+    "name_kn": "ಕಬ್ಬನ್ ಪಾರ್ಕ್",
+    "slug": "cubbon-park",
+    "alternateNames": [
+      "Sri Chamarajendra Park",
+      "Bengaluru",
+      "Bangalore"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru North",
+    "region": "Bengaluru region",
+    "latitude": 12.9764,
+    "longitude": 77.5929,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3000,
+    "short_description": "300-acre emerald lung space in central Bengaluru framed by Attara Kacheri, State Library, and bamboo groves.",
+    "detailed_description": "Laid out in 1870, Cubbon Park invites morning walkers, cyclists, and heritage lovers amid pink tabebuia blossoms, museums, and neoclassical red facades.",
+    "image": "/images/destinations/cubbon-park.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kempegowda International Airport (35 km).",
+      "rail": "KSR Bengaluru (4 km) and Cubbon Park Metro Station (Purple Line).",
+      "road": "Heart of Bengaluru CBD near MG Road and Kasturba Road."
+    },
+    "local_food": [
+      "Airlines Hotel Dosa",
+      "Koshy's Cutlets",
+      "Bengaluru Filter Coffee"
+    ],
+    "best_time_notes": "All year; February–March for blooming pink Tabebuia avellanedae trees.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Vidhana Soudha",
+        "distanceKm": 1,
+        "category": "Heritage"
+      },
+      {
+        "name": "Bangalore Palace",
+        "distanceKm": 4,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Nandi Hills",
+    "name_kn": "ನಂದಿ ಬೆಟ್ಟ",
+    "slug": "nandi-hills",
+    "alternateNames": [
+      "Nandidurg",
+      "Nandi Betta"
+    ],
+    "district": "Chikkaballapur",
+    "taluk": "Chikkaballapur",
+    "region": "Bengaluru region",
+    "latitude": 13.3702,
+    "longitude": 77.6835,
+    "category": "Hill Stations",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Beloved sunrise hill fortress above the clouds with Tipu's Drop, Bhoga Nandeeshwara, and cycling climbs.",
+    "detailed_description": "At 1,478 meters just 60 km from Bengaluru, Nandi Hills rewards early risers with seas of mist, ancient Chola temples, and brisk mountain air.",
+    "image": "/images/destinations/nandi-hills.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kempegowda International Airport (36 km).",
+      "rail": "Chikkaballapur Railway Station (19 km).",
+      "road": "60 km north of Bengaluru via NH-44 (Hyderabad Highway)."
+    },
+    "local_food": [
+      "Hot Onion Pakoda",
+      "Masala Corn",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "September to February for dramatic sunrise cloud inversions.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Bhoga Nandeeshwara Temple",
+        "distanceKm": 7,
+        "category": "Temples"
+      },
+      {
+        "name": "Skandagiri",
+        "distanceKm": 14,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Savandurga",
+    "name_kn": "ಸಾವನದುರ್ಗ",
+    "slug": "savandurga",
+    "alternateNames": [
+      "Savandurga Hill",
+      "Karigudda",
+      "Biligudda"
+    ],
+    "district": "Ramanagara",
+    "taluk": "Magadi",
+    "region": "Bengaluru region",
+    "latitude": 12.9206,
+    "longitude": 77.2929,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "One of Asia's largest granite monoliths offering thrilling hill treks beside Manchanabele Dam and Arkavathi forests.",
+    "detailed_description": "Comprising Karigudda (black hill) and Biligudda (white hill) at 1,226m, Savandurga showcases Kempegowda fort ruins and Veerabhadreshwara temple at the base.",
+    "image": "/images/destinations/savandurga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (75 km).",
+      "rail": "Ramanagara (26 km) or Kengeri (34 km).",
+      "road": "55 km west of Bengaluru via Magadi Road."
+    },
+    "local_food": [
+      "Thatte Idli",
+      "Ragi Mudde",
+      "Tender Coconut"
+    ],
+    "best_time_notes": "October to February; start trekking by 6:30 AM before rock faces warm.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Dodda Alada Mara",
+        "distanceKm": 22,
+        "category": "Heritage"
+      },
+      {
+        "name": "Ramanagara",
+        "distanceKm": 26,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Ramanagara",
+    "name_kn": "ರಾಮನಗರ",
+    "slug": "ramanagara",
+    "alternateNames": [
+      "Ramgarh",
+      "Silk City",
+      "Ramadevara Betta"
+    ],
+    "district": "Ramanagara",
+    "taluk": "Ramanagara",
+    "region": "Bengaluru region",
+    "latitude": 12.715,
+    "longitude": 77.2812,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Silk City of Karnataka famed for dramatic granite outcrops, rock climbing, and India's only vulture sanctuary.",
+    "detailed_description": "Immortalized as 'Ramgarh' in Sholay, Ramadevara Betta protects endangered long-billed vultures alongside scenic bouldering routes and silk markets.",
+    "image": "/images/destinations/ramanagara.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (85 km).",
+      "rail": "Ramanagara Railway Station (RMGM) on the Bengaluru-Mysuru line.",
+      "road": "50 km southwest of Bengaluru on the Bengaluru-Mysuru Expressway."
+    },
+    "local_food": [
+      "Bidadi Thatte Idli",
+      "Ragi Mudde",
+      "Bisi Bele Bath"
+    ],
+    "best_time_notes": "September to February for rock climbing and rappelling.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Channapatna",
+        "distanceKm": 12,
+        "category": "Heritage"
+      },
+      {
+        "name": "Savandurga",
+        "distanceKm": 26,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Channapatna",
+    "name_kn": "ಚನ್ನಪಟ್ಟಣ",
+    "slug": "channapatna",
+    "alternateNames": [
+      "Toy Town",
+      "Gombegala Ooru"
+    ],
+    "district": "Ramanagara",
+    "taluk": "Channapatna",
+    "region": "Bengaluru region",
+    "latitude": 12.6518,
+    "longitude": 77.2067,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "GI-tagged Toy Town of Karnataka where artisans turn ivory-wood and vegetable dyes into lacquerware treasures.",
+    "detailed_description": "Set along the Bengaluru-Mysuru highway, Channapatna lets travelers tour wooden toy craft workshops and visit the tranquil Kanva Reservoir nearby.",
+    "image": "/images/destinations/channapatna.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (95 km).",
+      "rail": "Channapatna Railway Station (CPT).",
+      "road": "60 km southwest of Bengaluru via NH-275."
+    },
+    "local_food": [
+      "Maddur Vada",
+      "Thatte Idli",
+      "Jaggery Sweets"
+    ],
+    "best_time_notes": "All year; ideal half-day stopover toward Mysuru.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Ramanagara",
+        "distanceKm": 12,
+        "category": "Adventure"
+      },
+      {
+        "name": "Mekedatu & Sangama",
+        "distanceKm": 45,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Bannerghatta",
+    "name_kn": "ಬನ್ನೇರುಘಟ್ಟ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನವನ",
+    "slug": "bannerghatta",
+    "alternateNames": [
+      "Bannerghatta Biological Park",
+      "Bannerghatta National Park"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Anekal",
+    "region": "Bengaluru region",
+    "latitude": 12.8006,
+    "longitude": 77.5777,
+    "category": "Wildlife",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2500,
+    "short_description": "Urban wildlife reserve and India's first Butterfly Park featuring lion, tiger, and sloth bear safaris.",
+    "detailed_description": "On the southern edge of Bengaluru, Bannerghatta protects dry deciduous hills forming a vital elephant corridor while hosting guided wildlife safaris.",
+    "image": "/images/destinations/bannerghatta.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (55 km).",
+      "rail": "KSR Bengaluru (24 km).",
+      "road": "22 km south of Bengaluru city via Bannerghatta Road."
+    },
+    "local_food": [
+      "South Indian Meals",
+      "Filter Coffee",
+      "Ice Cream"
+    ],
+    "best_time_notes": "Weekday mornings (closed Tuesdays) for quiet safari rides.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Lalbagh",
+        "distanceKm": 18,
+        "category": "Heritage"
+      },
+      {
+        "name": "Muthyala Maduvu",
+        "distanceKm": 22,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Bangalore Palace",
+    "name_kn": "ಬೆಂಗಳೂರು ಅರಮನೆ",
+    "slug": "bangalore-palace",
+    "alternateNames": [
+      "Bengaluru Palace"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru North",
+    "region": "Bengaluru region",
+    "latitude": 12.9988,
+    "longitude": 77.5921,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3200,
+    "short_description": "1887 Tudor-style royal residence of the Wadiyars featuring fortified towers, stained glass, and carved wood.",
+    "detailed_description": "Inspired by Windsor Castle, Bangalore Palace showcases royal Durbar Hall galleries, vintage Raja Ravi Varma paintings, and sprawling palace grounds.",
+    "image": "/images/destinations/bangalore-palace.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (31 km).",
+      "rail": "Bengaluru Cantonment (2 km).",
+      "road": "Vasanth Nagar, central Bengaluru."
+    },
+    "local_food": [
+      "CTR Benne Masala Dosa",
+      "Filter Coffee",
+      "Bengaluru Chaats"
+    ],
+    "best_time_notes": "All year; audio tour takes 1.5 hours.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Cubbon Park",
+        "distanceKm": 4,
+        "category": "Heritage"
+      },
+      {
+        "name": "ISKCON Temple Bengaluru",
+        "distanceKm": 6,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Tipu Sultan's Summer Palace",
+    "name_kn": "ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಬೇಸಿಗೆ ಅರಮನೆ",
+    "slug": "tipu-sultan-summer-palace",
+    "alternateNames": [
+      "Rashk-e-Jannat",
+      "Tipu Palace"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru South",
+    "region": "Bengaluru region",
+    "latitude": 12.9593,
+    "longitude": 77.5736,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "18th-century Indo-Islamic teakwood palace in Old Bengaluru beside Bangalore Fort and KR Market.",
+    "detailed_description": "Built entirely of teakwood with fluted pillars and floral frescoes, Tipu's Rashk-e-Jannat houses an ASI museum chronicling Mysore's resistance era.",
+    "image": "/images/destinations/tipu-sultan-summer-palace.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (37 km).",
+      "rail": "KSR Bengaluru (3 km) or KR Market Metro Station (Green Line).",
+      "road": "Chamrajpet / KR Market area in Old Bengaluru."
+    },
+    "local_food": [
+      "VV Puram Food Street",
+      "MTR Filter Coffee",
+      "Avarekalu Specials"
+    ],
+    "best_time_notes": "Morning hours to explore both the palace and vibrant KR Market flower stalls.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Lalbagh",
+        "distanceKm": 2,
+        "category": "Heritage"
+      },
+      {
+        "name": "Cubbon Park",
+        "distanceKm": 3,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Vidhana Soudha",
+    "name_kn": "ವಿಧಾನ ಸೌಧ",
+    "slug": "vidhana-soudha",
+    "alternateNames": [
+      "Karnataka Legislative Assembly"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru North",
+    "region": "Bengaluru region",
+    "latitude": 12.9796,
+    "longitude": 77.5909,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2500,
+    "short_description": "Monumental Neo-Dravidian granite legislative seat of Karnataka illuminated majestically on Sunday evenings.",
+    "detailed_description": "Completed in 1956 using Magadi granite and adorned with four-headed Ashokan lions, Vidhana Soudha stands opposite Attara Kacheri across Cubbon Park.",
+    "image": "/images/destinations/vidhana-soudha.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (34 km).",
+      "rail": "Dr. B.R. Ambedkar Station Vidhana Soudha Metro (Purple Line).",
+      "road": "Ambedkar Veedhi, central Bengaluru."
+    },
+    "local_food": [
+      "Vidyarthi Bhavan Dosa",
+      "Filter Coffee",
+      "Maddur Vada"
+    ],
+    "best_time_notes": "Sunday & public holiday evenings (6:30–8:30 PM) for golden facade illumination.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Cubbon Park",
+        "distanceKm": 1,
+        "category": "Heritage"
+      },
+      {
+        "name": "Bangalore Palace",
+        "distanceKm": 3,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "ISKCON Temple Bengaluru",
+    "name_kn": "ಇಸ್ಕಾನ್ ದೇವಾಲಯ ಬೆಂಗಳೂರು",
+    "slug": "iskcon-temple-bengaluru",
+    "alternateNames": [
+      "Hare Krishna Hill"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru North",
+    "region": "Bengaluru region",
+    "latitude": 13.0098,
+    "longitude": 77.5511,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Grand neo-classical hilltop Krishna temple in Rajajinagar blending glass canopies with Dravidian gopurams.",
+    "detailed_description": "Perched on Hare Krishna Hill, ISKCON Bengaluru offers tranquil evening aarti, Vedic cultural exhibitions, and famous Khichdi prasadam.",
+    "image": "/images/destinations/iskcon-temple-bengaluru.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (34 km).",
+      "rail": "Mahalakshmi Metro Station (Green Line, 600 m).",
+      "road": "Chord Road, Rajajinagar, Bengaluru."
+    },
+    "local_food": [
+      "Temple Khichdi Prasadam",
+      "Malleswaram CTR Dosa",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "All year; evening Sandhya Aarti is serene.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Bangalore Palace",
+        "distanceKm": 6,
+        "category": "Heritage"
+      },
+      {
+        "name": "Cubbon Park",
+        "distanceKm": 7,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Skandagiri",
+    "name_kn": "ಸ್ಕಂದಗಿರಿ (ಕಳವಾರ ದುರ್ಗ)",
+    "slug": "skandagiri",
+    "alternateNames": [
+      "Kalavara Durga",
+      "Skandagiri Hills"
+    ],
+    "district": "Chikkaballapur",
+    "taluk": "Chikkaballapur",
+    "region": "Bengaluru region",
+    "latitude": 13.4184,
+    "longitude": 77.6818,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Iconic cloud-sea sunrise trek near Nandi Hills ascending ruined 18th-century Tipu fort ramparts.",
+    "detailed_description": "At 1,450 meters, Skandagiri delivers one of South India's most rewarding dawn treks when cotton-like clouds carpet the valley beneath the summit.",
+    "image": "/images/destinations/skandagiri.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (40 km).",
+      "rail": "Chikkaballapur (6 km).",
+      "road": "65 km north of Bengaluru off NH-44."
+    },
+    "local_food": [
+      "Chikkaballapur Thatte Idli",
+      "Hot Coffee"
+    ],
+    "best_time_notes": "October to February (online Karnataka Ecotourism permit required).",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Nandi Hills",
+        "distanceKm": 14,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Bhoga Nandeeshwara Temple",
+        "distanceKm": 11,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Anthargange",
+    "name_kn": "ಅಂತರಗಂಗೆ",
+    "slug": "anthargange",
+    "alternateNames": [
+      "Antaragange",
+      "Kashi of the South"
+    ],
+    "district": "Kolar",
+    "taluk": "Kolar",
+    "region": "Bengaluru region",
+    "latitude": 13.1404,
+    "longitude": 78.0977,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Volcanic granite boulder hills featuring a perennial spring temple and thrilling natural cave exploration.",
+    "detailed_description": "Rising to 1,712m in the Shathashrunga range near Kolar, Anthargange lets adventurers squeeze through boulder caverns and visit Kashi Vishweshwara temple.",
+    "image": "/images/destinations/anthargange.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (65 km).",
+      "rail": "Kolar Railway Station (4 km).",
+      "road": "70 km east of Bengaluru on NH-75."
+    },
+    "local_food": [
+      "Kolar Masala Dosa",
+      "Ragi Mudde",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Kotilingeshwara Temple",
+        "distanceKm": 32,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Shivagange",
+    "name_kn": "ಶಿವಗಂಗೆ",
+    "slug": "shivagange",
+    "alternateNames": [
+      "Dakshina Kashi"
+    ],
+    "district": "Bengaluru Rural",
+    "taluk": "Nelamangala",
+    "region": "Bengaluru region",
+    "latitude": 13.1683,
+    "longitude": 77.2248,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1500,
+    "short_description": "Shivalinga-shaped steep granite peak housing Gangadhareshwara cave temple and Olakal Teertha.",
+    "detailed_description": "Known as Dakshina Kashi, Shivagange combines rock-cut iron-railing climbs, the miraculous Patala Gange spring, and a precipitous Nandi statue at the summit.",
+    "image": "/images/destinations/shivagange.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (65 km).",
+      "rail": "Dobbaspet / Nidavanda (8 km).",
+      "road": "54 km northwest of Bengaluru via NH-48 and Dobbaspet."
+    },
+    "local_food": [
+      "Dobbaspet Thatte Idli",
+      "Bonda Soup",
+      "Buttermilk"
+    ],
+    "best_time_notes": "October to February; avoid wet monsoon days on steep rock steps.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Devarayanadurga",
+        "distanceKm": 26,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Savandurga",
+        "distanceKm": 32,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Makalidurga",
+    "name_kn": "ಮಾಕಳಿದುರ್ಗ",
+    "slug": "makalidurga",
+    "alternateNames": [
+      "Makali Durga Fort"
+    ],
+    "district": "Bengaluru Rural",
+    "taluk": "Doddaballapur",
+    "region": "Bengaluru region",
+    "latitude": 13.4316,
+    "longitude": 77.5042,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Scenic railway-track base hill fort overlooking the curving Gundaletti Lake shaped like South America.",
+    "detailed_description": "A favorite weekend trek north of Bengaluru, Makalidurga weaves through granite boulders, lemongrass slopes, and an ancient hilltop Shiva shrine.",
+    "image": "/images/destinations/makalidurga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (45 km).",
+      "rail": "Makalidurga Railway Halt (1 km).",
+      "road": "60 km north of Bengaluru via Doddaballapur."
+    },
+    "local_food": [
+      "Doddaballapur Idli Vada",
+      "Groundnuts",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "August to February (forest trek permit required).",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Nandi Hills",
+        "distanceKm": 24,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Devanahalli Fort",
+        "distanceKm": 32,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Mekedatu",
+    "name_kn": "ಮೇಕೆದಾಟು ಮತ್ತು ಸಂಗಮ",
+    "slug": "mekedatu-sangama",
+    "alternateNames": [
+      "Mekedatu & Sangama",
+      "Sangama",
+      "Goat's Leap"
+    ],
+    "district": "Ramanagara",
+    "taluk": "Kanakapura",
+    "region": "Bengaluru region",
+    "latitude": 12.2611,
+    "longitude": 77.4489,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Deep sculpted granite gorge where the Arkavathi merges into the Kaveri, narrowing to a 'goat's leap'.",
+    "detailed_description": "Located amid Cauvery Wildlife Sanctuary, Sangama's broad sandbanks lead across the river to the churning rocky canyon of Mekedatu.",
+    "image": "/images/destinations/mekedatu-sangama.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (130 km).",
+      "rail": "Bengaluru / Ramanagara (65 km).",
+      "road": "98 km south of Bengaluru via Kanakapura (NH-948)."
+    },
+    "local_food": [
+      "Kanakapura Ragi Mudde",
+      "Fried River Fish",
+      "Tender Coconut"
+    ],
+    "best_time_notes": "October to February when river crossing to Mekedatu is safe.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Chunchi Falls",
+        "distanceKm": 16,
+        "category": "Adventure"
+      },
+      {
+        "name": "Shivanasamudra",
+        "distanceKm": 45,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": true
+  },
+  {
+    "name": "Dodda Alada Mara",
+    "name_kn": "ದೊಡ್ಡ ಆಲದ ಮರ",
+    "slug": "dodda-alada-mara",
+    "alternateNames": [
+      "Big Banyan Tree",
+      "Ramohalli"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru South",
+    "region": "Bengaluru region",
+    "latitude": 12.9096,
+    "longitude": 77.3958,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1400,
+    "short_description": "400-year-old giant banyan tree spreading its tranquil aerial-root canopy across 3 acres in Ramohalli.",
+    "detailed_description": "Surrounded by coconut groves on the way to Manchanabele Dam, Dodda Alada Mara shelters a small Muneshwara shrine beneath intertwined boughs.",
+    "image": "/images/destinations/dodda-alada-mara.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (60 km).",
+      "rail": "Kengeri Metro & Railway Station (13 km).",
+      "road": "28 km west of Bengaluru off Mysore Road."
+    },
+    "local_food": [
+      "Ragi Roti",
+      "Fresh Tender Coconut",
+      "Sweet Corn"
+    ],
+    "best_time_notes": "Morning hours year-round; pair with Savandurga or Manchanabele Dam.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Savandurga",
+        "distanceKm": 22,
+        "category": "Adventure"
+      },
+      {
+        "name": "Ramanagara",
+        "distanceKm": 28,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Bhoga Nandeeshwara Temple",
+    "name_kn": "ಭೋಗ ನಂದೀಶ್ವರ ದೇವಸ್ಥಾನ",
+    "slug": "bhoga-nandeeshwara-temple",
+    "alternateNames": [
+      "Nandi Temple",
+      "Nandi Village"
+    ],
+    "district": "Chikkaballapur",
+    "taluk": "Chikkaballapur",
+    "region": "Bengaluru region",
+    "latitude": 13.3827,
+    "longitude": 77.7001,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "9th-century temple complex at the foot of Nandi Hills blending Bana, Chola, Hoysala, and Vijayanagara dynasties.",
+    "detailed_description": "One of Karnataka's oldest surviving stone complexes, Bhoga Nandeeshwara enchants with twin Shiva sanctums, ornate black-stone Kalyani tank, and tranquil courtyards.",
+    "image": "/images/destinations/bhoga-nandeeshwara-temple.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (32 km).",
+      "rail": "Chikkaballapur (12 km).",
+      "road": "55 km north of Bengaluru at Nandi village."
+    },
+    "local_food": [
+      "Village Thatte Idli",
+      "Grape Vineyard Tastings Nearby"
+    ],
+    "best_time_notes": "Morning visits right after Nandi Hills sunrise.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Nandi Hills",
+        "distanceKm": 7,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Skandagiri",
+        "distanceKm": 11,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Devanahalli Fort",
+    "name_kn": "ದೇವನಹಳ್ಳಿ ಕೋಟೆ",
+    "slug": "devanahalli-fort",
+    "alternateNames": [
+      "Tipu Birthplace"
+    ],
+    "district": "Bengaluru Rural",
+    "taluk": "Devanahalli",
+    "region": "Bengaluru region",
+    "latitude": 13.2478,
+    "longitude": 77.7105,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "1501 oval stone fort housing Venugopalaswamy Temple and the historic birthplace monument of Tipu Sultan.",
+    "detailed_description": "Originally mud-built by Mallabairegowda and later fortified in stone by Hyder Ali, Devanahalli Fort preserves 12 circular bastions and ancient shrines.",
+    "image": "/images/destinations/devanahalli-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kempegowda International Airport (12 km).",
+      "rail": "Devanahalli Railway Station (2 km).",
+      "road": "35 km north of Bengaluru along NH-44."
+    },
+    "local_food": [
+      "Devanahalli Pomelo (Chakkotha)",
+      "Thatte Idli",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "October to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Nandi Hills",
+        "distanceKm": 25,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Bhoga Nandeeshwara Temple",
+        "distanceKm": 19,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kotilingeshwara Temple",
+    "name_kn": "ಕೋಟಿಲಿಂಗೇಶ್ವರ ದೇವಸ್ಥಾನ",
+    "slug": "kotilingeshwara-temple",
+    "alternateNames": [
+      "Kamasandra",
+      "Kolar Gold Fields"
+    ],
+    "district": "Kolar",
+    "taluk": "Kolar Gold Fields",
+    "region": "Bengaluru region",
+    "latitude": 12.9923,
+    "longitude": 78.3016,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Unique spiritual complex in Kamasandra boasting a 108-foot Shivalinga surrounded by nearly a crore smaller lingas.",
+    "detailed_description": "Spanning 15 acres near Kolar Gold Fields, Kotilingeshwara Temple features a monumental 35-foot Nandi and eleven surrounding shrines.",
+    "image": "/images/destinations/kotilingeshwara-temple.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (85 km).",
+      "rail": "Bangarpet Junction (12 km).",
+      "road": "95 km east of Bengaluru via Hoskote and Kolar."
+    },
+    "local_food": [
+      "Kolar Ragi Mudde",
+      "Bangarpet Pani Puri",
+      "South Indian Meals"
+    ],
+    "best_time_notes": "All year; Mahashivaratri is the grandest festival.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Anthargange",
+        "distanceKm": 32,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Bull Temple",
+    "name_kn": "ದೊಡ್ಡ ಬಸವನ ಗುಡಿ (ಬುಲ್ ಟೆಂಪಲ್)",
+    "slug": "bull-temple",
+    "alternateNames": [
+      "Dodda Basavana Gudi",
+      "Nandi Temple Basavanagudi"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "",
+    "region": "Bengaluru region",
+    "latitude": 12.9419,
+    "longitude": 77.5681,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "16th-century Kempe Gowda temple in Basavanagudi enshrining a monumental monolithic Nandi statue.",
+    "detailed_description": "Anchored within Bugle Rock Park in South Bengaluru and the historic venue of the annual Kadalekai Parishe groundnut fair.",
+    "image": "/images/destinations/bull-temple.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Lalbagh",
+        "distanceKm": 3,
+        "category": "Heritage"
+      },
+      {
+        "name": "Tipu Sultan's Summer Palace",
+        "distanceKm": 3,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Manchanabele Dam",
+    "name_kn": "ಮಂಚನಬೆಲೆ ಅಣೆಕಟ್ಟು",
+    "slug": "manchanabele-dam",
+    "alternateNames": [
+      "Manchanabele Reservoir"
+    ],
+    "district": "Ramanagara",
+    "taluk": "",
+    "region": "Bengaluru region",
+    "latitude": 12.8742,
+    "longitude": 77.3338,
+    "category": "Offbeat",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Quiet Arkavathi river backwater framed by Savandurga monolith cliffs southwest of Bengaluru.",
+    "detailed_description": "Scenic lakeside expanse bordered by scrub forest and boulders near Magadi Road.",
+    "image": "/images/destinations/manchanabele-dam.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Savandurga",
+        "distanceKm": 11,
+        "category": "Adventure"
+      },
+      {
+        "name": "Dodda Alada Mara",
+        "distanceKm": 10,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Muthyala Maduvu (Pearl Valley)",
+    "name_kn": "ಮುತ್ಯಾಲ ಮಡುವು (ಪರ್ಲ್ ವ್ಯಾಲಿ)",
+    "slug": "muthyala-maduvu",
+    "alternateNames": [
+      "Pearl Valley",
+      "Muthyala Maduvu Falls"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "",
+    "region": "Bengaluru region",
+    "latitude": 12.6908,
+    "longitude": 77.665,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Lush wooded valley waterfall near Anekal known for pearlescent water droplets cascading down rocks.",
+    "detailed_description": "Nestled near Bannerghatta’s southern edge, Pearl Valley hosts a small forest Shiva shrine and serene greenery.",
+    "image": "/images/destinations/muthyala-maduvu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Bannerghatta",
+        "distanceKm": 22,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Kaiwara",
+    "name_kn": "ಕೈವಾರ",
+    "slug": "kaiwara",
+    "alternateNames": [
+      "Kaivara",
+      "Amara Narayana Temple Kaiwara"
+    ],
+    "district": "Chikkaballapur",
+    "taluk": "",
+    "region": "Bengaluru region",
+    "latitude": 13.3474,
+    "longitude": 77.9912,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Mythological temple village at the foot of Kailasagiri hill famed for Yogi Narayana Ashram and Amara Narayana Temple.",
+    "detailed_description": "Associated with the Pandava legends of Ekachakrapura and Kaiwara Thathaiah, surrounded by boulders and cave shrines.",
+    "image": "/images/destinations/kaiwara.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Nandi Hills",
+        "distanceKm": 42,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Skandagiri",
+        "distanceKm": 39,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Chunchi Falls",
+    "name_kn": "ಚುಂಚಿ ಜಲಪಾತ",
+    "slug": "chunchi-falls",
+    "alternateNames": [
+      "Chunchi Waterfall Kanakapura"
+    ],
+    "district": "Ramanagara",
+    "taluk": "",
+    "region": "Bengaluru region",
+    "latitude": 12.3536,
+    "longitude": 77.4508,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Rocky cascade formed by the Arkavathi river en route to Mekedatu and Sangama in Kanakapura taluk.",
+    "detailed_description": "Drops over terraced stone ledges framed by red hills before flowing onward toward the Kaveri confluence.",
+    "image": "/images/destinations/chunchi-falls.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Mekedatu",
+        "distanceKm": 14,
+        "category": "Offbeat"
+      }
+    ]
+  },
+  {
+    "name": "Gudibande Fort",
+    "name_kn": "ಗುಡಿಬಂಡೆ ಕೋಟೆ",
+    "slug": "gudibande-fort",
+    "alternateNames": [
+      "Gudibanda Fort"
+    ],
+    "district": "Chikkaballapur",
+    "taluk": "",
+    "region": "Bengaluru region",
+    "latitude": 13.6716,
+    "longitude": 77.7037,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Seven-tiered 17th-century hill fort engineered with rainwater harvesting reservoirs by Byre Gowda.",
+    "detailed_description": "Overlooks Byrasagara Lake northwest of Chikkaballapur and culminates at an ancient Rameshwaram Shiva shrine.",
+    "image": "/images/destinations/gudibande-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Skandagiri",
+        "distanceKm": 28,
+        "category": "Adventure"
+      },
+      {
+        "name": "Nandi Hills",
+        "distanceKm": 35,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Kurudumale Ganesha Temple",
+    "name_kn": "ಕುರುಡುಮಲೆ ಗಣೇಶ ದೇವಸ್ಥಾನ",
+    "slug": "kurudumale-ganesha-temple",
+    "alternateNames": [
+      "Kurudumale",
+      "Koodumale Vinayaka Temple"
+    ],
+    "district": "Kolar",
+    "taluk": "",
+    "region": "Bengaluru region",
+    "latitude": 13.2089,
+    "longitude": 78.3741,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Ancient Vijayanagara-period temple near Mulbagal housing a massive monolithic Ganesha idol.",
+    "detailed_description": "Historic pilgrimage site also showcasing the Chola-era Someshwara Temple sculpted with dry-stone pillars.",
+    "image": "/images/destinations/kurudumale-ganesha-temple.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Anthargange",
+        "distanceKm": 33,
+        "category": "Adventure"
+      }
+    ]
+  }
+]

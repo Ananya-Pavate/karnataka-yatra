@@ -1,0 +1,312 @@
+# Karnataka Yatra — Local Image Checklist
+
+Place each photo inside `frontend/public/images/<type>/<slug>.jpg`. Until added, the UI displays a themed gradient card with the place name.
+
+## Hero & Regions (6 files)
+- `frontend/public/images/hero/karnataka-hero.jpg`
+- `frontend/public/images/regions/north-karnataka.jpg`
+- `frontend/public/images/regions/malnad.jpg`
+- `frontend/public/images/regions/coastal.jpg`
+- `frontend/public/images/regions/old-mysore.jpg`
+- `frontend/public/images/regions/bengaluru-region.jpg`
+
+## Destinations (124 files)
+- `frontend/public/images/destinations/hampi.jpg` — Hampi
+- `frontend/public/images/destinations/badami.jpg` — Badami
+- `frontend/public/images/destinations/aihole.jpg` — Aihole
+- `frontend/public/images/destinations/pattadakal.jpg` — Pattadakal
+- `frontend/public/images/destinations/vijayapura.jpg` — Vijayapura
+- `frontend/public/images/destinations/kalaburagi.jpg` — Kalaburagi
+- `frontend/public/images/destinations/bidar.jpg` — Bidar
+- `frontend/public/images/destinations/belagavi.jpg` — Belagavi
+- `frontend/public/images/destinations/dharwad.jpg` — Dharwad
+- `frontend/public/images/destinations/hubballi.jpg` — Hubballi
+- `frontend/public/images/destinations/gadag.jpg` — Gadag
+- `frontend/public/images/destinations/lakkundi.jpg` — Lakkundi
+- `frontend/public/images/destinations/anegundi.jpg` — Anegundi
+- `frontend/public/images/destinations/koppal.jpg` — Koppal
+- `frontend/public/images/destinations/raichur.jpg` — Raichur
+- `frontend/public/images/destinations/daroji-bear-sanctuary.jpg` — Daroji Bear Sanctuary
+- `frontend/public/images/destinations/gokak-falls.jpg` — Gokak Falls
+- `frontend/public/images/destinations/kudala-sangama.jpg` — Kudala Sangama
+- `frontend/public/images/destinations/kittur-fort.jpg` — Kittur Fort (Offbeat)
+- `frontend/public/images/destinations/basavakalyan.jpg` — Basavakalyan
+- `frontend/public/images/destinations/almatti-dam.jpg` — Almatti Dam
+- `frontend/public/images/destinations/savadatti-yellamma.jpg` — Savadatti Yellamma Temple
+- `frontend/public/images/destinations/mysuru.jpg` — Mysuru
+- `frontend/public/images/destinations/srirangapatna.jpg` — Srirangapatna
+- `frontend/public/images/destinations/somanathapura.jpg` — Somanathapura
+- `frontend/public/images/destinations/mandya.jpg` — Mandya
+- `frontend/public/images/destinations/shivanasamudra.jpg` — Shivanasamudra
+- `frontend/public/images/destinations/melkote.jpg` — Melkote
+- `frontend/public/images/destinations/tumakuru.jpg` — Tumakuru
+- `frontend/public/images/destinations/siddara-betta.jpg` — Siddara Betta
+- `frontend/public/images/destinations/hassan.jpg` — Hassan
+- `frontend/public/images/destinations/belur.jpg` — Belur
+- `frontend/public/images/destinations/halebidu.jpg` — Halebidu
+- `frontend/public/images/destinations/shravanabelagola.jpg` — Shravanabelagola
+- `frontend/public/images/destinations/bandipur.jpg` — Bandipur
+- `frontend/public/images/destinations/nagarhole.jpg` — Nagarhole
+- `frontend/public/images/destinations/br-hills.jpg` — BR Hills
+- `frontend/public/images/destinations/ranganathittu.jpg` — Ranganathittu
+- `frontend/public/images/destinations/kabini-backwaters.jpg` — Kabini Backwaters
+- `frontend/public/images/destinations/chamundi-hills.jpg` — Chamundi Hills
+- `frontend/public/images/destinations/talakadu.jpg` — Talakadu
+- `frontend/public/images/destinations/devarayanadurga.jpg` — Devarayanadurga
+- `frontend/public/images/destinations/madhugiri-monolith.jpg` — Madhugiri Monolith
+- `frontend/public/images/destinations/chitradurga-fort.jpg` — Chitradurga Fort
+- `frontend/public/images/destinations/madikeri-coorg.jpg` — Madikeri (Coorg)
+- `frontend/public/images/destinations/chikmagaluru.jpg` — Chikmagaluru
+- `frontend/public/images/destinations/mullayanagiri.jpg` — Mullayanagiri
+- `frontend/public/images/destinations/kemmangundi.jpg` — Kemmangundi
+- `frontend/public/images/destinations/sakleshpur.jpg` — Sakleshpur
+- `frontend/public/images/destinations/agumbe.jpg` — Agumbe
+- `frontend/public/images/destinations/jog-falls.jpg` — Jog Falls
+- `frontend/public/images/destinations/sringeri.jpg` — Sringeri
+- `frontend/public/images/destinations/shivamogga.jpg` — Shivamogga
+- `frontend/public/images/destinations/kudremukh.jpg` — Kudremukh
+- `frontend/public/images/destinations/dandeli.jpg` — Dandeli
+- `frontend/public/images/destinations/yana.jpg` — Yana
+- `frontend/public/images/destinations/bhadra.jpg` — Bhadra
+- `frontend/public/images/destinations/abbey-falls.jpg` — Abbey Falls
+- `frontend/public/images/destinations/dubare-elephant-camp.jpg` — Dubare Elephant Camp
+- `frontend/public/images/destinations/talacauvery.jpg` — Talacauvery
+- `frontend/public/images/destinations/horanadu.jpg` — Horanadu
+- `frontend/public/images/destinations/baba-budangiri.jpg` — Baba Budangiri
+- `frontend/public/images/destinations/hebbe-falls.jpg` — Hebbe Falls (Offbeat)
+- `frontend/public/images/destinations/kodachadri.jpg` — Kodachadri (Offbeat)
+- `frontend/public/images/destinations/sakrebyle-elephant-camp.jpg` — Sakrebyle Elephant Camp
+- `frontend/public/images/destinations/unchalli-falls.jpg` — Unchalli Falls
+- `frontend/public/images/destinations/udupi.jpg` — Udupi
+- `frontend/public/images/destinations/mangaluru.jpg` — Mangaluru
+- `frontend/public/images/destinations/gokarna.jpg` — Gokarna
+- `frontend/public/images/destinations/murudeshwar.jpg` — Murudeshwar
+- `frontend/public/images/destinations/kollur.jpg` — Kollur
+- `frontend/public/images/destinations/karwar.jpg` — Karwar
+- `frontend/public/images/destinations/maravanthe.jpg` — Maravanthe
+- `frontend/public/images/destinations/malpe.jpg` — Malpe
+- `frontend/public/images/destinations/kapu.jpg` — Kapu
+- `frontend/public/images/destinations/dharmasthala.jpg` — Dharmasthala
+- `frontend/public/images/destinations/kukke-subramanya.jpg` — Kukke Subramanya
+- `frontend/public/images/destinations/honnavar.jpg` — Honnavar
+- `frontend/public/images/destinations/st-marys-island.jpg` — St. Mary's Island
+- `frontend/public/images/destinations/om-beach.jpg` — Om Beach
+- `frontend/public/images/destinations/mirjan-fort.jpg` — Mirjan Fort (Offbeat)
+- `frontend/public/images/destinations/apsarakonda.jpg` — Apsarakonda
+- `frontend/public/images/destinations/netrani-island.jpg` — Netrani Island (Offbeat)
+- `frontend/public/images/destinations/karkala-gommateshwara.jpg` — Karkala Gommateshwara
+- `frontend/public/images/destinations/moodabidri.jpg` — Moodabidri
+- `frontend/public/images/destinations/tannirbhavi-beach.jpg` — Tannirbhavi Beach
+- `frontend/public/images/destinations/kudroli-gokarnanatheshwara-temple.jpg` — Kudroli Gokarnanatheshwara Temple
+- `frontend/public/images/destinations/lalbagh.jpg` — Lalbagh
+- `frontend/public/images/destinations/cubbon-park.jpg` — Cubbon Park
+- `frontend/public/images/destinations/nandi-hills.jpg` — Nandi Hills
+- `frontend/public/images/destinations/savandurga.jpg` — Savandurga
+- `frontend/public/images/destinations/ramanagara.jpg` — Ramanagara
+- `frontend/public/images/destinations/channapatna.jpg` — Channapatna
+- `frontend/public/images/destinations/bannerghatta.jpg` — Bannerghatta
+- `frontend/public/images/destinations/bangalore-palace.jpg` — Bangalore Palace
+- `frontend/public/images/destinations/tipu-sultan-summer-palace.jpg` — Tipu Sultan's Summer Palace
+- `frontend/public/images/destinations/vidhana-soudha.jpg` — Vidhana Soudha
+- `frontend/public/images/destinations/iskcon-temple-bengaluru.jpg` — ISKCON Temple Bengaluru
+- `frontend/public/images/destinations/skandagiri.jpg` — Skandagiri
+- `frontend/public/images/destinations/anthargange.jpg` — Anthargange
+- `frontend/public/images/destinations/shivagange.jpg` — Shivagange
+- `frontend/public/images/destinations/makalidurga.jpg` — Makalidurga
+- `frontend/public/images/destinations/mekedatu-sangama.jpg` — Mekedatu (Offbeat)
+- `frontend/public/images/destinations/dodda-alada-mara.jpg` — Dodda Alada Mara
+- `frontend/public/images/destinations/bhoga-nandeeshwara-temple.jpg` — Bhoga Nandeeshwara Temple
+- `frontend/public/images/destinations/devanahalli-fort.jpg` — Devanahalli Fort
+- `frontend/public/images/destinations/kotilingeshwara-temple.jpg` — Kotilingeshwara Temple
+- `frontend/public/images/destinations/kudlu-theertha-falls.jpg` — Kudlu Theertha Falls (Offbeat)
+- `frontend/public/images/destinations/barkana-falls.jpg` — Barkana Falls (Offbeat)
+- `frontend/public/images/destinations/onake-abbi-falls.jpg` — Onake Abbi Falls (Offbeat)
+- `frontend/public/images/destinations/bisle-ghat.jpg` — Bisle Ghat (Offbeat)
+- `frontend/public/images/destinations/kigga.jpg` — Kigga (Offbeat)
+- `frontend/public/images/destinations/manjarabad-fort.jpg` — Manjarabad Fort (Offbeat)
+- `frontend/public/images/destinations/mandalpatti.jpg` — Mandalpatti (Offbeat)
+- `frontend/public/images/destinations/tadiandamol.jpg` — Tadiandamol (Offbeat)
+- `frontend/public/images/destinations/kumara-parvatha.jpg` — Kumara Parvatha (Offbeat)
+- `frontend/public/images/destinations/magod-falls.jpg` — Magod Falls (Offbeat)
+- `frontend/public/images/destinations/gudavi-bird-sanctuary.jpg` — Gudavi Bird Sanctuary (Offbeat)
+- `frontend/public/images/destinations/banavasi.jpg` — Banavasi (Offbeat)
+- `frontend/public/images/destinations/sannati.jpg` — Sannati (Offbeat)
+- `frontend/public/images/destinations/mahakuta.jpg` — Mahakuta (Offbeat)
+- `frontend/public/images/destinations/gajendragad.jpg` — Gajendragad (Offbeat)
+- `frontend/public/images/destinations/bhimgad.jpg` — Bhimgad (Offbeat)
+- `frontend/public/images/destinations/kabbaladurga.jpg` — Kabbaladurga (Offbeat)
+
+## Resorts (8 files)
+- `frontend/public/images/resorts/vijayanagara-heritage-stone-resort.jpg` — Vijayanagara Heritage Stone Resort
+- `frontend/public/images/resorts/wadiyar-courtyard-palace-stay.jpg` — Wadiyar Courtyard Palace Stay
+- `frontend/public/images/resorts/kodagu-mist-coffee-estate-lodge.jpg` — Kodagu Mist Coffee Estate Lodge
+- `frontend/public/images/resorts/mullayanagiri-cloudline-retreat.jpg` — Mullayanagiri Cloudline Retreat
+- `frontend/public/images/resorts/gokarna-om-cliffside-sanctuary.jpg` — Gokarna Om Cliffside Sanctuary
+- `frontend/public/images/resorts/bandipur-wilderness-safari-camp.jpg` — Bandipur Wilderness Safari Camp
+- `frontend/public/images/resorts/malpe-shores-backwater-haven.jpg` — Malpe Shores & Backwater Haven
+- `frontend/public/images/resorts/nandi-foothills-vineyard-resort.jpg` — Nandi Foothills Vineyard Resort
+
+## Tour Packages (4 files)
+- `frontend/public/images/packages/3-days-in-hampi.jpg` — 3 Days in Hampi & Anegundi Heritage Trail
+- `frontend/public/images/packages/coorg-weekend.jpg` — Coorg Misty Coffee & Waterfall Weekend
+- `frontend/public/images/packages/coastal-temple-beach-trail.jpg` — Coastal Karnataka Temple & Beach Odyssey
+- `frontend/public/images/packages/mysuru-bandipur-royal-safari.jpg` — Mysuru Royal Palaces & Bandipur Safari
+
+## Travel Stories (4 files)
+- `frontend/public/images/blogs/tracing-stone-chariots-hampi.jpg` — Tracing Vijayanagara Stone Chariots & Coracles in Hampi
+- `frontend/public/images/blogs/monsoon-magic-agumbe-jog-falls.jpg` — Monsoon Magic in the Western Ghats: Agumbe to Jog Falls
+- `frontend/public/images/blogs/coastal-karnataka-foodie-trail.jpg` — A Foodie’s Coastal Trail: Udupi Dosas to Karwar Fish Thalis
+- `frontend/public/images/blogs/hoysala-masterpieces-belur-halebidu.jpg` — Hoysala Masterpieces: Deciphering Star-Shaped Temples of Belur & Halebidu
+
+## Festivals (7 files)
+- `frontend/public/images/festivals/mysuru-dasara.jpg` — Mysuru Dasara (Nada Habba)
+- `frontend/public/images/festivals/hampi-utsav.jpg` — Hampi Utsav (Vijaya Utsav)
+- `frontend/public/images/festivals/bengaluru-karaga.jpg` — Bengaluru Karaga
+- `frontend/public/images/festivals/kadalekai-parishe.jpg` — Kadalekai Parishe (Groundnut Fair)
+- `frontend/public/images/festivals/kambala-coastal.jpg` — Kambala Buffalo Race
+- `frontend/public/images/festivals/pattadakal-dance-festival.jpg` — Pattadakal Dance Festival (Chalukya Utsav)
+- `frontend/public/images/festivals/tula-sankramana-talacauvery.jpg` — Tula Sankramana (Cauvery Festival)
+
+## Added Karnataka Places (75 files)
+- `frontend/public/images/destinations/gol-gumbaz.jpg` — Gol Gumbaz
+- `frontend/public/images/destinations/ibrahim-rauza.jpg` — Ibrahim Rauza
+- `frontend/public/images/destinations/unkal-lake.jpg` — Unkal Lake (Offbeat)
+- `frontend/public/images/destinations/itagi-bhimambika.jpg` — Itagi Bhimambika Temple (Offbeat)
+- `frontend/public/images/destinations/dambal.jpg` — Dambal (Offbeat)
+- `frontend/public/images/destinations/shiggaon.jpg` — Shiggaon (Offbeat)
+- `frontend/public/images/destinations/galaganath.jpg` — Galaganath (Offbeat)
+- `frontend/public/images/destinations/bankapura.jpg` — Bankapura (Offbeat)
+- `frontend/public/images/destinations/tarakeshwara-temple-hanagal.jpg` — Tarakeshwara Temple (Hanagal) (Offbeat)
+- `frontend/public/images/destinations/kanakagiri.jpg` — Kanakagiri (Offbeat)
+- `frontend/public/images/destinations/yadgir-fort.jpg` — Yadgir Fort (Offbeat)
+- `frontend/public/images/destinations/sandur.jpg` — Sandur (Offbeat)
+- `frontend/public/images/destinations/toranagallu.jpg` — Toranagallu (Offbeat)
+- `frontend/public/images/destinations/ballari-fort.jpg` — Ballari Fort
+- `frontend/public/images/destinations/tungabhadra-dam.jpg` — Tungabhadra Dam
+- `frontend/public/images/destinations/virupapur-gadde.jpg` — Virupapur Gadde (Offbeat)
+- `frontend/public/images/destinations/santhebennur-pushkarani.jpg` — Santhebennur Pushkarani (Offbeat)
+- `frontend/public/images/destinations/namdroling-monastery-bylakuppe.jpg` — Namdroling Monastery (Bylakuppe)
+- `frontend/public/images/destinations/brindavan-gardens.jpg` — Brindavan Gardens (KRS)
+- `frontend/public/images/destinations/nanjangud.jpg` — Nanjangud
+- `frontend/public/images/destinations/kokkrebellur.jpg` — Kokkrebellur (Offbeat)
+- `frontend/public/images/destinations/male-mahadeshwara-hills.jpg` — Male Mahadeshwara Hills
+- `frontend/public/images/destinations/himavad-gopalaswamy-betta.jpg` — Himavad Gopalaswamy Betta
+- `frontend/public/images/destinations/hemavathi-dam.jpg` — Hemavathi Dam (Gorur) (Offbeat)
+- `frontend/public/images/destinations/doddagaddavalli.jpg` — Doddagaddavalli (Offbeat)
+- `frontend/public/images/destinations/jogimatti.jpg` — Jogimatti (Offbeat)
+- `frontend/public/images/destinations/vani-vilas-sagara.jpg` — Vani Vilas Sagara (Offbeat)
+- `frontend/public/images/destinations/ankali-mutt.jpg` — Ankali Mutt (Offbeat)
+- `frontend/public/images/destinations/hutridurga.jpg` — Hutridurga (Offbeat)
+- `frontend/public/images/destinations/yediyur-siddalingeshwara.jpg` — Yediyur Siddalingeshwara
+- `frontend/public/images/destinations/kunti-betta.jpg` — Kunti Betta (Offbeat)
+- `frontend/public/images/destinations/channarayana-durga.jpg` — Channarayana Durga (Offbeat)
+- `frontend/public/images/destinations/rajas-seat.jpg` — Raja's Seat
+- `frontend/public/images/destinations/iruppu-falls.jpg` — Iruppu Falls (Offbeat)
+- `frontend/public/images/destinations/chelavara-falls.jpg` — Chelavara Falls (Offbeat)
+- `frontend/public/images/destinations/mallalli-falls.jpg` — Mallalli Falls (Offbeat)
+- `frontend/public/images/destinations/nisargadhama.jpg` — Nisargadhama
+- `frontend/public/images/destinations/harangi-dam.jpg` — Harangi Dam (Offbeat)
+- `frontend/public/images/destinations/z-point.jpg` — Z Point (Offbeat)
+- `frontend/public/images/destinations/manikyadhara-falls.jpg` — Manikyadhara Falls (Offbeat)
+- `frontend/public/images/destinations/kalhatti-falls.jpg` — Kalhatti Falls (Offbeat)
+- `frontend/public/images/destinations/kalasa.jpg` — Kalasa (Offbeat)
+- `frontend/public/images/destinations/ayyanakere.jpg` — Ayyanakere (Offbeat)
+- `frontend/public/images/destinations/honnemaradu.jpg` — Honnemaradu (Offbeat)
+- `frontend/public/images/destinations/linganamakki-dam.jpg` — Linganamakki Dam (Offbeat)
+- `frontend/public/images/destinations/sharavathi-valley.jpg` — Sharavathi Valley (Offbeat)
+- `frontend/public/images/destinations/keladi.jpg` — Keladi (Offbeat)
+- `frontend/public/images/destinations/ikkeri.jpg` — Ikkeri (Offbeat)
+- `frontend/public/images/destinations/kundadri-hills.jpg` — Kundadri Hills (Offbeat)
+- `frontend/public/images/destinations/sigandur.jpg` — Sigandur
+- `frontend/public/images/destinations/kavaledurga.jpg` — Kavaledurga (Offbeat)
+- `frontend/public/images/destinations/kudle-beach.jpg` — Kudle Beach
+- `frontend/public/images/destinations/half-moon-beach.jpg` — Half Moon Beach (Offbeat)
+- `frontend/public/images/destinations/paradise-beach.jpg` — Paradise Beach (Offbeat)
+- `frontend/public/images/destinations/sadashivgad.jpg` — Sadashivgad (Offbeat)
+- `frontend/public/images/destinations/sathodi-falls.jpg` — Sathodi Falls (Offbeat)
+- `frontend/public/images/destinations/sirsi.jpg` — Sirsi
+- `frontend/public/images/destinations/idagunji.jpg` — Idagunji
+- `frontend/public/images/destinations/yellapur.jpg` — Yellapur (Offbeat)
+- `frontend/public/images/destinations/jenukallu-gudda.jpg` — Jenukallu Gudda (Offbeat)
+- `frontend/public/images/destinations/kodi-bengre.jpg` — Kodi Bengre (Offbeat)
+- `frontend/public/images/destinations/panambur-beach.jpg` — Panambur Beach
+- `frontend/public/images/destinations/someshwar-beach.jpg` — Someshwar Beach
+- `frontend/public/images/destinations/ullal.jpg` — Ullal
+- `frontend/public/images/destinations/kundapura.jpg` — Kundapura
+- `frontend/public/images/destinations/barkur.jpg` — Barkur (Offbeat)
+- `frontend/public/images/destinations/anegudde.jpg` — Anegudde
+- `frontend/public/images/destinations/baindur-beach.jpg` — Baindur Beach (Offbeat)
+- `frontend/public/images/destinations/bull-temple.jpg` — Bull Temple
+- `frontend/public/images/destinations/manchanabele-dam.jpg` — Manchanabele Dam (Offbeat)
+- `frontend/public/images/destinations/muthyala-maduvu.jpg` — Muthyala Maduvu (Pearl Valley) (Offbeat)
+- `frontend/public/images/destinations/kaiwara.jpg` — Kaiwara (Offbeat)
+- `frontend/public/images/destinations/chunchi-falls.jpg` — Chunchi Falls (Offbeat)
+- `frontend/public/images/destinations/gudibande-fort.jpg` — Gudibande Fort (Offbeat)
+- `frontend/public/images/destinations/kurudumale-ganesha-temple.jpg` — Kurudumale Ganesha Temple (Offbeat)
+
+## Added Sample Stays (65 files)
+- `frontend/public/images/resorts/tungabhadra-boulder-hotel.jpg` — Tungabhadra Boulder Hotel
+- `frontend/public/images/resorts/anegundi-village-homestay.jpg` — Anegundi Village Heritage Homestay
+- `frontend/public/images/resorts/hampi-backpacker-hostel.jpg` — Hippie Island Backpacker Hostel
+- `frontend/public/images/resorts/chalukya-sandstone-hotel-badami.jpg` — Chalukya Sandstone Hotel Badami
+- `frontend/public/images/resorts/agastya-lake-homestay.jpg` — Agastya Lake Heritage Homestay
+- `frontend/public/images/resorts/mahakuta-pilgrim-lodge.jpg` — Mahakuta Pilgrim Rest Lodge
+- `frontend/public/images/resorts/gajendragad-fort-view-hotel.jpg` — Gajendragad Fort View Hotel
+- `frontend/public/images/resorts/lakkundi-courtyard-stay.jpg` — Lakkundi Heritage Courtyard Stay
+- `frontend/public/images/resorts/gol-gumbaz-grand-hotel.jpg` — Gol Gumbaz Grand Hotel
+- `frontend/public/images/resorts/adil-shahi-courtyard-resort.jpg` — Adil Shahi Courtyard Resort
+- `frontend/public/images/resorts/vijayapura-traveler-lodge.jpg` — Vijayapura Traveler Lodge
+- `frontend/public/images/resorts/bahmani-citadel-hotel.jpg` — Bahmani Citadel Hotel Kalaburagi
+- `frontend/public/images/resorts/bhima-riverside-homestay-sannati.jpg` — Bhima Riverside Homestay Sannati
+- `frontend/public/images/resorts/gulbarga-budget-lodge.jpg` — Gulbarga Station Budget Lodge
+- `frontend/public/images/resorts/bidar-laterite-resort.jpg` — Bidar Laterite Heritage Resort
+- `frontend/public/images/resorts/nanak-jhira-pilgrim-hotel.jpg` — Nanak Jhira Pilgrim Hotel
+- `frontend/public/images/resorts/basavakalyan-budget-lodge.jpg` — Basavakalyan Fort Budget Lodge
+- `frontend/public/images/resorts/doab-heritage-hotel-raichur.jpg` — Doab Heritage Hotel Raichur
+- `frontend/public/images/resorts/krishna-tungabhadra-homestay.jpg` — Krishna Tungabhadra Farm Homestay
+- `frontend/public/images/resorts/raichur-fort-lodge.jpg` — Raichur Fort Backpacker Lodge
+- `frontend/public/images/resorts/sahyadri-greens-resort-belagavi.jpg` — Sahyadri Greens Resort Belagavi
+- `frontend/public/images/resorts/bhimgad-eco-homestay.jpg` — Bhimgad Rainforest Eco Homestay
+- `frontend/public/images/resorts/belgaum-fort-hotel.jpg` — Belgaum Fort Business Hotel
+- `frontend/public/images/resorts/hubballi-unkal-lodge.jpg` — Hubballi Unkal Lake Hostel & Lodge
+- `frontend/public/images/resorts/dharwad-sangeet-homestay.jpg` — Dharwad Sangeet Heritage Homestay
+- `frontend/public/images/resorts/kali-river-rapids-resort.jpg` — Kali River Rapids Jungle Resort
+- `frontend/public/images/resorts/magod-canyon-homestay.jpg` — Magod Canyon Forest Homestay
+- `frontend/public/images/resorts/banavasi-kadamba-hotel.jpg` — Banavasi Kadamba Heritage Hotel
+- `frontend/public/images/resorts/sirsi-rainforest-lodge.jpg` — Sirsi Rainforest Budget Lodge
+- `frontend/public/images/resorts/karwar-estuary-hotel.jpg` — Karwar Kali Estuary Beach Hotel
+- `frontend/public/images/resorts/kudle-sunset-hostel.jpg` — Kudle Sunset Backpacker Hostel
+- `frontend/public/images/resorts/mirjan-spice-homestay.jpg` — Mirjan Spice Coast Homestay
+- `frontend/public/images/resorts/murudeshwar-oceanfront-hotel.jpg` — Murudeshwar Oceanfront Hotel
+- `frontend/public/images/resorts/udupi-car-street-hotel.jpg` — Udupi Car Street Heritage Hotel
+- `frontend/public/images/resorts/maravanthe-sea-river-resort.jpg` — Maravanthe Sea & River Resort
+- `frontend/public/images/resorts/kollur-souparnika-lodge.jpg` — Kollur Souparnika Budget Lodge
+- `frontend/public/images/resorts/mangaluru-kudla-hotel.jpg` — Mangaluru Kudla Boutique Hotel
+- `frontend/public/images/resorts/kukke-rainforest-homestay.jpg` — Kukke Rainforest Base Homestay
+- `frontend/public/images/resorts/subramanya-pilgrim-lodge.jpg` — Subramanya Pilgrim Hostel & Lodge
+- `frontend/public/images/resorts/agumbe-rainforest-homestay.jpg` — Agumbe Rainforest Research Homestay
+- `frontend/public/images/resorts/sharavathi-mist-resort-jog.jpg` — Sharavathi Mist Resort Jog Falls
+- `frontend/public/images/resorts/kodachadri-trailhead-lodge.jpg` — Kodachadri Trailhead Dorm & Lodge
+- `frontend/public/images/resorts/tunga-river-hotel-shivamogga.jpg` — Tunga River Boutique Hotel Shivamogga
+- `frontend/public/images/resorts/chikmagalur-estate-homestay.jpg` — Chikmagalur Estate Heritage Homestay
+- `frontend/public/images/resorts/chikmagalur-backpacker-hostel.jpg` — Chikmagalur Backpacker Hostel
+- `frontend/public/images/resorts/sakleshpur-cardamom-resort.jpg` — Sakleshpur Cardamom Valley Resort
+- `frontend/public/images/resorts/manjarabad-misty-homestay.jpg` — Manjarabad Misty Homestay
+- `frontend/public/images/resorts/madikeri-town-hotel.jpg` — Madikeri Town Heritage Hotel
+- `frontend/public/images/resorts/tadiandamol-kakkabe-hostel.jpg` — Tadiandamol Kakkabe Valley Hostel
+- `frontend/public/images/resorts/mysuru-royal-residency-hotel.jpg` — Mysuru Royal Residency Hotel
+- `frontend/public/images/resorts/gokulam-heritage-homestay.jpg` — Gokulam Yoga & Heritage Homestay
+- `frontend/public/images/resorts/mysuru-backpacker-stay.jpg` — Mysuru Zostel Backpacker Stay
+- `frontend/public/images/resorts/hoysala-heritage-hotel-hassan.jpg` — Hoysala Heritage Hotel Hassan
+- `frontend/public/images/resorts/chitradurga-nayaka-hotel.jpg` — Chitradurga Nayaka Fort Hotel
+- `frontend/public/images/resorts/vani-vilas-eco-homestay.jpg` — Vani Vilas Lake Eco Homestay
+- `frontend/public/images/resorts/chitradurga-backpacker-lodge.jpg` — Chitradurga Fort Backpacker Lodge
+- `frontend/public/images/resorts/tumakuru-hillview-lodge.jpg` — Tumakuru Hillview Budget Lodge
+- `frontend/public/images/resorts/mm-hills-forest-homestay.jpg` — MM Hills Forest View Homestay
+- `frontend/public/images/resorts/mm-hills-pilgrims-lodge.jpg` — MM Hills Pilgrims Budget Lodge
+- `frontend/public/images/resorts/cubbon-garden-hotel.jpg` — Cubbon Garden Boutique Hotel
+- `frontend/public/images/resorts/indiranagar-urban-homestay.jpg` — Indiranagar Urban Homestay
+- `frontend/public/images/resorts/bengaluru-backpacker-hostel.jpg` — Bengaluru Backpacker Hostel
+- `frontend/public/images/resorts/kanakapura-kaveri-camp.jpg` — Kanakapura Kaveri Nature Camp
+- `frontend/public/images/resorts/ramanagara-boulders-lodge.jpg` — Ramanagara Boulders Base Lodge
+- `frontend/public/images/resorts/kolar-heritage-hotel.jpg` — Kolar Heritage Stop Hotel

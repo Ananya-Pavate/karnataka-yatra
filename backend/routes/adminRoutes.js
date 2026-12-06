@@ -1,0 +1,51 @@
+// ==============================================================================
+// Admin Command Center Routes (Strictly protected by JWT + ROLES.ADMIN)
+// ==============================================================================
+const express = require('express');
+const { body, param } = require('express-validator');
+const validateRequest = require('../middleware/validate');
+const { protect } = require('../middleware/auth');
+const { authorize } = require('../middleware/roles');
+const { ROLES } = require('../config/constants');
+const adminController = require('../controllers/adminController');
+
+const router = express.Router();
+
+router.use(protect, authorize(ROLES.ADMIN));
+
+router.get('/analytics', adminController.getAnalytics);
+router.get('/users', adminController.listAllUsers);
+router.patch('/users/:id/toggle-active', [param('id').isMongoId()], validateRequest, adminController.toggleUserActive);
+
+router.get('/resorts', adminController.listAllResorts);
+router.get('/bookings', adminController.listAllBookings);
+router.get('/payments', adminController.listAllPayments);
+router.get('/enquiries', adminController.listEnquiries);
+
+router.get('/settings', adminController.getPlatformSettings);
+router.patch(
+  '/settings',
+  [
+    body('commissionPercent').optional().isFloat({ min: 0, max: 50 }),
+    body('freeCancellationHours').optional().isInt({ min: 0 }),
+    body('partialRefundPercent').optional().isFloat({ min: 0, max: 100 }),
+  ],
+  validateRequest,
+  adminController.updatePlatformSettings
+);
+
+router.post('/destinations', adminController.createDestination);
+router.patch('/destinations/:id', [param('id').isMongoId()], validateRequest, adminController.updateDestination);
+router.delete('/destinations/:id', [param('id').isMongoId()], validateRequest, adminController.deleteDestination);
+
+router.post('/packages', adminController.createPackage);
+router.delete('/packages/:id', [param('id').isMongoId()], validateRequest, adminController.deletePackage);
+
+router.post('/blogs', adminController.createBlog);
+router.delete('/blogs/:id', [param('id').isMongoId()], validateRequest, adminController.deleteBlog);
+
+router.get('/reviews', adminController.listAllReviews);
+router.patch('/reviews/:id/approval', [param('id').isMongoId()], validateRequest, adminController.toggleReviewApproval);
+router.delete('/reviews/:id', [param('id').isMongoId()], validateRequest, adminController.deleteReview);
+
+module.exports = router;

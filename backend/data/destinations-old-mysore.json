@@ -1,0 +1,1649 @@
+[
+  {
+    "name": "Mysuru",
+    "name_kn": "ಮೈಸೂರು",
+    "slug": "mysuru",
+    "alternateNames": [
+      "Mysore",
+      "City of Palaces"
+    ],
+    "district": "Mysuru",
+    "taluk": "Mysuru",
+    "region": "Old Mysore",
+    "latitude": 12.2958,
+    "longitude": 76.6394,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3500,
+    "short_description": "Cultural capital of Karnataka renowned for Amba Vilas Palace, silk sarees, sandalwood, and grand Dasara festivities.",
+    "detailed_description": "Mysuru dazzles with Indo-Saracenic palaces, Devaraja Market's vibrant spice alleys, Chamundi Hill panoramas, and illuminated Sunday palace facades.",
+    "image": "/images/destinations/mysuru.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (MYQ, 12 km) or Kempegowda International Airport Bengaluru (175 km).",
+      "rail": "Mysuru Junction (MYS) served by Shatabdi, Vande Bharat, and express trains from Bengaluru.",
+      "road": "145 km southwest of Bengaluru via the 10-lane Bengaluru-Mysuru Expressway (NH-275)."
+    },
+    "local_food": [
+      "Mysore Pak",
+      "Mysore Masala Dosa",
+      "Maddur Vada",
+      "Chitranna"
+    ],
+    "best_time_notes": "October for world-famous Mysuru Dasara; October to March offers crisp evenings.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Chamundi Hills",
+        "distanceKm": 13,
+        "category": "Temples"
+      },
+      {
+        "name": "Srirangapatna",
+        "distanceKm": 18,
+        "category": "Heritage"
+      },
+      {
+        "name": "Ranganathittu",
+        "distanceKm": 19,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Srirangapatna",
+    "name_kn": "ಶ್ರೀರಂಗಪಟ್ಟಣ",
+    "slug": "srirangapatna",
+    "alternateNames": [
+      "Seringapatam"
+    ],
+    "district": "Mandya",
+    "taluk": "Srirangapatna",
+    "region": "Old Mysore",
+    "latitude": 12.4216,
+    "longitude": 76.6879,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "River-island fortress town of Tipu Sultan and the 9th-century Sri Ranganathaswamy Temple.",
+    "detailed_description": "Encircled by the sacred Kaveri River, Srirangapatna preserves Daria Daulat Bagh summer palace, Gumbaz mausoleum, Colonel Bailey's Dungeon, and Sangama.",
+    "image": "/images/destinations/srirangapatna.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (28 km).",
+      "rail": "Srirangapatna Railway Station (S) on the Bengaluru-Mysuru rail line.",
+      "road": "125 km from Bengaluru via NH-275."
+    },
+    "local_food": [
+      "Puliyogare",
+      "Maddur Vada",
+      "Ragi Mudde & Bassaru"
+    ],
+    "best_time_notes": "September to March; pleasant riverside breezes at Sangama.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Ranganathittu",
+        "distanceKm": 5,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Mysuru",
+        "distanceKm": 18,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Somanathapura",
+    "name_kn": "ಸೋಮನಾಥಪುರ",
+    "slug": "somanathapura",
+    "alternateNames": [
+      "Somnathpur",
+      "Chennakeshava Temple Somanathapura"
+    ],
+    "district": "Mysuru",
+    "taluk": "Tirumakudal Narsipur",
+    "region": "Old Mysore",
+    "latitude": 12.2756,
+    "longitude": 76.8819,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "UNESCO World Heritage 13th-century Chennakeshava Temple carved in star-shaped Hoysala soapstone.",
+    "detailed_description": "Built in 1258 CE on the banks of the Kaveri, Somanathapura's trikuta shrine exhibits delicate friezes of elephants, cavalry, and Hindu epics.",
+    "image": "/images/destinations/somanathapura.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (38 km).",
+      "rail": "Mysuru Junction (35 km).",
+      "road": "35 km east of Mysuru via Bannur."
+    },
+    "local_food": [
+      "Mysore Masala Dosa",
+      "Bisi Bele Bath",
+      "Tender Coconut"
+    ],
+    "best_time_notes": "October to March; late afternoon sunlight highlights the soapstone carvings.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Talakadu",
+        "distanceKm": 28,
+        "category": "Heritage"
+      },
+      {
+        "name": "Mysuru",
+        "distanceKm": 35,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Mandya",
+    "name_kn": "ಮಂಡ್ಯ",
+    "slug": "mandya",
+    "alternateNames": [
+      "Sugar City"
+    ],
+    "district": "Mandya",
+    "taluk": "Mandya",
+    "region": "Old Mysore",
+    "latitude": 12.5218,
+    "longitude": 76.8951,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Lush sugarcane heartland along the Kaveri basin, gateway to Brindavan Gardens and Melkote.",
+    "detailed_description": "Known for emerald paddy fields, Kokkare Bellur painted stork sanctuary, and historic irrigation heritage around Krishnarajasagara.",
+    "image": "/images/destinations/mandya.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (55 km) or Bengaluru Airport (135 km).",
+      "rail": "Mandya Railway Station (MYA) on the main Bengaluru-Mysuru corridor.",
+      "road": "100 km from Bengaluru on NH-275."
+    },
+    "local_food": [
+      "Maddur Vada",
+      "Ragi Mudde",
+      "Jaggery Payasa"
+    ],
+    "best_time_notes": "August to February when fields and reservoirs are lush.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Melkote",
+        "distanceKm": 36,
+        "category": "Temples"
+      },
+      {
+        "name": "Srirangapatna",
+        "distanceKm": 27,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Shivanasamudra",
+    "name_kn": "ಶಿವನಸಮುದ್ರ",
+    "slug": "shivanasamudra",
+    "alternateNames": [
+      "Gaganachukki",
+      "Bharachukki",
+      "Bluff"
+    ],
+    "district": "Mandya",
+    "taluk": "Malavalli",
+    "region": "Old Mysore",
+    "latitude": 12.2997,
+    "longitude": 77.1773,
+    "category": "Adventure",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Twin segmented Kaveri waterfalls—Gaganachukki and Bharachukki—surrounded by misty forested gorges.",
+    "detailed_description": "Site of Asia's first hydroelectric power station (1902), Shivanasamudra transforms into thunderous white cascades during the monsoon.",
+    "image": "/images/destinations/shivanasamudra.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (75 km) or Bengaluru Airport (165 km).",
+      "rail": "Maddur (60 km) or Mysuru (80 km).",
+      "road": "135 km from Bengaluru via Kanakapura and Malavalli."
+    },
+    "local_food": [
+      "Fresh Fried River Fish",
+      "Ragi Mudde",
+      "Maddur Vada"
+    ],
+    "best_time_notes": "July to November for peak water volume.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Talakadu",
+        "distanceKm": 32,
+        "category": "Heritage"
+      },
+      {
+        "name": "BR Hills",
+        "distanceKm": 68,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Melkote",
+    "name_kn": "ಮೇಲುಕೋಟೆ",
+    "slug": "melkote",
+    "alternateNames": [
+      "Melukote",
+      "Tirunarayanapuram"
+    ],
+    "district": "Mandya",
+    "taluk": "Pandavapura",
+    "region": "Old Mysore",
+    "latitude": 12.6606,
+    "longitude": 76.6476,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Hilltop Srivaishnava temple town famed for Yoga Narasimha shrine, Raya Gopura, and stepwell kalyanis.",
+    "detailed_description": "Perched on Yadugiri Hills, Melkote boasts ancient stone tanks (Akka-Thangi Kola), Cheluvanarayana Swamy Temple, and iconic temple-style Puliyogare.",
+    "image": "/images/destinations/melkote.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (65 km).",
+      "rail": "Pandavapura (25 km) or Mandya (36 km).",
+      "road": "140 km from Bengaluru via Mandya or Nagamangala."
+    },
+    "local_food": [
+      "Melkote Puliyogare",
+      "Sakkarai Pongal",
+      "Chakkuli"
+    ],
+    "best_time_notes": "October to March; Vairamudi festival in March/April draws thousands.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Thondanur Lake",
+        "distanceKm": 16,
+        "category": "Adventure"
+      },
+      {
+        "name": "Srirangapatna",
+        "distanceKm": 32,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Tumakuru",
+    "name_kn": "ತುಮಕೂರು",
+    "slug": "tumakuru",
+    "alternateNames": [
+      "Tumkur"
+    ],
+    "district": "Tumakuru",
+    "taluk": "Tumakuru",
+    "region": "Old Mysore",
+    "latitude": 13.3379,
+    "longitude": 77.1173,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Monolith-dotted district headquarters known for Siddaganga Math, Goravanahalli, and hill treks.",
+    "detailed_description": "Surrounded by granite hillocks and sacred groves, Tumakuru serves as the base for trekking Siddara Betta, Devarayanadurga, and Madhugiri.",
+    "image": "/images/destinations/tumakuru.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Kempegowda International Airport Bengaluru (85 km).",
+      "rail": "Tumakuru Railway Station (TK) with frequent suburban & express trains from Bengaluru.",
+      "road": "70 km northwest of Bengaluru on NH-48."
+    },
+    "local_food": [
+      "Thatte Idli",
+      "Ragi Mudde",
+      "Kharabath"
+    ],
+    "best_time_notes": "September to February.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Devarayanadurga",
+        "distanceKm": 16,
+        "category": "Hill Stations"
+      },
+      {
+        "name": "Siddara Betta",
+        "distanceKm": 34,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Siddara Betta",
+    "name_kn": "ಸಿದ್ಧರ ಬೆಟ್ಟ",
+    "slug": "siddara-betta",
+    "alternateNames": [
+      "Siddharabetta",
+      "Hill of Saints"
+    ],
+    "district": "Tumakuru",
+    "taluk": "Koratagere",
+    "region": "Old Mysore",
+    "latitude": 13.5535,
+    "longitude": 77.2725,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Mystical rocky hill with natural caves, medicinal herbs, and a hilltop Shiva shrine popular with trekkers.",
+    "detailed_description": "Historically frequented by Siddha sages, Siddara Betta combines steep stone steps, narrow cave passages, and panoramic views of Koratagere plains.",
+    "image": "/images/destinations/siddara-betta.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (90 km).",
+      "rail": "Tumakuru Railway Station (34 km).",
+      "road": "98 km from Bengaluru via Dobbaspet and Koratagere."
+    },
+    "local_food": [
+      "Village Ragi Roti",
+      "Herbal Kashaya",
+      "Thatte Idli"
+    ],
+    "best_time_notes": "October to February for cool morning treks.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Madhugiri Monolith",
+        "distanceKm": 24,
+        "category": "Adventure"
+      },
+      {
+        "name": "Devarayanadurga",
+        "distanceKm": 28,
+        "category": "Hill Stations"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Hassan",
+    "name_kn": "ಹಾಸನ",
+    "slug": "hassan",
+    "alternateNames": [
+      "Hasana",
+      "Hasanamba"
+    ],
+    "district": "Hassan",
+    "taluk": "Hassan",
+    "region": "Old Mysore",
+    "latitude": 13.0033,
+    "longitude": 76.1004,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2700,
+    "short_description": "Gateway to the Hoysala architectural triangle of Belur, Halebidu, and Shravanabelagola.",
+    "detailed_description": "Named after Goddess Hasanamba whose temple opens once a year during Deepavali, Hassan sits comfortably between Malnad coffee hills and Hoysala plains.",
+    "image": "/images/destinations/hassan.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (125 km) or Mangaluru Airport (170 km).",
+      "rail": "Hassan Junction (HAS) connected to Bengaluru, Mysuru, and Mangaluru.",
+      "road": "183 km west of Bengaluru on NH-75."
+    },
+    "local_food": [
+      "Akki Rotti",
+      "Mavinakai Chitranna",
+      "Kadubu",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "October to March; October/November coincides with the Hasanamba Jatre.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Belur",
+        "distanceKm": 38,
+        "category": "Heritage"
+      },
+      {
+        "name": "Halebidu",
+        "distanceKm": 31,
+        "category": "Heritage"
+      },
+      {
+        "name": "Shravanabelagola",
+        "distanceKm": 52,
+        "category": "Temples"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Belur",
+    "name_kn": "ಬೇಲೂರು",
+    "slug": "belur",
+    "alternateNames": [
+      "Velapuri",
+      "Chennakeshava Temple Belur"
+    ],
+    "district": "Hassan",
+    "taluk": "Belur",
+    "region": "Old Mysore",
+    "latitude": 13.1623,
+    "longitude": 75.8606,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2800,
+    "short_description": "UNESCO World Heritage Chennakeshava Temple built by Hoysala King Vishnuvardhana along the Yagachi River.",
+    "detailed_description": "Commissioned in 1117 CE and taking 103 years to complete, Belur's Chennakeshava complex is celebrated for its Madanika bracket sculptures and gravity-defying pillar.",
+    "image": "/images/destinations/belur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mangaluru Airport (155 km) or Mysuru Airport (155 km).",
+      "rail": "Hassan Junction (38 km).",
+      "road": "220 km from Bengaluru via NH-75 and SH-57."
+    },
+    "local_food": [
+      "Bisi Bele Bath",
+      "Neer Dosa",
+      "Hassan Filter Coffee"
+    ],
+    "best_time_notes": "October to March; Yagachi Dam offers water sports nearby.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Halebidu",
+        "distanceKm": 17,
+        "category": "Heritage"
+      },
+      {
+        "name": "Chikmagaluru",
+        "distanceKm": 25,
+        "category": "Hill Stations"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Halebidu",
+    "name_kn": "ಹಳೇಬೀಡು",
+    "slug": "halebidu",
+    "alternateNames": [
+      "Halebid",
+      "Dwarasamudra",
+      "Hoysaleswara Temple"
+    ],
+    "district": "Hassan",
+    "taluk": "Belur",
+    "region": "Old Mysore",
+    "latitude": 13.2131,
+    "longitude": 75.9942,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2600,
+    "short_description": "12th-century Hoysala capital famed for the twin-shrined UNESCO Hoysaleswara Temple and giant Nandi monoliths.",
+    "detailed_description": "Dwarasamudra's Hoysaleswara and Kedareshwara temples feature unbroken stone bands of mythical makaras, dancers, and intricate lathe-carved pillars.",
+    "image": "/images/destinations/halebidu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (150 km).",
+      "rail": "Hassan Junction (31 km) or Banavara (28 km).",
+      "road": "17 km from Belur and 31 km from Hassan."
+    },
+    "local_food": [
+      "Ragi Mudde",
+      "Akki Rotti",
+      "Jaggery Payasa"
+    ],
+    "best_time_notes": "October to February; peaceful lakeside walks around Dwarasamudra tank.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Belur",
+        "distanceKm": 17,
+        "category": "Heritage"
+      },
+      {
+        "name": "Hassan",
+        "distanceKm": 31,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Shravanabelagola",
+    "name_kn": "ಶ್ರವಣಬೆಳಗೊಳ",
+    "slug": "shravanabelagola",
+    "alternateNames": [
+      "Sravanabelagola",
+      "Gommateshwara",
+      "Bahubali"
+    ],
+    "district": "Hassan",
+    "taluk": "Channarayapatna",
+    "region": "Old Mysore",
+    "latitude": 12.8576,
+    "longitude": 76.4879,
+    "category": "Temples",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Sacred Jain pilgrimage site crowned by the 57-foot monolithic statue of Lord Bahubali atop Vindhyagiri Hill.",
+    "detailed_description": "Carved in 981 CE under Ganga commander Chavundaraya, the towering Gommateshwara monolith stands 650 rock-cut steps above Chandragiri and Kalyani pond.",
+    "image": "/images/destinations/shravanabelagola.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (165 km) or Mysuru Airport (95 km).",
+      "rail": "Shravanabelagola Railway Station (SBGZ, 2 km) on the Hassan-Bengaluru line.",
+      "road": "145 km from Bengaluru off NH-75 via Channarayapatna."
+    },
+    "local_food": [
+      "Sattvic Jain Thali",
+      "Holige",
+      "Lemon Rice"
+    ],
+    "best_time_notes": "October to February; climb steps early morning before granite warms.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Melkote",
+        "distanceKm": 34,
+        "category": "Temples"
+      },
+      {
+        "name": "Hassan",
+        "distanceKm": 52,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Bandipur",
+    "name_kn": "ಬಂಡೀಪುರ",
+    "slug": "bandipur",
+    "alternateNames": [
+      "Bandipur Tiger Reserve",
+      "Bandipur National Park"
+    ],
+    "district": "Chamarajanagar",
+    "taluk": "Gundlupet",
+    "region": "Old Mysore",
+    "latitude": 11.6664,
+    "longitude": 76.6292,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "luxury",
+    "estimatedDailyCostInr": 7500,
+    "short_description": "Premier Nilgiri Biosphere tiger reserve home to wild elephants, Bengal tigers, gaurs, and teak forests.",
+    "detailed_description": "Once the royal hunting reserve of the Maharaja of Mysuru, Bandipur offers morning and evening jeep safaris through dry deciduous forests bordering Kabini and Mudumalai.",
+    "image": "/images/destinations/bandipur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (70 km) or Coimbatore Airport (120 km).",
+      "rail": "Mysuru Junction (80 km).",
+      "road": "220 km from Bengaluru via Mysuru and Gundlupet (NH-766)."
+    },
+    "local_food": [
+      "Resort Kodava & Mysore Buffet",
+      "Ragi Mudde",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "October to May; dry summer months (Feb–May) offer peak sightings near waterholes.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Himavad Gopalaswamy Betta",
+        "distanceKm": 22,
+        "category": "Temples"
+      },
+      {
+        "name": "Nagarhole",
+        "distanceKm": 65,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Nagarhole",
+    "name_kn": "ನಾಗರಹೊಳೆ",
+    "slug": "nagarhole",
+    "alternateNames": [
+      "Nagarahole",
+      "Rajiv Gandhi National Park"
+    ],
+    "district": "Kodagu",
+    "taluk": "Virajpet",
+    "region": "Old Mysore",
+    "latitude": 12.0314,
+    "longitude": 76.1208,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "luxury",
+    "estimatedDailyCostInr": 8500,
+    "short_description": "Dense rosewood and bamboo forests bordering Kabini Reservoir, famed for black panthers, tigers, and elephant herds.",
+    "detailed_description": "Nagarhole National Park bridges Kodagu and Mysuru with pristine streams, boat safaris on the Kabini backwaters, and world-class eco-lodges.",
+    "image": "/images/destinations/nagarhole.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (95 km) or Kannur Airport (115 km).",
+      "rail": "Mysuru Junction (95 km).",
+      "road": "220 km from Bengaluru via Mysuru and Hunsur."
+    },
+    "local_food": [
+      "Estate Filter Coffee",
+      "Pandi Curry",
+      "Appam",
+      "Mysore Pak"
+    ],
+    "best_time_notes": "November to May for clear forest tracks and Kabini elephant congregations.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Kabini Backwaters",
+        "distanceKm": 25,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Iruppu Falls",
+        "distanceKm": 22,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "BR Hills",
+    "name_kn": "ಬಿ.ಆರ್. ಹಿಲ್ಸ್ (ಬಿಳಿಗಿರಿರಂಗನ ಬೆಟ್ಟ)",
+    "slug": "br-hills",
+    "alternateNames": [
+      "Biligirirangana Hills",
+      "BRT Wildlife Sanctuary",
+      "Biligiriranganatha Swamy Temple"
+    ],
+    "district": "Chamarajanagar",
+    "taluk": "Yelandur",
+    "region": "Old Mysore",
+    "latitude": 11.9936,
+    "longitude": 77.1419,
+    "category": "Wildlife",
+    "best_season": "All Year",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 4200,
+    "short_description": "Unique ecological bridge connecting the Eastern and Western Ghats with cliffside Biligiriranganatha Temple.",
+    "detailed_description": "Home to the Soliga indigenous community, shola grasslands, Dodda Sampige (2000-year-old champak tree), and thriving tiger and leopard habitats.",
+    "image": "/images/destinations/br-hills.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (85 km).",
+      "rail": "Chamarajanagar (45 km) or Mysuru (90 km).",
+      "road": "185 km from Bengaluru via Kanakapura, Malavalli, and Yelandur."
+    },
+    "local_food": [
+      "Wild Forest Honey",
+      "Ragi Mudde & Soppu Saaru",
+      "Millets"
+    ],
+    "best_time_notes": "October to May; misty mornings on the hill ridges.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Shivanasamudra",
+        "distanceKm": 68,
+        "category": "Adventure"
+      },
+      {
+        "name": "K. Gudi Wilderness Camp",
+        "distanceKm": 18,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Ranganathittu",
+    "name_kn": "ರಂಗನತಿಟ್ಟು ಪಕ್ಷಿಧಾಮ",
+    "slug": "ranganathittu",
+    "alternateNames": [
+      "Ranganathittu Bird Sanctuary"
+    ],
+    "district": "Mandya",
+    "taluk": "Srirangapatna",
+    "region": "Old Mysore",
+    "latitude": 12.4244,
+    "longitude": 76.6563,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Karnataka's largest bird sanctuary across six Kaveri river islets teeming with painted storks and mugger crocodiles.",
+    "detailed_description": "Guided rowboat rides glide past rocky river islands where pelicans, spoonbills, river terns, and fruit bats nest alongside basking marsh crocodiles.",
+    "image": "/images/destinations/ranganathittu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (28 km).",
+      "rail": "Srirangapatna (5 km) or Mysuru Junction (18 km).",
+      "road": "130 km from Bengaluru off NH-275."
+    },
+    "local_food": [
+      "Maddur Vada",
+      "Mysore Filter Coffee",
+      "Idli Vada"
+    ],
+    "best_time_notes": "November to June; early morning boat rides offer golden light for bird photography.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Srirangapatna",
+        "distanceKm": 5,
+        "category": "Heritage"
+      },
+      {
+        "name": "Brindavan Gardens",
+        "distanceKm": 11,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Kabini Backwaters",
+    "name_kn": "ಕಬಿನಿ ಹಿನ್ನೀರು",
+    "slug": "kabini-backwaters",
+    "alternateNames": [
+      "Kabini",
+      "Karapura"
+    ],
+    "district": "Mysuru",
+    "taluk": "Heggadadevanakote",
+    "region": "Old Mysore",
+    "latitude": 11.9415,
+    "longitude": 76.3324,
+    "category": "Wildlife",
+    "best_season": "Summer",
+    "budget_level": "luxury",
+    "estimatedDailyCostInr": 9500,
+    "short_description": "World-renowned wildlife photography destination famous for Asiatic elephant congregations and melanistic leopards.",
+    "detailed_description": "Along the southern edge of Nagarhole, Kabini Reservoir's receding summer shoreline attracts hundreds of elephants, dholes, and iconic big cats.",
+    "image": "/images/destinations/kabini-backwaters.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (65 km).",
+      "rail": "Mysuru Junction (75 km).",
+      "road": "210 km from Bengaluru via Mysuru and HD Kote."
+    },
+    "local_food": [
+      "Gourmet Resort Cuisine",
+      "Mysore Specials",
+      "Organic Salads"
+    ],
+    "best_time_notes": "February to May for huge elephant herds; November to January for lush misty boat safaris.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Nagarhole",
+        "distanceKm": 25,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Bandipur",
+        "distanceKm": 55,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Chamundi Hills",
+    "name_kn": "ಚಾಮುಂಡಿ ಬೆಟ್ಟ",
+    "slug": "chamundi-hills",
+    "alternateNames": [
+      "Chamundeshwari Temple"
+    ],
+    "district": "Mysuru",
+    "taluk": "Mysuru",
+    "region": "Old Mysore",
+    "latitude": 12.2753,
+    "longitude": 76.6701,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Sacred 1,000-step hilltop temple overlooking Mysuru city with a monumental 17th-century granite Nandi.",
+    "detailed_description": "Guardian deity of the Mysuru Wadiyars, Sri Chamundeshwari Temple crowns the 1,065m hill with sweeping views of Karanji Lake and Mysore Palace.",
+    "image": "/images/destinations/chamundi-hills.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (15 km).",
+      "rail": "Mysuru Junction (13 km).",
+      "road": "20-minute drive or 1,008-step climb from Mysuru city center."
+    },
+    "local_food": [
+      "Mysore Pak",
+      "Churumuri",
+      "Hot Bajji at Hilltop"
+    ],
+    "best_time_notes": "Sunrise or sunset year-round.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Mysuru",
+        "distanceKm": 13,
+        "category": "Heritage"
+      },
+      {
+        "name": "Karanji Lake",
+        "distanceKm": 8,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Talakadu",
+    "name_kn": "ತಲಕಾಡು",
+    "slug": "talakadu",
+    "alternateNames": [
+      "Talakad",
+      "Panchalinga"
+    ],
+    "district": "Mysuru",
+    "taluk": "Tirumakudal Narsipur",
+    "region": "Old Mysore",
+    "latitude": 12.1897,
+    "longitude": 77.0287,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1900,
+    "short_description": "Mystical buried-in-sand Panchalinga temples on a sweeping bend of the Kaveri River.",
+    "detailed_description": "Over 30 ancient Ganga and Chola temples—including Vaidyanatheswara and Keerthi Narayana—rest amidst rolling golden river dunes and coracle rides.",
+    "image": "/images/destinations/talakadu.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Mysuru Airport (48 km).",
+      "rail": "Mysuru Junction (50 km).",
+      "road": "135 km from Bengaluru via Malavalli."
+    },
+    "local_food": [
+      "Kaveri Corn Cob",
+      "Ragi Mudde",
+      "Curd Rice"
+    ],
+    "best_time_notes": "November to February; pleasant river bathing at Maliyur sandbanks.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Somanathapura",
+        "distanceKm": 28,
+        "category": "Heritage"
+      },
+      {
+        "name": "Shivanasamudra",
+        "distanceKm": 32,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Devarayanadurga",
+    "name_kn": "ದೇವರಾಯನದುರ್ಗ",
+    "slug": "devarayanadurga",
+    "alternateNames": [
+      "DD Hills",
+      "Bhoga Narasimha",
+      "Yoga Narasimha"
+    ],
+    "district": "Tumakuru",
+    "taluk": "Tumakuru",
+    "region": "Old Mysore",
+    "latitude": 13.3749,
+    "longitude": 77.2116,
+    "category": "Hill Stations",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Breezy rocky hill station near Tumakuru famous for twin Narasimha temples and Namada Chilume spring.",
+    "detailed_description": "Elevated at 1,204 meters amidst scrub forest, Devarayanadurga offers misty hairpin drives, ancient fort gates, and a natural rock spring.",
+    "image": "/images/destinations/devarayanadurga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (80 km).",
+      "rail": "Tumakuru Railway Station (16 km).",
+      "road": "72 km from Bengaluru via Dobbaspet."
+    },
+    "local_food": [
+      "Thatte Idli",
+      "Hot Bhajji",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "August to February for clouds drifting across the hilltop shrine.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Tumakuru",
+        "distanceKm": 16,
+        "category": "Temples"
+      },
+      {
+        "name": "Siddara Betta",
+        "distanceKm": 28,
+        "category": "Adventure"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Madhugiri Monolith",
+    "name_kn": "ಮಧುಗಿರಿ ಏಕಶಿಲಾ ಬೆಟ್ಟ",
+    "slug": "madhugiri-monolith",
+    "alternateNames": [
+      "Madhugiri Fort",
+      "Maddagiri"
+    ],
+    "district": "Tumakuru",
+    "taluk": "Madhugiri",
+    "region": "Old Mysore",
+    "latitude": 13.6587,
+    "longitude": 77.2073,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1700,
+    "short_description": "Asia's second-largest monolithic granite rock crowned by a 17th-century steep fort trek.",
+    "detailed_description": "Rising 3,930 feet above sea level, Madhugiri Fort challenges trekkers with exhilarating rock-cut steps, stone bastions, and sweeping Deccan vistas.",
+    "image": "/images/destinations/madhugiri-monolith.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Bengaluru Airport (95 km).",
+      "rail": "Tumakuru Railway Station (43 km).",
+      "road": "105 km from Bengaluru via Dobbaspet and Koratagere."
+    },
+    "local_food": [
+      "Ragi Mudde",
+      "Avalakki",
+      "Masala Dose"
+    ],
+    "best_time_notes": "October to February; start early morning before granite slopes heat up.",
+    "isFeatured": false,
+    "nearby_places": [
+      {
+        "name": "Siddara Betta",
+        "distanceKm": 24,
+        "category": "Adventure"
+      },
+      {
+        "name": "Jayamangali Blackbuck Reserve",
+        "distanceKm": 21,
+        "category": "Wildlife"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Chitradurga Fort",
+    "name_kn": "ಚಿತ್ರದುರ್ಗ ಕೋಟೆ",
+    "slug": "chitradurga-fort",
+    "alternateNames": [
+      "Chitradurga",
+      "Kallina Kote",
+      "Onake Obavva"
+    ],
+    "district": "Chitradurga",
+    "taluk": "Chitradurga",
+    "region": "Old Mysore",
+    "latitude": 14.2194,
+    "longitude": 76.3959,
+    "category": "Heritage",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2100,
+    "short_description": "Seven-ringed granite hill fortress of the Nayakas celebrated for Onake Obavva's legendary courage.",
+    "detailed_description": "Built across boulder-strewn hills between the 11th and 18th centuries, Chitradurga Fort features 19 gateways, ingenious rainwater harvesting tanks, and 18 temples.",
+    "image": "/images/destinations/chitradurga-fort.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "Shivamogga Airport (105 km) or Bengaluru Airport (225 km).",
+      "rail": "Chitradurga Railway Station (CTA, 3 km).",
+      "road": "202 km northwest of Bengaluru on NH-48."
+    },
+    "local_food": [
+      "Benne Dosa",
+      "Jolada Rotti",
+      "Mirchi Mandakki"
+    ],
+    "best_time_notes": "August to February; post-monsoon greenery frames the boulders beautifully.",
+    "isFeatured": true,
+    "nearby_places": [
+      {
+        "name": "Vani Vilas Sagar Dam",
+        "distanceKm": 42,
+        "category": "Adventure"
+      },
+      {
+        "name": "Chandravalli Caves",
+        "distanceKm": 4,
+        "category": "Heritage"
+      }
+    ],
+    "isOffbeat": false
+  },
+  {
+    "name": "Namdroling Monastery (Bylakuppe)",
+    "name_kn": "ನಾಮ್‌ಡ್ರೋಲಿಂಗ್ ಮಠ (ಬೈಲಕುಪ್ಪೆ)",
+    "slug": "namdroling-monastery-bylakuppe",
+    "alternateNames": [
+      "Bylakuppe",
+      "Golden Temple Bylakuppe",
+      "Namdroling Monastery"
+    ],
+    "district": "Mysuru",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.4307,
+    "longitude": 75.9675,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Major Tibetan Buddhist monastery and Golden Temple complex located near Kushalnagar in Bylakuppe.",
+    "detailed_description": "Founded by Penor Rinpoche, Namdroling Monastery showcases ornate Tibetan murals, prayer wheels, and golden Buddha statues in the Bylakuppe settlement.",
+    "image": "/images/destinations/namdroling-monastery-bylakuppe.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Dubare Elephant Camp",
+        "distanceKm": 15,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Nisargadhama",
+        "distanceKm": 6,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Brindavan Gardens (KRS)",
+    "name_kn": "ಬೃಂದಾವನ ಉದ್ಯಾನವನ (ಕೆಆರ್‌ಎಸ್)",
+    "slug": "brindavan-gardens",
+    "alternateNames": [
+      "Brindavan Gardens",
+      "KRS Dam",
+      "Krishna Raja Sagara"
+    ],
+    "district": "Mandya",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.4217,
+    "longitude": 76.5728,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Symmetrical terrace gardens constructed below the historic Krishna Raja Sagara dam across the Kaveri.",
+    "detailed_description": "Laid out across terraced lawns and illuminated fountain channels beside the KRS reservoir, Brindavan Gardens sits northwest of Mysuru.",
+    "image": "/images/destinations/brindavan-gardens.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Ranganathittu",
+        "distanceKm": 12,
+        "category": "Wildlife"
+      },
+      {
+        "name": "Srirangapatna",
+        "distanceKm": 15,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Nanjangud",
+    "name_kn": "ನಂಜನಗೂಡು",
+    "slug": "nanjangud",
+    "alternateNames": [
+      "Srikanteshwara Temple",
+      "Dakshina Kashi"
+    ],
+    "district": "Mysuru",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.1199,
+    "longitude": 76.6836,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Ancient temple town on the Kapila river bank known for the historic Srikanteshwara Temple.",
+    "detailed_description": "Revered as Dakshina Kashi, Nanjangud features a Dravidian temple complex with towering gopurams beside the Kabini-Kapila confluence.",
+    "image": "/images/destinations/nanjangud.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Mysuru",
+        "distanceKm": 25,
+        "category": "Heritage"
+      },
+      {
+        "name": "Chamundi Hills",
+        "distanceKm": 23,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Kokkrebellur",
+    "name_kn": "ಕೊಕ್ಕರೆಬೆಳ್ಳೂರು",
+    "slug": "kokkrebellur",
+    "alternateNames": [
+      "Kokkare Bellur",
+      "Kokkrebellur Pelicanry"
+    ],
+    "district": "Mandya",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.2155,
+    "longitude": 77.0819,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Quiet Mandya village celebrated as a community-protected nesting sanctuary for painted storks and pelicans.",
+    "detailed_description": "Located near Maddur along the Shimsha river basin, villagers in Kokkrebellur shelter migratory spot-billed pelicans and painted storks among courtyard trees.",
+    "image": "/images/destinations/kokkrebellur.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Mandya",
+        "distanceKm": 28,
+        "category": "Heritage"
+      },
+      {
+        "name": "Shivanasamudra",
+        "distanceKm": 32,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Male Mahadeshwara Hills",
+    "name_kn": "ಮಲೆ ಮಹದೇಶ್ವರ ಬೆಟ್ಟ",
+    "slug": "male-mahadeshwara-hills",
+    "alternateNames": [
+      "MM Hills",
+      "Mahadeshwara Betta"
+    ],
+    "district": "Chamarajanagar",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.0365,
+    "longitude": 77.5931,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Sacred forested hill range and pilgrimage center dedicated to Lord Male Mahadeshwara.",
+    "detailed_description": "Surrounded by deciduous Eastern Ghats forest in Chamarajanagar district, MM Hills draws pilgrims and nature lovers alike.",
+    "image": "/images/destinations/male-mahadeshwara-hills.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "BR Hills",
+        "distanceKm": 65,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Himavad Gopalaswamy Betta",
+    "name_kn": "ಹಿಮವದ್ ಗೋಪಾಲಸ್ವಾಮಿ ಬೆಟ್ಟ",
+    "slug": "himavad-gopalaswamy-betta",
+    "alternateNames": [
+      "Gopalaswamy Betta",
+      "HGS Betta"
+    ],
+    "district": "Chamarajanagar",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 11.7166,
+    "longitude": 76.8199,
+    "category": "Hill Stations",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Mist-draped peak inside Bandipur National Park topped by the ancient Venugopalaswamy Temple.",
+    "detailed_description": "The highest peak in the Bandipur core zone, known for cool hill winds, rolling grasslands, and frequent morning fog.",
+    "image": "/images/destinations/himavad-gopalaswamy-betta.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Bandipur",
+        "distanceKm": 18,
+        "category": "Wildlife"
+      }
+    ]
+  },
+  {
+    "name": "Hemavathi Dam (Gorur)",
+    "name_kn": "ಹೇಮಾವತಿ ಅಣೆಕಟ್ಟು (ಗೊರೂರು)",
+    "slug": "hemavathi-dam",
+    "alternateNames": [
+      "Hemavathi Dam",
+      "Gorur Dam",
+      "Hemavathi Reservoir"
+    ],
+    "district": "Hassan",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.8204,
+    "longitude": 76.0604,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Expansive reservoir across the Hemavathi river at Gorur near Hassan, offering serene lakeside sunsets.",
+    "detailed_description": "Located near Hassan town and adjacent to Shettihalli submerged church backwaters during monsoon season.",
+    "image": "/images/destinations/hemavathi-dam.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Hassan",
+        "distanceKm": 22,
+        "category": "Heritage"
+      },
+      {
+        "name": "Sakleshpur",
+        "distanceKm": 38,
+        "category": "Hill Stations"
+      }
+    ]
+  },
+  {
+    "name": "Doddagaddavalli",
+    "name_kn": "ದೊಡ್ಡಗದ್ದವಳ್ಳಿ",
+    "slug": "doddagaddavalli",
+    "alternateNames": [
+      "Lakshmi Devi Temple Doddagaddavalli"
+    ],
+    "district": "Hassan",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 13.0956,
+    "longitude": 76.0209,
+    "category": "Heritage",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "12th-century Hoysala Chatushkuta stone temple dedicated to Goddess Lakshmi beside a quiet village lake.",
+    "detailed_description": "Constructed in 1113 CE under King Vishnuvardhana, Doddagaddavalli represents the rare four-shrine early Hoysala style.",
+    "image": "/images/destinations/doddagaddavalli.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Hassan",
+        "distanceKm": 16,
+        "category": "Heritage"
+      },
+      {
+        "name": "Belur",
+        "distanceKm": 26,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Jogimatti",
+    "name_kn": "ಜೋಗಿಮಟ್ಟಿ ವನ್ಯಜೀವಿ ಧಾಮ",
+    "slug": "jogimatti",
+    "alternateNames": [
+      "Jogimatti Wildlife Sanctuary",
+      "Jogimatti Forest"
+    ],
+    "district": "Chitradurga",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 14.1704,
+    "longitude": 76.405,
+    "category": "Wildlife",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Breezy hill-station reserve south of Chitradurga featuring wind-swept peaks, forest trails, and wildlife.",
+    "detailed_description": "Named after an ancient saint and home to colonial-era forest bungalow remnants high above Chitradurga plateau.",
+    "image": "/images/destinations/jogimatti.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Chitradurga Fort",
+        "distanceKm": 9,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Vani Vilas Sagara",
+    "name_kn": "ವಾಣಿ ವಿಲಾಸ ಸಾಗರ",
+    "slug": "vani-vilas-sagara",
+    "alternateNames": [
+      "Mari Kanive Dam",
+      "Vani Vilasa Sagara"
+    ],
+    "district": "Chitradurga",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 13.8884,
+    "longitude": 76.4892,
+    "category": "Offbeat",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "short_description": "Century-old dam built across the Vedavathi river between two hills near Hiriyur.",
+    "detailed_description": "Constructed by the Wadiyar rulers of Mysuru, forming an emerald reservoir known locally as Mari Kanive.",
+    "image": "/images/destinations/vani-vilas-sagara.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Chitradurga Fort",
+        "distanceKm": 42,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Ankali Mutt",
+    "name_kn": "ಅಂಕಲಿ ಮಠ (ಚಿತ್ರದುರ್ಗ)",
+    "slug": "ankali-mutt",
+    "alternateNames": [
+      "Ankali Matha",
+      "Panchalingeshwara Cave Temple"
+    ],
+    "district": "Chitradurga",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 14.2145,
+    "longitude": 76.3948,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Historic hill-slope shrine and subterranean granite cave chambers near Chitradurga.",
+    "detailed_description": "Part of the Chandravalli archaeological valley featuring rocky passages and shrines carved beneath boulders.",
+    "image": "/images/destinations/ankali-mutt.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Chitradurga Fort",
+        "distanceKm": 3,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Hutridurga",
+    "name_kn": "ಹುತ್ರಿದುರ್ಗ (ಉತ್ತರಿ ಬೆಟ್ಟ)",
+    "slug": "hutridurga",
+    "alternateNames": [
+      "Uttari Betta"
+    ],
+    "district": "Tumakuru",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.9522,
+    "longitude": 77.1101,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Eight-gated granite hill fort near Kunigal offering arched stone gateways and misty sunrise summits.",
+    "detailed_description": "Fortified originally under Kempe Gowda and Tipu Sultan, known popularly as Uttari Betta.",
+    "image": "/images/destinations/hutridurga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Savandurga",
+        "distanceKm": 24,
+        "category": "Adventure"
+      },
+      {
+        "name": "Yediyur Siddalingeshwara",
+        "distanceKm": 28,
+        "category": "Temples"
+      }
+    ]
+  },
+  {
+    "name": "Yediyur Siddalingeshwara",
+    "name_kn": "ಯಡಿಯೂರು ಶ್ರೀ ಸಿದ್ಧಲಿಂಗೇಶ್ವರ ಸ್ವಾಮಿ ದೇವಸ್ಥಾನ",
+    "slug": "yediyur-siddalingeshwara",
+    "alternateNames": [
+      "Yediyur Temple",
+      "Siddalingeshwara Temple Yediyur"
+    ],
+    "district": "Tumakuru",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.976,
+    "longitude": 76.8712,
+    "category": "Temples",
+    "best_season": "All Year",
+    "budget_level": "budget",
+    "short_description": "Major Veerashaiva pilgrimage shrine dedicated to saint Tontada Siddalingeshwara in Tumakuru district.",
+    "detailed_description": "Located near Kunigal along NH-75 with sculpted temple towers and deep heritage links to Karnataka’s Vachana tradition.",
+    "image": "/images/destinations/yediyur-siddalingeshwara.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "nearby_places": [
+      {
+        "name": "Hutridurga",
+        "distanceKm": 28,
+        "category": "Adventure"
+      }
+    ]
+  },
+  {
+    "name": "Kunti Betta",
+    "name_kn": "ಕುಂತಿ ಬೆಟ್ಟ",
+    "slug": "kunti-betta",
+    "alternateNames": [
+      "Pandavapura Hills"
+    ],
+    "district": "Mandya",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 12.5074,
+    "longitude": 76.6976,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "Twin rocky hillocks rising above sugarcane fields and Tonnur Lake near Pandavapura.",
+    "detailed_description": "Popular granite ridge outlook in Mandya district close to the ancient Melkote temple route.",
+    "image": "/images/destinations/kunti-betta.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Melkote",
+        "distanceKm": 21,
+        "category": "Temples"
+      },
+      {
+        "name": "Srirangapatna",
+        "distanceKm": 18,
+        "category": "Heritage"
+      }
+    ]
+  },
+  {
+    "name": "Channarayana Durga",
+    "name_kn": "ಚನ್ನರಾಯನ ದುರ್ಗ",
+    "slug": "channarayana-durga",
+    "alternateNames": [
+      "CR Durga"
+    ],
+    "district": "Tumakuru",
+    "taluk": "",
+    "region": "Old Mysore",
+    "latitude": 13.5978,
+    "longitude": 77.2072,
+    "category": "Adventure",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "short_description": "17th-century stone fortress overlooking rugged hills and reservoirs near Koratagere.",
+    "detailed_description": "Features intact watchtowers, water ponds, and serene temple structures atop granite terraces.",
+    "image": "/images/destinations/channarayana-durga.jpg",
+    "gallery": [],
+    "how_to_reach": {
+      "air": "",
+      "rail": "",
+      "road": ""
+    },
+    "local_food": [],
+    "best_time_notes": "",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "nearby_places": [
+      {
+        "name": "Madhugiri Monolith",
+        "distanceKm": 14,
+        "category": "Adventure"
+      },
+      {
+        "name": "Devarayanadurga",
+        "distanceKm": 24,
+        "category": "Hill Stations"
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Landing page theme palette (editable in one place) */
+  --ky-primary: #1F4D3A;
+  --ky-primary-hover: #173A2B;
+  --ky-gold: #E2B04A;
+  --ky-gold-hover: #CFA03B;
+  --ky-bg-warm: #FBF8F3;
+  --ky-surface: #FFFFFF;
+  --ky-border: #DCE5DF;
+  --ky-text-dark: #16241D;
+  --ky-text-muted: #465B50;
+  --ky-hero-grad-from: #0F2D3A;
+  --ky-hero-grad-to: #1F4D3A;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #fbf7f0;
+    color: #2b1e1a;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Ensure Leaflet maps always stack cleanly beneath sticky navbars/modals */
+.leaflet-container {
+  z-index: 1;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}

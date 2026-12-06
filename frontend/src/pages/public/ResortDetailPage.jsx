@@ -1,0 +1,656 @@
+// ==============================================================================
+// Resort Detail & Booking Checkout Page
+// Displays photos, room types, prices, amenities, 30-day availability calendar,
+// Leaflet map, verified-stay reviews, and Razorpay + Pay-at-Property Booking flow.
+// ==============================================================================
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import { MapPin, Star, CheckCircle2, Calendar, ShieldCheck, CreditCard, Download } from 'lucide-react';
+import api from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import ImageWithFallback from '../../components/common/ImageWithFallback';
+import SearchMap from '../../components/search/SearchMap';
+
+const addDaysIso = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
+};
+
+export default function ResortDetailPage() {
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const { user, fetchUnreadCount } = useAuth();
+
+  const [resort, setResort] = useState(null);
+  const [rooms, setRooms] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [selectedRoom, setSelectedRoom] = useState(null);
+  const [calendar, setCalendar] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Booking Form State
+  const [checkInDate, setCheckInDate] = useState(addDaysIso(3));
+  const [checkOutDate, setCheckOutDate] = useState(addDaysIso(5));
+  const [roomsBooked, setRoomsBooked] = useState(1);
+  const [guestsCount, setGuestsCount] = useState(2);
+  const [paymentMethod, setPaymentMethod] = useState('pay_at_property');
+  const [paymentConfig, setPaymentConfig] = useState({
+    manualPayments: true,
+    razorpayEnabled: false,
+  });
+  const [qrMissing, setQrMissing] = useState(false);
+  const [guestName, setGuestName] = useState('');
+  const [guestEmail, setGuestEmail] = useState('');
+  const [guestPhone, setGuestPhone] = useState('');
+  const [specialRequests, setSpecialRequests] = useState('');
+
+  const [availabilityInfo, setAvailabilityInfo] = useState(null);
+  const [bookingBusy, setBookingBusy] = useState(false);
+  const [bookingError, setBookingError] = useState('');
+  const [confirmedBooking, setConfirmedBooking] = useState(null);
+
+  useEffect(() => {
+    if (user) {
+      setGuestName((prev) => prev || user.name || '');
+      setGuestEmail((prev) => prev || user.email || '');
+      setGuestPhone((prev) => prev || user.phone || '');
+    }
+  }, [user]);
+
+  useEffect(() => {
+    api
+      .get('/payments/config')
+      .then((res) => {
+        const cfg = {
+          manualPayments: Boolean(res.data.manualPayments),
+          razorpayEnabled: Boolean(res.data.razorpayEnabled),
+        };
+        setPaymentConfig(cfg);
+        if (cfg.manualPayments) setPaymentMethod('manual_upi');
+        else if (cfg.razorpayEnabled) setPaymentMethod('upi');
+        else setPaymentMethod('pay_at_property');
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setLoading(true);
+    api
+      .get(`/resorts/${slug}`)
+      .then((res) => {
+        setResort(res.data.resort);
+        const rms = res.data.rooms || [];
+        setRooms(rms);
+        setReviews(res.data.reviews || []);
+        if (rms.length > 0) setSelectedRoom(rms[0]);
+      })
+      .catch(() => setResort(null))
+      .finally(() => setLoading(false));
+  }, [slug]);
+
+  useEffect(() => {
+    if (!selectedRoom?._id) return;
+    api
+      .get(`/rooms/${selectedRoom._id}/calendar?days=21`)
+      .then((res) => setCalendar(res.data.calendar || []))
+      .catch(() => setCalendar([]));
+  }, [selectedRoom]);
+
+  useEffect(() => {
+    if (!selectedRoom?._id || !checkInDate || !checkOutDate) return;
+    api
+      .get(
+        `/rooms/${selectedRoom._id}/availability?checkIn=${checkInDate}&checkOut=${checkOutDate}&rooms=${roomsBooked}`
+      )
+      .then((res) => setAvailabilityInfo(res.data))
+      .catch((err) =>
+        setAvailabilityInfo({
+          available: false,
+          error: err.response?.data?.message || 'Select valid dates',
+        })
+      );
+  }, [selectedRoom, checkInDate, checkOutDate, roomsBooked]);
+
+  const handleBookNow = async (e) => {
+    e.preventDefault();
+    if (bookingBusy) return;
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+
+    setBookingBusy(true);
+    setBookingError('');
+
+    try {
+      if (paymentMethod === 'manual_upi') {
+        const { data } = await api.post('/payments/manual/confirm', {
+          resortId: resort._id,
+          roomId: selectedRoom._id,
+          checkInDate,
+          checkOutDate,
+          roomsBooked,
+          guestsCount,
+          guestDetails: {
+            name: guestName,
+            email: guestEmail,
+            phone: guestPhone,
+            specialRequests,
+          },
+        });
+        setConfirmedBooking({ ...data.booking, payment: data.payment });
+        await fetchUnreadCount();
+        return;
+      }
+
+      const { data } = await api.post('/bookings', {
+        resortId: resort._id,
+        roomId: selectedRoom._id,
+        checkInDate,
+        checkOutDate,
+        roomsBooked,
+        guestsCount,
+        paymentMethod,
+        guestDetails: {
+          name: guestName,
+          email: guestEmail,
+          phone: guestPhone,
+          specialRequests,
+        },
+      });
+
+      if (paymentMethod === 'pay_at_property') {
+        setConfirmedBooking({ ...data.booking, payment: data.payment });
+        await fetchUnreadCount();
+        return;
+      }
+
+      const { booking, razorpayOrder } = data;
+
+      // If live Razorpay Checkout is loaded and not in local dev placeholder mode
+      if (window.Razorpay && razorpayOrder && !razorpayOrder.mockMode) {
+        const options = {
+          key: razorpayOrder.keyId,
+          amount: razorpayOrder.amountPaise,
+          currency: razorpayOrder.currency,
+          name: 'Karnataka Yatra',
+          description: `${resort.name} — ${booking.bookingCode}`,
+          order_id: razorpayOrder.orderId,
+          prefill: { name: guestName, email: guestEmail, contact: guestPhone },
+          theme: { color: '#3E2723' },
+          handler: async (response) => {
+            try {
+              const verifyRes = await api.post('/payments/verify', {
+                bookingId: booking._id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                method: paymentMethod,
+              });
+              setConfirmedBooking({ ...verifyRes.data.booking, payment: verifyRes.data.payment });
+              await fetchUnreadCount();
+            } catch (err) {
+              setBookingError(err.response?.data?.message || 'Payment verification failed.');
+            }
+          },
+          modal: {
+            ondismiss: () => {
+              setBookingError(
+                'Payment window closed. Your rooms remain held for 15 minutes — complete payment or cancel from My Bookings.'
+              );
+            },
+          },
+        };
+        const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', (resp) => {
+          setBookingError(resp.error?.description || 'Razorpay payment failed. Please try again.');
+        });
+        rzp.open();
+      } else {
+        setBookingError(
+          'Online payment gateway is currently unavailable — please complete booking from My Bookings or choose another option.'
+        );
+        navigate('/dashboard/customer');
+      }
+    } catch (err) {
+      setBookingError(err.response?.data?.message || 'Could not initiate booking.');
+    } finally {
+      setBookingBusy(false);
+    }
+  };
+
+  const downloadInvoice = async (bookingId, code) => {
+    const res = await api.get(`/bookings/${bookingId}/invoice`, { responseType: 'blob' });
+    const url = window.URL.createObjectURL(new Blob([res.data]));
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `Karnataka-Yatra-Invoice-${code}.pdf`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
+  if (loading) return <div className="mx-auto max-w-7xl px-4 py-16 text-center">Loading resort...</div>;
+  if (!resort) return <div className="mx-auto max-w-4xl px-4 py-16 text-center">Resort not found.</div>;
+
+  const estNights = availabilityInfo?.nights || 1;
+  const estSubtotal = (selectedRoom?.pricePerNight || 0) * estNights * roomsBooked;
+  const estTaxes = Math.round((estSubtotal * (selectedRoom?.taxPercent || 12)) / 100);
+  const estTotal = estSubtotal + estTaxes;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      {/* Header & Gallery */}
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="md:col-span-2 overflow-hidden rounded-3xl h-72 sm:h-96 bg-hampi-100">
+          <ImageWithFallback
+            src={resort.images?.[0]?.url}
+            title={resort.name}
+            subtitle={`${resort.district} • ${resort.region}`}
+            region={resort.region}
+            alt={resort.images?.[0]?.alt || `${resort.name} in ${resort.district}`}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="rounded-3xl bg-hampi-900 p-6 text-white flex flex-col justify-between">
+          <div>
+            <span className="rounded-full bg-mysore-400 px-3 py-0.5 text-xs font-bold text-hampi-900">
+              {resort.propertyType}
+            </span>
+            <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-bold">{resort.name}</h1>
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-hampi-100">
+              <MapPin className="h-4 w-4 text-mysore-400" /> {resort.address}
+            </p>
+            <div className="mt-3 flex items-center gap-2 text-sm font-bold text-mysore-400">
+              <Star className="h-4 w-4 fill-mysore-400" /> {resort.averageRating || 4.7} ({resort.reviewCount} reviews)
+            </div>
+          </div>
+
+          <div className="border-t border-hampi-700 pt-4">
+            <p className="text-xs text-hampi-200">Check-in {resort.checkInTime} • Check-out {resort.checkOutTime}</p>
+            <p className="mt-1 text-2xl font-bold text-mysore-400">
+              ₹{resort.startingPricePerNight?.toLocaleString('en-IN')}{' '}
+              <span className="text-xs font-normal text-hampi-100">/ night onwards</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content + Booking Panel */}
+      <div className="mt-8 grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2 space-y-8">
+          <section className="rounded-2xl border border-hampi-200 bg-white p-6">
+            <h2 className="font-serif text-2xl font-bold text-hampi-900">Property Overview & Amenities</h2>
+            <p className="mt-2 text-sm text-hampi-700 leading-relaxed">{resort.description}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {(resort.amenities || []).map((am) => (
+                <span key={am} className="flex items-center gap-1 rounded-full bg-ghats-50 px-3 py-1 text-xs font-semibold text-ghats-900">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-ghats-500" /> {am}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          {/* Room Types */}
+          <section className="space-y-4">
+            <h2 className="font-serif text-2xl font-bold text-hampi-900">Choose Room Type</h2>
+            {rooms.map((room) => (
+              <div
+                key={room._id}
+                onClick={() => setSelectedRoom(room)}
+                className={`cursor-pointer rounded-2xl border p-5 transition ${
+                  selectedRoom?._id === room._id
+                    ? 'border-hampi-900 bg-mysore-100/30 shadow-md'
+                    : 'border-hampi-200 bg-white hover:border-hampi-500'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-serif text-xl font-bold text-hampi-900">{room.name}</h3>
+                    <p className="text-xs text-hampi-700">
+                      {room.roomType} • Max {room.maxGuests} Guests • {room.bedType} • {room.sizeSqFt} sq.ft • {room.totalUnits} rooms total
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xl font-bold text-hampi-900">₹{room.pricePerNight.toLocaleString('en-IN')}</p>
+                    <p className="text-[11px] text-hampi-700">+ {room.taxPercent}% GST / night</p>
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {(room.amenities || []).map((a) => (
+                    <span key={a} className="rounded-md bg-hampi-100 px-2 py-0.5 text-[11px] font-medium text-hampi-900">
+                      {a}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+
+          {/* 21-Day Availability Calendar */}
+          {calendar.length > 0 && (
+            <section className="rounded-2xl border border-hampi-200 bg-white p-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Calendar className="h-5 w-5 text-ghats-700" />
+                <h2 className="font-serif text-xl font-bold text-hampi-900">
+                  Live Availability Calendar — {selectedRoom?.name}
+                </h2>
+              </div>
+              <div className="grid grid-cols-3 sm:grid-cols-7 gap-2 text-center">
+                {calendar.map((day) => (
+                  <div
+                    key={day.date}
+                    className={`rounded-xl border p-2 text-xs ${
+                      day.isAvailable
+                        ? 'border-ghats-100 bg-ghats-50 text-ghats-900'
+                        : 'border-red-200 bg-red-50 text-red-700'
+                    }`}
+                  >
+                    <p className="font-bold">{day.date.slice(5)}</p>
+                    <p className="text-[10px] mt-0.5">
+                      {day.isAvailable ? `${day.availableUnits} left` : 'Full'}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Location Map */}
+          <section>
+            <h2 className="font-serif text-xl font-bold text-hampi-900 mb-3">Resort Location</h2>
+            <SearchMap centerPoint={resort} resorts={[resort]} heightClass="h-72" />
+          </section>
+
+          {/* Verified Stay Reviews */}
+          <section className="rounded-2xl border border-hampi-200 bg-white p-6">
+            <h2 className="font-serif text-xl font-bold text-hampi-900 mb-3">
+              Verified Guest Reviews ({reviews.length})
+            </h2>
+            <p className="mb-4 text-xs text-hampi-700">
+              Only guests who have completed a stay at {resort.name} can publish reviews (submit from your Customer Dashboard after check-out).
+            </p>
+            {reviews.length === 0 ? (
+              <p className="text-sm text-hampi-700">No verified stay reviews yet.</p>
+            ) : (
+              <div className="space-y-3">
+                {reviews.map((rev) => (
+                  <div key={rev._id} className="border-b border-hampi-100 pb-3 last:border-none">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-hampi-900">
+                        {rev.user?.name} <span className="ml-1 rounded bg-ghats-100 px-1.5 py-0.5 text-[10px] text-ghats-900">Verified Stay</span>
+                      </span>
+                      <span className="font-bold text-mysore-700">★ {rev.rating}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-hampi-700">{rev.comment}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* Sticky Booking Panel */}
+        <aside>
+          <div className="sticky top-24 rounded-3xl border border-hampi-200 bg-white p-6 shadow-xl">
+            {confirmedBooking ? (
+              <div className="space-y-4">
+                <div className="text-center">
+                  <CheckCircle2 className="mx-auto h-12 w-12 text-ghats-500" />
+                  <h3 className="mt-2 font-serif text-2xl font-bold text-hampi-900">Booking Confirmed!</h3>
+                  <p className="mt-1 text-xs text-hampi-700">
+                    Booking ID: <strong className="font-mono text-hampi-900">{confirmedBooking.bookingCode}</strong>
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-hampi-50 p-4 text-xs space-y-2 text-hampi-800">
+                  <div className="flex justify-between gap-2">
+                    <span className="text-hampi-600">Resort</span>
+                    <strong className="text-right text-hampi-900">{resort.name}</strong>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-hampi-600">Dates</span>
+                    <strong className="text-right text-hampi-900">
+                      {new Date(confirmedBooking.checkInDate).toLocaleDateString('en-IN')} →{' '}
+                      {new Date(confirmedBooking.checkOutDate).toLocaleDateString('en-IN')} ({confirmedBooking.nights}{' '}
+                      night{confirmedBooking.nights > 1 ? 's' : ''})
+                    </strong>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-hampi-600">Amount</span>
+                    <strong className="text-hampi-900">
+                      ₹{confirmedBooking.priceBreakdown?.totalAmount?.toLocaleString('en-IN')}
+                    </strong>
+                  </div>
+                  <div className="flex justify-between items-center gap-2 pt-1 border-t border-hampi-200">
+                    <span className="text-hampi-600">Status</span>
+                    <span className="rounded-full bg-ghats-100 px-2.5 py-0.5 text-[11px] font-bold uppercase text-ghats-900">
+                      {confirmedBooking.status === 'confirmed' ? 'Booked' : confirmedBooking.status}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center gap-2">
+                    <span className="text-hampi-600">Payment</span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${
+                        confirmedBooking.paymentMethod === 'pay_at_property'
+                          ? 'bg-blue-100 text-blue-800'
+                          : 'bg-emerald-100 text-emerald-900'
+                      }`}
+                    >
+                      {confirmedBooking.paymentMethod === 'pay_at_property' ? 'Pay at Property' : 'Paid'}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => downloadInvoice(confirmedBooking._id, confirmedBooking.bookingCode)}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-hampi-900 px-4 py-2.5 text-xs font-bold text-mysore-400"
+                >
+                  <Download className="h-4 w-4" /> Download PDF Invoice
+                </button>
+                <Link
+                  to="/dashboard/customer"
+                  className="block text-center text-xs font-bold text-ghats-700 underline"
+                >
+                  View in My Bookings →
+                </Link>
+              </div>
+            ) : (
+              <form onSubmit={handleBookNow} className="space-y-3.5">
+                <h3 className="font-serif text-xl font-bold text-hampi-900">Book Your Stay</h3>
+                <p className="text-xs text-hampi-700">
+                  Selected: <strong>{selectedRoom?.name}</strong>
+                </p>
+
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label className="block font-semibold text-hampi-700 mb-1">Check-in</label>
+                    <input
+                      type="date"
+                      required
+                      min={addDaysIso(0)}
+                      value={checkInDate}
+                      onChange={(e) => setCheckInDate(e.target.value)}
+                      className="w-full rounded-xl border border-hampi-200 px-2.5 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-hampi-700 mb-1">Check-out</label>
+                    <input
+                      type="date"
+                      required
+                      min={checkInDate}
+                      value={checkOutDate}
+                      onChange={(e) => setCheckOutDate(e.target.value)}
+                      className="w-full rounded-xl border border-hampi-200 px-2.5 py-2"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label className="block font-semibold text-hampi-700 mb-1">Rooms</label>
+                    <input
+                      type="number"
+                      min="1"
+                      max={selectedRoom?.totalUnits || 5}
+                      value={roomsBooked}
+                      onChange={(e) => setRoomsBooked(Number(e.target.value))}
+                      className="w-full rounded-xl border border-hampi-200 px-2.5 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-hampi-700 mb-1">Guests</label>
+                    <input
+                      type="number"
+                      min="1"
+                      max={(selectedRoom?.maxGuests || 2) * roomsBooked}
+                      value={guestsCount}
+                      onChange={(e) => setGuestsCount(Number(e.target.value))}
+                      className="w-full rounded-xl border border-hampi-200 px-2.5 py-2"
+                    />
+                  </div>
+                </div>
+
+                {availabilityInfo && (
+                  <p
+                    className={`rounded-xl px-3 py-2 text-xs font-semibold ${
+                      availabilityInfo.available
+                        ? 'bg-ghats-50 text-ghats-900'
+                        : 'bg-red-50 text-red-700'
+                    }`}
+                  >
+                    {availabilityInfo.available
+                      ? `✓ Available (${availabilityInfo.minAvailableUnits} room(s) open for ${availabilityInfo.nights} night(s))`
+                      : availabilityInfo.error || 'Sold out for selected dates'}
+                  </p>
+                )}
+
+                <div className="space-y-2 text-xs border-t border-hampi-100 pt-3">
+                  <input
+                    type="text"
+                    required
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                    placeholder="Guest Full Name"
+                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
+                  />
+                  <input
+                    type="email"
+                    required
+                    value={guestEmail}
+                    onChange={(e) => setGuestEmail(e.target.value)}
+                    placeholder="Guest Email"
+                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    value={guestPhone}
+                    onChange={(e) => setGuestPhone(e.target.value)}
+                    placeholder="10-digit Mobile Number"
+                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
+                  />
+                  <input
+                    type="text"
+                    value={specialRequests}
+                    onChange={(e) => setSpecialRequests(e.target.value)}
+                    placeholder="Special requests (optional)"
+                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
+                  />
+                </div>
+
+                {/* Payment Method */}
+                <div className="text-xs space-y-1.5">
+                  <label className="font-bold text-hampi-900 flex items-center gap-1.5">
+                    <CreditCard className="h-4 w-4 text-mysore-700" /> Payment Option
+                  </label>
+                  <select
+                    value={paymentMethod}
+                    onChange={(e) => setPaymentMethod(e.target.value)}
+                    className="w-full rounded-xl border border-hampi-200 bg-hampi-50 px-3 py-2 font-semibold"
+                  >
+                    {paymentConfig.manualPayments && (
+                      <option value="manual_upi">UPI QR Payment</option>
+                    )}
+                    {paymentConfig.razorpayEnabled && (
+                      <>
+                        <option value="upi">Razorpay — UPI (GPay / PhonePe / BHIM)</option>
+                        <option value="card">Razorpay — Credit / Debit Card</option>
+                        <option value="netbanking">Razorpay — Net Banking</option>
+                      </>
+                    )}
+                    {resort.supportsPayAtProperty && (
+                      <option value="pay_at_property">Pay at Property (Upon Check-in)</option>
+                    )}
+                  </select>
+                </div>
+
+                {/* Server-mirrored Estimate */}
+                <div className="rounded-xl bg-hampi-50 p-3 text-xs space-y-1">
+                  <div className="flex justify-between">
+                    <span>Room ({estNights} night × {roomsBooked})</span>
+                    <span>₹{estSubtotal.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>GST & Taxes</span>
+                    <span>₹{estTaxes.toLocaleString('en-IN')}</span>
+                  </div>
+                  <div className="flex justify-between border-t border-hampi-200 pt-1.5 text-sm font-bold text-hampi-900">
+                    <span>Booking Total</span>
+                    <span>₹{estTotal.toLocaleString('en-IN')}</span>
+                  </div>
+                </div>
+
+                {paymentMethod === 'manual_upi' && paymentConfig.manualPayments && (
+                  <div className="rounded-2xl border border-hampi-200 bg-hampi-50/70 p-4 text-center space-y-2.5">
+                    <p className="text-sm font-bold text-hampi-900">Scan to pay</p>
+                    {qrMissing ? (
+                      <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-xl border-2 border-dashed border-hampi-300 bg-white px-4 text-xs font-semibold text-hampi-700">
+                        QR not added yet
+                      </div>
+                    ) : (
+                      <img
+                        src="/payment-qr.png"
+                        alt="UPI payment QR code"
+                        onError={() => setQrMissing(true)}
+                        className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
+                      />
+                    )}
+                    <p className="text-xs text-hampi-700">
+                      Booking total: <strong className="text-hampi-900">₹{estTotal.toLocaleString('en-IN')}</strong>
+                    </p>
+                  </div>
+                )}
+
+                {bookingError && <p className="text-xs font-semibold text-red-600">{bookingError}</p>}
+
+                <button
+                  type="submit"
+                  disabled={bookingBusy || !availabilityInfo?.available}
+                  className="w-full rounded-xl bg-hampi-900 py-3 text-sm font-bold text-mysore-400 transition hover:bg-hampi-700 disabled:opacity-50"
+                >
+                  {bookingBusy
+                    ? 'Processing...'
+                    : user
+                    ? paymentMethod === 'pay_at_property'
+                      ? 'Confirm Pay-at-Property Booking'
+                      : paymentMethod === 'manual_upi'
+                      ? 'I have paid'
+                      : 'Pay Now'
+                    : 'Sign In to Book'}
+                </button>
+
+                <p className="flex items-center justify-center gap-1 text-[11px] text-hampi-700">
+                  <ShieldCheck className="h-3.5 w-3.5 text-ghats-500" /> Free cancellation up to 48 hours before check-in
+                </p>
+              </form>
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
