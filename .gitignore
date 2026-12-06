@@ -13,6 +13,3 @@ backend/.env.*
 frontend/.env
 frontend/.env.*
 !frontend/.env.example
-
-# Manual payment QR image (added locally)
-frontend/public/payment-qr.png
