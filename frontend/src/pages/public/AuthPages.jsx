@@ -113,7 +113,7 @@ export function LoginPage() {
         </form>
 
         <p className="mt-5 text-center text-xs font-semibold text-ghats-700">
-          New to Karnataka Yatra?{' '}
+          New to One State Many Worlds?{' '}
           <Link to="/signup" className="underline hover:text-hampi-900">Create an account →</Link>
         </p>
       </div>
@@ -194,7 +194,7 @@ export function SignupPage({ defaultRole = 'customer' }) {
     <div className="mx-auto max-w-lg px-4 py-10">
       <div className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-lg">
         <span className="rounded-full bg-mysore-100 px-3 py-0.5 text-xs font-bold text-hampi-900">
-          Join Karnataka Yatra
+          Join One State Many Worlds
         </span>
         <h1 className="mt-2 font-serif text-3xl font-bold text-hampi-900">Create Account</h1>
         <p className="mt-1 text-xs text-hampi-700">

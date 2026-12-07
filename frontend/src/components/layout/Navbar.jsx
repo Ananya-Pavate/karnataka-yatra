@@ -87,17 +87,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-hampi-200/80 bg-hampi-50/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-hampi-900 text-mysore-400 shadow-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-hampi-900 text-mysore-400 shadow-sm sm:h-10 sm:w-10">
             <Compass className="h-5 w-5" />
           </span>
-          <div>
-            <span className="block font-serif text-lg font-bold leading-tight text-hampi-900">
-              Karnataka Yatra
+          <div className="min-w-0">
+            <span className="block font-serif text-[15px] font-bold leading-tight text-hampi-900 sm:text-lg">
+              One State Many Worlds
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-widest text-ghats-700">
-              ಕರ್ನಾಟಕ • One State, Many Worlds
+            <span className="block truncate text-[9px] font-semibold uppercase tracking-wider text-ghats-700 sm:text-[10px] sm:tracking-widest">
+              ಕರ್ನಾಟಕ • Discover Karnataka
             </span>
           </div>
         </Link>

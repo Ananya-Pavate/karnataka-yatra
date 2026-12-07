@@ -90,7 +90,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 text-center">
           <span className="inline-block rounded-full border border-mysore-400/50 bg-hampi-900/60 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-mysore-400">
-            ಕರ್ನಾಟಕ ಯಾತ್ರೆ • One State, Many Worlds
+            ಕರ್ನಾಟಕ ಯಾತ್ರೆ • Discover Karnataka
           </span>
           <h1 className="mt-4 font-display text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl">
             Discover Every Corner of <span className="text-mysore-400">Karnataka</span>

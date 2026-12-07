@@ -1,4 +1,4 @@
-# Karnataka Yatra — Photo Credits
+# One State Many Worlds — Photo Credits
 
 This file documents the photographers, Wikimedia Commons source URLs, and open licences for the photographs stored in `frontend/public/images/hero/`.
 

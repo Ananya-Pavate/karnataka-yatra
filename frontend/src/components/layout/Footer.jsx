@@ -1,5 +1,5 @@
 // ==============================================================================
-// Karnataka Yatra Footer
+// One State Many Worlds Footer
 // ==============================================================================
 import { Link } from 'react-router-dom';
 import { Compass, PhoneCall, Mail } from 'lucide-react';
@@ -15,7 +15,7 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-2 text-mysore-400">
             <Compass className="h-6 w-6" />
-            <span className="font-serif text-xl font-bold">Karnataka Yatra</span>
+            <span className="font-serif text-xl font-bold">One State Many Worlds</span>
           </div>
           <p className="mt-3 text-sm text-hampi-200/90 leading-relaxed">
             Discover all of Karnataka — from Hampi boulders and Western Ghats coffee estates to Karavali beaches and Mysuru palaces.
@@ -68,7 +68,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-hampi-700/60 px-4 py-4 text-center text-xs text-hampi-200/75 space-y-1">
-        <p>© {new Date().getFullYear()} Karnataka Yatra • Exclusive Tourism & Resort Booking Platform for Karnataka, India.</p>
+        <p>© {new Date().getFullYear()} One State Many Worlds • Exclusive Tourism & Resort Booking Platform for Karnataka, India.</p>
         <p className="text-[11px] text-hampi-200/75">
           <Link to="/credits#photo-credits" className="underline text-mysore-400 hover:text-mysore-100">
             Photo credits

@@ -61,7 +61,7 @@ const dispatchNotification = async ({
       html:
         emailHtml ||
         `<div style="font-family:sans-serif;max-width:600px;margin:auto;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden">
-          <div style="background:#3E2723;color:#F5C451;padding:16px 24px"><h2 style="margin:0">Karnataka Yatra</h2></div>
+          <div style="background:#3E2723;color:#F5C451;padding:16px 24px"><h2 style="margin:0">One State Many Worlds</h2></div>
           <div style="padding:24px;color:#1f2937"><h3>${title}</h3><p>${message}</p></div>
         </div>`,
       text: message,
@@ -131,11 +131,11 @@ const notifyBookingConfirmed = async (booking, payment, resort, room) => {
         type: 'BOOKING_CONFIRMED',
         title: `Booking Confirmed: ${booking.bookingCode}`,
         message: `Your stay at ${resort?.name || 'Resort'} (${room?.name || 'Room'}) from ${datesLabel} is confirmed! Total paid: ${totalStr}.`,
-        emailSubject: `Booking Confirmed (${booking.bookingCode}) — ${resort?.name || 'Karnataka Yatra'}`,
+        emailSubject: `Booking Confirmed (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
         emailHtml: `
           <div style="font-family:sans-serif;max-width:620px;margin:auto;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden">
             <div style="background:#3E2723;color:#F5C451;padding:20px 24px">
-              <h2 style="margin:0">Karnataka Yatra</h2>
+              <h2 style="margin:0">One State Many Worlds</h2>
               <p style="margin:4px 0 0;color:#F5EFE6;font-size:13px">Booking Confirmation & Tax Invoice Attached</p>
             </div>
             <div style="padding:24px;color:#1f2937">
@@ -152,7 +152,7 @@ const notifyBookingConfirmed = async (booking, payment, resort, room) => {
           </div>`,
         attachments: [
           {
-            filename: `Karnataka-Yatra-Invoice-${booking.bookingCode}.pdf`,
+            filename: `One-State-Many-Worlds-Invoice-${booking.bookingCode}.pdf`,
             content: pdfBuffer,
             contentType: 'application/pdf',
           },
@@ -252,7 +252,7 @@ const notifyPayAtPropertyBooking = async (booking, resort, room) => {
         message: `Your stay at ${resort?.name} (${room?.name}) from ${datesLabel} is reserved. Please pay ${totalStr} at the property upon check-in.`,
         attachments: [
           {
-            filename: `Karnataka-Yatra-Reservation-${booking.bookingCode}.pdf`,
+            filename: `One-State-Many-Worlds-Reservation-${booking.bookingCode}.pdf`,
             content: pdfBuffer,
             contentType: 'application/pdf',
           },
@@ -464,7 +464,7 @@ const notifyResortReviewed = async (resort, status) => {
       title: `Resort ${status === 'approved' ? 'Approved' : 'Rejected'}: ${resort.name}`,
       message:
         status === 'approved'
-          ? `Your property "${resort.name}" is now live on Karnataka Yatra and accepting bookings!`
+          ? `Your property "${resort.name}" is now live on One State Many Worlds and accepting bookings!`
           : `Your property "${resort.name}" was rejected: ${resort.rejectionReason || 'Please update details'}.`,
       relatedResort: resort._id,
     });

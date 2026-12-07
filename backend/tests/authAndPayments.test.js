@@ -47,7 +47,7 @@ const request = async (path, { method = 'GET', body, token, headers = {} } = {})
   return { status: res.status, headers: res.headers, body: json };
 };
 
-describe('Karnataka Yatra Auth, RBAC & Booking Integrity Tests', () => {
+describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
   before(async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     await Promise.all([

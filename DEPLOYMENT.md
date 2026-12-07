@@ -1,6 +1,6 @@
-# Karnataka Yatra — Deployment Guide (MongoDB Atlas + Render + Vercel)
+# One State Many Worlds — Deployment Guide (MongoDB Atlas + Render + Vercel)
 
-This guide walks through deploying **Karnataka Yatra** with **MongoDB Atlas** (database), **Render** (Node/Express backend API), and **Vercel** (React/Vite frontend SPA).
+This guide walks through deploying **One State Many Worlds** with **MongoDB Atlas** (database), **Render** (Node/Express backend API), and **Vercel** (React/Vite frontend SPA).
 
 ---
 

@@ -32,12 +32,12 @@ const generateBookingInvoicePdf = ({ booking, resort, room, payment }) => {
 
       // Warm Karnataka-inspired header bar (Hampi stone & Mysore gold)
       doc.rect(0, 0, doc.page.width, 96).fill('#3E2723');
-      doc.fillColor('#F5C451').fontSize(22).font('Helvetica-Bold').text('KARNATAKA YATRA', 48, 28);
+      doc.fillColor('#F5C451').fontSize(22).font('Helvetica-Bold').text('ONE STATE MANY WORLDS', 48, 28);
       doc
         .fillColor('#F5EFE6')
         .fontSize(10)
         .font('Helvetica')
-        .text('One State. Many Worlds. — Official Booking Confirmation & Tax Invoice', 48, 58);
+        .text('Discover Karnataka — Official Booking Confirmation & Tax Invoice', 48, 58);
 
       doc.fillColor('#1F2937').moveDown(3);
 
@@ -157,7 +157,7 @@ const generateBookingInvoicePdf = ({ booking, resort, room, payment }) => {
         { width: 499 }
       );
       doc.text(
-        'Thank you for exploring Karnataka with Karnataka Yatra. Please carry a valid government photo ID at check-in.',
+        'Thank you for exploring Karnataka with One State Many Worlds. Please carry a valid government photo ID at check-in.',
         48,
         cursorY + 30,
         { width: 499 }

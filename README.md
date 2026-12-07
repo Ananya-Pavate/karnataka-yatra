@@ -1,4 +1,4 @@
-# Karnataka Yatra — Tourism & Resort Booking Platform
+# One State Many Worlds — Tourism & Resort Booking Platform
 
 Full-stack tourism discovery and stay booking platform for **Karnataka, India** (React + Vite + Tailwind CSS, Node.js + Express, MongoDB + Mongoose, Razorpay Test Mode, Leaflet + OpenStreetMap, Open-Meteo Weather, Nodemailer + PDFKit).
 

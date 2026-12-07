@@ -174,7 +174,7 @@ export default function ResortDetailPage() {
           key: razorpayOrder.keyId,
           amount: razorpayOrder.amountPaise,
           currency: razorpayOrder.currency,
-          name: 'Karnataka Yatra',
+          name: 'One State Many Worlds',
           description: `${resort.name} — ${booking.bookingCode}`,
           order_id: razorpayOrder.orderId,
           prefill: { name: guestName, email: guestEmail, contact: guestPhone },
@@ -225,7 +225,7 @@ export default function ResortDetailPage() {
     const url = window.URL.createObjectURL(new Blob([res.data]));
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `Karnataka-Yatra-Invoice-${code}.pdf`);
+    link.setAttribute('download', `One-State-Many-Worlds-Invoice-${code}.pdf`);
     document.body.appendChild(link);
     link.click();
     link.remove();

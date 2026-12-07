@@ -230,7 +230,7 @@ export default function LandingPage() {
               color: 'var(--ky-gold)',
             }}
           >
-            <Compass className="h-3.5 w-3.5" /> ಕರ್ನಾಟಕ ಯಾತ್ರೆ • One State, Many Worlds
+            <Compass className="h-3.5 w-3.5" /> ಕರ್ನಾಟಕ ಯಾತ್ರೆ • Discover Karnataka
           </span>
 
           <h1

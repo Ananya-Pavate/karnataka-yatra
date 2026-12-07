@@ -44,7 +44,7 @@ export default function ImageWithFallback({
         className={`flex flex-col items-center justify-center bg-gradient-to-br ${gradient} p-4 text-center text-white ${className}`}
       >
         <span className="font-serif text-lg sm:text-xl font-bold leading-snug text-mysore-400 drop-shadow">
-          {title || alt || 'Karnataka Yatra'}
+          {title || alt || 'One State Many Worlds'}
         </span>
         {subtitle && (
           <span className="mt-1 text-xs font-medium text-hampi-100/90">{subtitle}</span>

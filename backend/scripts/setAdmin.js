@@ -24,7 +24,7 @@ const runSetAdmin = async () => {
     let user = await User.findOne({ email });
     if (!user) {
       user = new User({
-        name: 'Karnataka Yatra Admin',
+        name: 'One State Many Worlds Admin',
         email,
         phone: '9845000001',
         password,

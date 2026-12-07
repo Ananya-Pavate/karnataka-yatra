@@ -1,0 +1,9 @@
+{
+  "appId": "com.karnatakayatra.app",
+  "appName": "One State Many Worlds",
+  "webDir": "www",
+  "server": {
+    "url": "https://karnataka-yatra-frontend.vercel.app",
+    "cleartext": false
+  }
+}

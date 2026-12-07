@@ -128,7 +128,7 @@ const env = {
   smtpSecure: process.env.SMTP_SECURE === 'true',
   smtpUser: process.env.SMTP_USER || '',
   smtpPass: process.env.SMTP_PASS || '',
-  emailFrom: process.env.EMAIL_FROM || 'Karnataka Yatra <noreply@karnatakayatra.in>',
+  emailFrom: process.env.EMAIL_FROM || 'One State Many Worlds <noreply@karnatakayatra.in>',
   adminNotificationEmail: process.env.ADMIN_NOTIFICATION_EMAIL || 'admin@karnatakayatra.in',
   resendApiKey: process.env.RESEND_API_KEY || '',
 

@@ -73,7 +73,7 @@ app.use('/api', apiRateLimiter);
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
     success: true,
-    service: 'Karnataka Yatra API',
+    service: 'One State Many Worlds API',
     environment: env.nodeEnv,
     timestamp: new Date().toISOString(),
   });

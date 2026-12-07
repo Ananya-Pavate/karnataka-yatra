@@ -225,11 +225,16 @@ const updatePlatformSettings = async (req, res, next) => {
   try {
     const settings = await PlatformSettings.getSettings();
     const {
+      platformName,
       commissionPercent,
       freeCancellationHours,
       partialRefundPercent,
       pendingBookingTimeoutMinutes,
     } = req.body;
+
+    if (platformName !== undefined && String(platformName).trim()) {
+      settings.platformName = String(platformName).trim();
+    }
 
     if (commissionPercent !== undefined) settings.commissionPercent = Number(commissionPercent);
     if (freeCancellationHours !== undefined)

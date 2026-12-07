@@ -151,7 +151,7 @@ export default function AdminDashboard() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
       <div className="rounded-3xl bg-hampi-900 p-6 text-white flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-mysore-400">Karnataka Yatra Administration</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-mysore-400">One State Many Worlds Administration</span>
           <h1 className="font-serif text-3xl font-bold">Admin Command Center</h1>
           <Link to="/change-password" className="mt-1 inline-block text-xs underline text-mysore-400">Change Password</Link>
         </div>

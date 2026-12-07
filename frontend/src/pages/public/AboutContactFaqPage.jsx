@@ -118,12 +118,12 @@ export default function AboutContactFaqPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-12">
       {/* About Banner */}
       <section className="rounded-3xl bg-hampi-900 p-8 text-white">
-        <span className="text-xs font-bold uppercase tracking-widest text-mysore-400">About Karnataka Yatra</span>
+        <span className="text-xs font-bold uppercase tracking-widest text-mysore-400">About One State Many Worlds</span>
         <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold">
           Built Exclusively for Exploring Karnataka
         </h1>
         <p className="mt-3 max-w-3xl text-sm sm:text-base text-hampi-100 leading-relaxed">
-          From the granite boulders of Hampi and UNESCO Hoysala shrines to Misty Coorg coffee estates and Arabian Sea cliffs in Gokarna, Karnataka Yatra connects travelers across Karnataka with verified local resorts and region-aware discovery.
+          From the granite boulders of Hampi and UNESCO Hoysala shrines to Misty Coorg coffee estates and Arabian Sea cliffs in Gokarna, One State Many Worlds connects travelers across Karnataka with verified local resorts and region-aware discovery.
         </p>
       </section>
 
@@ -182,7 +182,7 @@ export default function AboutContactFaqPage() {
                 <Send className="h-4 w-4" /> {submitting ? 'Sending...' : 'Send Enquiry'}
               </button>
               <a
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello Karnataka Yatra team, I have a travel enquiry.')}`}
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello One State Many Worlds team, I have a travel enquiry.')}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 rounded-xl bg-ghats-500 px-5 py-2.5 text-xs font-bold text-white hover:bg-ghats-700"

@@ -13,6 +13,11 @@ const platformSettingsSchema = new mongoose.Schema(
       default: 'global',
       unique: true,
     },
+    platformName: {
+      type: String,
+      default: 'One State Many Worlds',
+      trim: true,
+    },
     commissionPercent: {
       type: Number,
       default: env.defaultCommissionPercent,

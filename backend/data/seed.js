@@ -122,7 +122,7 @@ const seedDemoUsersAndResorts = async () => {
   }
 
   const admin = await upsertSeedUser({
-    name: 'Karnataka Yatra Admin',
+    name: 'One State Many Worlds Admin',
     email: env.adminEmail,
     phone: '9845000001',
     password: env.adminPassword,

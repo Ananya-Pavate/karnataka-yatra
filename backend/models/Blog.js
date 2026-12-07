@@ -8,7 +8,7 @@ const blogSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true },
-    authorName: { type: String, default: 'Karnataka Yatra Editorial' },
+    authorName: { type: String, default: 'One State Many Worlds Editorial' },
     region: { type: String, enum: KARNATAKA_REGIONS, required: true },
     tags: { type: [String], default: [] },
     excerpt: { type: String, required: true },

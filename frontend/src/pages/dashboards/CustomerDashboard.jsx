@@ -66,7 +66,7 @@ export default function CustomerDashboard() {
     const url = window.URL.createObjectURL(new Blob([res.data]));
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `Karnataka-Yatra-Invoice-${bookingCode}.pdf`);
+    link.setAttribute('download', `One-State-Many-Worlds-Invoice-${bookingCode}.pdf`);
     document.body.appendChild(link);
     link.click();
     link.remove();

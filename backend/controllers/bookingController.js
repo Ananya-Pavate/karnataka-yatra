@@ -539,7 +539,7 @@ const downloadBookingInvoice = async (req, res, next) => {
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader(
       'Content-Disposition',
-      `attachment; filename="Karnataka-Yatra-Invoice-${booking.bookingCode}.pdf"`
+      `attachment; filename="One-State-Many-Worlds-Invoice-${booking.bookingCode}.pdf"`
     );
     res.send(pdfBuffer);
   } catch (error) {

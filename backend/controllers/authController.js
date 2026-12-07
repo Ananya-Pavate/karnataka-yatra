@@ -176,7 +176,7 @@ const handleSignup = async (req, res, next, forcedRole = null) => {
       message:
         requestedRole === ROLES.RESORT_OWNER
           ? 'Resort owner account created! Your registration is waiting for admin approval.'
-          : 'Account created! Welcome to Karnataka Yatra.',
+          : 'Account created! Welcome to One State Many Worlds.',
       token: accessToken,
       user: sanitizeUser(user),
     });
@@ -401,7 +401,7 @@ const forgotPassword = async (req, res, next) => {
 
       await sendEmail({
         to: email,
-        subject: 'Karnataka Yatra — Password Reset (expires in 15 minutes)',
+        subject: 'One State Many Worlds — Password Reset (expires in 15 minutes)',
         html: `<p>Click below to reset your password (single-use, valid for 15 minutes):</p><p><a href="${resetUrl}">${resetUrl}</a></p>`,
         text: `Reset your password within 15 minutes: ${resetUrl}`,
       });

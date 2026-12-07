@@ -25,7 +25,7 @@ const startServer = async () => {
   startBookingCleanupJob();
 
   const server = app.listen(env.port, () => {
-    console.log(`[Server] Karnataka Yatra API running in ${env.nodeEnv} mode on port ${env.port}`);
+    console.log(`[Server] One State Many Worlds API running in ${env.nodeEnv} mode on port ${env.port}`);
   });
 
   // Graceful shutdown handling

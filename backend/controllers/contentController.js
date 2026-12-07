@@ -82,7 +82,7 @@ const subscribeNewsletter = async (req, res, next) => {
     if (existing) {
       return res.status(200).json({
         success: true,
-        message: 'You are already subscribed to Karnataka Yatra updates!',
+        message: 'You are already subscribed to One State Many Worlds updates!',
       });
     }
     await Enquiry.create({ type: 'newsletter', email, subject: 'Newsletter Subscription' });
