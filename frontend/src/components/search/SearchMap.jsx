@@ -6,6 +6,17 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
 
+const isValidCoordPair = (lat, lon) =>
+  typeof lat === 'number' &&
+  typeof lon === 'number' &&
+  Number.isFinite(lat) &&
+  Number.isFinite(lon) &&
+  lat >= -90 &&
+  lat <= 90 &&
+  lon >= -180 &&
+  lon <= 180 &&
+  !(lat === 0 && lon === 0);
+
 function RecenterMap({ center, zoom }) {
   const map = useMap();
   useEffect(() => {
@@ -67,7 +78,9 @@ export default function SearchMap({
         )}
 
         {/* Destinations (Western Ghats Green Pins) */}
-        {destinations.map((dest) => (
+        {destinations
+          .filter((dest) => isValidCoordPair(dest?.latitude, dest?.longitude))
+          .map((dest) => (
           <CircleMarker
             key={dest._id || dest.slug}
             center={[dest.latitude, dest.longitude]}
@@ -102,7 +115,9 @@ export default function SearchMap({
         ))}
 
         {/* Approved Resorts (Terracotta Pins) */}
-        {resorts.map((resort) => (
+        {resorts
+          .filter((resort) => isValidCoordPair(resort?.latitude, resort?.longitude))
+          .map((resort) => (
           <CircleMarker
             key={resort._id || resort.slug}
             center={[resort.latitude, resort.longitude]}

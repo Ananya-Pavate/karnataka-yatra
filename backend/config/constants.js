@@ -111,6 +111,30 @@ const KARNATAKA_DISTRICTS = Object.freeze([
   'Yadgir',
 ]);
 
+const PROPERTY_TYPE_TO_STAY_GROUP = Object.freeze({
+  Resort: 'Resorts',
+  'Heritage Resort': 'Resorts',
+  'Eco Lodge': 'Resorts',
+  'Coffee Estate Stay': 'Resorts',
+  'Beach Resort': 'Resorts',
+  'Luxury Palace': 'Resorts',
+  Hotel: 'Hotels',
+  'Boutique Hotel': 'Hotels',
+  Motel: 'Hotels',
+  'Boutique Homestay': 'Homestays',
+  Homestay: 'Homestays',
+  'Guest House': 'Homestays',
+  Chalet: 'Homestays',
+  Apartment: 'Homestays',
+  Hostel: 'Budget stays',
+  'Camp Site': 'Budget stays',
+  'Forest Camp': 'Budget stays',
+  Lodge: 'Budget stays',
+  'Budget Stay': 'Budget stays',
+});
+
+const inferStayGroup = (propertyType) => PROPERTY_TYPE_TO_STAY_GROUP[propertyType] || 'Hotels';
+
 module.exports = {
   ROLES,
   OWNER_APPROVAL_STATUS,
@@ -123,4 +147,6 @@ module.exports = {
   PAYMENT_METHODS,
   PAYMENT_STATUS,
   KARNATAKA_DISTRICTS,
+  PROPERTY_TYPE_TO_STAY_GROUP,
+  inferStayGroup,
 };

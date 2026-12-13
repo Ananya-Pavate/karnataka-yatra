@@ -59,7 +59,7 @@ export default function ResortCard({ resort }) {
           <Heart className={`h-4 w-4 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
         </button>
 
-        {typeof resort.distanceKm === 'number' && (
+        {typeof resort.distanceKm === 'number' && Number.isFinite(resort.distanceKm) && (
           <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-full bg-ghats-700/90 px-2.5 py-0.5 text-[10px] font-bold text-white">
             <Navigation className="h-3 w-3" />
             {resort.distanceKm > 15

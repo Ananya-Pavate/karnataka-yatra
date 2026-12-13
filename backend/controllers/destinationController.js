@@ -7,8 +7,8 @@ const Destination = require('../models/Destination');
 const Resort = require('../models/Resort');
 const Review = require('../models/Review');
 const { DISTRICTS_MASTER } = require('../data/districts');
-const { RESORT_APPROVAL_STATUS } = require('../config/constants');
-const { haversineDistanceKm } = require('../utils/haversine');
+const { RESORT_APPROVAL_STATUS, inferStayGroup } = require('../config/constants');
+const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { getWeatherByCoords } = require('../services/weatherService');
 const { AppError } = require('../middleware/errorHandler');
 
@@ -85,10 +85,28 @@ const listDestinations = async (req, res, next) => {
  */
 const getDestinationBySlug = async (req, res, next) => {
   try {
+    const rawMaxDistance = req.query.maxDistance ?? req.query.radius;
+    let requestedMaxDistance = null;
+    if (rawMaxDistance !== undefined && String(rawMaxDistance).trim() !== '') {
+      const parsed = Number(rawMaxDistance);
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        return next(new AppError('maxDistance must be a positive number in kilometers.', 400));
+      }
+      requestedMaxDistance = parsed;
+    }
+
+    const stayGroupFilter =
+      req.query.stayGroup && req.query.stayGroup !== 'All' ? String(req.query.stayGroup).trim() : '';
+    const budgetFilter =
+      req.query.budget && req.query.budget !== 'All' ? String(req.query.budget).trim().toLowerCase() : '';
+    const minRatingFilter = Number(req.query.minRating) || 0;
+
     const destination = await Destination.findOne({ slug: req.params.slug }).lean();
     if (!destination) {
       return next(new AppError('Destination not found.', 404));
     }
+
+    const destHasValidCoords = hasValidCoordinates(destination.latitude, destination.longitude);
 
     const [allOthers, approvedResorts, reviews, weather] = await Promise.all([
       Destination.find({ _id: { $ne: destination._id } })
@@ -102,55 +120,81 @@ const getDestinationBySlug = async (req, res, next) => {
         .sort({ createdAt: -1 })
         .limit(20)
         .lean(),
-      getWeatherByCoords(destination.latitude, destination.longitude),
+      destHasValidCoords
+        ? getWeatherByCoords(destination.latitude, destination.longitude)
+        : Promise.resolve(null),
     ]);
 
-    const nearbyDestinations = allOthers
-      .map((d) => ({
-        ...d,
-        distanceKm: haversineDistanceKm(
-          destination.latitude,
-          destination.longitude,
-          d.latitude,
-          d.longitude
-        ),
-      }))
-      .filter((d) => d.distanceKm <= 100)
-      .sort((a, b) => a.distanceKm - b.distanceKm)
-      .slice(0, 8);
+    const nearbyDestinations = destHasValidCoords
+      ? allOthers
+          .filter((d) => hasValidCoordinates(d.latitude, d.longitude))
+          .map((d) => ({
+            ...d,
+            distanceKm: haversineDistanceKm(
+              destination.latitude,
+              destination.longitude,
+              d.latitude,
+              d.longitude
+            ),
+          }))
+          .filter((d) => Number.isFinite(d.distanceKm) && d.distanceKm <= 100)
+          .sort((a, b) => a.distanceKm - b.distanceKm)
+          .slice(0, 8)
+      : [];
 
-    const allWithDistance = approvedResorts
-      .map((r) => {
-        const distanceKm = haversineDistanceKm(
-          destination.latitude,
-          destination.longitude,
-          r.latitude,
-          r.longitude
-        );
-        return {
-          ...r,
-          distanceKm,
-          distancePlaceName: destination.name,
-          nearestDestinationName: r.destination?.name || destination.name,
-          isNearbyWidened: distanceKm > 15,
-          nearbyLabel:
-            distanceKm > 15
-              ? `Stays nearby (${distanceKm} km away)`
-              : `${distanceKm} km from ${destination.name}`,
-        };
-      })
-      .sort((a, b) => a.distanceKm - b.distanceKm);
+    const allWithDistance = destHasValidCoords
+      ? approvedResorts
+          .filter((r) => hasValidCoordinates(r.latitude, r.longitude))
+          .map((r) => {
+            const distanceKm = haversineDistanceKm(
+              destination.latitude,
+              destination.longitude,
+              r.latitude,
+              r.longitude
+            );
+            const normalizedStayGroup = r.stayGroup || inferStayGroup(r.propertyType);
+            return {
+              ...r,
+              stayGroup: normalizedStayGroup,
+              distanceKm,
+              distancePlaceName: destination.name,
+              nearestDestinationName: r.destination?.name || destination.name,
+              isNearbyWidened: distanceKm > 15,
+              nearbyLabel:
+                distanceKm > 15
+                  ? `Stays nearby (${distanceKm} km away)`
+                  : `${distanceKm} km from ${destination.name}`,
+            };
+          })
+          .filter((r) => Number.isFinite(r.distanceKm))
+          .sort((a, b) => a.distanceKm - b.distanceKm)
+      : [];
 
-    const within5 = allWithDistance.filter((r) => r.distanceKm <= 5);
-    const within10 = allWithDistance.filter((r) => r.distanceKm <= 10);
-    const within15 = allWithDistance.filter((r) => r.distanceKm <= 15);
-    const within25 = allWithDistance.filter((r) => r.distanceKm <= 25);
+    const matchesStayAttributes = (r) => {
+      if (stayGroupFilter && (r.stayGroup || inferStayGroup(r.propertyType)) !== stayGroupFilter) {
+        return false;
+      }
+      if (budgetFilter && r.budgetLevel !== budgetFilter) return false;
+      if (minRatingFilter > 0 && (r.averageRating || 0) < minRatingFilter) return false;
+      return true;
+    };
+
+    const filteredWithDistance = allWithDistance.filter(matchesStayAttributes);
+
+    const within5 = filteredWithDistance.filter((r) => r.distanceKm <= 5);
+    const within10 = filteredWithDistance.filter((r) => r.distanceKm <= 10);
+    const within15 = filteredWithDistance.filter((r) => r.distanceKm <= 15);
+    const within25 = filteredWithDistance.filter((r) => r.distanceKm <= 25);
 
     let effectiveRadiusKm = 25;
     let beyond25Fallback = false;
     let nearbyResorts = within25;
 
-    if (within5.length >= 3) {
+    if (requestedMaxDistance !== null) {
+      effectiveRadiusKm = requestedMaxDistance;
+      beyond25Fallback = false;
+      nearbyResorts = filteredWithDistance.filter((r) => r.distanceKm <= requestedMaxDistance);
+    } else if (within5.length >= 3) {
       effectiveRadiusKm = 5;
       nearbyResorts = within5;
     } else if (within10.length >= 3) {
@@ -163,9 +207,9 @@ const getDestinationBySlug = async (req, res, next) => {
       effectiveRadiusKm = 25;
       nearbyResorts = within25;
     } else {
-      // Only include stays > 25 km away when nothing exists within 25 km
+      // Only include stays > 25 km away on default load when nothing exists within 25 km
       beyond25Fallback = true;
-      nearbyResorts = allWithDistance.slice(0, 6);
+      nearbyResorts = filteredWithDistance.slice(0, 6);
       effectiveRadiusKm = nearbyResorts[0]
         ? Math.ceil(nearbyResorts[nearbyResorts.length - 1].distanceKm)
         : 25;
@@ -176,14 +220,18 @@ const getDestinationBySlug = async (req, res, next) => {
       destination,
       weather,
       nearbyDestinations,
-      nearbyResorts: nearbyResorts.slice(0, 60),
+      nearbyResorts: beyond25Fallback ? nearbyResorts : nearbyResorts.slice(0, 500),
       staySearchMeta: {
         effectiveRadiusKm,
+        requestedMaxDistanceKm: requestedMaxDistance,
         beyond25Fallback,
         totalWithin5: within5.length,
         totalWithin10: within10.length,
         totalWithin15: within15.length,
         totalWithin25: within25.length,
+        referenceCoordinates: destHasValidCoords
+          ? { latitude: destination.latitude, longitude: destination.longitude }
+          : null,
       },
       reviews,
     });

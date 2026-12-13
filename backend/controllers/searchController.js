@@ -6,8 +6,8 @@
 const Destination = require('../models/Destination');
 const Resort = require('../models/Resort');
 const { DISTRICTS_MASTER, TALUKS_TOWNS } = require('../data/districts');
-const { RESORT_APPROVAL_STATUS, KARNATAKA_REGIONS } = require('../config/constants');
-const { haversineDistanceKm } = require('../utils/haversine');
+const { RESORT_APPROVAL_STATUS, KARNATAKA_REGIONS, inferStayGroup } = require('../config/constants');
+const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { scoreCandidateMatch, normalizeText } = require('../utils/fuzzySearch');
 
 /**
@@ -197,7 +197,8 @@ const smartSearch = async (req, res, next) => {
     const season = (req.query.season || '').trim();
     const regionFilter = (req.query.region || '').trim();
     const offbeatOnly = req.query.offbeat === 'true';
-    const maxDistanceKm = Math.min(Math.max(parseInt(req.query.distance, 10) || 100, 25), 250);
+    const hasExplicitDistance = req.query.distance !== undefined && req.query.distance !== '';
+    const maxDistanceKm = Math.min(Math.max(parseInt(req.query.distance, 10) || 100, 5), 250);
 
     const [allDestinations, allApprovedResorts] = await Promise.all([
       Destination.find().lean(),
@@ -311,17 +312,21 @@ const smartSearch = async (req, res, next) => {
     if (centerPoint) {
       const exactIds = new Set(exactMatches.map((d) => String(d._id)));
 
-      const withDistances = allDestinations
-        .filter((d) => !exactIds.has(String(d._id)))
-        .map((d) => ({
-          ...d,
-          distanceKm: haversineDistanceKm(
-            centerPoint.latitude,
-            centerPoint.longitude,
-            d.latitude,
-            d.longitude
-          ),
-        }));
+      const centerValid = hasValidCoordinates(centerPoint.latitude, centerPoint.longitude);
+
+      const withDistances = centerValid
+        ? allDestinations
+            .filter((d) => !exactIds.has(String(d._id)) && hasValidCoordinates(d.latitude, d.longitude))
+            .map((d) => ({
+              ...d,
+              distanceKm: haversineDistanceKm(
+                centerPoint.latitude,
+                centerPoint.longitude,
+                d.latitude,
+                d.longitude
+              ),
+            }))
+        : [];
 
       const filteredOthers = applyDestinationFilters(withDistances, {
         category,
@@ -343,25 +348,35 @@ const smartSearch = async (req, res, next) => {
         .filter((d) => !sameDistrictIds.has(String(d._id)) && d.distanceKm <= maxDistanceKm)
         .sort((a, b) => a.distanceKm - b.distanceKm);
 
-      // Approved resorts in same district or within maxDistanceKm
-      const nearbyResorts = allApprovedResorts
-        .map((r) => ({
-          ...r,
-          distancePlaceName: centerPoint.name,
-          distanceKm: haversineDistanceKm(
-            centerPoint.latitude,
-            centerPoint.longitude,
-            r.latitude,
-            r.longitude
-          ),
-        }))
-        .filter((r) => {
-          if (budget && r.budgetLevel !== budget.toLowerCase()) return false;
-          if (regionFilter && r.region !== regionFilter) return false;
-          return r.district === centerPoint.district || r.distanceKm <= maxDistanceKm;
-        })
-        .sort((a, b) => Number(Boolean(b.bookable)) - Number(Boolean(a.bookable)) || a.distanceKm - b.distanceKm)
-        .slice(0, 60);
+      // Approved resorts with valid coordinates within maxDistanceKm (or same district when browsing >= 50 km)
+      const nearbyResorts = centerValid
+        ? allApprovedResorts
+            .filter((r) => hasValidCoordinates(r.latitude, r.longitude))
+            .map((r) => {
+              const distanceKm = haversineDistanceKm(
+                centerPoint.latitude,
+                centerPoint.longitude,
+                r.latitude,
+                r.longitude
+              );
+              return {
+                ...r,
+                stayGroup: r.stayGroup || inferStayGroup(r.propertyType),
+                distancePlaceName: centerPoint.name,
+                distanceKm,
+                isNearbyWidened: distanceKm > 15,
+              };
+            })
+            .filter((r) => {
+              if (!Number.isFinite(r.distanceKm)) return false;
+              if (budget && r.budgetLevel !== budget.toLowerCase()) return false;
+              if (regionFilter && r.region !== regionFilter) return false;
+              if (hasExplicitDistance) return r.distanceKm <= maxDistanceKm;
+              return r.district === centerPoint.district || r.distanceKm <= maxDistanceKm;
+            })
+            .sort((a, b) => Number(Boolean(b.bookable)) - Number(Boolean(a.bookable)) || a.distanceKm - b.distanceKm)
+            .slice(0, 120)
+        : [];
 
       // If town (e.g. Haveri) has no exact attractions in district, enrich with region highlights if nearby is sparse
       let regionalPopular = [];

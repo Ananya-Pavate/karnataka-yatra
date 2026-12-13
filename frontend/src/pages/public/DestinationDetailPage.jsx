@@ -4,7 +4,7 @@
 // local food, nearby attractions, Leaflet map, Open-Meteo weather widget,
 // area resorts, Budget Estimator, and Reviews.
 // ==============================================================================
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Plane, Train, Car, Utensils, Calendar, MapPin, Star, Heart } from 'lucide-react';
 import api from '../../api/client';
@@ -32,18 +32,47 @@ export default function DestinationDetailPage() {
   const [stayBudgetFilter, setStayBudgetFilter] = useState('All');
   const [stayRatingFilter, setStayRatingFilter] = useState(0);
   const [stayDistanceFilter, setStayDistanceFilter] = useState(25);
+  const [hasBeyond25Fallback, setHasBeyond25Fallback] = useState(false);
+  const [staysLoading, setStaysLoading] = useState(false);
   const [staySort, setStaySort] = useState('distance');
+  const stayRequestIdRef = useRef(0);
 
   const loadDetail = async () => {
+    const reqId = ++stayRequestIdRef.current;
     setLoading(true);
     try {
       const { data } = await api.get(`/destinations/${slug}`);
+      if (reqId !== stayRequestIdRef.current) return;
       setPayload(data);
-      setStayDistanceFilter(data?.staySearchMeta?.effectiveRadiusKm || 25);
+      const isFallback = Boolean(data?.staySearchMeta?.beyond25Fallback);
+      setHasBeyond25Fallback(isFallback);
+      setStayDistanceFilter(isFallback ? null : data?.staySearchMeta?.effectiveRadiusKm || 25);
     } catch {
-      setPayload(null);
+      if (reqId === stayRequestIdRef.current) setPayload(null);
     } finally {
-      setLoading(false);
+      if (reqId === stayRequestIdRef.current) setLoading(false);
+    }
+  };
+
+  const handleDistanceChange = async (nextKm) => {
+    const reqId = ++stayRequestIdRef.current;
+    setStayDistanceFilter(nextKm);
+    setStaysLoading(true);
+    try {
+      const url =
+        nextKm === null
+          ? `/destinations/${slug}`
+          : `/destinations/${slug}?maxDistance=${encodeURIComponent(nextKm)}`;
+      const { data } = await api.get(url);
+      if (reqId !== stayRequestIdRef.current) return;
+      setPayload(data);
+      if (data?.staySearchMeta?.beyond25Fallback) {
+        setHasBeyond25Fallback(true);
+      }
+    } catch {
+      // Keep existing payload while enforcing client-side distance filter
+    } finally {
+      if (reqId === stayRequestIdRef.current) setStaysLoading(false);
     }
   };
 
@@ -295,17 +324,16 @@ export default function DestinationDetailPage() {
             {payload.staySearchMeta?.beyond25Fallback ? (
               <p className="mt-1 text-xs font-medium text-amber-800">
                 No stays found within 25 km of {destination.name}. Showing the nearest stays further away (labeled{' '}
-                <em>“Stays nearby (X km away)”</em>).
+                <em>“Stays nearby (X km away)”</em>). Select 5–25 km below to filter strictly by radius.
               </p>
-            ) : payload.staySearchMeta?.effectiveRadiusKm > 15 ? (
+            ) : stayDistanceFilter !== null && stayDistanceFilter > 15 ? (
               <p className="mt-1 text-xs text-hampi-700">
-                Fewer than 3 stays within 15 km — widened search to{' '}
-                <strong>{payload.staySearchMeta.effectiveRadiusKm} km</strong>. Stays beyond 15 km are labeled{' '}
+                Showing stays within <strong>{stayDistanceFilter} km</strong> of {destination.name}. Stays beyond 15 km are labeled{' '}
                 <em>“Stays nearby (X km away)”</em>.
               </p>
-            ) : payload.staySearchMeta?.effectiveRadiusKm > 5 ? (
+            ) : stayDistanceFilter !== null ? (
               <p className="mt-1 text-xs text-hampi-700">
-                Showing stays within <strong>{payload.staySearchMeta.effectiveRadiusKm} km</strong> of {destination.name}.
+                Showing stays within <strong>{stayDistanceFilter} km</strong> of {destination.name}.
               </p>
             ) : null}
           </div>
@@ -346,7 +374,8 @@ export default function DestinationDetailPage() {
             <button
               key={km}
               type="button"
-              onClick={() => setStayDistanceFilter(km)}
+              onClick={() => handleDistanceChange(km)}
+              aria-pressed={stayDistanceFilter === km}
               className={`rounded-full px-3 py-1 font-semibold border transition ${
                 stayDistanceFilter === km
                   ? 'bg-ghats-700 text-white border-ghats-700'
@@ -356,6 +385,20 @@ export default function DestinationDetailPage() {
               {km} km
             </button>
           ))}
+          {hasBeyond25Fallback && (
+            <button
+              type="button"
+              onClick={() => handleDistanceChange(null)}
+              aria-pressed={stayDistanceFilter === null}
+              className={`rounded-full px-3 py-1 font-semibold border transition ${
+                stayDistanceFilter === null
+                  ? 'bg-ghats-700 text-white border-ghats-700'
+                  : 'bg-hampi-50 text-hampi-700 border-hampi-200 hover:bg-hampi-100'
+              }`}
+            >
+              Nearest (&gt; 25 km)
+            </button>
+          )}
 
           <select
             value={stayBudgetFilter}
@@ -379,14 +422,21 @@ export default function DestinationDetailPage() {
           </select>
         </div>
 
-        {(() => {
+        {staysLoading ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="h-72 animate-pulse rounded-2xl bg-hampi-200/40" />
+            ))}
+          </div>
+        ) : (() => {
           const filteredStays = nearbyResorts
             .filter((r) => {
-              const group = r.stayGroup || 'Resorts';
+              const group = r.stayGroup || 'Hotels';
               if (stayTypeFilter !== 'All' && group !== stayTypeFilter) return false;
               if (stayBudgetFilter !== 'All' && r.budgetLevel !== stayBudgetFilter) return false;
               if ((r.averageRating || 0) < stayRatingFilter) return false;
-              if (!payload.staySearchMeta?.beyond25Fallback && (r.distanceKm ?? 0) > stayDistanceFilter) {
+              if (typeof r.distanceKm !== 'number' || !Number.isFinite(r.distanceKm)) return false;
+              if (stayDistanceFilter !== null && r.distanceKm > stayDistanceFilter) {
                 return false;
               }
               return true;
@@ -397,7 +447,7 @@ export default function DestinationDetailPage() {
               }
               if (staySort === 'price_desc') return (b.startingPricePerNight || 0) - (a.startingPricePerNight || 0);
               if (staySort === 'rating') return (b.averageRating || 0) - (a.averageRating || 0);
-              return (a.distanceKm || 0) - (b.distanceKm || 0);
+              return a.distanceKm - b.distanceKm;
             });
 
           if (filteredStays.length === 0) {
@@ -405,14 +455,36 @@ export default function DestinationDetailPage() {
               <div className="rounded-2xl border border-hampi-200 bg-white p-8 text-center">
                 <p className="font-serif text-xl font-bold text-hampi-900">No stays yet</p>
                 <p className="mt-1 text-xs text-hampi-700">
-                  No stays match these filters within {stayDistanceFilter} km of {destination.name}. Try widening distance or send us an enquiry.
+                  {stayDistanceFilter !== null
+                    ? `No stays match these filters within ${stayDistanceFilter} km of ${destination.name}. Try widening distance or send us an enquiry.`
+                    : `No stays match these filters near ${destination.name}. Try resetting filters or send us an enquiry.`}
                 </p>
-                <Link
-                  to="/contact"
-                  className="mt-4 inline-block rounded-xl bg-hampi-900 px-5 py-2.5 text-xs font-bold text-mysore-400"
-                >
-                  Enquire
-                </Link>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                  {stayDistanceFilter !== null && stayDistanceFilter < 25 && (
+                    <button
+                      type="button"
+                      onClick={() => handleDistanceChange(25)}
+                      className="rounded-xl border border-ghats-700 bg-ghats-700 px-4 py-2 text-xs font-bold text-white"
+                    >
+                      Try 25 km
+                    </button>
+                  )}
+                  {hasBeyond25Fallback && stayDistanceFilter !== null && (
+                    <button
+                      type="button"
+                      onClick={() => handleDistanceChange(null)}
+                      className="rounded-xl border border-hampi-200 bg-hampi-50 px-4 py-2 text-xs font-bold text-hampi-900"
+                    >
+                      Show nearest (&gt; 25 km)
+                    </button>
+                  )}
+                  <Link
+                    to="/contact"
+                    className="inline-block rounded-xl bg-hampi-900 px-5 py-2 text-xs font-bold text-mysore-400"
+                  >
+                    Enquire
+                  </Link>
+                </div>
               </div>
             );
           }
@@ -431,7 +503,7 @@ export default function DestinationDetailPage() {
           return (
             <div className="space-y-8">
               {groupsOrder.map((grp) => {
-                const items = filteredStays.filter((s) => (s.stayGroup || 'Resorts') === grp);
+                const items = filteredStays.filter((s) => (s.stayGroup || 'Hotels') === grp);
                 if (items.length === 0) return null;
                 return (
                   <div key={grp}>

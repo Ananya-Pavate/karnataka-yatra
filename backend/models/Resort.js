@@ -9,6 +9,7 @@ const {
   KARNATAKA_DISTRICTS,
   RESORT_APPROVAL_STATUS,
   BUDGET_LEVELS,
+  inferStayGroup,
 } = require('../config/constants');
 
 const resortSchema = new mongoose.Schema(
@@ -95,7 +96,9 @@ const resortSchema = new mongoose.Schema(
     stayGroup: {
       type: String,
       enum: ['Resorts', 'Hotels', 'Homestays', 'Budget stays'],
-      default: 'Hotels',
+      default: function () {
+        return inferStayGroup(this.propertyType);
+      },
     },
     listingStatus: {
       type: String,

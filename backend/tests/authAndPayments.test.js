@@ -24,6 +24,7 @@ const RoomNightLedger = require('../models/RoomNightLedger');
 const SecurityLog = require('../models/SecurityLog');
 const PlatformSettings = require('../models/PlatformSettings');
 const { ROLES, OWNER_APPROVAL_STATUS, RESORT_APPROVAL_STATUS } = require('../config/constants');
+const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 
 let server;
 let baseUrl;
@@ -1734,5 +1735,275 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     });
     assert.equal(unhideRes.status, 200);
     assert.equal(unhideRes.body.resort.isActive, true);
+  });
+
+  it('16. Strictly enforces 5/10/15/25 km distance filters, type combinations, owner & OSM stays, destination reference coords, and invalid-coordinate exclusion', async () => {
+    // Direct unit checks for invalid/missing coordinate validation
+    assert.equal(hasValidCoordinates(17.5, 77.0), true);
+    assert.equal(hasValidCoordinates(0, 0), false);
+    assert.equal(hasValidCoordinates(NaN, 77.0), false);
+    assert.equal(hasValidCoordinates(91, 77.0), false);
+    assert.equal(hasValidCoordinates(17.5, 181), false);
+    assert.equal(hasValidCoordinates(null, 77.0), false);
+    assert.equal(hasValidCoordinates('17.5', 77.0), false);
+    assert.equal(haversineDistanceKm(17.5, 77.0, NaN, 77.0), Infinity);
+
+    const ownerUser = await User.findOne({ email: 'claim.owner@example.com' });
+    assert.ok(ownerUser);
+
+    const anchorDest = await Destination.create({
+      name: 'Filter Anchor Test',
+      name_kn: 'ಫಿಲ್ಟರ್ ಪರೀಕ್ಷೆ',
+      slug: 'filter-anchor-test',
+      district: 'Bidar',
+      region: 'North Karnataka',
+      latitude: 17.5,
+      longitude: 77.0,
+      category: 'Heritage',
+      best_season: 'Winter',
+      budget_level: 'mid-range',
+      short_description: 'Isolated destination anchor for distance filtering tests.',
+      image: '/images/hero/badami.jpg',
+    });
+
+    // Clear all stays within 100 km of (17.5, 77.0)? Bidar/Kalaburagi wasn't used in earlier tests,
+    // and just in case, verify stays across 3 km, 7.8 km, 12.2 km, 21.1 km, and 44.5 km.
+    const stay3KmOsmHotel = await Resort.create({
+      name: '3km Hotel OSM',
+      slug: 'stay-3km-hotel-osm-test',
+      district: 'Bidar',
+      region: 'North Karnataka',
+      latitude: 17.527, // ~3.0 km
+      longitude: 77.0,
+      propertyType: 'Hotel',
+      stayGroup: 'Hotels',
+      listingStatus: 'listed',
+      isSampleListing: false,
+      bookable: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/999000501',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    // Owner stay with propertyType='Eco Lodge' and omitted stayGroup -> infers 'Resorts'
+    const stay78KmOwnerResort = await Resort.create({
+      owner: ownerUser._id,
+      name: '7.8km Eco Resort Owner',
+      slug: 'stay-78km-eco-resort-owner-test',
+      district: 'Bidar',
+      region: 'North Karnataka',
+      latitude: 17.57, // ~7.8 km
+      longitude: 77.0,
+      propertyType: 'Eco Lodge',
+      listingStatus: 'partnered',
+      isSampleListing: false,
+      bookable: true,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+    assert.equal(stay78KmOwnerResort.stayGroup, 'Resorts');
+
+    const stay122KmOsmHomestay = await Resort.create({
+      name: '12.2km Homestay OSM',
+      slug: 'stay-122km-homestay-osm-test',
+      district: 'Bidar',
+      region: 'North Karnataka',
+      latitude: 17.61, // ~12.2 km
+      longitude: 77.0,
+      propertyType: 'Guest House',
+      stayGroup: 'Homestays',
+      listingStatus: 'listed',
+      isSampleListing: false,
+      bookable: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/999000503',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    const stay211KmOwnerBudget = await Resort.create({
+      owner: ownerUser._id,
+      name: '21.1km Budget Camp Owner',
+      slug: 'stay-211km-budget-owner-test',
+      district: 'Bidar',
+      region: 'North Karnataka',
+      latitude: 17.69, // ~21.1 km
+      longitude: 77.0,
+      propertyType: 'Budget Stay',
+      stayGroup: 'Budget stays',
+      listingStatus: 'partnered',
+      isSampleListing: false,
+      bookable: true,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    await Resort.create({
+      name: '44.5km Far Stay',
+      slug: 'stay-445km-far-test',
+      district: 'Bidar',
+      region: 'North Karnataka',
+      latitude: 17.9, // ~44.5 km
+      longitude: 77.0,
+      propertyType: 'Resort',
+      stayGroup: 'Resorts',
+      listingStatus: 'listed',
+      isSampleListing: false,
+      bookable: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/999000505',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    // Missing / invalid coordinate stays (0,0; NaN; out-of-range)
+    await Resort.collection.insertMany([
+      {
+        name: 'Zero Island Invalid Stay',
+        slug: 'zero-island-invalid-test',
+        district: 'Bidar',
+        region: 'North Karnataka',
+        latitude: 0,
+        longitude: 0,
+        propertyType: 'Hotel',
+        stayGroup: 'Hotels',
+        listingStatus: 'listed',
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+      },
+      {
+        name: 'NaN Lat Invalid Stay',
+        slug: 'nan-lat-invalid-test',
+        district: 'Bidar',
+        region: 'North Karnataka',
+        latitude: NaN,
+        longitude: 77.0,
+        propertyType: 'Resort',
+        stayGroup: 'Resorts',
+        listingStatus: 'listed',
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+      },
+      {
+        name: 'Out Of Bounds Invalid Stay',
+        slug: 'out-of-bounds-invalid-test',
+        district: 'Bidar',
+        region: 'North Karnataka',
+        latitude: 120,
+        longitude: 77.0,
+        propertyType: 'Hotel',
+        stayGroup: 'Hotels',
+        listingStatus: 'listed',
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+      },
+    ]);
+
+    const badQuery = await request(`/api/destinations/${anchorDest.slug}?maxDistance=-5`);
+    assert.equal(badQuery.status, 400);
+
+    // 1. 5 km filter: only 3km Hotel OSM
+    const res5 = await request(`/api/destinations/${anchorDest.slug}?maxDistance=5`);
+    assert.equal(res5.status, 200);
+    assert.equal(res5.body.staySearchMeta.beyond25Fallback, false);
+    assert.equal(res5.body.staySearchMeta.effectiveRadiusKm, 5);
+    assert.deepEqual(
+      res5.body.nearbyResorts.map((r) => r.slug),
+      [stay3KmOsmHotel.slug]
+    );
+    const expected3Km = haversineDistanceKm(17.5, 77.0, 17.527, 77.0);
+    assert.equal(res5.body.nearbyResorts[0].distanceKm, expected3Km);
+    assert.equal(res5.body.nearbyResorts[0].distancePlaceName, anchorDest.name);
+    assert.equal(res5.body.nearbyResorts[0].nearbyLabel, `${expected3Km} km from ${anchorDest.name}`);
+
+    // 2. 10 km filter: 3km + 7.8km
+    const res10 = await request(`/api/destinations/${anchorDest.slug}?maxDistance=10`);
+    assert.equal(res10.status, 200);
+    assert.deepEqual(
+      res10.body.nearbyResorts.map((r) => r.slug),
+      [stay3KmOsmHotel.slug, stay78KmOwnerResort.slug]
+    );
+
+    // 3. 15 km filter: 3km + 7.8km + 12.2km (excludes 21.1km, 44.5km, and all invalid coords)
+    const res15 = await request(`/api/destinations/${anchorDest.slug}?maxDistance=15`);
+    assert.equal(res15.status, 200);
+    assert.deepEqual(
+      res15.body.nearbyResorts.map((r) => r.slug),
+      [stay3KmOsmHotel.slug, stay78KmOwnerResort.slug, stay122KmOsmHomestay.slug]
+    );
+    assert.ok(res15.body.nearbyResorts.every((r) => typeof r.distanceKm === 'number' && r.distanceKm <= 15));
+
+    // 4. 25 km filter: includes all 4 up to 21.1km (labeled 'Stays nearby'), excludes 44.5km and invalid coords
+    const res25 = await request(`/api/destinations/${anchorDest.slug}?maxDistance=25`);
+    assert.equal(res25.status, 200);
+    assert.deepEqual(
+      res25.body.nearbyResorts.map((r) => r.slug),
+      [
+        stay3KmOsmHotel.slug,
+        stay78KmOwnerResort.slug,
+        stay122KmOsmHomestay.slug,
+        stay211KmOwnerBudget.slug,
+      ]
+    );
+    const budgetCard25 = res25.body.nearbyResorts.find((r) => r.slug === stay211KmOwnerBudget.slug);
+    assert.equal(budgetCard25.isNearbyWidened, true);
+    assert.equal(budgetCard25.nearbyLabel, `Stays nearby (${budgetCard25.distanceKm} km away)`);
+
+    // 5. Type + distance combinations
+    const [onlyHotels15, onlyResorts5, onlyResorts10, onlyHomestays15, onlyBudget15, onlyBudget25] =
+      await Promise.all([
+        request(`/api/destinations/${anchorDest.slug}?maxDistance=15&stayGroup=Hotels`),
+        request(`/api/destinations/${anchorDest.slug}?maxDistance=5&stayGroup=Resorts`),
+        request(`/api/destinations/${anchorDest.slug}?maxDistance=10&stayGroup=Resorts`),
+        request(`/api/destinations/${anchorDest.slug}?maxDistance=15&stayGroup=Homestays`),
+        request(`/api/destinations/${anchorDest.slug}?maxDistance=15&stayGroup=${encodeURIComponent('Budget stays')}`),
+        request(`/api/destinations/${anchorDest.slug}?maxDistance=25&stayGroup=${encodeURIComponent('Budget stays')}`),
+      ]);
+    assert.deepEqual(onlyHotels15.body.nearbyResorts.map((r) => r.slug), [stay3KmOsmHotel.slug]);
+    assert.deepEqual(onlyResorts5.body.nearbyResorts.map((r) => r.slug), []);
+    assert.deepEqual(onlyResorts10.body.nearbyResorts.map((r) => r.slug), [stay78KmOwnerResort.slug]);
+    assert.deepEqual(onlyHomestays15.body.nearbyResorts.map((r) => r.slug), [stay122KmOsmHomestay.slug]);
+    assert.deepEqual(onlyBudget15.body.nearbyResorts.map((r) => r.slug), []);
+    assert.deepEqual(onlyBudget25.body.nearbyResorts.map((r) => r.slug), [stay211KmOwnerBudget.slug]);
+
+    // 6. Remote destination where nearest valid stay is >25km (must NOT include >25km stays when ?maxDistance=15 is selected)
+    const remoteDest = await Destination.create({
+      name: 'Remote Fallback Anchor',
+      name_kn: 'ದೂರ ಪರೀಕ್ಷೆ',
+      slug: 'remote-fallback-anchor-test',
+      district: 'Bidar',
+      region: 'North Karnataka',
+      latitude: 18.2,
+      longitude: 77.0,
+      category: 'Offbeat',
+      best_season: 'All Year',
+      budget_level: 'budget',
+      short_description: 'Destination with zero stays within 25 km.',
+      image: '/images/hero/hampi.jpg',
+    });
+    const remoteDefault = await request(`/api/destinations/${remoteDest.slug}`);
+    assert.equal(remoteDefault.status, 200);
+    assert.equal(remoteDefault.body.staySearchMeta.beyond25Fallback, true);
+    assert.ok(remoteDefault.body.nearbyResorts.length > 0);
+    assert.ok(remoteDefault.body.nearbyResorts.every((r) => typeof r.distanceKm === 'number' && Number.isFinite(r.distanceKm) && r.distanceKm > 25));
+
+    const remoteStrict15 = await request(`/api/destinations/${remoteDest.slug}?maxDistance=15`);
+    assert.equal(remoteStrict15.status, 200);
+    assert.equal(remoteStrict15.body.staySearchMeta.beyond25Fallback, false);
+    assert.equal(remoteStrict15.body.nearbyResorts.length, 0);
+
+    // 7. Smart search also excludes invalid coordinates & honors explicit 15 km radius
+    const search15 = await request('/api/search?q=Filter%20Anchor%20Test&distance=15');
+    assert.equal(search15.status, 200);
+    const searchSlugs = search15.body.resorts.map((r) => r.slug);
+    assert.ok(searchSlugs.includes(stay3KmOsmHotel.slug));
+    assert.ok(searchSlugs.includes(stay78KmOwnerResort.slug));
+    assert.ok(searchSlugs.includes(stay122KmOsmHomestay.slug));
+    assert.ok(!searchSlugs.includes(stay211KmOwnerBudget.slug));
+    assert.ok(!searchSlugs.includes('stay-445km-far-test'));
+    assert.ok(!searchSlugs.includes('zero-island-invalid-test'));
+    assert.ok(!searchSlugs.includes('nan-lat-invalid-test'));
+    assert.ok(!searchSlugs.includes('out-of-bounds-invalid-test'));
   });
 });

@@ -8,15 +8,22 @@ const EARTH_RADIUS_KM = 6371;
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
 
 /**
+ * Validate that a lat/lon pair consists of finite numeric coordinates within bounds
+ * and is not the placeholder (0, 0) coordinate.
+ */
+const hasValidCoordinates = (lat, lon) => {
+  if (typeof lat !== 'number' || typeof lon !== 'number') return false;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return false;
+  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return false;
+  if (lat === 0 && lon === 0) return false;
+  return true;
+};
+
+/**
  * Compute distance in kilometers (rounded to 1 decimal place) using Haversine formula.
  */
 const haversineDistanceKm = (lat1, lon1, lat2, lon2) => {
-  if (
-    typeof lat1 !== 'number' ||
-    typeof lon1 !== 'number' ||
-    typeof lat2 !== 'number' ||
-    typeof lon2 !== 'number'
-  ) {
+  if (!hasValidCoordinates(lat1, lon1) || !hasValidCoordinates(lat2, lon2)) {
     return Infinity;
   }
 
@@ -36,4 +43,5 @@ const haversineDistanceKm = (lat1, lon1, lat2, lon2) => {
 
 module.exports = {
   haversineDistanceKm,
+  hasValidCoordinates,
 };
