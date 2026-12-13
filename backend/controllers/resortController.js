@@ -10,6 +10,7 @@ const User = require('../models/User');
 const { RESORT_APPROVAL_STATUS, ROLES } = require('../config/constants');
 const { AppError } = require('../middleware/errorHandler');
 const notificationService = require('../services/notificationService');
+const osmDiscoveryService = require('../services/osmDiscoveryService');
 
 const slugify = (text) =>
   String(text)
@@ -42,6 +43,7 @@ const listResorts = async (req, res, next) => {
     const filter = {
       approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
       isActive: true,
+      isSampleListing: { $ne: true },
     };
 
     if (region) filter.region = region;
@@ -65,7 +67,7 @@ const listResorts = async (req, res, next) => {
     const pageNum = Math.max(parseInt(page, 10) || 1, 1);
     const limitNum = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 60);
 
-    const [resorts, total] = await Promise.all([
+    const [dbResorts, dbTotal] = await Promise.all([
       Resort.find(filter)
         .populate('destination', 'name name_kn slug')
         .sort({ bookable: -1, isFeatured: -1, averageRating: -1, name: 1 })
@@ -74,6 +76,30 @@ const listResorts = async (req, res, next) => {
         .lean(),
       Resort.countDocuments(filter),
     ]);
+
+    let resorts = dbResorts;
+    let total = dbTotal;
+
+    // Before production seed migration, serve read-only verified OpenStreetMap stays
+    // instead of synthetic sample stays when no non-sample stays are in MongoDB.
+    if (
+      total === 0 &&
+      process.env.NODE_ENV !== 'test' &&
+      !budget &&
+      !maxPrice &&
+      featured !== 'true'
+    ) {
+      const snapshotMatches = osmDiscoveryService.listSnapshotStays({
+        region,
+        district,
+        stayGroup,
+        listingStatus,
+        bookable,
+        q,
+      });
+      total = snapshotMatches.length;
+      resorts = snapshotMatches.slice((pageNum - 1) * limitNum, pageNum * limitNum);
+    }
 
     res.status(200).json({
       success: true,
@@ -104,8 +130,25 @@ const getResortDetail = async (req, res, next) => {
       .lean();
 
     if (!resort) {
+      const osmFallback = osmDiscoveryService.findBySlugOrId(slugOrId);
+      if (osmFallback) {
+        return res.status(200).json({
+          success: true,
+          resort: osmFallback,
+          rooms: [],
+          reviews: [],
+        });
+      }
       return next(new AppError('Resort not found.', 404));
     }
+
+    const enrichedResort =
+      resort.source === 'OpenStreetMap' && !resort.osmUrl
+        ? {
+            ...resort,
+            osmUrl: osmDiscoveryService.buildOsmUrl(resort.osmType, resort.osmId, resort.sourceId),
+          }
+        : resort;
 
     // Hide unapproved resorts from public visitors (only owner or admin can preview)
     const isOwnerOrAdmin =
@@ -126,7 +169,7 @@ const getResortDetail = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      resort,
+      resort: enrichedResort,
       rooms,
       reviews,
     });

@@ -293,9 +293,14 @@ export default function ResortDetailPage() {
         </div>
         <div className="rounded-3xl bg-hampi-900 p-6 text-white flex flex-col justify-between">
           <div>
-            <span className="rounded-full bg-mysore-400 px-3 py-0.5 text-xs font-bold text-hampi-900">
-              {resort.propertyType}
-            </span>
+            <div className="flex flex-wrap gap-1.5">
+              <span className="rounded-full bg-mysore-400 px-3 py-0.5 text-xs font-bold text-hampi-900">
+                {resort.propertyType}
+              </span>
+              <span className="rounded-full bg-white/15 px-3 py-0.5 text-xs font-semibold text-white">
+                {isBookable ? 'Owner-Managed • Bookable' : `${resort.source || 'OpenStreetMap'} Listing`}
+              </span>
+            </div>
             <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-bold">{resort.name}</h1>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-hampi-100">
               <MapPin className="h-4 w-4 shrink-0 text-mysore-400" />{' '}
@@ -351,6 +356,19 @@ export default function ResortDetailPage() {
                   className="font-semibold text-ghats-700 underline break-all"
                 >
                   {externalWebsite}
+                </a>
+              </p>
+            )}
+            {(resort.osmUrl || (resort.osmType && resort.osmId)) && (
+              <p className="mt-2 text-xs text-hampi-700">
+                Map Source:{' '}
+                <a
+                  href={resort.osmUrl || `https://www.openstreetmap.org/${resort.osmType}/${resort.osmId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-ghats-700 underline break-all"
+                >
+                  View on OpenStreetMap ({resort.sourceId || `${resort.osmType}/${resort.osmId}`})
                 </a>
               </p>
             )}

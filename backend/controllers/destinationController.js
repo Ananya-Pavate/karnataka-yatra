@@ -10,6 +10,7 @@ const { DISTRICTS_MASTER } = require('../data/districts');
 const { RESORT_APPROVAL_STATUS, inferStayGroup } = require('../config/constants');
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { getWeatherByCoords } = require('../services/weatherService');
+const osmDiscoveryService = require('../services/osmDiscoveryService');
 const { AppError } = require('../middleware/errorHandler');
 
 /**
@@ -112,7 +113,11 @@ const getDestinationBySlug = async (req, res, next) => {
       Destination.find({ _id: { $ne: destination._id } })
         .select('name name_kn slug district region category image latitude longitude budget_level best_season')
         .lean(),
-      Resort.find({ approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true })
+      Resort.find({
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+        isSampleListing: { $ne: true },
+      })
         .populate('destination', 'name slug')
         .lean(),
       Review.find({ destination: destination._id, isApproved: true })
@@ -142,9 +147,18 @@ const getDestinationBySlug = async (req, res, next) => {
           .slice(0, 8)
       : [];
 
+    const discoveryRadiusKm =
+      requestedMaxDistance !== null ? Math.max(requestedMaxDistance, 25) : 25;
+    const { stays: discoveredStays, overpassStatus } = destHasValidCoords
+      ? await osmDiscoveryService.discoverStaysForCoordinates(destination, {
+          dbStays: approvedResorts,
+          maxRadiusKm: discoveryRadiusKm,
+        })
+      : { stays: [], overpassStatus: 'invalid_coordinates' };
+
     const allWithDistance = destHasValidCoords
-      ? approvedResorts
-          .filter((r) => hasValidCoordinates(r.latitude, r.longitude))
+      ? discoveredStays
+          .filter((r) => r.isSampleListing !== true && hasValidCoordinates(r.latitude, r.longitude))
           .map((r) => {
             const distanceKm = haversineDistanceKm(
               destination.latitude,
@@ -153,9 +167,15 @@ const getDestinationBySlug = async (req, res, next) => {
               r.longitude
             );
             const normalizedStayGroup = r.stayGroup || inferStayGroup(r.propertyType);
+            const osmUrl =
+              r.osmUrl ||
+              (r.source === 'OpenStreetMap'
+                ? osmDiscoveryService.buildOsmUrl(r.osmType, r.osmId, r.sourceId)
+                : '');
             return {
               ...r,
               stayGroup: normalizedStayGroup,
+              osmUrl,
               distanceKm,
               distancePlaceName: destination.name,
               nearestDestinationName: r.destination?.name || destination.name,
@@ -187,13 +207,13 @@ const getDestinationBySlug = async (req, res, next) => {
     const within25 = filteredWithDistance.filter((r) => r.distanceKm <= 25);
 
     let effectiveRadiusKm = 25;
-    let beyond25Fallback = false;
+    let noNearbyWithin25 = false;
     let nearbyResorts = within25;
 
     if (requestedMaxDistance !== null) {
       effectiveRadiusKm = requestedMaxDistance;
-      beyond25Fallback = false;
       nearbyResorts = filteredWithDistance.filter((r) => r.distanceKm <= requestedMaxDistance);
+      noNearbyWithin25 = requestedMaxDistance >= 25 && nearbyResorts.length === 0;
     } else if (within5.length >= 3) {
       effectiveRadiusKm = 5;
       nearbyResorts = within5;
@@ -207,12 +227,10 @@ const getDestinationBySlug = async (req, res, next) => {
       effectiveRadiusKm = 25;
       nearbyResorts = within25;
     } else {
-      // Only include stays > 25 km away on default load when nothing exists within 25 km
-      beyond25Fallback = true;
-      nearbyResorts = filteredWithDistance.slice(0, 6);
-      effectiveRadiusKm = nearbyResorts[0]
-        ? Math.ceil(nearbyResorts[nearbyResorts.length - 1].distanceKm)
-        : 25;
+      // Never return unrelated accommodations (> 25 km) as fallback results
+      effectiveRadiusKm = 25;
+      nearbyResorts = [];
+      noNearbyWithin25 = true;
     }
 
     res.status(200).json({
@@ -220,11 +238,14 @@ const getDestinationBySlug = async (req, res, next) => {
       destination,
       weather,
       nearbyDestinations,
-      nearbyResorts: beyond25Fallback ? nearbyResorts : nearbyResorts.slice(0, 500),
+      nearbyResorts: nearbyResorts.slice(0, 500),
       staySearchMeta: {
         effectiveRadiusKm,
         requestedMaxDistanceKm: requestedMaxDistance,
-        beyond25Fallback,
+        beyond25Fallback: false,
+        noNearbyWithin5: within5.length === 0,
+        noNearbyWithin25,
+        overpassStatus,
         totalWithin5: within5.length,
         totalWithin10: within10.length,
         totalWithin15: within15.length,
@@ -249,7 +270,13 @@ const listAllDistricts = async (_req, res, next) => {
     const [destCounts, resortCounts] = await Promise.all([
       Destination.aggregate([{ $group: { _id: '$district', count: { $sum: 1 } } }]),
       Resort.aggregate([
-        { $match: { approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true } },
+        {
+          $match: {
+            approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+            isActive: true,
+            isSampleListing: { $ne: true },
+          },
+        },
         { $group: { _id: '$district', count: { $sum: 1 } } },
       ]),
     ]);
@@ -291,15 +318,21 @@ const getDistrictDetail = async (req, res, next) => {
       return next(new AppError('Karnataka district not found.', 404));
     }
 
-    const [destinations, resorts, allDestinations] = await Promise.all([
+    const [destinations, dbResorts, allDestinations] = await Promise.all([
       Destination.find({ district: districtObj.district }).lean(),
       Resort.find({
         district: districtObj.district,
         approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
         isActive: true,
+        isSampleListing: { $ne: true },
       }).lean(),
       Destination.find({ district: { $ne: districtObj.district } }).lean(),
     ]);
+
+    const resorts =
+      dbResorts.length > 0 || process.env.NODE_ENV === 'test'
+        ? dbResorts
+        : osmDiscoveryService.listSnapshotStays({ district: districtObj.district }).slice(0, 60);
 
     const nearbyDestinations = allDestinations
       .map((d) => ({

@@ -9,6 +9,7 @@ const { DISTRICTS_MASTER, TALUKS_TOWNS } = require('../data/districts');
 const { RESORT_APPROVAL_STATUS, KARNATAKA_REGIONS, inferStayGroup } = require('../config/constants');
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { scoreCandidateMatch, normalizeText } = require('../utils/fuzzySearch');
+const osmDiscoveryService = require('../services/osmDiscoveryService');
 
 /**
  * Apply optional filter chips (category, budget, season, region) to a destination list.
@@ -202,7 +203,11 @@ const smartSearch = async (req, res, next) => {
 
     const [allDestinations, allApprovedResorts] = await Promise.all([
       Destination.find().lean(),
-      Resort.find({ approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true }).lean(),
+      Resort.find({
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+        isSampleListing: { $ne: true },
+      }).lean(),
     ]);
 
     // Filter-only browse mode when no search query text is supplied
@@ -214,11 +219,16 @@ const smartSearch = async (req, res, next) => {
         region: regionFilter,
         offbeat: offbeatOnly,
       });
-      const filteredResorts = allApprovedResorts.filter((r) => {
+      let filteredResorts = allApprovedResorts.filter((r) => {
         if (regionFilter && r.region !== regionFilter) return false;
         if (budget && r.budgetLevel !== budget.toLowerCase()) return false;
         return true;
       });
+      if (filteredResorts.length === 0 && process.env.NODE_ENV !== 'test' && !budget) {
+        filteredResorts = osmDiscoveryService
+          .listSnapshotStays({ region: regionFilter })
+          .slice(0, 60);
+      }
 
       return res.status(200).json({
         success: true,
@@ -348,10 +358,36 @@ const smartSearch = async (req, res, next) => {
         .filter((d) => !sameDistrictIds.has(String(d._id)) && d.distanceKm <= maxDistanceKm)
         .sort((a, b) => a.distanceKm - b.distanceKm);
 
-      // Approved resorts with valid coordinates within maxDistanceKm (or same district when browsing >= 50 km)
+      // Discover destination-specific genuine accommodations within maxDistanceKm (sorted nearest first)
+      const discoveryRadiusKm = Math.min(maxDistanceKm, 25);
+      const { stays: osmNearCenter } = centerValid
+        ? await osmDiscoveryService.discoverStaysForCoordinates(centerPoint, {
+            dbStays: allApprovedResorts,
+            maxRadiusKm: discoveryRadiusKm,
+          })
+        : { stays: [] };
+
+      const snapshotExtended =
+        centerValid &&
+        maxDistanceKm > 25 &&
+        process.env.NODE_ENV !== 'test' &&
+        !allApprovedResorts.some((r) => r.source === 'OpenStreetMap')
+          ? osmDiscoveryService.getSnapshotStaysNear(
+              centerPoint.latitude,
+              centerPoint.longitude,
+              maxDistanceKm
+            )
+          : [];
+
+      const candidateResorts = osmDiscoveryService.deduplicateStays([
+        ...allApprovedResorts,
+        ...osmNearCenter,
+        ...snapshotExtended,
+      ]);
+
       const nearbyResorts = centerValid
-        ? allApprovedResorts
-            .filter((r) => hasValidCoordinates(r.latitude, r.longitude))
+        ? candidateResorts
+            .filter((r) => r.isSampleListing !== true && hasValidCoordinates(r.latitude, r.longitude))
             .map((r) => {
               const distanceKm = haversineDistanceKm(
                 centerPoint.latitude,
@@ -368,13 +404,12 @@ const smartSearch = async (req, res, next) => {
               };
             })
             .filter((r) => {
-              if (!Number.isFinite(r.distanceKm)) return false;
+              if (!Number.isFinite(r.distanceKm) || r.distanceKm > maxDistanceKm) return false;
               if (budget && r.budgetLevel !== budget.toLowerCase()) return false;
               if (regionFilter && r.region !== regionFilter) return false;
-              if (hasExplicitDistance) return r.distanceKm <= maxDistanceKm;
-              return r.district === centerPoint.district || r.distanceKm <= maxDistanceKm;
+              return true;
             })
-            .sort((a, b) => Number(Boolean(b.bookable)) - Number(Boolean(a.bookable)) || a.distanceKm - b.distanceKm)
+            .sort((a, b) => a.distanceKm - b.distanceKm || Number(Boolean(b.bookable)) - Number(Boolean(a.bookable)))
             .slice(0, 120)
         : [];
 
@@ -417,17 +452,18 @@ const smartSearch = async (req, res, next) => {
       });
     }
 
-    // Case 2: No exact match at all -> Fall back to nearest region's popular destinations
+    // Case 2: No exact match at all -> Fall back to popular destinations in nearest region;
+    // never dump unrelated accommodations without distance calculation.
     const fallbackRegion = regionFilter || guessNearestRegion(q);
     noExactMatch = true;
-    fallbackMessage = `No exact match, showing popular places near ${fallbackRegion}`;
+    fallbackMessage = `No exact match for "${q}", showing popular places near ${fallbackRegion}`;
 
     const regionalDestinations = applyDestinationFilters(
       allDestinations.filter((d) => d.region === fallbackRegion),
       { category, budget, season, region: '' }
     ).sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || b.averageRating - a.averageRating);
 
-    const regionalResorts = allApprovedResorts.filter((r) => r.region === fallbackRegion);
+    const regionalResorts = [];
 
     const anchor = regionalDestinations[0] || allDestinations[0];
     return res.status(200).json({

@@ -25,6 +25,7 @@ const SecurityLog = require('../models/SecurityLog');
 const PlatformSettings = require('../models/PlatformSettings');
 const { ROLES, OWNER_APPROVAL_STATUS, RESORT_APPROVAL_STATUS } = require('../config/constants');
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
+const osmDiscoveryService = require('../services/osmDiscoveryService');
 
 let server;
 let baseUrl;
@@ -1719,14 +1720,16 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.equal(hideRes.status, 200);
     assert.equal(hideRes.body.resort.isActive, false);
 
-    // Public list excludes hidden stay, and sparse destination now hits beyond25Fallback
+    // Public list excludes hidden stay, and sparse destination never falls back to > 25 km stays
     const hiddenCheck = await request('/api/resorts?q=Sparse%2018km');
     assert.equal(hiddenCheck.body.resorts.length, 0);
 
     const sparseFallbackRes = await request(`/api/destinations/${destSparse.slug}`);
     assert.equal(sparseFallbackRes.status, 200);
-    assert.equal(sparseFallbackRes.body.staySearchMeta.beyond25Fallback, true);
-    assert.ok(sparseFallbackRes.body.nearbyResorts.some((r) => r.slug === 'far-35km-stay-test'));
+    assert.equal(sparseFallbackRes.body.staySearchMeta.beyond25Fallback, false);
+    assert.equal(sparseFallbackRes.body.staySearchMeta.noNearbyWithin25, true);
+    assert.equal(sparseFallbackRes.body.nearbyResorts.length, 0);
+    assert.ok(!sparseFallbackRes.body.nearbyResorts.some((r) => r.slug === 'far-35km-stay-test'));
 
     // Unhide restores it
     const unhideRes = await request(`/api/admin/resorts/${stayAt18Km._id}/toggle-active`, {
@@ -1967,7 +1970,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.deepEqual(onlyBudget15.body.nearbyResorts.map((r) => r.slug), []);
     assert.deepEqual(onlyBudget25.body.nearbyResorts.map((r) => r.slug), [stay211KmOwnerBudget.slug]);
 
-    // 6. Remote destination where nearest valid stay is >25km (must NOT include >25km stays when ?maxDistance=15 is selected)
+    // 6. Remote destination where nearest valid stay is >25km returns empty results (never unrelated >25km fallback)
     const remoteDest = await Destination.create({
       name: 'Remote Fallback Anchor',
       name_kn: 'ದೂರ ಪರೀಕ್ಷೆ',
@@ -1984,9 +1987,9 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     });
     const remoteDefault = await request(`/api/destinations/${remoteDest.slug}`);
     assert.equal(remoteDefault.status, 200);
-    assert.equal(remoteDefault.body.staySearchMeta.beyond25Fallback, true);
-    assert.ok(remoteDefault.body.nearbyResorts.length > 0);
-    assert.ok(remoteDefault.body.nearbyResorts.every((r) => typeof r.distanceKm === 'number' && Number.isFinite(r.distanceKm) && r.distanceKm > 25));
+    assert.equal(remoteDefault.body.staySearchMeta.beyond25Fallback, false);
+    assert.equal(remoteDefault.body.staySearchMeta.noNearbyWithin25, true);
+    assert.equal(remoteDefault.body.nearbyResorts.length, 0);
 
     const remoteStrict15 = await request(`/api/destinations/${remoteDest.slug}?maxDistance=15`);
     assert.equal(remoteStrict15.status, 200);
@@ -2005,5 +2008,220 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.ok(!searchSlugs.includes('zero-island-invalid-test'));
     assert.ok(!searchSlugs.includes('nan-lat-invalid-test'));
     assert.ok(!searchSlugs.includes('out-of-bounds-invalid-test'));
+  });
+
+  it('17. Destination-specific OSM Overpass discovery, caching, deduplication, empty unknown search, and Agumbe sample exclusion across Hampi, Coorg, Gokarna & Mysuru', async () => {
+    osmDiscoveryService.clearOsmDiscoveryCache();
+
+    // Seed synthetic active sample stay ("Agumbe Rainforest") to prove it NEVER leaks into Hampi/Coorg/Gokarna/Mysuru or public endpoints
+    await Resort.create({
+      name: 'Agumbe Rainforest Research Homestay',
+      slug: 'agumbe-rainforest-sample-leak-test',
+      district: 'Shivamogga',
+      region: 'Malnad',
+      latitude: 13.509,
+      longitude: 75.094,
+      propertyType: 'Homestay',
+      stayGroup: 'Homestays',
+      listingStatus: 'listed',
+      isSampleListing: true,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    const [hampi, coorg, gokarna, mysuru, agumbe] = await Destination.create([
+      {
+        name: 'Hampi',
+        name_kn: 'ಹಂಪಿ',
+        slug: 'hampi-osm-test',
+        district: 'Vijayanagara',
+        region: 'North Karnataka',
+        latitude: 15.335,
+        longitude: 76.46,
+        category: 'Heritage',
+        best_season: 'Winter',
+        budget_level: 'mid-range',
+        short_description: 'UNESCO ruins.',
+        image: '/images/hero/hampi.jpg',
+      },
+      {
+        name: 'Madikeri (Coorg)',
+        name_kn: 'ಮಡಿಕೇರಿ',
+        slug: 'coorg-osm-test',
+        district: 'Kodagu',
+        region: 'Malnad',
+        latitude: 12.4244,
+        longitude: 75.7382,
+        category: 'Hill Stations',
+        best_season: 'Winter',
+        budget_level: 'mid-range',
+        short_description: 'Coorg hills.',
+        image: '/images/hero/coorg.jpg',
+      },
+      {
+        name: 'Gokarna',
+        name_kn: 'ಗೋಕರ್ಣ',
+        slug: 'gokarna-osm-test',
+        district: 'Uttara Kannada',
+        region: 'Coastal',
+        latitude: 14.5479,
+        longitude: 74.3188,
+        category: 'Beaches',
+        best_season: 'Winter',
+        budget_level: 'budget',
+        short_description: 'Coastal sanctuary.',
+        image: '/images/hero/gokarna.jpg',
+      },
+      {
+        name: 'Mysuru',
+        name_kn: 'ಮೈಸೂರು',
+        slug: 'mysuru-osm-test',
+        district: 'Mysuru',
+        region: 'Old Mysore',
+        latitude: 12.3052,
+        longitude: 76.6552,
+        category: 'Heritage',
+        best_season: 'Winter',
+        budget_level: 'mid-range',
+        short_description: 'Royal heritage city.',
+        image: '/images/hero/mysore-palace.jpg',
+      },
+      {
+        name: 'Agumbe',
+        name_kn: 'ಆಗುಂಬೆ',
+        slug: 'agumbe-osm-test',
+        district: 'Shivamogga',
+        region: 'Malnad',
+        latitude: 13.5087,
+        longitude: 75.0956,
+        category: 'Hill Stations',
+        best_season: 'Monsoon',
+        budget_level: 'budget',
+        short_description: 'Western Ghats rainforest.',
+        image: '/images/hero/jog-falls.jpg',
+      },
+    ]);
+
+    // Real genuine stays near each destination (including Overpass-discovered + DB stays)
+    let overpassCallCount = 0;
+    const mockOverpassFetch = async (_url, opts) => {
+      overpassCallCount += 1;
+      const bodyStr = decodeURIComponent(String(opts?.body || ''));
+      const elements = [];
+      if (bodyStr.includes('15.335,76.46')) {
+        elements.push(
+          { type: 'node', id: 1001, lat: 15.336, lon: 76.461, tags: { name: 'Hampi Heritage Guest House OSM', tourism: 'guest_house' } },
+          { type: 'node', id: 1001, lat: 15.336, lon: 76.461, tags: { name: 'Hampi Heritage Guest House OSM', tourism: 'guest_house' } }, // duplicate sourceId
+          { type: 'way', id: 1002, center: { lat: 15.34, lon: 76.465 }, tags: { name: 'Vijayanagara Courtyard Hotel OSM', tourism: 'hotel', website: 'example-hampi.com' } },
+          { type: 'node', id: 1003, lat: 15.342, lon: 76.467, tags: { tourism: 'hotel' } } // nameless -> dropped
+        );
+      } else if (bodyStr.includes('12.4244,75.7382')) {
+        elements.push(
+          { type: 'node', id: 2001, lat: 12.425, lon: 75.739, tags: { name: 'Madikeri Coffee Homestay OSM', tourism: 'guest_house' } },
+          { type: 'node', id: 2002, lat: 12.43, lon: 75.742, tags: { name: 'Kodagu Ridge Resort OSM', tourism: 'resort' } }
+        );
+      } else if (bodyStr.includes('14.5479,74.3188')) {
+        elements.push(
+          { type: 'node', id: 3001, lat: 14.548, lon: 74.319, tags: { name: 'Kudle Sea Hostel OSM', tourism: 'hostel' } }
+        );
+      } else if (bodyStr.includes('12.3052,76.6552')) {
+        elements.push(
+          { type: 'node', id: 4001, lat: 12.306, lon: 76.656, tags: { name: 'Mysuru Palace Hotel OSM', tourism: 'hotel' } }
+        );
+      } else if (bodyStr.includes('13.5087,75.0956')) {
+        elements.push(
+          { type: 'node', id: 5001, lat: 13.509, lon: 75.096, tags: { name: 'Agumbe Village Cottage OSM', tourism: 'chalet' } }
+        );
+      }
+      return { ok: true, status: 200, json: async () => ({ elements }) };
+    };
+
+    // 1. Test Overpass caching, deduplication, and genuine per-destination output
+    const firstHampi = await osmDiscoveryService.discoverStaysForCoordinates(hampi, {
+      useOverpass: true,
+      useSnapshot: false,
+      fetchFn: mockOverpassFetch,
+    });
+    assert.equal(firstHampi.overpassStatus, 'live');
+    assert.equal(firstHampi.stays.length, 2); // dropped duplicate + dropped nameless
+    assert.equal(overpassCallCount, 1);
+    assert.equal(firstHampi.stays[1].osmUrl, 'https://www.openstreetmap.org/way/1002');
+    assert.equal(firstHampi.stays[1].startingPricePerNight, null);
+
+    // Second call for same coords uses cache (no extra HTTP Overpass call)
+    const cachedHampi = await osmDiscoveryService.discoverStaysForCoordinates(hampi, {
+      useOverpass: true,
+      useSnapshot: false,
+      fetchFn: mockOverpassFetch,
+    });
+    assert.equal(cachedHampi.overpassStatus, 'cached');
+    assert.equal(overpassCallCount, 1);
+
+    // Clicking cached stay slug resolves via findBySlugOrId
+    const resolvedOsmDetail = await request(`/api/resorts/${firstHampi.stays[0].slug}`);
+    assert.equal(resolvedOsmDetail.status, 200);
+    assert.equal(resolvedOsmDetail.body.resort.source, 'OpenStreetMap');
+    assert.ok(resolvedOsmDetail.body.resort.osmUrl.includes('openstreetmap.org/node/1001'));
+
+    // 2. Discover distinct stays for Coorg, Gokarna, Mysuru, Agumbe (each uses its own coords; no Agumbe leakage!)
+    const [coorgDisc, gokarnaDisc, mysuruDisc, agumbeDisc] = await Promise.all([
+      osmDiscoveryService.discoverStaysForCoordinates(coorg, { useOverpass: true, useSnapshot: false, fetchFn: mockOverpassFetch }),
+      osmDiscoveryService.discoverStaysForCoordinates(gokarna, { useOverpass: true, useSnapshot: false, fetchFn: mockOverpassFetch }),
+      osmDiscoveryService.discoverStaysForCoordinates(mysuru, { useOverpass: true, useSnapshot: false, fetchFn: mockOverpassFetch }),
+      osmDiscoveryService.discoverStaysForCoordinates(agumbe, { useOverpass: true, useSnapshot: false, fetchFn: mockOverpassFetch }),
+    ]);
+
+    assert.ok(coorgDisc.stays.some((s) => s.name === 'Madikeri Coffee Homestay OSM'));
+    assert.ok(!coorgDisc.stays.some((s) => /agumbe/i.test(s.name)));
+    assert.ok(gokarnaDisc.stays.some((s) => s.name === 'Kudle Sea Hostel OSM'));
+    assert.ok(!gokarnaDisc.stays.some((s) => /agumbe/i.test(s.name)));
+    assert.ok(mysuruDisc.stays.some((s) => s.name === 'Mysuru Palace Hotel OSM'));
+    assert.ok(!mysuruDisc.stays.some((s) => /agumbe/i.test(s.name)));
+    assert.ok(agumbeDisc.stays.some((s) => s.name === 'Agumbe Village Cottage OSM'));
+
+    // 3. Seeded real DB stays near Hampi, Coorg, Gokarna, Mysuru verify endpoint + exclude active Agumbe sample listing
+    await Resort.create([
+      { name: 'Hampi Genuine Stay DB', slug: 'hampi-genuine-db-test', district: 'Vijayanagara', region: 'North Karnataka', latitude: 15.337, longitude: 76.462, propertyType: 'Guest House', listingStatus: 'listed', isSampleListing: false, source: 'OpenStreetMap', sourceId: 'node/88001', approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true },
+      { name: 'Coorg Genuine Stay DB', slug: 'coorg-genuine-db-test', district: 'Kodagu', region: 'Malnad', latitude: 12.426, longitude: 75.739, propertyType: 'Homestay', listingStatus: 'listed', isSampleListing: false, source: 'OpenStreetMap', sourceId: 'node/88002', approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true },
+      { name: 'Gokarna Genuine Stay DB', slug: 'gokarna-genuine-db-test', district: 'Uttara Kannada', region: 'Coastal', latitude: 14.549, longitude: 74.32, propertyType: 'Hostel', listingStatus: 'listed', isSampleListing: false, source: 'OpenStreetMap', sourceId: 'node/88003', approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true },
+      { name: 'Mysuru Genuine Stay DB', slug: 'mysuru-genuine-db-test', district: 'Mysuru', region: 'Old Mysore', latitude: 12.307, longitude: 76.657, propertyType: 'Hotel', listingStatus: 'listed', isSampleListing: false, source: 'OpenStreetMap', sourceId: 'node/88004', approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true },
+    ]);
+
+    const [hampiApi, coorgApi, gokarnaApi, mysuruApi, unknownSearch, publicList] = await Promise.all([
+      request(`/api/destinations/${hampi.slug}`),
+      request(`/api/destinations/${coorg.slug}`),
+      request(`/api/destinations/${gokarna.slug}`),
+      request(`/api/destinations/${mysuru.slug}`),
+      request('/api/search?q=NonExistentPlace999'),
+      request('/api/resorts?q=Agumbe'),
+    ]);
+
+    assert.ok(hampiApi.body.nearbyResorts.some((r) => r.slug === 'hampi-genuine-db-test'));
+    assert.ok(coorgApi.body.nearbyResorts.some((r) => r.slug === 'coorg-genuine-db-test'));
+    assert.ok(gokarnaApi.body.nearbyResorts.some((r) => r.slug === 'gokarna-genuine-db-test'));
+    assert.ok(mysuruApi.body.nearbyResorts.some((r) => r.slug === 'mysuru-genuine-db-test'));
+
+    for (const resp of [hampiApi, coorgApi, gokarnaApi, mysuruApi]) {
+      assert.ok(!resp.body.nearbyResorts.some((r) => /agumbe/i.test(r.name)));
+    }
+
+    // Unknown search query never returns unrelated Agumbe/Malnad sample stays
+    assert.equal(unknownSearch.status, 200);
+    assert.equal(unknownSearch.body.resorts.length, 0);
+
+    // Public resorts directory excludes active synthetic sample listing
+    assert.equal(publicList.status, 200);
+    assert.equal(publicList.body.resorts.length, 0);
+
+    // 4. Overpass unavailable/timeout fails gracefully (empty stays, never unrelated stays)
+    const failingFetch = async () => {
+      throw new Error('Overpass 504 timeout');
+    };
+    const unavailableRes = await osmDiscoveryService.discoverStaysForCoordinates(
+      { latitude: 16.5, longitude: 75.5, district: 'Bagalkot', region: 'North Karnataka' },
+      { useOverpass: true, useSnapshot: false, fetchFn: failingFetch, ignoreCache: true }
+    );
+    assert.equal(unavailableRes.overpassStatus, 'unavailable');
+    assert.deepEqual(unavailableRes.stays, []);
   });
 });

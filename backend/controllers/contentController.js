@@ -60,14 +60,15 @@ const submitContactEnquiry = async (req, res, next) => {
   try {
     const { name, email, phone, subject, message, resortId, resortName } = req.body;
     let resortDoc = null;
-    if (resortId) {
+    const isObjectId = /^[0-9a-fA-F]{24}$/.test(String(resortId || ''));
+    if (isObjectId) {
       resortDoc = await Resort.findById(resortId).select('name district region').lean();
     }
     const isStayEnquiry = Boolean(resortDoc || resortId || resortName);
 
     const enquiry = await Enquiry.create({
       type: isStayEnquiry ? 'stay_enquiry' : 'contact',
-      resort: resortDoc?._id || resortId || undefined,
+      resort: resortDoc?._id || undefined,
       resortName: resortDoc?.name || resortName || '',
       name,
       email,

@@ -15,6 +15,8 @@ export default function ResortCard({ resort }) {
   const saved = isWishlisted('resort', resort._id);
 
   const isListed = resort.listingStatus === 'listed' || resort.bookable === false;
+  const isOsm = resort.source === 'OpenStreetMap';
+  const canWishlist = typeof resort._id === 'string' && /^[0-9a-fA-F]{24}$/.test(resort._id);
   const hasPrice = Number(resort.startingPricePerNight) > 0;
   const hasRating = Number(resort.averageRating) > 0;
 
@@ -43,21 +45,27 @@ export default function ResortCard({ resort }) {
           <span className="rounded-full bg-hampi-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-mysore-400">
             {resort.propertyType}
           </span>
-          {resort.isSampleListing && (
-            <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-hampi-900">
-              {resort.sampleLabel || 'Sample listing'}
+          {isListed ? (
+            <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-hampi-800">
+              {isOsm ? 'OSM Listing' : 'Public Listing'}
+            </span>
+          ) : (
+            <span className="rounded-full bg-ghats-700/90 px-2 py-0.5 text-[10px] font-bold text-white">
+              Owner Managed
             </span>
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={handleWishlist}
-          aria-label={`Save ${resort.name} to wishlist`}
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-hampi-900 shadow hover:bg-white"
-        >
-          <Heart className={`h-4 w-4 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
-        </button>
+        {canWishlist && (
+          <button
+            type="button"
+            onClick={handleWishlist}
+            aria-label={`Save ${resort.name} to wishlist`}
+            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-hampi-900 shadow hover:bg-white"
+          >
+            <Heart className={`h-4 w-4 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
+          </button>
+        )}
 
         {typeof resort.distanceKm === 'number' && Number.isFinite(resort.distanceKm) && (
           <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-full bg-ghats-700/90 px-2.5 py-0.5 text-[10px] font-bold text-white">
@@ -109,7 +117,7 @@ export default function ResortCard({ resort }) {
 
         {isListed && (
           <p className="mt-2 text-[10px] text-hampi-600">
-            Details from public sources. Confirm with the property.
+            {isOsm ? 'Source: OpenStreetMap. Confirm details directly with property.' : 'Details from public sources. Confirm with the property.'}
           </p>
         )}
 

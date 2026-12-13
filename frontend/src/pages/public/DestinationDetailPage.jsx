@@ -31,8 +31,7 @@ export default function DestinationDetailPage() {
   const [stayTypeFilter, setStayTypeFilter] = useState('All');
   const [stayBudgetFilter, setStayBudgetFilter] = useState('All');
   const [stayRatingFilter, setStayRatingFilter] = useState(0);
-  const [stayDistanceFilter, setStayDistanceFilter] = useState(25);
-  const [hasBeyond25Fallback, setHasBeyond25Fallback] = useState(false);
+  const [stayDistanceFilter, setStayDistanceFilter] = useState(5);
   const [staysLoading, setStaysLoading] = useState(false);
   const [staySort, setStaySort] = useState('distance');
   const stayRequestIdRef = useRef(0);
@@ -44,9 +43,7 @@ export default function DestinationDetailPage() {
       const { data } = await api.get(`/destinations/${slug}`);
       if (reqId !== stayRequestIdRef.current) return;
       setPayload(data);
-      const isFallback = Boolean(data?.staySearchMeta?.beyond25Fallback);
-      setHasBeyond25Fallback(isFallback);
-      setStayDistanceFilter(isFallback ? null : data?.staySearchMeta?.effectiveRadiusKm || 25);
+      setStayDistanceFilter(data?.staySearchMeta?.effectiveRadiusKm || 25);
     } catch {
       if (reqId === stayRequestIdRef.current) setPayload(null);
     } finally {
@@ -59,16 +56,9 @@ export default function DestinationDetailPage() {
     setStayDistanceFilter(nextKm);
     setStaysLoading(true);
     try {
-      const url =
-        nextKm === null
-          ? `/destinations/${slug}`
-          : `/destinations/${slug}?maxDistance=${encodeURIComponent(nextKm)}`;
-      const { data } = await api.get(url);
+      const { data } = await api.get(`/destinations/${slug}?maxDistance=${encodeURIComponent(nextKm)}`);
       if (reqId !== stayRequestIdRef.current) return;
       setPayload(data);
-      if (data?.staySearchMeta?.beyond25Fallback) {
-        setHasBeyond25Fallback(true);
-      }
     } catch {
       // Keep existing payload while enforcing client-side distance filter
     } finally {
@@ -321,21 +311,31 @@ export default function DestinationDetailPage() {
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-hampi-900">
               Where to stay near {destination.name}
             </h2>
-            {payload.staySearchMeta?.beyond25Fallback ? (
+            {payload.staySearchMeta?.noNearbyWithin25 ? (
               <p className="mt-1 text-xs font-medium text-amber-800">
-                No stays found within 25 km of {destination.name}. Showing the nearest stays further away (labeled{' '}
-                <em>“Stays nearby (X km away)”</em>). Select 5–25 km below to filter strictly by radius.
+                No genuine accommodations found within 25 km of {destination.name}. Unrelated stays from other places are excluded.
               </p>
-            ) : stayDistanceFilter !== null && stayDistanceFilter > 15 ? (
+            ) : stayDistanceFilter === 5 && payload.staySearchMeta?.noNearbyWithin5 ? (
+              <p className="mt-1 text-xs font-medium text-amber-800">
+                No accommodation found within 5 km of {destination.name}. Expand your search radius to 10, 15, or 25 km below.
+              </p>
+            ) : payload.staySearchMeta?.noNearbyWithin5 && !payload.staySearchMeta?.requestedMaxDistanceKm ? (
+              <p className="mt-1 text-xs text-hampi-700">
+                No stays found within 5 km — expanded search to <strong>{stayDistanceFilter} km</strong> of {destination.name}.
+                {stayDistanceFilter > 15 && (
+                  <> Stays beyond 15 km are labeled <em>“Stays nearby (X km away)”</em>.</>
+                )}
+              </p>
+            ) : stayDistanceFilter > 15 ? (
               <p className="mt-1 text-xs text-hampi-700">
                 Showing stays within <strong>{stayDistanceFilter} km</strong> of {destination.name}. Stays beyond 15 km are labeled{' '}
                 <em>“Stays nearby (X km away)”</em>.
               </p>
-            ) : stayDistanceFilter !== null ? (
+            ) : (
               <p className="mt-1 text-xs text-hampi-700">
                 Showing stays within <strong>{stayDistanceFilter} km</strong> of {destination.name}.
               </p>
-            ) : null}
+            )}
           </div>
 
           <select
@@ -385,20 +385,6 @@ export default function DestinationDetailPage() {
               {km} km
             </button>
           ))}
-          {hasBeyond25Fallback && (
-            <button
-              type="button"
-              onClick={() => handleDistanceChange(null)}
-              aria-pressed={stayDistanceFilter === null}
-              className={`rounded-full px-3 py-1 font-semibold border transition ${
-                stayDistanceFilter === null
-                  ? 'bg-ghats-700 text-white border-ghats-700'
-                  : 'bg-hampi-50 text-hampi-700 border-hampi-200 hover:bg-hampi-100'
-              }`}
-            >
-              Nearest (&gt; 25 km)
-            </button>
-          )}
 
           <select
             value={stayBudgetFilter}
@@ -451,31 +437,34 @@ export default function DestinationDetailPage() {
             });
 
           if (filteredStays.length === 0) {
+            const nextRadius = stayDistanceFilter < 10 ? 10 : stayDistanceFilter < 15 ? 15 : stayDistanceFilter < 25 ? 25 : null;
             return (
               <div className="rounded-2xl border border-hampi-200 bg-white p-8 text-center">
-                <p className="font-serif text-xl font-bold text-hampi-900">No stays yet</p>
+                <p className="font-serif text-xl font-bold text-hampi-900">
+                  No accommodation found within {stayDistanceFilter} km of {destination.name}
+                </p>
                 <p className="mt-1 text-xs text-hampi-700">
-                  {stayDistanceFilter !== null
-                    ? `No stays match these filters within ${stayDistanceFilter} km of ${destination.name}. Try widening distance or send us an enquiry.`
-                    : `No stays match these filters near ${destination.name}. Try resetting filters or send us an enquiry.`}
+                  {nextRadius
+                    ? `Try expanding your search radius to ${nextRadius} km or adjust filters above.`
+                    : `No genuine OpenStreetMap or owner-managed stays match these filters within ${stayDistanceFilter} km of ${destination.name}.`}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                  {stayDistanceFilter !== null && stayDistanceFilter < 25 && (
+                  {nextRadius && (
+                    <button
+                      type="button"
+                      onClick={() => handleDistanceChange(nextRadius)}
+                      className="rounded-xl border border-ghats-700 bg-ghats-700 px-4 py-2 text-xs font-bold text-white"
+                    >
+                      Expand to {nextRadius} km
+                    </button>
+                  )}
+                  {stayDistanceFilter < 25 && nextRadius !== 25 && (
                     <button
                       type="button"
                       onClick={() => handleDistanceChange(25)}
-                      className="rounded-xl border border-ghats-700 bg-ghats-700 px-4 py-2 text-xs font-bold text-white"
-                    >
-                      Try 25 km
-                    </button>
-                  )}
-                  {hasBeyond25Fallback && stayDistanceFilter !== null && (
-                    <button
-                      type="button"
-                      onClick={() => handleDistanceChange(null)}
                       className="rounded-xl border border-hampi-200 bg-hampi-50 px-4 py-2 text-xs font-bold text-hampi-900"
                     >
-                      Show nearest (&gt; 25 km)
+                      Expand to 25 km
                     </button>
                   )}
                   <Link
