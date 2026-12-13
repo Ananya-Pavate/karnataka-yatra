@@ -26,9 +26,11 @@ const OSM_TYPE_MAP = {
   camp_site: { propertyType: 'Camp Site', stayGroup: 'Budget stays' },
 };
 
-const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours for live Overpass
+const UNAVAILABLE_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes when falling back / cooling down
+const GLOBAL_OVERPASS_COOLDOWN_MS = 10 * 60 * 1000; // 10-minute circuit breaker after Overpass outage
 const MAX_CACHE_ENTRIES = 500;
-const OVERPASS_TIMEOUT_MS = 8000;
+const OVERPASS_TIMEOUT_MS = 3000;
 
 const coordRadiusCache = new Map();
 const inFlightRequests = new Map();
@@ -36,6 +38,7 @@ const stayBySlugIndex = new Map();
 const stayBySourceIdIndex = new Map();
 
 let snapshotStaysCache = null;
+let globalOverpassCooldownUntil = 0;
 
 const slugify = (value) =>
   String(value || '')
@@ -283,8 +286,11 @@ const queryOverpassAround = async (
   const cacheKey = `${lat.toFixed(4)}:${lon.toFixed(4)}:${radiusMeters}`;
   if (!ignoreCache) {
     const cached = coordRadiusCache.get(cacheKey);
-    if (cached && Date.now() - cached.cachedAt < CACHE_TTL_MS) {
-      return { stays: cached.stays, status: 'cached', cachedAt: cached.cachedAt };
+    if (cached && Date.now() - cached.cachedAt < (cached.ttlMs || CACHE_TTL_MS)) {
+      return { stays: cached.stays, status: cached.status || 'cached', cachedAt: cached.cachedAt };
+    }
+    if (Date.now() < globalOverpassCooldownUntil) {
+      return { stays: [], status: 'unavailable', error: 'Overpass cooldown active' };
     }
     if (inFlightRequests.has(cacheKey)) {
       return inFlightRequests.get(cacheKey);
@@ -328,7 +334,12 @@ const queryOverpassAround = async (
 
         pruneCacheIfNeeded();
         const now = Date.now();
-        coordRadiusCache.set(cacheKey, { stays: deduped, cachedAt: now });
+        coordRadiusCache.set(cacheKey, {
+          stays: deduped,
+          status: 'cached',
+          cachedAt: now,
+          ttlMs: CACHE_TTL_MS,
+        });
         return { stays: deduped, status: 'live', cachedAt: now };
       } catch (err) {
         clearTimeout(timer);
@@ -336,6 +347,16 @@ const queryOverpassAround = async (
       }
     }
 
+    globalOverpassCooldownUntil = Date.now() + GLOBAL_OVERPASS_COOLDOWN_MS;
+    if (!ignoreCache) {
+      pruneCacheIfNeeded();
+      coordRadiusCache.set(cacheKey, {
+        stays: [],
+        status: 'unavailable',
+        cachedAt: Date.now(),
+        ttlMs: UNAVAILABLE_CACHE_TTL_MS,
+      });
+    }
     return { stays: [], status: 'unavailable', error: lastError };
   };
 
@@ -474,6 +495,7 @@ const clearOsmDiscoveryCache = () => {
   inFlightRequests.clear();
   stayBySlugIndex.clear();
   stayBySourceIdIndex.clear();
+  globalOverpassCooldownUntil = 0;
 };
 
 module.exports = {
