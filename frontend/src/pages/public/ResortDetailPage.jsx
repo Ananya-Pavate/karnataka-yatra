@@ -5,7 +5,7 @@
 // ==============================================================================
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { MapPin, Star, CheckCircle2, Calendar, ShieldCheck, CreditCard, Download } from 'lucide-react';
+import { MapPin, Star, CheckCircle2, Calendar, ShieldCheck, CreditCard, Download, PhoneCall, Globe, Send } from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
@@ -50,6 +50,11 @@ export default function ResortDetailPage() {
   const [bookingError, setBookingError] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const submitLockRef = useRef(false);
+
+  // Listed Stay Enquiry State
+  const [enquiryMessage, setEnquiryMessage] = useState('');
+  const [enquiryBusy, setEnquiryBusy] = useState(false);
+  const [enquiryStatus, setEnquiryStatus] = useState('');
 
   useEffect(() => {
     if (user) {
@@ -236,8 +241,36 @@ export default function ResortDetailPage() {
     link.remove();
   };
 
-  if (loading) return <div className="mx-auto max-w-7xl px-4 py-16 text-center">Loading resort...</div>;
-  if (!resort) return <div className="mx-auto max-w-4xl px-4 py-16 text-center">Resort not found.</div>;
+  const handleListedEnquiry = async (e) => {
+    e.preventDefault();
+    if (enquiryBusy) return;
+    setEnquiryBusy(true);
+    setEnquiryStatus('');
+    try {
+      const { data } = await api.post('/content/enquiries', {
+        resortId: resort._id,
+        resortName: resort.name,
+        name: guestName,
+        email: guestEmail,
+        phone: guestPhone,
+        message: enquiryMessage,
+      });
+      setEnquiryStatus(data.message || 'Enquiry submitted!');
+      setEnquiryMessage('');
+    } catch (err) {
+      setEnquiryStatus(err.response?.data?.message || 'Unable to send enquiry right now.');
+    } finally {
+      setEnquiryBusy(false);
+    }
+  };
+
+  if (loading) return <div className="mx-auto max-w-7xl px-4 py-16 text-center">Loading stay...</div>;
+  if (!resort) return <div className="mx-auto max-w-4xl px-4 py-16 text-center">Stay not found.</div>;
+
+  const isBookable = resort.listingStatus !== 'listed' && resort.bookable !== false;
+  const hasPrice = Number(resort.startingPricePerNight) > 0;
+  const hasRating = Number(resort.averageRating) > 0;
+  const externalWebsite = resort.verifiedUrl || resort.website || '';
 
   const estNights = availabilityInfo?.nights || 1;
   const estSubtotal = (selectedRoom?.pricePerNight || 0) * estNights * roomsBooked;
@@ -252,7 +285,7 @@ export default function ResortDetailPage() {
           <ImageWithFallback
             src={resort.images?.[0]?.url}
             title={resort.name}
-            subtitle={`${resort.district} • ${resort.region}`}
+            subtitle={`${resort.district} • ${resort.propertyType}`}
             region={resort.region}
             alt={resort.images?.[0]?.alt || `${resort.name} in ${resort.district}`}
             className="h-full w-full object-cover"
@@ -265,73 +298,112 @@ export default function ResortDetailPage() {
             </span>
             <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-bold">{resort.name}</h1>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-hampi-100">
-              <MapPin className="h-4 w-4 text-mysore-400" /> {resort.address}
+              <MapPin className="h-4 w-4 shrink-0 text-mysore-400" />{' '}
+              {resort.address || `${resort.district}, ${resort.region}`}
             </p>
-            <div className="mt-3 flex items-center gap-2 text-sm font-bold text-mysore-400">
-              <Star className="h-4 w-4 fill-mysore-400" /> {resort.averageRating || 4.7} ({resort.reviewCount} reviews)
-            </div>
+            {hasRating && (
+              <div className="mt-3 flex items-center gap-2 text-sm font-bold text-mysore-400">
+                <Star className="h-4 w-4 fill-mysore-400" /> {resort.averageRating} ({resort.reviewCount} reviews)
+              </div>
+            )}
           </div>
 
           <div className="border-t border-hampi-700 pt-4">
-            <p className="text-xs text-hampi-200">Check-in {resort.checkInTime} • Check-out {resort.checkOutTime}</p>
-            <p className="mt-1 text-2xl font-bold text-mysore-400">
-              ₹{resort.startingPricePerNight?.toLocaleString('en-IN')}{' '}
-              <span className="text-xs font-normal text-hampi-100">/ night onwards</span>
-            </p>
+            {isBookable && resort.checkInTime && resort.checkOutTime && (
+              <p className="text-xs text-hampi-200">Check-in {resort.checkInTime} • Check-out {resort.checkOutTime}</p>
+            )}
+            {hasPrice ? (
+              <p className="mt-1 text-2xl font-bold text-mysore-400">
+                ₹{resort.startingPricePerNight.toLocaleString('en-IN')}{' '}
+                <span className="text-xs font-normal text-hampi-100">/ night onwards</span>
+              </p>
+            ) : (
+              <p className="mt-1 text-lg font-bold text-mysore-400">Contact for price</p>
+            )}
+            {!isBookable && (
+              <p className="mt-1 text-[11px] text-hampi-200">
+                Details from public sources. Confirm with the property.
+              </p>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Main Content + Booking Panel */}
+      {/* Main Content + Booking/Enquiry Panel */}
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-8">
           <section className="rounded-2xl border border-hampi-200 bg-white p-6">
             <h2 className="font-serif text-2xl font-bold text-hampi-900">Property Overview & Amenities</h2>
-            <p className="mt-2 text-sm text-hampi-700 leading-relaxed">{resort.description}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {(resort.amenities || []).map((am) => (
-                <span key={am} className="flex items-center gap-1 rounded-full bg-ghats-50 px-3 py-1 text-xs font-semibold text-ghats-900">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-ghats-500" /> {am}
-                </span>
-              ))}
-            </div>
+            {resort.description ? (
+              <p className="mt-2 text-sm text-hampi-700 leading-relaxed">{resort.description}</p>
+            ) : (
+              <p className="mt-2 text-sm text-hampi-700 leading-relaxed">
+                Details from public sources ({resort.source || 'OpenStreetMap'}). Confirm pricing, rooms, and availability directly with the property.
+              </p>
+            )}
+            {externalWebsite && (
+              <p className="mt-2 text-xs text-hampi-700">
+                Website:{' '}
+                <a
+                  href={externalWebsite}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-ghats-700 underline break-all"
+                >
+                  {externalWebsite}
+                </a>
+              </p>
+            )}
+            {resort.amenities?.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {resort.amenities.map((am) => (
+                  <span key={am} className="flex items-center gap-1 rounded-full bg-ghats-50 px-3 py-1 text-xs font-semibold text-ghats-900">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-ghats-500" /> {am}
+                  </span>
+                ))}
+              </div>
+            )}
           </section>
 
-          {/* Room Types */}
-          <section className="space-y-4">
-            <h2 className="font-serif text-2xl font-bold text-hampi-900">Choose Room Type</h2>
-            {rooms.map((room) => (
-              <div
-                key={room._id}
-                onClick={() => setSelectedRoom(room)}
-                className={`cursor-pointer rounded-2xl border p-5 transition ${
-                  selectedRoom?._id === room._id
-                    ? 'border-hampi-900 bg-mysore-100/30 shadow-md'
-                    : 'border-hampi-200 bg-white hover:border-hampi-500'
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="font-serif text-xl font-bold text-hampi-900">{room.name}</h3>
-                    <p className="text-xs text-hampi-700">
-                      {room.roomType} • Max {room.maxGuests} Guests • {room.bedType} • {room.sizeSqFt} sq.ft • {room.totalUnits} rooms total
-                    </p>
+          {/* Room Types (only shown when property has verified bookable rooms) */}
+          {rooms.length > 0 && (
+            <section className="space-y-4">
+              <h2 className="font-serif text-2xl font-bold text-hampi-900">Choose Room Type</h2>
+              {rooms.map((room) => (
+                <div
+                  key={room._id}
+                  onClick={() => setSelectedRoom(room)}
+                  className={`cursor-pointer rounded-2xl border p-5 transition ${
+                    selectedRoom?._id === room._id
+                      ? 'border-hampi-900 bg-mysore-100/30 shadow-md'
+                      : 'border-hampi-200 bg-white hover:border-hampi-500'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-hampi-900">{room.name}</h3>
+                      <p className="text-xs text-hampi-700">
+                        {room.roomType} • Max {room.maxGuests} Guests • {room.bedType} • {room.sizeSqFt} sq.ft • {room.totalUnits} rooms total
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xl font-bold text-hampi-900">₹{room.pricePerNight.toLocaleString('en-IN')}</p>
+                      <p className="text-[11px] text-hampi-700">+ {room.taxPercent}% GST / night</p>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xl font-bold text-hampi-900">₹{room.pricePerNight.toLocaleString('en-IN')}</p>
-                    <p className="text-[11px] text-hampi-700">+ {room.taxPercent}% GST / night</p>
-                  </div>
+                  {room.amenities?.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {room.amenities.map((a) => (
+                        <span key={a} className="rounded-md bg-hampi-100 px-2 py-0.5 text-[11px] font-medium text-hampi-900">
+                          {a}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {(room.amenities || []).map((a) => (
-                    <span key={a} className="rounded-md bg-hampi-100 px-2 py-0.5 text-[11px] font-medium text-hampi-900">
-                      {a}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </section>
+              ))}
+            </section>
+          )}
 
           {/* 21-Day Availability Calendar */}
           {calendar.length > 0 && (
@@ -396,10 +468,99 @@ export default function ResortDetailPage() {
           </section>
         </div>
 
-        {/* Sticky Booking Panel */}
+        {/* Sticky Booking or Enquiry Panel */}
         <aside>
           <div className="sticky top-24 rounded-3xl border border-hampi-200 bg-white p-6 shadow-xl">
-            {confirmedBooking ? (
+            {!isBookable ? (
+              <div className="space-y-4">
+                <div>
+                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase text-amber-900">
+                    Public Listing
+                  </span>
+                  <h3 className="mt-2 font-serif text-xl font-bold text-hampi-900">Enquire with Property</h3>
+                  <p className="mt-1 text-xs text-hampi-700">
+                    Details from public sources. Confirm with the property.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  {resort.contactPhone && (
+                    <a
+                      href={`tel:${resort.contactPhone}`}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-ghats-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-ghats-900"
+                    >
+                      <PhoneCall className="h-4 w-4" /> Call {resort.contactPhone}
+                    </a>
+                  )}
+                  {externalWebsite && (
+                    <a
+                      href={externalWebsite}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-hampi-300 bg-hampi-50 px-4 py-2.5 text-xs font-bold text-hampi-900 hover:bg-hampi-100"
+                    >
+                      <Globe className="h-4 w-4" /> Visit Website
+                    </a>
+                  )}
+                </div>
+
+                <form onSubmit={handleListedEnquiry} className="space-y-2.5 border-t border-hampi-100 pt-4 text-xs">
+                  <p className="font-bold text-hampi-900">Send an Enquiry</p>
+                  <input
+                    type="text"
+                    required
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                    placeholder="Your Name"
+                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
+                  />
+                  <input
+                    type="email"
+                    required
+                    value={guestEmail}
+                    onChange={(e) => setGuestEmail(e.target.value)}
+                    placeholder="Your Email"
+                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
+                  />
+                  <input
+                    type="tel"
+                    value={guestPhone}
+                    onChange={(e) => setGuestPhone(e.target.value)}
+                    placeholder="Phone Number (optional)"
+                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
+                  />
+                  <textarea
+                    required
+                    minLength={5}
+                    rows={3}
+                    value={enquiryMessage}
+                    onChange={(e) => setEnquiryMessage(e.target.value)}
+                    placeholder={`Ask about room availability & rates at ${resort.name}...`}
+                    className="w-full rounded-xl border border-hampi-200 p-3"
+                  />
+                  <button
+                    type="submit"
+                    disabled={enquiryBusy}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-hampi-900 py-3 text-sm font-bold text-mysore-400 hover:bg-hampi-700 disabled:opacity-50"
+                  >
+                    <Send className="h-4 w-4" /> {enquiryBusy ? 'Sending...' : 'Enquire'}
+                  </button>
+                  {enquiryStatus && (
+                    <p className="text-xs font-semibold text-ghats-700">{enquiryStatus}</p>
+                  )}
+                </form>
+
+                <p className="border-t border-hampi-100 pt-3 text-center text-[11px] text-hampi-600">
+                  Own or manage {resort.name}?{' '}
+                  <Link
+                    to={user?.role === 'resort_owner' ? '/dashboard/owner' : '/signup?role=resort_owner'}
+                    className="font-bold text-ghats-700 underline"
+                  >
+                    Claim this listing
+                  </Link>
+                </p>
+              </div>
+            ) : confirmedBooking ? (
               <div className="space-y-4">
                 <div className="text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-ghats-500" />

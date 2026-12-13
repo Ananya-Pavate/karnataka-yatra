@@ -208,86 +208,154 @@ const seedDemoUsersAndResorts = async () => {
     });
   }
 
-  let resortCount = 0;
-  let roomCount = 0;
+  const archivedRes = await Resort.updateMany(
+    { isSampleListing: true, isActive: true },
+    { $set: { isActive: false, sampleLabel: 'Archived sample listing' } }
+  );
+  if (archivedRes.modifiedCount > 0) {
+    console.log(
+      `[Seed] Archived ${archivedRes.modifiedCount} old sample stay(s) without deleting rooms or bookings.`
+    );
+  }
+};
 
-  for (const item of RESORTS_SEED) {
-    const dest = await Destination.findOne({ slug: item.destinationSlug }).select('_id');
-    const prices = item.rooms.map((r) => r.pricePerNight);
-    const startingPricePerNight = Math.min(...prices);
+const OSM_TYPE_MAP = {
+  hotel: { propertyType: 'Hotel', stayGroup: 'Hotels' },
+  resort: { propertyType: 'Resort', stayGroup: 'Resorts' },
+  guest_house: { propertyType: 'Guest House', stayGroup: 'Homestays' },
+  hostel: { propertyType: 'Hostel', stayGroup: 'Budget stays' },
+  motel: { propertyType: 'Motel', stayGroup: 'Hotels' },
+  chalet: { propertyType: 'Chalet', stayGroup: 'Homestays' },
+  apartment: { propertyType: 'Apartment', stayGroup: 'Homestays' },
+  camp_site: { propertyType: 'Camp Site', stayGroup: 'Budget stays' },
+};
 
-    let resort = await Resort.findOne({ slug: item.slug });
-    if (!resort) {
-      resort = await Resort.create({
-        owner: stayOwner._id,
-        name: item.name,
-        slug: item.slug,
-        destination: dest?._id,
-        district: item.district,
-        region: item.region,
-        address: item.address,
-        latitude: item.latitude,
-        longitude: item.longitude,
-        propertyType: item.propertyType,
-        stayGroup: item.stayGroup || 'Resorts',
-        isSampleListing: Boolean(item.isSampleListing),
-        sampleLabel: item.sampleLabel || '',
-        budgetLevel: item.budgetLevel,
-        shortDescription: item.shortDescription,
-        description: item.description,
-        amenities: item.amenities,
-        images: item.images,
-        contactPhone: item.contactPhone,
-        contactEmail: item.contactEmail,
-        supportsPayAtProperty: item.supportsPayAtProperty,
-        isFeatured: item.isFeatured,
-        averageRating: item.averageRating,
-        reviewCount: item.reviewCount,
-        startingPricePerNight,
-        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
-        approvedBy: admin._id,
-        approvedAt: new Date(),
-      });
-    } else {
-      const currentOwner = resort.owner
-        ? await User.findById(resort.owner).select('role ownerProfile.approvalStatus').lean()
-        : null;
-      const hasValidOwner = Boolean(
-        currentOwner &&
-          currentOwner.role === ROLES.RESORT_OWNER &&
-          currentOwner.ownerProfile?.approvalStatus === OWNER_APPROVAL_STATUS.APPROVED
-      );
-      if (!hasValidOwner) {
-        resort.owner = stayOwner._id;
-        await Booking.updateMany({ resort: resort._id }, { $set: { owner: stayOwner._id } });
-      }
-      resort.destination = dest?._id || resort.destination;
-      resort.images = item.images;
-      resort.stayGroup = item.stayGroup || resort.stayGroup;
-      resort.isSampleListing = Boolean(item.isSampleListing);
-      resort.sampleLabel = item.sampleLabel || '';
-      await resort.save();
-    }
-    resortCount += 1;
+const slugifyStay = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '') || 'stay';
 
-    for (const roomItem of item.rooms) {
-      await Room.updateOne(
-        { resort: resort._id, name: roomItem.name },
-        {
-          $setOnInsert: {
-            resort: resort._id,
-            ...roomItem,
-            images: item.images.map((i) => i.url),
-          },
-        },
-        { upsert: true }
-      );
-      roomCount += 1;
-    }
+const seedRealStays = async () => {
+  const realStaysPath = path.join(__dirname, 'real-stays.json');
+  if (!fs.existsSync(realStaysPath)) {
+    console.warn('[Seed] real-stays.json not found; skipping real stays seed.');
+    return;
   }
 
+  // Ensure any legacy sample stays remain archived (never deleted)
+  await Resort.updateMany(
+    { isSampleListing: true, isActive: true },
+    { $set: { isActive: false, sampleLabel: 'Archived sample listing' } }
+  );
+
+  const rawStays = JSON.parse(fs.readFileSync(realStaysPath, 'utf8'));
+  const [destinations, existingResorts] = await Promise.all([
+    Destination.find().select('_id slug district region').lean(),
+    Resort.find().select('_id slug sourceId listingStatus').lean(),
+  ]);
+
+  const destBySlug = new Map(destinations.map((d) => [d.slug, d]));
+  const existingBySourceId = new Map();
+  const usedSlugs = new Set();
+  for (const r of existingResorts) {
+    if (r.slug) usedSlugs.add(r.slug);
+    if (r.sourceId) existingBySourceId.set(r.sourceId, r);
+  }
+
+  const operations = [];
+  let skippedPartnered = 0;
+
+  for (const item of rawStays) {
+    const existing = existingBySourceId.get(item.sourceId);
+    if (existing && existing.listingStatus === 'partnered') {
+      // Never overwrite claimed/partnered stays, owner, verified price, or rooms
+      skippedPartnered += 1;
+      continue;
+    }
+
+    const dest = destBySlug.get(item.nearestDestination?.slug);
+    const typeInfo = OSM_TYPE_MAP[item.type] || { propertyType: 'Hotel', stayGroup: 'Hotels' };
+
+    let slug = existing?.slug;
+    if (!slug) {
+      const baseSlug = `${slugifyStay(item.name)}-${slugifyStay(
+        item.nearestDestination?.district || 'karnataka'
+      )}`;
+      slug = baseSlug;
+      if (usedSlugs.has(slug)) {
+        const suffix = String(item.osmId || Date.now()).replace(/[^a-zA-Z0-9]/g, '').slice(-6);
+        slug = `${baseSlug}-${suffix}`;
+      }
+      let counter = 2;
+      while (usedSlugs.has(slug)) {
+        slug = `${baseSlug}-${counter}`;
+        counter += 1;
+      }
+      usedSlugs.add(slug);
+    }
+
+    const doc = {
+      name: item.name,
+      slug,
+      destination: dest?._id || undefined,
+      district: dest?.district || item.nearestDestination?.district || 'Bengaluru Urban',
+      region: dest?.region || item.nearestDestination?.region || 'Bengaluru region',
+      address: item.address || '',
+      latitude: item.latitude,
+      longitude: item.longitude,
+      shortDescription: '',
+      description: '',
+      propertyType: typeInfo.propertyType,
+      stayGroup: typeInfo.stayGroup,
+      listingStatus: 'listed',
+      bookable: false,
+      isSampleListing: false,
+      sampleLabel: '',
+      budgetLevel: null,
+      startingPricePerNight: null,
+      priceSourceUrl: '',
+      amenities: [],
+      images: [],
+      contactPhone: item.phone || '',
+      contactEmail: '',
+      website: item.website || '',
+      verifiedUrl: item.verifiedUrl || '',
+      source: item.source || 'OpenStreetMap',
+      sourceId: item.sourceId,
+      osmId: String(item.osmId || ''),
+      osmType: item.osmType || '',
+      lastVerified: item.lastVerified ? new Date(item.lastVerified) : new Date(),
+      checkInTime: '',
+      checkOutTime: '',
+      supportsPayAtProperty: false,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isFeatured: false,
+      isActive: true,
+      averageRating: null,
+      reviewCount: 0,
+    };
+
+    operations.push({
+      updateOne: {
+        filter: { sourceId: item.sourceId },
+        update: {
+          $set: doc,
+          $setOnInsert: { owner: null, claimRequest: { status: 'none' } },
+        },
+        upsert: true,
+      },
+    });
+  }
+
+  if (operations.length > 0) {
+    await Resort.bulkWrite(operations, { ordered: false });
+  }
+
+  const activeTotal = await Resort.countDocuments({ isActive: true, isSampleListing: { $ne: true } });
   console.log(
-    `[Seed] Upserted ${resortCount} stays and ${roomCount} room types linked to approved owner (${stayOwner.email}).`
+    `[Seed] Upserted ${operations.length} real OpenStreetMap stays (preserved ${skippedPartnered} partnered stay(s); active real stays in DB: ${activeTotal}).`
   );
 };
 
@@ -311,6 +379,7 @@ const runSeed = async () => {
     await connectDB();
     await seedDestinations();
     await seedDemoUsersAndResorts();
+    await seedRealStays();
     await seedPublicContent();
     console.log('[Seed] Completed successfully.');
     await mongoose.connection.close();
@@ -329,5 +398,6 @@ module.exports = {
   loadAllDestinationBatches,
   seedDestinations,
   seedDemoUsersAndResorts,
+  seedRealStays,
   seedPublicContent,
 };

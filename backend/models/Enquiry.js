@@ -7,9 +7,14 @@ const enquirySchema = new mongoose.Schema(
   {
     type: {
       type: String,
-      enum: ['contact', 'newsletter'],
+      enum: ['contact', 'stay_enquiry', 'newsletter'],
       default: 'contact',
     },
+    resort: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Resort',
+    },
+    resortName: { type: String, trim: true, default: '' },
     name: { type: String, trim: true, default: '' },
     email: { type: String, required: true, trim: true, lowercase: true },
     phone: { type: String, trim: true, default: '' },

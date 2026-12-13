@@ -11,11 +11,18 @@ const STAY_GROUPS = ['', 'Resorts', 'Hotels', 'Homestays', 'Budget stays'];
 
 export default function ResortsPage() {
   const [resorts, setResorts] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [region, setRegion] = useState('');
   const [stayGroup, setStayGroup] = useState('');
   const [budget, setBudget] = useState('');
   const [q, setQ] = useState('');
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setPage(1);
+  }, [region, stayGroup, budget, q]);
 
   useEffect(() => {
     setLoading(true);
@@ -24,22 +31,36 @@ export default function ResortsPage() {
     if (stayGroup) params.set('stayGroup', stayGroup);
     if (budget) params.set('budget', budget);
     if (q) params.set('q', q);
-    params.set('limit', '60');
+    params.set('page', String(page));
+    params.set('limit', '36');
 
     api
       .get(`/resorts?${params.toString()}`)
-      .then((res) => setResorts(res.data.resorts || []))
-      .catch(() => setResorts([]))
+      .then((res) => {
+        setResorts(res.data.resorts || []);
+        setTotal(res.data.total || 0);
+        setTotalPages(res.data.totalPages || 1);
+      })
+      .catch(() => {
+        setResorts([]);
+        setTotal(0);
+        setTotalPages(1);
+      })
       .finally(() => setLoading(false));
-  }, [region, stayGroup, budget, q]);
+  }, [region, stayGroup, budget, q, page]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-wider text-ghats-700">Verified Karnataka Stays</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-ghats-700">Karnataka Stays Directory</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-hampi-900">
-          Resorts, Heritage Palaces & Estate Homestays
+          Hotels, Resorts, Homestays & Guesthouses
         </h1>
+        {total > 0 && (
+          <p className="mt-1 text-xs text-hampi-700">
+            Showing {resorts.length} of {total.toLocaleString('en-IN')} stays across Karnataka.
+          </p>
+        )}
       </div>
 
       <div className="mb-8 grid gap-3 rounded-2xl border border-hampi-200 bg-white p-4 shadow-sm sm:grid-cols-4">
@@ -91,11 +112,36 @@ export default function ResortsPage() {
           <p className="font-serif text-xl font-bold text-hampi-900">No resorts found</p>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {resorts.map((r) => (
-            <ResortCard key={r._id} resort={r} />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {resorts.map((r) => (
+              <ResortCard key={r._id} resort={r} />
+            ))}
+          </div>
+          {totalPages > 1 && (
+            <div className="mt-8 flex items-center justify-center gap-3 text-xs font-bold">
+              <button
+                type="button"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="rounded-xl border border-hampi-200 bg-white px-4 py-2 text-hampi-900 disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span className="text-hampi-700">
+                Page {page} of {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-xl border border-hampi-200 bg-white px-4 py-2 text-hampi-900 disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

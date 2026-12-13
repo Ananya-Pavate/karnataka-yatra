@@ -314,6 +314,15 @@ const manualConfirmPayment = async (req, res, next) => {
       return next(new AppError('Selected resort is unavailable for booking.', 404));
     }
 
+    if (resort.listingStatus === 'listed' || resort.bookable === false) {
+      return next(
+        new AppError(
+          'This property is listed from public sources and is not bookable online yet. Please use Enquire.',
+          400
+        )
+      );
+    }
+
     if (!room || !room.isActive || String(room.resort) !== String(resort._id)) {
       return next(new AppError('Selected room type is unavailable at this resort.', 404));
     }

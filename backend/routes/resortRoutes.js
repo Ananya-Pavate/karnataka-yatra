@@ -78,4 +78,40 @@ router.patch(
   resortController.reviewResortApproval
 );
 
+router.post(
+  '/:id/claim',
+  protect,
+  authorize(ROLES.RESORT_OWNER),
+  requireApprovedOwner,
+  [param('id').isMongoId().withMessage('Invalid resort ID')],
+  validateRequest,
+  resortController.claimResort
+);
+
+router.patch(
+  '/:id/claim-approval',
+  protect,
+  authorize(ROLES.ADMIN),
+  [
+    param('id').isMongoId().withMessage('Invalid resort ID'),
+    body('status')
+      .isIn([RESORT_APPROVAL_STATUS.APPROVED, RESORT_APPROVAL_STATUS.REJECTED])
+      .withMessage('Status must be approved or rejected'),
+  ],
+  validateRequest,
+  resortController.reviewClaimApproval
+);
+
+router.post(
+  '/:id/verify-listing',
+  protect,
+  authorize(ROLES.ADMIN),
+  [
+    param('id').isMongoId().withMessage('Invalid resort ID'),
+    body('pricePerNight').isFloat({ min: 500 }).withMessage('Verified price must be >= ₹500'),
+  ],
+  validateRequest,
+  resortController.verifyAndEnableListing
+);
+
 module.exports = router;

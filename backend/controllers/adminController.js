@@ -75,8 +75,8 @@ const getAnalytics = async (_req, res, next) => {
         role: ROLES.RESORT_OWNER,
         'ownerProfile.approvalStatus': OWNER_APPROVAL_STATUS.PENDING,
       }),
-      Resort.countDocuments(),
-      Resort.countDocuments({ approvalStatus: RESORT_APPROVAL_STATUS.PENDING }),
+      Resort.countDocuments({ isActive: true }),
+      Resort.countDocuments({ approvalStatus: RESORT_APPROVAL_STATUS.PENDING, isActive: true }),
       Booking.countDocuments({ status: BOOKING_STATUS.PENDING }),
       Destination.countDocuments(),
       Booking.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
@@ -192,10 +192,36 @@ const listAllResorts = async (req, res, next) => {
   try {
     const filter = {};
     if (req.query.approvalStatus) filter.approvalStatus = req.query.approvalStatus;
+    if (req.query.listingStatus) filter.listingStatus = req.query.listingStatus;
+    if (req.query.claimStatus) filter['claimRequest.status'] = req.query.claimStatus;
+    if (req.query.includeArchived !== 'true') {
+      filter.$or = [{ isSampleListing: { $ne: true } }, { isActive: true }];
+    }
+    if (req.query.q) {
+      const rx = { $regex: req.query.q, $options: 'i' };
+      filter.$and = filter.$and || [];
+      filter.$and.push({ $or: [{ name: rx }, { district: rx }, { region: rx }] });
+    }
+
+    const limitNum = Math.min(Math.max(parseInt(req.query.limit, 10) || 120, 1), 300);
+
     const resorts = await Resort.find(filter)
       .populate('owner', 'name email phone ownerProfile.businessName')
-      .sort({ createdAt: -1 })
+      .populate('claimRequest.claimedBy', 'name email phone ownerProfile.businessName')
+      .sort({
+        bookable: -1,
+        createdAt: -1,
+      })
+      .limit(limitNum)
       .lean();
+
+    // Surface pending resort approvals & pending claims at the top
+    resorts.sort((a, b) => {
+      const pa = a.approvalStatus === 'pending' || a.claimRequest?.status === 'pending' ? 0 : 1;
+      const pb = b.approvalStatus === 'pending' || b.claimRequest?.status === 'pending' ? 0 : 1;
+      return pa - pb;
+    });
+
     res.status(200).json({ success: true, resorts });
   } catch (error) {
     next(error);

@@ -7,6 +7,8 @@ const Package = require('../models/Package');
 const Blog = require('../models/Blog');
 const Festival = require('../models/Festival');
 const Enquiry = require('../models/Enquiry');
+const Resort = require('../models/Resort');
+const notificationService = require('../services/notificationService');
 const { AppError } = require('../middleware/errorHandler');
 
 const listPackages = async (req, res, next) => {
@@ -56,18 +58,35 @@ const listFestivals = async (req, res, next) => {
 
 const submitContactEnquiry = async (req, res, next) => {
   try {
-    const { name, email, phone, subject, message } = req.body;
+    const { name, email, phone, subject, message, resortId, resortName } = req.body;
+    let resortDoc = null;
+    if (resortId) {
+      resortDoc = await Resort.findById(resortId).select('name district region').lean();
+    }
+    const isStayEnquiry = Boolean(resortDoc || resortId || resortName);
+
     const enquiry = await Enquiry.create({
-      type: 'contact',
+      type: isStayEnquiry ? 'stay_enquiry' : 'contact',
+      resort: resortDoc?._id || resortId || undefined,
+      resortName: resortDoc?.name || resortName || '',
       name,
       email,
       phone,
-      subject,
+      subject:
+        subject ||
+        (isStayEnquiry ? `Stay Enquiry: ${resortDoc?.name || resortName}` : ''),
       message,
     });
+
+    if (isStayEnquiry) {
+      await notificationService.notifyStayEnquiry(enquiry, resortDoc);
+    }
+
     res.status(201).json({
       success: true,
-      message: 'Thank you! Your enquiry has been received by our Karnataka travel desk.',
+      message: isStayEnquiry
+        ? 'Your enquiry has been sent. Our team will follow up with the property details.'
+        : 'Thank you! Your enquiry has been received by our Karnataka travel desk.',
       enquiry,
     });
   } catch (error) {

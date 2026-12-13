@@ -359,7 +359,8 @@ const smartSearch = async (req, res, next) => {
           if (regionFilter && r.region !== regionFilter) return false;
           return r.district === centerPoint.district || r.distanceKm <= maxDistanceKm;
         })
-        .sort((a, b) => a.distanceKm - b.distanceKm);
+        .sort((a, b) => Number(Boolean(b.bookable)) - Number(Boolean(a.bookable)) || a.distanceKm - b.distanceKm)
+        .slice(0, 60);
 
       // If town (e.g. Haveri) has no exact attractions in district, enrich with region highlights if nearby is sparse
       let regionalPopular = [];

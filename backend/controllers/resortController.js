@@ -6,6 +6,7 @@
 const Resort = require('../models/Resort');
 const Room = require('../models/Room');
 const Review = require('../models/Review');
+const User = require('../models/User');
 const { RESORT_APPROVAL_STATUS, ROLES } = require('../config/constants');
 const { AppError } = require('../middleware/errorHandler');
 const notificationService = require('../services/notificationService');
@@ -23,8 +24,20 @@ const slugify = (text) =>
  */
 const listResorts = async (req, res, next) => {
   try {
-    const { region, district, budget, propertyType, stayGroup, featured, q, maxPrice, page = 1, limit = 20 } =
-      req.query;
+    const {
+      region,
+      district,
+      budget,
+      propertyType,
+      stayGroup,
+      listingStatus,
+      bookable,
+      featured,
+      q,
+      maxPrice,
+      page = 1,
+      limit = 20,
+    } = req.query;
 
     const filter = {
       approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
@@ -36,8 +49,11 @@ const listResorts = async (req, res, next) => {
     if (budget) filter.budgetLevel = budget;
     if (propertyType) filter.propertyType = propertyType;
     if (stayGroup) filter.stayGroup = stayGroup;
+    if (listingStatus) filter.listingStatus = listingStatus;
+    if (bookable === 'true') filter.bookable = true;
+    if (bookable === 'false') filter.bookable = false;
     if (featured === 'true') filter.isFeatured = true;
-    if (maxPrice) filter.startingPricePerNight = { $lte: Number(maxPrice) };
+    if (maxPrice) filter.startingPricePerNight = { $lte: Number(maxPrice), $gt: 0 };
     if (q) {
       filter.$or = [
         { name: { $regex: q, $options: 'i' } },
@@ -52,7 +68,7 @@ const listResorts = async (req, res, next) => {
     const [resorts, total] = await Promise.all([
       Resort.find(filter)
         .populate('destination', 'name name_kn slug')
-        .sort({ isFeatured: -1, averageRating: -1, startingPricePerNight: 1 })
+        .sort({ bookable: -1, isFeatured: -1, averageRating: -1, name: 1 })
         .skip((pageNum - 1) * limitNum)
         .limit(limitNum)
         .lean(),
@@ -167,6 +183,8 @@ const createResort = async (req, res, next) => {
       ...req.body,
       owner: req.user._id,
       slug: uniqueSlug,
+      listingStatus: 'partnered',
+      bookable: true,
       approvalStatus:
         req.user.role === ROLES.ADMIN
           ? RESORT_APPROVAL_STATUS.APPROVED
@@ -282,6 +300,164 @@ const deleteResort = async (req, res, next) => {
   }
 };
 
+/**
+ * POST /api/resorts/:id/claim
+ * Registered, approved resort owner claims a public-source "listed" stay.
+ */
+const claimResort = async (req, res, next) => {
+  try {
+    const resort = await Resort.findById(req.params.id);
+    if (!resort || !resort.isActive) {
+      return next(new AppError('Listed stay not found.', 404));
+    }
+
+    if (resort.listingStatus === 'partnered' && resort.owner) {
+      return next(new AppError('This property has already been claimed and partnered.', 409));
+    }
+
+    if (
+      resort.claimRequest?.status === 'pending' &&
+      String(resort.claimRequest.claimedBy) !== String(req.user._id)
+    ) {
+      return next(new AppError('A claim request from another owner is already pending review.', 409));
+    }
+
+    resort.claimRequest = {
+      claimedBy: req.user._id,
+      status: 'pending',
+      businessName: req.body.businessName || req.user.ownerProfile?.businessName || req.user.name,
+      notes: String(req.body.notes || '').trim(),
+      requestedAt: new Date(),
+      rejectionReason: '',
+    };
+    await resort.save();
+
+    await notificationService.notifyClaimRequested(resort, req.user);
+
+    res.status(200).json({
+      success: true,
+      message: `Claim request submitted for "${resort.name}". Waiting for admin approval.`,
+      resort,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * PATCH /api/resorts/:id/claim-approval
+ * Admin approves or rejects an owner's claim on a listed stay.
+ * On approval: sets owner, listingStatus: 'partnered', bookable: true.
+ */
+const reviewClaimApproval = async (req, res, next) => {
+  try {
+    const { status, rejectionReason } = req.body;
+    const resort = await Resort.findById(req.params.id);
+    if (!resort) {
+      return next(new AppError('Resort not found.', 404));
+    }
+
+    if (!resort.claimRequest?.claimedBy || resort.claimRequest.status !== 'pending') {
+      return next(new AppError('No pending claim request found on this property.', 400));
+    }
+
+    const claimingOwner = await User.findById(resort.claimRequest.claimedBy);
+
+    if (status === 'approved') {
+      resort.owner = resort.claimRequest.claimedBy;
+      resort.listingStatus = 'partnered';
+      resort.bookable = true;
+      resort.approvalStatus = RESORT_APPROVAL_STATUS.APPROVED;
+      resort.approvedBy = req.user._id;
+      resort.approvedAt = new Date();
+      resort.claimRequest.status = 'approved';
+      resort.claimRequest.reviewedBy = req.user._id;
+      resort.claimRequest.reviewedAt = new Date();
+      resort.claimRequest.rejectionReason = '';
+    } else {
+      resort.claimRequest.status = 'rejected';
+      resort.claimRequest.reviewedBy = req.user._id;
+      resort.claimRequest.reviewedAt = new Date();
+      resort.claimRequest.rejectionReason = rejectionReason || 'Ownership could not be verified.';
+    }
+
+    await resort.save();
+    await notificationService.notifyClaimReviewed(
+      resort,
+      claimingOwner,
+      status,
+      resort.claimRequest.rejectionReason
+    );
+
+    res.status(200).json({
+      success: true,
+      message: `Property claim ${status} for "${resort.name}".`,
+      resort,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * POST /api/resorts/:id/verify-listing
+ * Admin enters a verified price & room by hand on a listed stay to make it bookable.
+ */
+const verifyAndEnableListing = async (req, res, next) => {
+  try {
+    const {
+      roomName = 'Standard Room',
+      roomType = 'Standard',
+      pricePerNight,
+      totalUnits = 2,
+      maxGuests = 2,
+      taxPercent = 12,
+      priceSourceUrl = '',
+    } = req.body;
+
+    const numericPrice = Number(pricePerNight);
+    if (!Number.isFinite(numericPrice) || numericPrice < 500) {
+      return next(new AppError('Verified pricePerNight must be at least ₹500.', 400));
+    }
+
+    const resort = await Resort.findById(req.params.id);
+    if (!resort) {
+      return next(new AppError('Resort not found.', 404));
+    }
+
+    const room = await Room.create({
+      resort: resort._id,
+      name: String(roomName).trim() || 'Standard Room',
+      roomType,
+      pricePerNight: numericPrice,
+      totalUnits: Math.max(parseInt(totalUnits, 10) || 1, 1),
+      maxGuests: Math.max(parseInt(maxGuests, 10) || 2, 1),
+      taxPercent: Number.isFinite(Number(taxPercent)) ? Number(taxPercent) : 12,
+      isActive: true,
+    });
+
+    const activeRooms = await Room.find({ resort: resort._id, isActive: true }).select('pricePerNight').lean();
+    resort.startingPricePerNight = Math.min(...activeRooms.map((r) => r.pricePerNight));
+    resort.priceSourceUrl = String(priceSourceUrl || resort.verifiedUrl || resort.website || '').trim();
+    resort.listingStatus = 'partnered';
+    resort.bookable = true;
+    resort.approvalStatus = RESORT_APPROVAL_STATUS.APPROVED;
+    resort.owner = resort.owner || req.user._id;
+    resort.approvedBy = req.user._id;
+    resort.approvedAt = resort.approvedAt || new Date();
+    await resort.save();
+
+    res.status(200).json({
+      success: true,
+      message: `"${resort.name}" is now bookable with verified rate ₹${resort.startingPricePerNight}/night.`,
+      resort,
+      room,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   listResorts,
   getResortDetail,
@@ -290,4 +466,7 @@ module.exports = {
   updateResort,
   reviewResortApproval,
   deleteResort,
+  claimResort,
+  reviewClaimApproval,
+  verifyAndEnableListing,
 };

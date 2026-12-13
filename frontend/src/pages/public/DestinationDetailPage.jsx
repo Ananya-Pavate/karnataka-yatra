@@ -381,7 +381,9 @@ export default function DestinationDetailPage() {
               return true;
             })
             .sort((a, b) => {
-              if (staySort === 'price_asc') return (a.startingPricePerNight || 0) - (b.startingPricePerNight || 0);
+              if (staySort === 'price_asc') {
+                return (a.startingPricePerNight ?? Number.MAX_SAFE_INTEGER) - (b.startingPricePerNight ?? Number.MAX_SAFE_INTEGER);
+              }
               if (staySort === 'price_desc') return (b.startingPricePerNight || 0) - (a.startingPricePerNight || 0);
               if (staySort === 'rating') return (b.averageRating || 0) - (a.averageRating || 0);
               return (a.distanceKm || 0) - (b.distanceKm || 0);

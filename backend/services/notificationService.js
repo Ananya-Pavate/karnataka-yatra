@@ -646,6 +646,70 @@ const notifyResortReviewed = async (resort, status) => {
   }
 };
 
+const notifyClaimRequested = async (resort, ownerUser) => {
+  try {
+    const admins = await getAdminUsers();
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'CLAIM_REQUESTED',
+        title: `Property Claim Request: ${resort.name}`,
+        message: `${ownerUser.name} (${ownerUser.email}) requested ownership of listed stay "${resort.name}" in ${resort.district}.`,
+        relatedResort: resort._id,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyClaimRequested error:', error.message);
+  }
+};
+
+const notifyClaimReviewed = async (resort, ownerUser, status, reason = '') => {
+  try {
+    if (!ownerUser) return;
+    await dispatchNotification({
+      recipientUser: ownerUser,
+      recipientRole: ROLES.RESORT_OWNER,
+      type: 'CLAIM_REVIEWED',
+      title: `Property Claim ${status === 'approved' ? 'Approved' : 'Rejected'}: ${resort.name}`,
+      message:
+        status === 'approved'
+          ? `Your claim for "${resort.name}" is approved! It is now partnered and bookable — add rooms/rates in My Resorts.`
+          : `Your claim for "${resort.name}" was rejected: ${reason || 'Could not verify ownership'}.`,
+      relatedResort: resort._id,
+    });
+  } catch (error) {
+    console.error('[NotificationService] notifyClaimReviewed error:', error.message);
+  }
+};
+
+const notifyStayEnquiry = async (enquiry, resort) => {
+  try {
+    const admins = await getAdminUsers();
+    const msg = `Enquiry for "${resort?.name || enquiry.resortName || 'Listed Stay'}" (${resort?.district || ''}) from ${enquiry.name} (${enquiry.email}${enquiry.phone ? `, ${enquiry.phone}` : ''}): ${enquiry.message}`;
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'STAY_ENQUIRY',
+        title: `Stay Enquiry: ${resort?.name || enquiry.resortName || 'Property'}`,
+        message: msg,
+        relatedResort: resort?._id,
+      });
+    }
+    if (admins.length === 0 && env.adminNotificationEmail) {
+      await sendEmail({
+        to: env.adminNotificationEmail,
+        subject: `Stay Enquiry: ${resort?.name || enquiry.resortName || 'Property'}`,
+        html: `<p>${msg}</p>`,
+        text: msg,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyStayEnquiry error:', error.message);
+  }
+};
+
 module.exports = {
   dispatchNotification,
   notifyBookingSubmittedForApproval,
@@ -659,4 +723,7 @@ module.exports = {
   notifyOwnerReviewed,
   notifyResortRegistered,
   notifyResortReviewed,
+  notifyClaimRequested,
+  notifyClaimReviewed,
+  notifyStayEnquiry,
 };

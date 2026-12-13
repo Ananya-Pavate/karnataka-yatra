@@ -16,7 +16,7 @@ const resortSchema = new mongoose.Schema(
     owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
-      required: [true, 'Resort owner is required'],
+      default: null,
     },
     name: {
       type: String,
@@ -46,8 +46,8 @@ const resortSchema = new mongoose.Schema(
     },
     address: {
       type: String,
-      required: [true, 'Address is required'],
       trim: true,
+      default: '',
     },
     latitude: {
       type: Number,
@@ -59,13 +59,13 @@ const resortSchema = new mongoose.Schema(
     },
     shortDescription: {
       type: String,
-      required: true,
       trim: true,
+      default: '',
     },
     description: {
       type: String,
-      required: true,
       trim: true,
+      default: '',
     },
     propertyType: {
       type: String,
@@ -77,20 +77,38 @@ const resortSchema = new mongoose.Schema(
         'Beach Resort',
         'Boutique Homestay',
         'Homestay',
+        'Guest House',
         'Luxury Palace',
         'Forest Camp',
         'Hotel',
         'Boutique Hotel',
+        'Motel',
         'Hostel',
+        'Chalet',
+        'Apartment',
+        'Camp Site',
         'Lodge',
         'Budget Stay',
       ],
-      default: 'Heritage Resort',
+      default: 'Hotel',
     },
     stayGroup: {
       type: String,
       enum: ['Resorts', 'Hotels', 'Homestays', 'Budget stays'],
-      default: 'Resorts',
+      default: 'Hotels',
+    },
+    listingStatus: {
+      type: String,
+      enum: ['listed', 'partnered'],
+      default: function () {
+        return this.owner ? 'partnered' : 'listed';
+      },
+    },
+    bookable: {
+      type: Boolean,
+      default: function () {
+        return Boolean(this.owner);
+      },
     },
     isSampleListing: {
       type: Boolean,
@@ -102,13 +120,18 @@ const resortSchema = new mongoose.Schema(
     },
     budgetLevel: {
       type: String,
-      enum: BUDGET_LEVELS,
-      default: 'mid-range',
+      enum: [...BUDGET_LEVELS, null, ''],
+      default: null,
     },
-    // Starting nightly rate across active rooms (computed/updated on room changes)
+    // Starting nightly rate across active rooms (null when unverified / not partnered)
     startingPricePerNight: {
       type: Number,
-      default: 3500,
+      default: null,
+    },
+    priceSourceUrl: {
+      type: String,
+      trim: true,
+      default: '',
     },
     amenities: {
       type: [String],
@@ -117,30 +140,80 @@ const resortSchema = new mongoose.Schema(
     images: [
       {
         url: { type: String, required: true },
-        alt: { type: String, default: 'Karnataka resort view' },
+        alt: { type: String, default: 'Karnataka stay view' },
+        sourceUrl: { type: String, default: '' },
       },
     ],
     contactPhone: {
       type: String,
-      required: true,
       trim: true,
+      default: '',
     },
     contactEmail: {
       type: String,
       trim: true,
       lowercase: true,
+      default: '',
+    },
+    website: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    verifiedUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    source: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    sourceId: {
+      type: String,
+      trim: true,
+    },
+    osmId: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    osmType: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    lastVerified: {
+      type: Date,
+    },
+    claimRequest: {
+      claimedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      status: {
+        type: String,
+        enum: ['none', 'pending', 'approved', 'rejected'],
+        default: 'none',
+      },
+      businessName: { type: String, trim: true, default: '' },
+      notes: { type: String, trim: true, default: '' },
+      requestedAt: { type: Date },
+      reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      reviewedAt: { type: Date },
+      rejectionReason: { type: String, trim: true, default: '' },
     },
     checkInTime: {
       type: String,
-      default: '13:00',
+      default: '',
     },
     checkOutTime: {
       type: String,
-      default: '11:00',
+      default: '',
     },
     supportsPayAtProperty: {
       type: Boolean,
-      default: true,
+      default: function () {
+        return Boolean(this.owner);
+      },
     },
     approvalStatus: {
       type: String,
@@ -168,7 +241,7 @@ const resortSchema = new mongoose.Schema(
     },
     averageRating: {
       type: Number,
-      default: 0,
+      default: null,
       min: 0,
       max: 5,
     },
@@ -183,6 +256,8 @@ const resortSchema = new mongoose.Schema(
 );
 
 resortSchema.index({ region: 1, district: 1, approvalStatus: 1, isActive: 1 });
+resortSchema.index({ listingStatus: 1, bookable: 1, isActive: 1 });
 resortSchema.index({ owner: 1 });
+resortSchema.index({ sourceId: 1 }, { unique: true, sparse: true });
 
 module.exports = mongoose.model('Resort', resortSchema);

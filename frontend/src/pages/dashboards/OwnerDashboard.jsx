@@ -64,6 +64,11 @@ export default function OwnerDashboard() {
   const [blockForm, setBlockForm] = useState({ roomId: '', date: '', blockedUnits: 1, reason: 'Offline reservation / Maintenance' });
   const [selectedRoomCalendar, setSelectedRoomCalendar] = useState(null);
 
+  // Claim Public Listed Stay State
+  const [claimQuery, setClaimQuery] = useState('');
+  const [claimResults, setClaimResults] = useState([]);
+  const [claimBusyId, setClaimBusyId] = useState('');
+
   const loadData = async () => {
     try {
       const [resortsRes, bookingsRes] = await Promise.all([
@@ -131,6 +136,34 @@ export default function OwnerDashboard() {
       loadData();
     } catch (err) {
       setMsg(err.response?.data?.message || 'Could not add room.');
+    }
+  };
+
+  const searchListedStays = async (e) => {
+    e.preventDefault();
+    try {
+      const { data } = await api.get(`/resorts?listingStatus=listed&limit=10&q=${encodeURIComponent(claimQuery.trim())}`);
+      setClaimResults(data.resorts || []);
+    } catch {
+      setClaimResults([]);
+    }
+  };
+
+  const handleClaimResort = async (resortId) => {
+    if (claimBusyId) return;
+    setClaimBusyId(resortId);
+    setMsg('');
+    try {
+      const { data } = await api.post(`/resorts/${resortId}/claim`, {
+        businessName: user?.ownerProfile?.businessName || user?.name,
+      });
+      setMsg(data.message);
+      setClaimResults((prev) => prev.filter((r) => r._id !== resortId));
+      loadData();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Could not submit claim.');
+    } finally {
+      setClaimBusyId('');
     }
   };
 
@@ -652,6 +685,47 @@ export default function OwnerDashboard() {
                   Add Room Type
                 </button>
               </form>
+            )}
+
+            {/* Claim Existing Public Stay */}
+            {isApprovedOwner && (
+              <div className="rounded-2xl border border-hampi-200 bg-white p-5 space-y-3 text-sm">
+                <h2 className="font-serif text-xl font-bold text-hampi-900">Claim a Listed Stay</h2>
+                <p className="text-xs text-hampi-700">
+                  If your property is already listed from OpenStreetMap, claim it here for admin approval.
+                </p>
+                <form onSubmit={searchListedStays} className="flex gap-2">
+                  <input
+                    value={claimQuery}
+                    onChange={(e) => setClaimQuery(e.target.value)}
+                    placeholder="Search stay name or district..."
+                    className="flex-1 rounded-xl border border-hampi-200 px-3 py-2 text-xs"
+                  />
+                  <button type="submit" className="rounded-xl bg-hampi-900 px-4 py-2 text-xs font-bold text-mysore-400">
+                    Search
+                  </button>
+                </form>
+                {claimResults.length > 0 && (
+                  <div className="space-y-2 max-h-60 overflow-y-auto">
+                    {claimResults.map((st) => (
+                      <div key={st._id} className="flex items-center justify-between gap-2 rounded-xl border border-hampi-100 bg-hampi-50/70 p-3 text-xs">
+                        <div>
+                          <p className="font-bold text-hampi-900">{st.name}</p>
+                          <p className="text-hampi-700">{st.propertyType} • {st.district} ({st.region})</p>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={claimBusyId === st._id}
+                          onClick={() => handleClaimResort(st._id)}
+                          className="rounded-lg bg-ghats-700 px-3 py-1.5 font-bold text-white disabled:opacity-50"
+                        >
+                          {claimBusyId === st._id ? 'Submitting...' : 'Claim'}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
           </div>
 

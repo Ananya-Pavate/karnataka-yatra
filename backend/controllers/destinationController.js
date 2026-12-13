@@ -152,7 +152,7 @@ const getDestinationBySlug = async (req, res, next) => {
       destination,
       weather,
       nearbyDestinations,
-      nearbyResorts: within100,
+      nearbyResorts: within100.slice(0, 60),
       staySearchMeta: {
         effectiveRadiusKm,
         totalWithin25: within25.length,

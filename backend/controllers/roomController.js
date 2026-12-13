@@ -18,6 +18,8 @@ const syncResortStartingPrice = async (resortId) => {
   if (rooms.length > 0) {
     const minPrice = Math.min(...rooms.map((r) => r.pricePerNight));
     await Resort.findByIdAndUpdate(resortId, { startingPricePerNight: minPrice });
+  } else {
+    await Resort.findByIdAndUpdate(resortId, { startingPricePerNight: null });
   }
 };
 

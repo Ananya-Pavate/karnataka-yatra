@@ -1315,4 +1315,181 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       else process.env.ADMIN_PASSWORD = prevAdminPwd;
     }
   });
+
+  it('14. Enforces listed real-stay rules (unbookable until claimed/verified, enquiry notifies admin, archived sample stays hidden)', async () => {
+    const adminUser = await User.create({
+      name: 'Listing Audit Admin',
+      email: 'listing.admin@example.com',
+      phone: '9845012701',
+      password: 'ListAdmin#2026!',
+      role: ROLES.ADMIN,
+    });
+    const ownerUser = await User.create({
+      name: 'Claiming Owner',
+      email: 'claim.owner@example.com',
+      phone: '9845012702',
+      password: 'ClaimOwner#2026!',
+      role: ROLES.RESORT_OWNER,
+      ownerProfile: { businessName: 'Badami Heritage Stay', approvalStatus: OWNER_APPROVAL_STATUS.APPROVED },
+    });
+    const custUser = await User.create({
+      name: 'Enquiry Traveler',
+      email: 'enq.traveler@example.com',
+      phone: '9845012703',
+      password: 'EnqTravel#2026!',
+      role: ROLES.CUSTOMER,
+    });
+
+    const [loginAdmin, loginOwner, loginCust] = await Promise.all([
+      request('/api/auth/login', { method: 'POST', body: { email: adminUser.email, password: 'ListAdmin#2026!' } }),
+      request('/api/auth/login', { method: 'POST', body: { email: ownerUser.email, password: 'ClaimOwner#2026!' } }),
+      request('/api/auth/login', { method: 'POST', body: { email: custUser.email, password: 'EnqTravel#2026!' } }),
+    ]);
+    const adminToken = loginAdmin.body.token;
+    const ownerToken = loginOwner.body.token;
+    const custToken = loginCust.body.token;
+
+    // 1. Public-source listed stay (no owner, no fake price/rating/amenities/images)
+    const listedStay = await Resort.create({
+      name: 'Hotel Heritage Inn OSM',
+      slug: 'hotel-heritage-inn-osm-test',
+      district: 'Bagalkot',
+      region: 'North Karnataka',
+      latitude: 15.918,
+      longitude: 75.676,
+      propertyType: 'Hotel',
+      stayGroup: 'Hotels',
+      listingStatus: 'listed',
+      isSampleListing: false,
+      bookable: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/999000111',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+    assert.equal(listedStay.startingPricePerNight, null);
+    assert.equal(listedStay.averageRating, null);
+    assert.equal(listedStay.bookable, false);
+
+    // 2. Archived sample stay is preserved in DB (not deleted) but hidden from public listing
+    const archivedSample = await Resort.create({
+      owner: ownerUser._id,
+      name: 'Old Sample Resort Preserved',
+      slug: 'old-sample-resort-preserved-test',
+      district: 'Bagalkot',
+      region: 'North Karnataka',
+      latitude: 15.92,
+      longitude: 75.68,
+      isSampleListing: true,
+      sampleLabel: 'Archived sample listing',
+      isActive: false,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+    });
+
+    const publicResorts = await request('/api/resorts?district=Bagalkot');
+    assert.equal(publicResorts.status, 200);
+    assert.ok(publicResorts.body.resorts.some((r) => String(r._id) === String(listedStay._id)));
+    assert.ok(!publicResorts.body.resorts.some((r) => String(r._id) === String(archivedSample._id)));
+
+    // 3. Booking listed stay directly is rejected (400)
+    const dummyRoom = await Room.create({
+      resort: listedStay._id,
+      name: 'Placeholder Room',
+      pricePerNight: 2000,
+      totalUnits: 1,
+      maxGuests: 2,
+    });
+    const d1 = new Date(Date.now() + 40 * 86400000).toISOString().split('T')[0];
+    const d2 = new Date(Date.now() + 42 * 86400000).toISOString().split('T')[0];
+    const tryBookListed = await request('/api/payments/manual/submit', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        resortId: listedStay._id,
+        roomId: dummyRoom._id,
+        checkInDate: d1,
+        checkOutDate: d2,
+      },
+    });
+    assert.equal(tryBookListed.status, 400);
+
+    // 4. Visitor enquiry on listed stay notifies admin
+    const enqRes = await request('/api/content/enquiries', {
+      method: 'POST',
+      body: {
+        resortId: listedStay._id,
+        name: 'Traveler Enquirer',
+        email: 'enquirer@example.com',
+        phone: '9845001122',
+        message: 'Please share current room availability for next weekend.',
+      },
+    });
+    assert.equal(enqRes.status, 201);
+    const adminEnqNotif = await Notification.findOne({
+      recipient: adminUser._id,
+      type: 'STAY_ENQUIRY',
+      relatedResort: listedStay._id,
+    }).lean();
+    assert.ok(adminEnqNotif);
+
+    // 5. Owner claims listed stay -> Admin approves -> becomes partnered & bookable
+    const claimRes = await request(`/api/resorts/${listedStay._id}/claim`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { notes: 'Registered owner verification' },
+    });
+    assert.equal(claimRes.status, 200);
+
+    // Customer cannot approve claim (403)
+    const custClaimApprove = await request(`/api/resorts/${listedStay._id}/claim-approval`, {
+      method: 'PATCH',
+      token: custToken,
+      body: { status: 'approved' },
+    });
+    assert.equal(custClaimApprove.status, 403);
+
+    const approveClaimRes = await request(`/api/resorts/${listedStay._id}/claim-approval`, {
+      method: 'PATCH',
+      token: adminToken,
+      body: { status: 'approved' },
+    });
+    assert.equal(approveClaimRes.status, 200);
+    assert.equal(approveClaimRes.body.resort.listingStatus, 'partnered');
+    assert.equal(approveClaimRes.body.resort.bookable, true);
+    assert.equal(String(approveClaimRes.body.resort.owner), String(ownerUser._id));
+
+    // 6. Or Admin verifies price & room by hand on another listed stay -> becomes bookable
+    const listedStay2 = await Resort.create({
+      name: 'Hampi Guesthouse OSM',
+      slug: 'hampi-guesthouse-osm-test',
+      district: 'Vijayanagara',
+      region: 'North Karnataka',
+      latitude: 15.335,
+      longitude: 76.46,
+      propertyType: 'Guest House',
+      stayGroup: 'Homestays',
+      listingStatus: 'listed',
+      isSampleListing: false,
+      bookable: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/999000222',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+    const verifyRes = await request(`/api/resorts/${listedStay2._id}/verify-listing`, {
+      method: 'POST',
+      token: adminToken,
+      body: {
+        roomName: 'Garden Deluxe',
+        pricePerNight: 2400,
+        totalUnits: 2,
+        maxGuests: 2,
+        priceSourceUrl: 'https://example.com/rates',
+      },
+    });
+    assert.equal(verifyRes.status, 200);
+    assert.equal(verifyRes.body.resort.listingStatus, 'partnered');
+    assert.equal(verifyRes.body.resort.bookable, true);
+    assert.equal(verifyRes.body.resort.startingPricePerNight, 2400);
+  });
 });

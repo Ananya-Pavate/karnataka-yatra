@@ -14,6 +14,10 @@ export default function ResortCard({ resort }) {
   const navigate = useNavigate();
   const saved = isWishlisted('resort', resort._id);
 
+  const isListed = resort.listingStatus === 'listed' || resort.bookable === false;
+  const hasPrice = Number(resort.startingPricePerNight) > 0;
+  const hasRating = Number(resort.averageRating) > 0;
+
   const handleWishlist = async (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -70,10 +74,12 @@ export default function ResortCard({ resort }) {
           <h3 className="font-serif text-lg font-bold text-hampi-900 group-hover:text-hampi-700">
             {resort.name}
           </h3>
-          <span className="flex items-center gap-1 rounded-lg bg-mysore-100 px-2 py-0.5 text-xs font-bold text-hampi-900 shrink-0">
-            <Star className="h-3.5 w-3.5 fill-mysore-500 text-mysore-500" />
-            {resort.averageRating || 4.5}
-          </span>
+          {hasRating && (
+            <span className="flex items-center gap-1 rounded-lg bg-mysore-100 px-2 py-0.5 text-xs font-bold text-hampi-900 shrink-0">
+              <Star className="h-3.5 w-3.5 fill-mysore-500 text-mysore-500" />
+              {resort.averageRating}
+            </span>
+          )}
         </div>
 
         <p className="mt-1 flex items-center gap-1 text-xs text-hampi-700">
@@ -93,22 +99,34 @@ export default function ResortCard({ resort }) {
           </div>
         )}
 
-        {resort.supportsPayAtProperty && (
+        {!isListed && resort.supportsPayAtProperty && (
           <p className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-ghats-700">
             <ShieldCheck className="h-3 w-3" /> Pay at Property available
           </p>
         )}
 
+        {isListed && (
+          <p className="mt-2 text-[10px] text-hampi-600">
+            Details from public sources. Confirm with the property.
+          </p>
+        )}
+
         <div className="mt-auto flex items-center justify-between border-t border-hampi-100 pt-3 mt-3">
           <div>
-            <span className="text-[11px] text-hampi-500 block">From</span>
-            <span className="text-base font-bold text-hampi-900">
-              ₹{resort.startingPricePerNight?.toLocaleString('en-IN')}
-            </span>
-            <span className="text-xs text-hampi-700"> / night</span>
+            {hasPrice ? (
+              <>
+                <span className="text-[11px] text-hampi-500 block">From</span>
+                <span className="text-base font-bold text-hampi-900">
+                  ₹{resort.startingPricePerNight.toLocaleString('en-IN')}
+                </span>
+                <span className="text-xs text-hampi-700"> / night</span>
+              </>
+            ) : (
+              <span className="text-xs font-bold text-hampi-800">Contact for price</span>
+            )}
           </div>
           <span className="rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
-            Book now
+            {isListed ? 'Enquire' : 'Book now'}
           </span>
         </div>
       </div>

@@ -25,6 +25,7 @@ export default function AdminDashboard() {
   const [bookingActionId, setBookingActionId] = useState('');
   const [rejectingId, setRejectingId] = useState('');
   const [rejectReason, setRejectReason] = useState('');
+  const [resortSearch, setResortSearch] = useState('');
 
   // Quick Add Destination CMS Form
   const [newDest, setNewDest] = useState({
@@ -81,6 +82,42 @@ export default function AdminDashboard() {
     const { data } = await api.patch(`/resorts/${resortId}/approval`, { status, rejectionReason });
     setMsg(data.message);
     loadAll();
+  };
+
+  const reviewClaim = async (resortId, status) => {
+    const rejectionReason = status === 'rejected' ? window.prompt('Claim rejection reason:') || 'Could not verify ownership' : '';
+    const { data } = await api.patch(`/resorts/${resortId}/claim-approval`, { status, rejectionReason });
+    setMsg(data.message);
+    loadAll();
+  };
+
+  const verifyListedStayWithRoom = async (r) => {
+    const roomName = window.prompt('Verified room name:', 'Standard Room');
+    if (!roomName) return;
+    const priceRaw = window.prompt('Verified nightly price (INR, min 500):', '2500');
+    const pricePerNight = Number(priceRaw);
+    if (!Number.isFinite(pricePerNight) || pricePerNight < 500) {
+      setMsg('Valid price >= ₹500 is required.');
+      return;
+    }
+    const priceSourceUrl = window.prompt('Official price source URL (optional):', r.verifiedUrl || r.website || '') || '';
+    const { data } = await api.post(`/resorts/${r._id}/verify-listing`, {
+      roomName: roomName.trim(),
+      pricePerNight,
+      priceSourceUrl: priceSourceUrl.trim(),
+    });
+    setMsg(data.message);
+    loadAll();
+  };
+
+  const searchAdminResorts = async (e) => {
+    e.preventDefault();
+    try {
+      const { data } = await api.get(`/admin/resorts?q=${encodeURIComponent(resortSearch.trim())}`);
+      setResorts(data.resorts || []);
+    } catch {
+      // ignore
+    }
   };
 
   const editResortQuick = async (r) => {
@@ -398,59 +435,120 @@ export default function AdminDashboard() {
           </div>
 
           <div className="rounded-2xl border border-hampi-200 bg-white p-5 space-y-3">
-            <h2 className="font-serif text-xl font-bold text-hampi-900">Resorts ({resorts.length})</h2>
-            {resorts.map((r) => (
-              <div key={r._id} className="rounded-xl border border-hampi-100 bg-hampi-50/60 p-3.5 text-xs flex items-center justify-between gap-2">
-                <div>
-                  <p className="font-bold text-hampi-900">
-                    {r.name}{' '}
-                    {r.isSampleListing && (
-                      <span className="ml-1 rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-hampi-700 border">
-                        {r.sampleLabel || 'Sample listing'}
-                      </span>
-                    )}
-                  </p>
-                  <p className="text-hampi-700">
-                    {r.stayGroup || 'Resorts'} • {r.district} ({r.region}) • ₹{r.startingPricePerNight} • Owner: {r.owner?.name || 'Deleted user'}
-                  </p>
-                  <p className="mt-1 font-semibold uppercase text-mysore-700">Status: {r.approvalStatus}</p>
-                </div>
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => editResortQuick(r)}
-                    className="rounded-lg border border-hampi-300 bg-white px-2 py-1 text-[11px] font-bold text-hampi-900"
-                    title="Edit Stay"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => reviewResort(r._id, 'approved')}
-                    className="rounded-lg bg-ghats-700 p-2 text-white"
-                    title="Approve Resort"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => reviewResort(r._id, 'rejected')}
-                    className="rounded-lg bg-red-600 p-2 text-white"
-                    title="Reject Resort"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => deleteResortListing(r)}
-                    className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-700 hover:bg-red-100"
-                    title="Remove Resort Listing"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif text-xl font-bold text-hampi-900">Stays & Claims ({resorts.length})</h2>
+              <form onSubmit={searchAdminResorts} className="flex gap-1.5 text-xs">
+                <input
+                  value={resortSearch}
+                  onChange={(e) => setResortSearch(e.target.value)}
+                  placeholder="Search stay / district..."
+                  className="rounded-lg border border-hampi-200 px-2.5 py-1"
+                />
+                <button type="submit" className="rounded-lg bg-hampi-900 px-3 py-1 font-bold text-mysore-400">
+                  Find
+                </button>
+              </form>
+            </div>
+            <div className="max-h-[540px] space-y-2.5 overflow-y-auto pr-1">
+              {resorts.map((r) => {
+                const hasClaimPending = r.claimRequest?.status === 'pending';
+                const priceText =
+                  Number(r.startingPricePerNight) > 0
+                    ? `₹${r.startingPricePerNight}`
+                    : 'Contact for price';
+                return (
+                  <div key={r._id} className="rounded-xl border border-hampi-100 bg-hampi-50/60 p-3.5 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="font-bold text-hampi-900">
+                        {r.name}{' '}
+                        <span className="ml-1 rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold uppercase text-hampi-700 border">
+                          {r.listingStatus || 'listed'}
+                        </span>
+                        {r.bookable === false && (
+                          <span className="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
+                            Not bookable
+                          </span>
+                        )}
+                      </p>
+                      <p className="text-hampi-700">
+                        {r.propertyType} • {r.district} ({r.region}) • {priceText} • Owner: {r.owner?.name || 'Unclaimed'}
+                      </p>
+                      <p className="mt-1 font-semibold uppercase text-mysore-700">
+                        Status: {r.approvalStatus}
+                        {r.source ? ` • Source: ${r.source}` : ''}
+                      </p>
+                      {hasClaimPending && (
+                        <p className="mt-1 font-bold text-amber-900">
+                          Claim requested by: {r.claimRequest.claimedBy?.name || r.claimRequest.businessName} ({r.claimRequest.claimedBy?.email})
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {hasClaimPending && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => reviewClaim(r._id, 'approved')}
+                            className="rounded-lg bg-ghats-700 px-2.5 py-1 text-[11px] font-bold text-white"
+                          >
+                            Approve Claim
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => reviewClaim(r._id, 'rejected')}
+                            className="rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-bold text-white"
+                          >
+                            Reject Claim
+                          </button>
+                        </>
+                      )}
+                      {r.listingStatus === 'listed' && (
+                        <button
+                          type="button"
+                          onClick={() => verifyListedStayWithRoom(r)}
+                          className="rounded-lg bg-mysore-400 px-2.5 py-1 text-[11px] font-bold text-hampi-900"
+                          title="Add verified room & price to make bookable"
+                        >
+                          Set Price & Room
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => editResortQuick(r)}
+                        className="rounded-lg border border-hampi-300 bg-white px-2 py-1 text-[11px] font-bold text-hampi-900"
+                        title="Edit Stay"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => reviewResort(r._id, 'approved')}
+                        className="rounded-lg bg-ghats-700 p-2 text-white"
+                        title="Approve Resort"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => reviewResort(r._id, 'rejected')}
+                        className="rounded-lg bg-red-600 p-2 text-white"
+                        title="Reject Resort"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteResortListing(r)}
+                        className="rounded-lg border border-red-200 bg-red-50 p-2 text-red-700 hover:bg-red-100"
+                        title="Remove Resort Listing"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
