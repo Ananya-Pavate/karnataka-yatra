@@ -347,6 +347,7 @@ const smartSearch = async (req, res, next) => {
       const nearbyResorts = allApprovedResorts
         .map((r) => ({
           ...r,
+          distancePlaceName: centerPoint.name,
           distanceKm: haversineDistanceKm(
             centerPoint.latitude,
             centerPoint.longitude,

@@ -62,8 +62,10 @@ export default function ResortCard({ resort }) {
         {typeof resort.distanceKm === 'number' && (
           <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-full bg-ghats-700/90 px-2.5 py-0.5 text-[10px] font-bold text-white">
             <Navigation className="h-3 w-3" />
-            {resort.distanceKm > 25
+            {resort.distanceKm > 15
               ? `Stays nearby (${resort.distanceKm} km away)`
+              : resort.distancePlaceName
+              ? `${resort.distanceKm} km from ${resort.distancePlaceName}`
               : `${resort.distanceKm} km away`}
           </span>
         )}

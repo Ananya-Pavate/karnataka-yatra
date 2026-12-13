@@ -130,34 +130,60 @@ const getDestinationBySlug = async (req, res, next) => {
         return {
           ...r,
           distanceKm,
+          distancePlaceName: destination.name,
           nearestDestinationName: r.destination?.name || destination.name,
-          isNearbyWidened: distanceKm > 25,
+          isNearbyWidened: distanceKm > 15,
           nearbyLabel:
-            distanceKm > 25
+            distanceKm > 15
               ? `Stays nearby (${distanceKm} km away)`
               : `${distanceKm} km from ${destination.name}`,
         };
       })
       .sort((a, b) => a.distanceKm - b.distanceKm);
 
+    const within5 = allWithDistance.filter((r) => r.distanceKm <= 5);
+    const within10 = allWithDistance.filter((r) => r.distanceKm <= 10);
+    const within15 = allWithDistance.filter((r) => r.distanceKm <= 15);
     const within25 = allWithDistance.filter((r) => r.distanceKm <= 25);
-    const within50 = allWithDistance.filter((r) => r.distanceKm <= 50);
-    const within100 = allWithDistance.filter((r) => r.distanceKm <= 100);
 
-    const effectiveRadiusKm =
-      within25.length >= 3 ? 25 : within50.length >= 3 ? 50 : 100;
+    let effectiveRadiusKm = 25;
+    let beyond25Fallback = false;
+    let nearbyResorts = within25;
+
+    if (within5.length >= 3) {
+      effectiveRadiusKm = 5;
+      nearbyResorts = within5;
+    } else if (within10.length >= 3) {
+      effectiveRadiusKm = 10;
+      nearbyResorts = within10;
+    } else if (within15.length >= 3) {
+      effectiveRadiusKm = 15;
+      nearbyResorts = within15;
+    } else if (within25.length > 0) {
+      effectiveRadiusKm = 25;
+      nearbyResorts = within25;
+    } else {
+      // Only include stays > 25 km away when nothing exists within 25 km
+      beyond25Fallback = true;
+      nearbyResorts = allWithDistance.slice(0, 6);
+      effectiveRadiusKm = nearbyResorts[0]
+        ? Math.ceil(nearbyResorts[nearbyResorts.length - 1].distanceKm)
+        : 25;
+    }
 
     res.status(200).json({
       success: true,
       destination,
       weather,
       nearbyDestinations,
-      nearbyResorts: within100.slice(0, 60),
+      nearbyResorts: nearbyResorts.slice(0, 60),
       staySearchMeta: {
         effectiveRadiusKm,
+        beyond25Fallback,
+        totalWithin5: within5.length,
+        totalWithin10: within10.length,
+        totalWithin15: within15.length,
         totalWithin25: within25.length,
-        totalWithin50: within50.length,
-        totalWithin100: within100.length,
       },
       reviews,
     });

@@ -187,6 +187,13 @@ const resortSchema = new mongoose.Schema(
     lastVerified: {
       type: Date,
     },
+    verifiedByAdmin: {
+      type: Boolean,
+      default: false,
+    },
+    verifiedAt: {
+      type: Date,
+    },
     claimRequest: {
       claimedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
       status: {

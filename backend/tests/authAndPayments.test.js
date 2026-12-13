@@ -14,6 +14,7 @@ process.env.MONGODB_URI =
 
 const app = require('../app');
 const User = require('../models/User');
+const Destination = require('../models/Destination');
 const Resort = require('../models/Resort');
 const Room = require('../models/Room');
 const Booking = require('../models/Booking');
@@ -52,6 +53,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     await mongoose.connect(process.env.MONGODB_URI);
     await Promise.all([
       User.deleteMany({}),
+      Destination.deleteMany({}),
       Resort.deleteMany({}),
       Room.deleteMany({}),
       Booking.deleteMany({}),
@@ -1491,5 +1493,246 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.equal(verifyRes.body.resort.listingStatus, 'partnered');
     assert.equal(verifyRes.body.resort.bookable, true);
     assert.equal(verifyRes.body.resort.startingPricePerNight, 2400);
+  });
+
+  it('15. Stage 3 & 4: Hides archived sample stays from destinations/analytics while keeping bookings, widens nearby radius 5->10->15->25 km, and supports admin toggle-active & verify', async () => {
+    const loginAdmin = await request('/api/auth/login', {
+      method: 'POST',
+      body: { email: 'listing.admin@example.com', password: 'ListAdmin#2026!' },
+    });
+    assert.equal(loginAdmin.status, 200);
+    const adminToken = loginAdmin.body.token;
+
+    const archivedSample = await Resort.findOne({ slug: 'old-sample-resort-preserved-test' });
+    assert.ok(archivedSample, 'Archived sample stay from test 14 should exist');
+    const custUser = await User.findOne({ email: 'enq.traveler@example.com' });
+    const ownerUser = await User.findOne({ email: 'claim.owner@example.com' });
+
+    const sampleRoom = await Room.create({
+      resort: archivedSample._id,
+      name: 'Preserved Heritage Suite',
+      maxGuests: 2,
+      pricePerNight: 4200,
+      totalUnits: 2,
+      isActive: true,
+    });
+
+    const linkedBooking = await Booking.create({
+      bookingCode: `KY-SAMP-${Date.now().toString(36).slice(-4).toUpperCase()}`,
+      customer: custUser._id,
+      resort: archivedSample._id,
+      room: sampleRoom._id,
+      owner: ownerUser._id,
+      guestDetails: { name: custUser.name, email: custUser.email, phone: custUser.phone },
+      checkInDate: new Date(Date.now() + 45 * 86400000),
+      checkOutDate: new Date(Date.now() + 46 * 86400000),
+      nights: 1,
+      roomsBooked: 1,
+      guestsCount: 2,
+      priceBreakdown: {
+        pricePerNight: 4200,
+        roomSubtotal: 4200,
+        taxPercent: 12,
+        taxes: 504,
+        totalAmount: 4704,
+        commissionPercent: 12,
+        platformCommission: 504,
+        ownerPayout: 3696,
+      },
+      paymentMethod: 'upi',
+      status: 'confirmed',
+    });
+
+    // Existing booking still resolves its linked hidden sample stay
+    const bookingFetch = await Booking.findById(linkedBooking._id).populate('resort', 'name isSampleListing isActive');
+    assert.equal(String(bookingFetch.resort._id), String(archivedSample._id));
+    assert.equal(bookingFetch.resort.isActive, false);
+
+    // 1. Admin analytics excludes hidden sample stays from default counts/popularResorts
+    const analyticsRes = await request('/api/admin/analytics', { token: adminToken });
+    assert.equal(analyticsRes.status, 200);
+    assert.ok(
+      !analyticsRes.body.popularResorts.some((r) => String(r._id) === String(archivedSample._id)),
+      'Hidden sample stay must not appear in admin analytics popularResorts'
+    );
+
+    // 2. Destination near 15.92, 75.68 (Bagalkot district) excludes archivedSample and stops at 5 km when >= 3 stays exist within 5 km
+    const destWithThree = await Destination.create({
+      name: 'Badami Test Spot',
+      name_kn: 'ಬಾದಾಮಿ',
+      slug: 'badami-test-spot',
+      district: 'Bagalkot',
+      region: 'North Karnataka',
+      latitude: 15.918,
+      longitude: 75.676,
+      category: 'Heritage',
+      best_season: 'Winter',
+      budget_level: 'mid-range',
+      short_description: 'Test heritage destination in Bagalkot.',
+      image: '/images/hero/badami.jpg',
+    });
+
+    // Ensure >= 3 active stays within 5 km of 15.918, 75.676 (~0-3 km away) + 1 stay ~8 km away (~0.072 deg lat)
+    await Resort.create([
+      {
+        name: 'Near Stay One',
+        slug: 'near-stay-one-test',
+        district: 'Bagalkot',
+        region: 'North Karnataka',
+        latitude: 15.920,
+        longitude: 75.677,
+        propertyType: 'Hotel',
+        stayGroup: 'Hotels',
+        listingStatus: 'listed',
+        isSampleListing: false,
+        bookable: false,
+        source: 'OpenStreetMap',
+        sourceId: 'node/999000301',
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+      },
+      {
+        name: 'Near Stay Two',
+        slug: 'near-stay-two-test',
+        district: 'Bagalkot',
+        region: 'North Karnataka',
+        latitude: 15.930,
+        longitude: 75.680,
+        propertyType: 'Hotel',
+        stayGroup: 'Hotels',
+        listingStatus: 'listed',
+        isSampleListing: false,
+        bookable: false,
+        source: 'OpenStreetMap',
+        sourceId: 'node/999000302',
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+      },
+      {
+        name: 'Stay At 8 Km Test',
+        slug: 'stay-at-8km-test',
+        district: 'Bagalkot',
+        region: 'North Karnataka',
+        latitude: 15.990, // ~8.0 km north
+        longitude: 75.676,
+        propertyType: 'Hotel',
+        stayGroup: 'Hotels',
+        listingStatus: 'listed',
+        isSampleListing: false,
+        bookable: false,
+        source: 'OpenStreetMap',
+        sourceId: 'node/999000303',
+        approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+      },
+    ]);
+
+    const destRes1 = await request(`/api/destinations/${destWithThree.slug}`);
+    assert.equal(destRes1.status, 200);
+    assert.equal(destRes1.body.staySearchMeta.effectiveRadiusKm, 5);
+    assert.equal(destRes1.body.staySearchMeta.beyond25Fallback, false);
+    assert.ok(destRes1.body.nearbyResorts.length >= 3);
+    assert.ok(
+      !destRes1.body.nearbyResorts.some((r) => String(r._id) === String(archivedSample._id)),
+      'Hidden sample stay must not appear on destination page'
+    );
+    assert.ok(
+      !destRes1.body.nearbyResorts.some((r) => r.slug === 'stay-at-8km-test'),
+      '8 km stay should not be included when >= 3 stays exist within 5 km'
+    );
+
+    // 3. Widening test (5->10->15->25 km) + >15 km nearbyLabel + >25 km exclusion + >25 km empty fallback
+    const destSparse = await Destination.create({
+      name: 'Sparse Spot Test',
+      name_kn: 'ಸ್ಪಾರ್ಸ್',
+      slug: 'sparse-spot-test',
+      district: 'Chitradurga',
+      region: 'North Karnataka',
+      latitude: 14.225,
+      longitude: 76.400,
+      category: 'Offbeat',
+      best_season: 'All Year',
+      budget_level: 'budget',
+      short_description: 'Test sparse destination.',
+      image: '/images/hero/hampi.jpg',
+    });
+
+    const stayAt18Km = await Resort.create({
+      name: 'Sparse 18km Inn',
+      slug: 'sparse-18km-inn-test',
+      district: 'Chitradurga',
+      region: 'North Karnataka',
+      latitude: 14.387, // ~18 km north of 14.225
+      longitude: 76.400,
+      propertyType: 'Guest House',
+      stayGroup: 'Homestays',
+      listingStatus: 'listed',
+      isSampleListing: false,
+      bookable: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/999000401',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+    await Resort.create({
+      name: 'Far 35km Stay',
+      slug: 'far-35km-stay-test',
+      district: 'Chitradurga',
+      region: 'North Karnataka',
+      latitude: 14.540, // ~35 km north of 14.225
+      longitude: 76.400,
+      propertyType: 'Hotel',
+      stayGroup: 'Hotels',
+      listingStatus: 'listed',
+      isSampleListing: false,
+      bookable: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/999000402',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    const sparseRes = await request(`/api/destinations/${destSparse.slug}`);
+    assert.equal(sparseRes.status, 200);
+    assert.equal(sparseRes.body.staySearchMeta.effectiveRadiusKm, 25);
+    assert.equal(sparseRes.body.staySearchMeta.beyond25Fallback, false);
+    assert.equal(sparseRes.body.nearbyResorts.length, 1);
+    assert.equal(sparseRes.body.nearbyResorts[0].slug, 'sparse-18km-inn-test');
+    assert.equal(sparseRes.body.nearbyResorts[0].isNearbyWidened, true);
+    assert.ok(sparseRes.body.nearbyResorts[0].nearbyLabel.startsWith('Stays nearby ('));
+
+    // 4. Admin markResortVerified & toggleResortActive -> hides 18km stay, triggering beyond25Fallback on sparse spot
+    const adminVerifyRes = await request(`/api/admin/resorts/${stayAt18Km._id}/verify`, {
+      method: 'PATCH',
+      token: adminToken,
+      body: { verifiedUrl: 'https://sparse-inn.example.com' },
+    });
+    assert.equal(adminVerifyRes.status, 200);
+    assert.equal(adminVerifyRes.body.resort.verifiedByAdmin, true);
+    assert.equal(adminVerifyRes.body.resort.verifiedUrl, 'https://sparse-inn.example.com');
+
+    const hideRes = await request(`/api/admin/resorts/${stayAt18Km._id}/toggle-active`, {
+      method: 'PATCH',
+      token: adminToken,
+    });
+    assert.equal(hideRes.status, 200);
+    assert.equal(hideRes.body.resort.isActive, false);
+
+    // Public list excludes hidden stay, and sparse destination now hits beyond25Fallback
+    const hiddenCheck = await request('/api/resorts?q=Sparse%2018km');
+    assert.equal(hiddenCheck.body.resorts.length, 0);
+
+    const sparseFallbackRes = await request(`/api/destinations/${destSparse.slug}`);
+    assert.equal(sparseFallbackRes.status, 200);
+    assert.equal(sparseFallbackRes.body.staySearchMeta.beyond25Fallback, true);
+    assert.ok(sparseFallbackRes.body.nearbyResorts.some((r) => r.slug === 'far-35km-stay-test'));
+
+    // Unhide restores it
+    const unhideRes = await request(`/api/admin/resorts/${stayAt18Km._id}/toggle-active`, {
+      method: 'PATCH',
+      token: adminToken,
+    });
+    assert.equal(unhideRes.status, 200);
+    assert.equal(unhideRes.body.resort.isActive, true);
   });
 });

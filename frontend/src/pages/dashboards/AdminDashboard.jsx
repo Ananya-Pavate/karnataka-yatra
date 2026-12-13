@@ -26,6 +26,13 @@ export default function AdminDashboard() {
   const [rejectingId, setRejectingId] = useState('');
   const [rejectReason, setRejectReason] = useState('');
   const [resortSearch, setResortSearch] = useState('');
+  const [listedStays, setListedStays] = useState([]);
+  const [listedTotal, setListedTotal] = useState(0);
+  const [listedPage, setListedPage] = useState(1);
+  const [listedTotalPages, setListedTotalPages] = useState(1);
+  const [listedSearch, setListedSearch] = useState('');
+  const [listedActiveFilter, setListedActiveFilter] = useState('all');
+  const [editingListed, setEditingListed] = useState(null);
 
   // Quick Add Destination CMS Form
   const [newDest, setNewDest] = useState({
@@ -118,6 +125,63 @@ export default function AdminDashboard() {
     } catch {
       // ignore
     }
+  };
+
+  const loadListedStays = async (targetPage = listedPage, queryStr = listedSearch, activeFilter = listedActiveFilter) => {
+    try {
+      const params = new URLSearchParams();
+      params.set('listingStatus', 'listed');
+      params.set('page', String(targetPage));
+      params.set('limit', '30');
+      if (queryStr.trim()) params.set('q', queryStr.trim());
+      if (activeFilter === 'active') params.set('isActive', 'true');
+      if (activeFilter === 'hidden') params.set('isActive', 'false');
+
+      const { data } = await api.get(`/admin/resorts?${params.toString()}`);
+      setListedStays(data.resorts || []);
+      setListedTotal(data.total || 0);
+      setListedPage(data.page || 1);
+      setListedTotalPages(data.totalPages || 1);
+    } catch {
+      setListedStays([]);
+    }
+  };
+
+  useEffect(() => {
+    if (tab === 'listedStays') {
+      loadListedStays(listedPage, listedSearch, listedActiveFilter);
+    }
+  }, [tab, listedPage, listedActiveFilter]);
+
+  const toggleStayVisibility = async (r) => {
+    const { data } = await api.patch(`/admin/resorts/${r._id}/toggle-active`);
+    setMsg(data.message);
+    loadListedStays(listedPage, listedSearch, listedActiveFilter);
+    loadAll();
+  };
+
+  const markStayVerified = async (r) => {
+    const { data } = await api.patch(`/admin/resorts/${r._id}/verify`, {
+      verifiedUrl: r.verifiedUrl || r.website || '',
+    });
+    setMsg(data.message);
+    loadListedStays(listedPage, listedSearch, listedActiveFilter);
+    loadAll();
+  };
+
+  const saveListedStayEdit = async (e) => {
+    e.preventDefault();
+    if (!editingListed) return;
+    const { data } = await api.patch(`/resorts/${editingListed._id}`, {
+      name: editingListed.name.trim(),
+      address: editingListed.address.trim(),
+      contactPhone: editingListed.contactPhone.trim(),
+      website: editingListed.website.trim(),
+      verifiedUrl: editingListed.verifiedUrl.trim(),
+    });
+    setMsg(data.message || 'Listed stay updated.');
+    setEditingListed(null);
+    loadListedStays(listedPage, listedSearch, listedActiveFilter);
   };
 
   const editResortQuick = async (r) => {
@@ -283,6 +347,7 @@ export default function AdminDashboard() {
         {[
           { id: 'analytics', label: 'Analytics & Settings' },
           { id: 'approvals', label: `Approvals (${(kpis.pendingOwners || 0) + (kpis.pendingResorts || 0)})` },
+          { id: 'listedStays', label: 'Listed stays' },
           { id: 'bookings', label: `Bookings & Payments (${bookings.length}${pendingBookingCount ? ` • ${pendingBookingCount} pending` : ''})` },
           { id: 'users', label: `Users (${users.length})` },
           { id: 'cms', label: 'CMS & Reviews' },
@@ -550,6 +615,231 @@ export default function AdminDashboard() {
               })}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Tab 2b: Listed Stays Management */}
+      {tab === 'listedStays' && (
+        <div className="rounded-2xl border border-hampi-200 bg-white p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-serif text-xl font-bold text-hampi-900">
+                Listed Stays ({listedTotal.toLocaleString('en-IN')})
+              </h2>
+              <p className="text-xs text-hampi-700">
+                Review public-source OpenStreetMap stays, edit contact details, hide/unhide, mark verified, or set a verified room & price.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'active', label: 'Visible' },
+                { id: 'hidden', label: 'Hidden' },
+              ].map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => {
+                    setListedPage(1);
+                    setListedActiveFilter(f.id);
+                  }}
+                  className={`rounded-full px-3 py-1 font-bold border ${
+                    listedActiveFilter === f.id
+                      ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
+                      : 'bg-hampi-50 text-hampi-700 border-hampi-200'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setListedPage(1);
+                  loadListedStays(1, listedSearch, listedActiveFilter);
+                }}
+                className="flex gap-1.5"
+              >
+                <input
+                  value={listedSearch}
+                  onChange={(e) => setListedSearch(e.target.value)}
+                  placeholder="Search stay name or district..."
+                  className="rounded-lg border border-hampi-200 px-3 py-1.5"
+                />
+                <button type="submit" className="rounded-lg bg-hampi-900 px-3 py-1.5 font-bold text-mysore-400">
+                  Search
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            {listedStays.map((r) => (
+              <div key={r._id} className="rounded-xl border border-hampi-100 bg-hampi-50/60 p-4 text-xs space-y-2">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-bold text-sm text-hampi-900">{r.name}</span>
+                      <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase text-hampi-700 border">
+                        {r.propertyType}
+                      </span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                          r.isActive ? 'bg-ghats-100 text-ghats-900' : 'bg-red-100 text-red-700'
+                        }`}
+                      >
+                        {r.isActive ? 'Visible' : 'Hidden'}
+                      </span>
+                      {r.verifiedByAdmin && (
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-900">
+                          Verified
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-hampi-700">
+                      {r.district} ({r.region}) • {r.address || 'No street address'} • Phone: {r.contactPhone || '—'}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-hampi-600">
+                      Source: {r.source || 'OpenStreetMap'} ({r.sourceId || '—'})
+                      {r.lastVerified ? ` • Last verified: ${new Date(r.lastVerified).toLocaleDateString('en-IN')}` : ''}
+                      {(r.verifiedUrl || r.website) && (
+                        <>
+                          {' • '}
+                          <a
+                            href={r.verifiedUrl || r.website}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-ghats-700 underline"
+                          >
+                            Website
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditingListed(
+                          editingListed?._id === r._id
+                            ? null
+                            : {
+                                _id: r._id,
+                                name: r.name || '',
+                                address: r.address || '',
+                                contactPhone: r.contactPhone || '',
+                                website: r.website || '',
+                                verifiedUrl: r.verifiedUrl || '',
+                              }
+                        )
+                      }
+                      className="rounded-lg border border-hampi-300 bg-white px-2.5 py-1.5 font-bold text-hampi-900"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleStayVisibility(r)}
+                      className="rounded-lg border border-hampi-300 bg-white px-2.5 py-1.5 font-bold text-hampi-900"
+                    >
+                      {r.isActive ? 'Hide' : 'Show'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => markStayVerified(r)}
+                      className="rounded-lg bg-ghats-700 px-2.5 py-1.5 font-bold text-white"
+                    >
+                      {r.verifiedByAdmin ? 'Re-verify' : 'Mark Verified'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => verifyListedStayWithRoom(r)}
+                      className="rounded-lg bg-mysore-400 px-2.5 py-1.5 font-bold text-hampi-900"
+                    >
+                      Set Price & Room
+                    </button>
+                  </div>
+                </div>
+
+                {editingListed?._id === r._id && (
+                  <form onSubmit={saveListedStayEdit} className="grid gap-2 rounded-xl border border-hampi-200 bg-white p-3 sm:grid-cols-2">
+                    <input
+                      required
+                      value={editingListed.name}
+                      onChange={(e) => setEditingListed({ ...editingListed, name: e.target.value })}
+                      placeholder="Property Name"
+                      className="rounded-lg border border-hampi-200 px-2.5 py-1.5"
+                    />
+                    <input
+                      value={editingListed.contactPhone}
+                      onChange={(e) => setEditingListed({ ...editingListed, contactPhone: e.target.value })}
+                      placeholder="Phone"
+                      className="rounded-lg border border-hampi-200 px-2.5 py-1.5"
+                    />
+                    <input
+                      value={editingListed.address}
+                      onChange={(e) => setEditingListed({ ...editingListed, address: e.target.value })}
+                      placeholder="Address"
+                      className="rounded-lg border border-hampi-200 px-2.5 py-1.5 sm:col-span-2"
+                    />
+                    <input
+                      value={editingListed.website}
+                      onChange={(e) => setEditingListed({ ...editingListed, website: e.target.value })}
+                      placeholder="Website URL"
+                      className="rounded-lg border border-hampi-200 px-2.5 py-1.5"
+                    />
+                    <input
+                      value={editingListed.verifiedUrl}
+                      onChange={(e) => setEditingListed({ ...editingListed, verifiedUrl: e.target.value })}
+                      placeholder="Verified URL"
+                      className="rounded-lg border border-hampi-200 px-2.5 py-1.5"
+                    />
+                    <div className="flex gap-2 sm:col-span-2">
+                      <button type="submit" className="rounded-lg bg-hampi-900 px-3 py-1.5 font-bold text-mysore-400">
+                        Save Changes
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingListed(null)}
+                        className="rounded-lg border border-hampi-200 px-3 py-1.5 font-semibold text-hampi-700"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            ))}
+            {listedStays.length === 0 && (
+              <p className="py-6 text-center text-xs text-hampi-600">No listed stays match this filter.</p>
+            )}
+          </div>
+
+          {listedTotalPages > 1 && (
+            <div className="flex items-center justify-center gap-3 pt-2 text-xs font-bold">
+              <button
+                type="button"
+                disabled={listedPage <= 1}
+                onClick={() => setListedPage((p) => Math.max(1, p - 1))}
+                className="rounded-lg border border-hampi-200 bg-white px-3 py-1.5 disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span className="text-hampi-700">
+                Page {listedPage} of {listedTotalPages}
+              </span>
+              <button
+                type="button"
+                disabled={listedPage >= listedTotalPages}
+                onClick={() => setListedPage((p) => Math.min(listedTotalPages, p + 1))}
+                className="rounded-lg border border-hampi-200 bg-white px-3 py-1.5 disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </div>
       )}
 

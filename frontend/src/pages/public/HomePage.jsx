@@ -55,7 +55,12 @@ export default function HomePage() {
           api.get('/content/packages?featured=true'),
         ]);
         setFeaturedDestinations(destRes.data.destinations || []);
-        setPopularResorts(resortRes.data.resorts || []);
+        let stays = resortRes.data.resorts || [];
+        if (stays.length === 0) {
+          const fallbackRes = await api.get('/resorts?limit=6');
+          stays = fallbackRes.data.resorts || [];
+        }
+        setPopularResorts(stays);
         setPackages(pkgRes.data.packages || []);
       } catch {
         // Handled cleanly if backend is offline

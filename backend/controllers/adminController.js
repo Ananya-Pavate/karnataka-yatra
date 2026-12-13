@@ -93,7 +93,7 @@ const getAnalytics = async (_req, res, next) => {
         },
       ]),
       Resort.aggregate([
-        { $match: { approvalStatus: RESORT_APPROVAL_STATUS.APPROVED } },
+        { $match: { approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true } },
         { $group: { _id: '$region', resortCount: { $sum: 1 } } },
       ]),
       Booking.aggregate([
@@ -105,8 +105,6 @@ const getAnalytics = async (_req, res, next) => {
             revenue: { $sum: '$priceBreakdown.totalAmount' },
           },
         },
-        { $sort: { bookingsCount: -1, revenue: -1 } },
-        { $limit: 5 },
         {
           $lookup: {
             from: 'resorts',
@@ -115,7 +113,10 @@ const getAnalytics = async (_req, res, next) => {
             as: 'resort',
           },
         },
-        { $unwind: { path: '$resort', preserveNullAndEmptyArrays: true } },
+        { $unwind: { path: '$resort', preserveNullAndEmptyArrays: false } },
+        { $match: { 'resort.isActive': true } },
+        { $sort: { bookingsCount: -1, revenue: -1 } },
+        { $limit: 5 },
       ]),
       Booking.aggregate([
         ...APPROVED_PAYMENT_MATCH,
@@ -194,8 +195,11 @@ const listAllResorts = async (req, res, next) => {
     if (req.query.approvalStatus) filter.approvalStatus = req.query.approvalStatus;
     if (req.query.listingStatus) filter.listingStatus = req.query.listingStatus;
     if (req.query.claimStatus) filter['claimRequest.status'] = req.query.claimStatus;
+    if (req.query.isActive === 'true') filter.isActive = true;
+    else if (req.query.isActive === 'false') filter.isActive = false;
+
     if (req.query.includeArchived !== 'true') {
-      filter.$or = [{ isSampleListing: { $ne: true } }, { isActive: true }];
+      filter.isSampleListing = { $ne: true };
     }
     if (req.query.q) {
       const rx = { $regex: req.query.q, $options: 'i' };
@@ -203,17 +207,22 @@ const listAllResorts = async (req, res, next) => {
       filter.$and.push({ $or: [{ name: rx }, { district: rx }, { region: rx }] });
     }
 
-    const limitNum = Math.min(Math.max(parseInt(req.query.limit, 10) || 120, 1), 300);
+    const pageNum = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limitNum = Math.min(Math.max(parseInt(req.query.limit, 10) || 100, 1), 300);
 
-    const resorts = await Resort.find(filter)
-      .populate('owner', 'name email phone ownerProfile.businessName')
-      .populate('claimRequest.claimedBy', 'name email phone ownerProfile.businessName')
-      .sort({
-        bookable: -1,
-        createdAt: -1,
-      })
-      .limit(limitNum)
-      .lean();
+    const [resorts, total] = await Promise.all([
+      Resort.find(filter)
+        .populate('owner', 'name email phone ownerProfile.businessName')
+        .populate('claimRequest.claimedBy', 'name email phone ownerProfile.businessName')
+        .sort({
+          bookable: -1,
+          createdAt: -1,
+        })
+        .skip((pageNum - 1) * limitNum)
+        .limit(limitNum)
+        .lean(),
+      Resort.countDocuments(filter),
+    ]);
 
     // Surface pending resort approvals & pending claims at the top
     resorts.sort((a, b) => {
@@ -222,7 +231,54 @@ const listAllResorts = async (req, res, next) => {
       return pa - pb;
     });
 
-    res.status(200).json({ success: true, resorts });
+    res.status(200).json({
+      success: true,
+      resorts,
+      total,
+      page: pageNum,
+      totalPages: Math.ceil(total / limitNum),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const toggleResortActive = async (req, res, next) => {
+  try {
+    const resort = await Resort.findById(req.params.id);
+    if (!resort) return next(new AppError('Stay not found.', 404));
+    resort.isActive = !resort.isActive;
+    await resort.save();
+    res.status(200).json({
+      success: true,
+      message: resort.isActive ? `"${resort.name}" is now visible.` : `"${resort.name}" is now hidden.`,
+      resort,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const markResortVerified = async (req, res, next) => {
+  try {
+    const resort = await Resort.findById(req.params.id);
+    if (!resort) return next(new AppError('Stay not found.', 404));
+    const now = new Date();
+    resort.verifiedByAdmin = true;
+    resort.verifiedAt = now;
+    resort.lastVerified = now;
+    if (req.body.verifiedUrl !== undefined) {
+      resort.verifiedUrl = String(req.body.verifiedUrl || '').trim();
+    }
+    if (req.body.approvalStatus === RESORT_APPROVAL_STATUS.APPROVED) {
+      resort.approvalStatus = RESORT_APPROVAL_STATUS.APPROVED;
+    }
+    await resort.save();
+    res.status(200).json({
+      success: true,
+      message: `"${resort.name}" marked as verified.`,
+      resort,
+    });
   } catch (error) {
     next(error);
   }
@@ -642,6 +698,8 @@ module.exports = {
   listAllUsers,
   toggleUserActive,
   listAllResorts,
+  toggleResortActive,
+  markResortVerified,
   listAllBookings,
   approvePendingBooking,
   rejectPendingBooking,

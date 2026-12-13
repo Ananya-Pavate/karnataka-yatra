@@ -18,6 +18,8 @@ router.get('/users', adminController.listAllUsers);
 router.patch('/users/:id/toggle-active', [param('id').isMongoId()], validateRequest, adminController.toggleUserActive);
 
 router.get('/resorts', adminController.listAllResorts);
+router.patch('/resorts/:id/toggle-active', [param('id').isMongoId()], validateRequest, adminController.toggleResortActive);
+router.patch('/resorts/:id/verify', [param('id').isMongoId()], validateRequest, adminController.markResortVerified);
 router.get('/bookings', adminController.listAllBookings);
 router.post('/bookings/:id/approve', [param('id').isMongoId()], validateRequest, adminController.approvePendingBooking);
 router.post('/bookings/:id/reject', [param('id').isMongoId()], validateRequest, adminController.rejectPendingBooking);

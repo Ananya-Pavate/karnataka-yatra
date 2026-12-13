@@ -31,7 +31,7 @@ export default function DestinationDetailPage() {
   const [stayTypeFilter, setStayTypeFilter] = useState('All');
   const [stayBudgetFilter, setStayBudgetFilter] = useState('All');
   const [stayRatingFilter, setStayRatingFilter] = useState(0);
-  const [stayDistanceFilter, setStayDistanceFilter] = useState(100);
+  const [stayDistanceFilter, setStayDistanceFilter] = useState(25);
   const [staySort, setStaySort] = useState('distance');
 
   const loadDetail = async () => {
@@ -39,7 +39,7 @@ export default function DestinationDetailPage() {
     try {
       const { data } = await api.get(`/destinations/${slug}`);
       setPayload(data);
-      setStayDistanceFilter(data?.staySearchMeta?.effectiveRadiusKm || 100);
+      setStayDistanceFilter(data?.staySearchMeta?.effectiveRadiusKm || 25);
     } catch {
       setPayload(null);
     } finally {
@@ -292,13 +292,22 @@ export default function DestinationDetailPage() {
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-hampi-900">
               Where to stay near {destination.name}
             </h2>
-            {payload.staySearchMeta && payload.staySearchMeta.effectiveRadiusKm > 25 && (
+            {payload.staySearchMeta?.beyond25Fallback ? (
+              <p className="mt-1 text-xs font-medium text-amber-800">
+                No stays found within 25 km of {destination.name}. Showing the nearest stays further away (labeled{' '}
+                <em>“Stays nearby (X km away)”</em>).
+              </p>
+            ) : payload.staySearchMeta?.effectiveRadiusKm > 15 ? (
               <p className="mt-1 text-xs text-hampi-700">
-                Fewer than 3 stays within 25 km — widened search to{' '}
-                <strong>{payload.staySearchMeta.effectiveRadiusKm} km</strong>. Stays beyond 25 km are labeled{' '}
+                Fewer than 3 stays within 15 km — widened search to{' '}
+                <strong>{payload.staySearchMeta.effectiveRadiusKm} km</strong>. Stays beyond 15 km are labeled{' '}
                 <em>“Stays nearby (X km away)”</em>.
               </p>
-            )}
+            ) : payload.staySearchMeta?.effectiveRadiusKm > 5 ? (
+              <p className="mt-1 text-xs text-hampi-700">
+                Showing stays within <strong>{payload.staySearchMeta.effectiveRadiusKm} km</strong> of {destination.name}.
+              </p>
+            ) : null}
           </div>
 
           <select
@@ -333,7 +342,7 @@ export default function DestinationDetailPage() {
           ))}
 
           <span className="ml-2 font-bold text-hampi-700">Distance:</span>
-          {[25, 50, 100].map((km) => (
+          {[5, 10, 15, 25].map((km) => (
             <button
               key={km}
               type="button"
@@ -377,7 +386,9 @@ export default function DestinationDetailPage() {
               if (stayTypeFilter !== 'All' && group !== stayTypeFilter) return false;
               if (stayBudgetFilter !== 'All' && r.budgetLevel !== stayBudgetFilter) return false;
               if ((r.averageRating || 0) < stayRatingFilter) return false;
-              if ((r.distanceKm ?? 0) > stayDistanceFilter) return false;
+              if (!payload.staySearchMeta?.beyond25Fallback && (r.distanceKm ?? 0) > stayDistanceFilter) {
+                return false;
+              }
               return true;
             })
             .sort((a, b) => {
