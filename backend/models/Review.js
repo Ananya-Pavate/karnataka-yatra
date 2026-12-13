@@ -56,6 +56,44 @@ const reviewSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    moderationStatus: {
+      type: String,
+      enum: ['published', 'flagged', 'hidden'],
+      default: 'published',
+    },
+    flaggedByFilter: {
+      type: Boolean,
+      default: false,
+    },
+    flaggedWords: {
+      type: [String],
+      default: [],
+    },
+    hiddenReason: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    moderatedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    moderatedAt: {
+      type: Date,
+    },
+    reports: [
+      {
+        reportedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+        reporterRole: { type: String, trim: true, default: '' },
+        reason: { type: String, trim: true, maxlength: 500, default: 'Inappropriate content' },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
+    ownerReply: {
+      text: { type: String, trim: true, maxlength: 1000 },
+      repliedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+      repliedAt: { type: Date },
+    },
   },
   {
     timestamps: true,

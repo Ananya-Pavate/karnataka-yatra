@@ -25,6 +25,8 @@ export default function DestinationDetailPage() {
   const [loading, setLoading] = useState(true);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
+  const [reviewBookingId, setReviewBookingId] = useState('');
+  const [completedBookings, setCompletedBookings] = useState([]);
   const [reviewMsg, setReviewMsg] = useState('');
 
   // Where-to-stay filters & sort state
@@ -49,18 +51,38 @@ export default function DestinationDetailPage() {
     loadDetail();
   }, [slug]);
 
+  useEffect(() => {
+    if (user?.role !== 'customer') {
+      setCompletedBookings([]);
+      setReviewBookingId('');
+      return;
+    }
+    Promise.all([api.get('/bookings/my'), api.get('/reviews/my-bookings')])
+      .then(([bkRes, revRes]) => {
+        const reviewedSet = new Set(revRes.data.bookingIds || []);
+        const eligible = (bkRes.data.bookings || []).filter(
+          (b) => b.status === 'completed' && !reviewedSet.has(String(b._id))
+        );
+        setCompletedBookings(eligible);
+        if (eligible[0]) setReviewBookingId(eligible[0]._id);
+      })
+      .catch(() => setCompletedBookings([]));
+  }, [user]);
+
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
     setReviewMsg('');
     try {
-      await api.post('/reviews', {
+      const { data } = await api.post('/reviews', {
         targetType: 'destination',
         destinationId: payload.destination._id,
+        bookingId: reviewBookingId,
         rating,
         comment,
       });
       setComment('');
-      setReviewMsg('Thank you! Your review has been published.');
+      setReviewMsg(data.message || 'Thank you! Your review has been published.');
+      setCompletedBookings((prev) => prev.filter((b) => String(b._id) !== String(reviewBookingId)));
       loadDetail();
     } catch (err) {
       setReviewMsg(err.response?.data?.message || 'Unable to post review.');
@@ -216,55 +238,103 @@ export default function DestinationDetailPage() {
               Traveler Reviews ({reviews.length})
             </h2>
 
-            {user ? (
-              <form onSubmit={handleReviewSubmit} className="mb-6 rounded-xl bg-hampi-50 p-4 space-y-3">
-                <div className="flex items-center gap-3">
-                  <label className="text-xs font-bold text-hampi-900">Your Rating:</label>
-                  <select
-                    value={rating}
-                    onChange={(e) => setRating(Number(e.target.value))}
-                    className="rounded-lg border border-hampi-200 bg-white px-2.5 py-1 text-xs"
+            {user?.role === 'customer' ? (
+              completedBookings.length > 0 ? (
+                <form onSubmit={handleReviewSubmit} className="mb-6 rounded-xl bg-hampi-50 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="text-xs font-bold text-hampi-900">Verified Booking:</label>
+                    <select
+                      value={reviewBookingId}
+                      onChange={(e) => setReviewBookingId(e.target.value)}
+                      className="rounded-lg border border-hampi-200 bg-white px-2.5 py-1 text-xs"
+                    >
+                      {completedBookings.map((b) => (
+                        <option key={b._id} value={b._id}>
+                          {b.bookingCode} — {b.resort?.name || 'Stay'}
+                        </option>
+                      ))}
+                    </select>
+                    <label className="text-xs font-bold text-hampi-900">Rating:</label>
+                    <select
+                      value={rating}
+                      onChange={(e) => setRating(Number(e.target.value))}
+                      className="rounded-lg border border-hampi-200 bg-white px-2.5 py-1 text-xs"
+                    >
+                      {[5, 4, 3, 2, 1].map((r) => (
+                        <option key={r} value={r}>{r} Stars</option>
+                      ))}
+                    </select>
+                  </div>
+                  <textarea
+                    required
+                    rows={2}
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    placeholder={`Share tips from your trip to ${destination.name}...`}
+                    className="w-full rounded-xl border border-hampi-200 bg-white p-2.5 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-hampi-900 px-4 py-2 text-xs font-bold text-mysore-400"
                   >
-                    {[5, 4, 3, 2, 1].map((r) => (
-                      <option key={r} value={r}>{r} Stars</option>
-                    ))}
-                  </select>
-                </div>
-                <textarea
-                  required
-                  rows={2}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  placeholder={`Share tips from your trip to ${destination.name}...`}
-                  className="w-full rounded-xl border border-hampi-200 bg-white p-2.5 text-sm"
-                />
-                <button
-                  type="submit"
-                  className="rounded-xl bg-hampi-900 px-4 py-2 text-xs font-bold text-mysore-400"
-                >
-                  Submit Review
-                </button>
-                {reviewMsg && <p className="text-xs text-ghats-700 font-semibold">{reviewMsg}</p>}
-              </form>
-            ) : (
+                    Submit Review
+                  </button>
+                  {reviewMsg && <p className="text-xs text-ghats-700 font-semibold">{reviewMsg}</p>}
+                </form>
+              ) : (
+                <p className="mb-4 text-xs text-hampi-700">
+                  Only travelers with an unreviewed completed booking can post a verified review (1 review per booking).
+                  {reviewMsg && <span className="ml-2 font-semibold text-ghats-700">{reviewMsg}</span>}
+                </p>
+              )
+            ) : !user ? (
               <p className="mb-4 text-xs text-hampi-700">
-                <Link to="/login" className="font-bold underline">Sign in</Link> to share your experience.
+                <Link to="/login" className="font-bold underline">Sign in</Link> as a traveler with a completed booking to leave a verified review.
               </p>
-            )}
+            ) : null}
 
             <div className="space-y-3">
               {reviews.length === 0 ? (
-                <p className="text-sm text-hampi-700">Be the first traveler to review {destination.name}!</p>
+                <p className="text-sm text-hampi-700">Be the first verified traveler to review {destination.name}!</p>
               ) : (
                 reviews.map((rev) => (
                   <div key={rev._id} className="border-b border-hampi-100 pb-3 last:border-none">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-hampi-900">{rev.user?.name || 'Traveler'}</span>
-                      <span className="flex items-center gap-1 font-bold text-mysore-700">
-                        <Star className="h-3.5 w-3.5 fill-mysore-500 text-mysore-500" /> {rev.rating}
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-hampi-900">
+                        {rev.user?.name || 'Traveler'}
+                        {rev.booking?.bookingCode && (
+                          <span className="ml-1.5 rounded bg-ghats-50 px-1.5 py-0.5 text-[10px] font-semibold text-ghats-900">
+                            {rev.booking.bookingCode}
+                          </span>
+                        )}
+                      </span>
+                      <span className="flex items-center gap-2 font-bold text-mysore-700">
+                        <span className="font-normal text-[11px] text-hampi-600">
+                          {new Date(rev.createdAt).toLocaleDateString('en-IN')}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Star className="h-3.5 w-3.5 fill-mysore-500 text-mysore-500" /> {rev.rating}
+                        </span>
                       </span>
                     </div>
                     <p className="mt-1 text-sm text-hampi-700">{rev.comment}</p>
+                    {user && (user.role === 'customer' || user.role === 'resort_owner') && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const reason = window.prompt('Reason for reporting this review:') || 'Inappropriate content';
+                          try {
+                            const { data } = await api.post(`/reviews/${rev._id}/report`, { reason });
+                            setReviewMsg(data.message || 'Review reported.');
+                          } catch (err) {
+                            setReviewMsg(err.response?.data?.message || 'Unable to report.');
+                          }
+                        }}
+                        className="mt-1 text-[11px] font-semibold text-red-700 underline"
+                      >
+                        Report
+                      </button>
+                    )}
                   </div>
                 ))
               )}

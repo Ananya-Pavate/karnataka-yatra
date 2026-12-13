@@ -37,14 +37,19 @@ const formatBookingStatus = (booking) => {
 export default function CustomerDashboard() {
   const { user, refreshProfile } = useAuth();
   const [bookings, setBookings] = useState([]);
+  const [reviewedBookingIds, setReviewedBookingIds] = useState([]);
   const [tab, setTab] = useState('bookings');
   const [statusMessage, setStatusMessage] = useState('');
   const [reviewForm, setReviewForm] = useState({ bookingId: '', resortId: '', rating: 5, comment: '' });
 
   const loadBookings = async () => {
     try {
-      const { data } = await api.get('/bookings/my');
-      setBookings(data.bookings || []);
+      const [bkRes, revRes] = await Promise.all([
+        api.get('/bookings/my'),
+        api.get('/reviews/my-bookings').catch(() => ({ data: { bookingIds: [] } })),
+      ]);
+      setBookings(bkRes.data.bookings || []);
+      setReviewedBookingIds(revRes.data.bookingIds || []);
     } catch {
       setBookings([]);
     }
@@ -91,6 +96,7 @@ export default function CustomerDashboard() {
       });
       setStatusMessage(data.message);
       setReviewForm({ bookingId: '', resortId: '', rating: 5, comment: '' });
+      await loadBookings();
     } catch (err) {
       setStatusMessage(err.response?.data?.message || 'Unable to submit review.');
     }
@@ -250,7 +256,7 @@ export default function CustomerDashboard() {
                     </button>
                   )}
 
-                  {b.status === 'completed' && (
+                  {b.status === 'completed' && !reviewedBookingIds.includes(String(b._id)) && (
                     <button
                       type="button"
                       onClick={() =>
@@ -265,6 +271,11 @@ export default function CustomerDashboard() {
                     >
                       <Star className="h-3.5 w-3.5 fill-mysore-500 text-mysore-500" /> Leave Verified Review
                     </button>
+                  )}
+                  {b.status === 'completed' && reviewedBookingIds.includes(String(b._id)) && (
+                    <span className="rounded-xl bg-ghats-50 px-3 py-1.5 text-xs font-semibold text-ghats-800">
+                      Review submitted
+                    </span>
                   )}
                 </div>
 

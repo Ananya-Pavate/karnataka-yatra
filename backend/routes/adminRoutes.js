@@ -25,6 +25,12 @@ router.post('/bookings/:id/approve', [param('id').isMongoId()], validateRequest,
 router.post('/bookings/:id/reject', [param('id').isMongoId()], validateRequest, adminController.rejectPendingBooking);
 router.get('/payments', adminController.listAllPayments);
 router.get('/enquiries', adminController.listEnquiries);
+router.patch(
+  '/enquiries/:id/status',
+  [param('id').isMongoId(), body('status').isIn(['new', 'replied', 'resolved'])],
+  validateRequest,
+  adminController.updateEnquiryStatus
+);
 
 router.get('/settings', adminController.getPlatformSettings);
 router.patch(
@@ -49,6 +55,8 @@ router.post('/blogs', adminController.createBlog);
 router.delete('/blogs/:id', [param('id').isMongoId()], validateRequest, adminController.deleteBlog);
 
 router.get('/reviews', adminController.listAllReviews);
+router.patch('/reviews/:id/hide', [param('id').isMongoId()], validateRequest, adminController.hideReview);
+router.patch('/reviews/:id/unhide', [param('id').isMongoId()], validateRequest, adminController.unhideReview);
 router.patch('/reviews/:id/approval', [param('id').isMongoId()], validateRequest, adminController.toggleReviewApproval);
 router.delete('/reviews/:id', [param('id').isMongoId()], validateRequest, adminController.deleteReview);
 

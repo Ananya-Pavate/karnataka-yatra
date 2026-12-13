@@ -34,6 +34,9 @@ const runSetAdmin = async () => {
         acceptedTermsAt: new Date(),
       });
     } else {
+      if (!user.name || user.name === 'Karnataka Yatra Admin') {
+        user.name = 'One State Many Worlds Admin';
+      }
       user.role = ROLES.ADMIN;
       user.isActive = true;
       user.password = password;

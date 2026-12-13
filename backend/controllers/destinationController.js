@@ -122,6 +122,8 @@ const getDestinationBySlug = async (req, res, next) => {
         .lean(),
       Review.find({ destination: destination._id, isApproved: true })
         .populate('user', 'name avatar')
+        .populate('booking', '_id bookingCode checkInDate checkOutDate')
+        .populate('ownerReply.repliedBy', 'name')
         .sort({ createdAt: -1 })
         .limit(20)
         .lean(),

@@ -683,30 +683,111 @@ const notifyClaimReviewed = async (resort, ownerUser, status, reason = '') => {
   }
 };
 
-const notifyStayEnquiry = async (enquiry, resort) => {
+const notifyEnquiryReceived = async (enquiry, resort) => {
   try {
+    const isStay = enquiry.type === 'stay_enquiry' || Boolean(resort || enquiry.resortName);
+    const label = resort?.name || enquiry.resortName || enquiry.subject || 'General Travel Desk';
     const admins = await getAdminUsers();
-    const msg = `Enquiry for "${resort?.name || enquiry.resortName || 'Listed Stay'}" (${resort?.district || ''}) from ${enquiry.name} (${enquiry.email}${enquiry.phone ? `, ${enquiry.phone}` : ''}): ${enquiry.message}`;
+    const msg = `${isStay ? 'Stay enquiry' : 'Contact enquiry'} from ${enquiry.name || 'Visitor'} (${enquiry.email}${enquiry.phone ? `, ${enquiry.phone}` : ''}) regarding "${label}": ${enquiry.message || enquiry.subject}`;
+
     for (const admin of admins) {
       await dispatchNotification({
         recipientUser: admin,
         recipientRole: ROLES.ADMIN,
-        type: 'STAY_ENQUIRY',
-        title: `Stay Enquiry: ${resort?.name || enquiry.resortName || 'Property'}`,
+        type: isStay ? 'STAY_ENQUIRY' : 'NEW_ENQUIRY',
+        title: `New Enquiry: ${label}`,
         message: msg,
+        emailSubject: `New Enquiry (${label}) — One State Many Worlds`,
         relatedResort: resort?._id,
+        metadata: {
+          enquiryId: String(enquiry._id),
+          enquiryType: enquiry.type,
+          senderEmail: enquiry.email,
+        },
       });
     }
     if (admins.length === 0 && env.adminNotificationEmail) {
       await sendEmail({
         to: env.adminNotificationEmail,
-        subject: `Stay Enquiry: ${resort?.name || enquiry.resortName || 'Property'}`,
+        subject: `New Enquiry: ${label}`,
         html: `<p>${msg}</p>`,
         text: msg,
       });
     }
+
+    // Confirm receipt to customer (email + in-app notification if registered)
+    if (enquiry.email) {
+      const confirmTitle = 'Enquiry Received — One State Many Worlds';
+      const confirmMsg = isStay
+        ? `Namaskara ${enquiry.name || 'Traveler'}, we have received your enquiry for "${label}". Our team will get back to you shortly.`
+        : `Namaskara ${enquiry.name || 'Traveler'}, we have received your enquiry ("${enquiry.subject || 'Travel Enquiry'}"). Our Karnataka travel desk will respond soon.`;
+
+      await sendEmail({
+        to: enquiry.email,
+        subject: confirmTitle,
+        html: `<p>${confirmMsg}</p>`,
+        text: confirmMsg,
+      });
+
+      const registeredUser = await User.findOne({ email: String(enquiry.email).trim().toLowerCase() }).select(
+        '_id role'
+      );
+      if (registeredUser) {
+        await Notification.create({
+          recipient: registeredUser._id,
+          recipientRole: registeredUser.role || ROLES.CUSTOMER,
+          type: 'ENQUIRY_RECEIVED',
+          title: 'Enquiry Received',
+          message: confirmMsg,
+          relatedResort: resort?._id,
+          channels: { inApp: { sent: true, sentAt: new Date() } },
+        });
+      }
+    }
   } catch (error) {
-    console.error('[NotificationService] notifyStayEnquiry error:', error.message);
+    console.error('[NotificationService] notifyEnquiryReceived error:', error.message);
+  }
+};
+
+const notifyReviewModeration = async ({ review, action, actorUser, reason = '', targetName = '' }) => {
+  try {
+    const admins = await getAdminUsers();
+    if (action === 'flagged' || action === 'reported') {
+      const title =
+        action === 'flagged'
+          ? `Review Flagged for Moderation`
+          : `Review Reported by ${actorUser?.name || 'User'}`;
+      const msg =
+        action === 'flagged'
+          ? `A review for "${targetName || 'Stay/Place'}" contained flagged words (${(review.flaggedWords || []).join(', ')}) and was held from publishing.`
+          : `${actorUser?.name || 'A user'} reported review #${review._id}: "${reason || 'Inappropriate content'}".`;
+
+      for (const admin of admins) {
+        await dispatchNotification({
+          recipientUser: admin,
+          recipientRole: ROLES.ADMIN,
+          type: action === 'flagged' ? 'REVIEW_FLAGGED' : 'REVIEW_REPORTED',
+          title,
+          message: msg,
+          relatedResort: review.resort || undefined,
+          metadata: { reviewId: String(review._id), reason },
+        });
+      }
+    } else if (action === 'deleted' && review?.user) {
+      const author = await User.findById(review.user);
+      if (author) {
+        await dispatchNotification({
+          recipientUser: author,
+          recipientRole: author.role || ROLES.CUSTOMER,
+          type: 'REVIEW_REMOVED',
+          title: 'Your review was removed by moderation',
+          message: `Your review for "${targetName || 'One State Many Worlds'}" was removed.${reason ? ` Reason: ${reason}` : ''}`,
+          relatedResort: review.resort || undefined,
+        });
+      }
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyReviewModeration error:', error.message);
   }
 };
 
@@ -725,5 +806,7 @@ module.exports = {
   notifyResortReviewed,
   notifyClaimRequested,
   notifyClaimReviewed,
-  notifyStayEnquiry,
+  notifyEnquiryReceived,
+  notifyStayEnquiry: notifyEnquiryReceived,
+  notifyReviewModeration,
 };

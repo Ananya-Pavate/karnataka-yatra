@@ -20,6 +20,8 @@ const Room = require('../models/Room');
 const Booking = require('../models/Booking');
 const Payment = require('../models/Payment');
 const Notification = require('../models/Notification');
+const Review = require('../models/Review');
+const Enquiry = require('../models/Enquiry');
 const RoomNightLedger = require('../models/RoomNightLedger');
 const SecurityLog = require('../models/SecurityLog');
 const PlatformSettings = require('../models/PlatformSettings');
@@ -2223,5 +2225,371 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     );
     assert.equal(unavailableRes.overpassStatus, 'unavailable');
     assert.deepEqual(unavailableRes.stays, []);
+  });
+
+  it('18. Enforces verified-stay review rules, abusive word filter, admin hide/unhide/delete with rating recalculation, owner single reply, reporting, and enquiry workflow', async () => {
+    const [loginAdmin, loginOwner, loginCust] = await Promise.all([
+      request('/api/auth/login', {
+        method: 'POST',
+        body: { email: 'listing.admin@example.com', password: 'ListAdmin#2026!' },
+      }),
+      request('/api/auth/login', {
+        method: 'POST',
+        body: { email: 'claim.owner@example.com', password: 'ClaimOwner#2026!' },
+      }),
+      request('/api/auth/login', {
+        method: 'POST',
+        body: { email: 'enq.traveler@example.com', password: 'EnqTravel#2026!' },
+      }),
+    ]);
+    assert.equal(loginAdmin.status, 200);
+    assert.equal(loginOwner.status, 200);
+    assert.equal(loginCust.status, 200);
+    const adminToken = loginAdmin.body.token;
+    const ownerToken = loginOwner.body.token;
+    const custToken = loginCust.body.token;
+
+    const ownerUser = await User.findOne({ email: 'claim.owner@example.com' });
+    const custUser = await User.findOne({ email: 'enq.traveler@example.com' });
+
+    // Other owner (must be blocked from replying to ownerUser's resort)
+    const otherOwnerUser = await User.create({
+      name: 'Other Owner Test',
+      email: 'other.review.owner@example.com',
+      phone: '9845099881',
+      password: 'OtherOwner#2026!',
+      role: ROLES.RESORT_OWNER,
+      ownerProfile: { businessName: 'Other Stay', approvalStatus: OWNER_APPROVAL_STATUS.APPROVED },
+    });
+    const loginOtherOwner = await request('/api/auth/login', {
+      method: 'POST',
+      body: { email: otherOwnerUser.email, password: 'OtherOwner#2026!' },
+    });
+    const otherOwnerToken = loginOtherOwner.body.token;
+
+    const dest = await Destination.create({
+      name: 'Review Dest Anchor',
+      name_kn: 'ವಿಮರ್ಶೆ',
+      slug: 'review-dest-anchor-test',
+      district: 'Kodagu',
+      region: 'Malnad',
+      latitude: 12.42,
+      longitude: 75.74,
+      category: 'Hill Stations',
+      best_season: 'Winter',
+      budget_level: 'mid-range',
+      short_description: 'Test destination for rating recalculation.',
+      image: '/images/hero/coorg.jpg',
+      averageRating: 0,
+      reviewCount: 0,
+    });
+
+    const resort = await Resort.create({
+      owner: ownerUser._id,
+      name: 'Verified Review Resort',
+      slug: 'verified-review-resort-test',
+      district: 'Kodagu',
+      region: 'Malnad',
+      latitude: 12.43,
+      longitude: 75.75,
+      propertyType: 'Resort',
+      stayGroup: 'Resorts',
+      listingStatus: 'partnered',
+      bookable: true,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+      startingPricePerNight: 4500,
+    });
+
+    const room = await Room.create({
+      resort: resort._id,
+      name: 'Misty Cottage',
+      maxGuests: 2,
+      pricePerNight: 4500,
+      totalUnits: 3,
+    });
+
+    const makeBooking = async (status, offsetDays) =>
+      Booking.create({
+        bookingCode: `KY-REV-${offsetDays}-${Date.now().toString(36).slice(-3).toUpperCase()}`,
+        customer: custUser._id,
+        resort: resort._id,
+        room: room._id,
+        owner: ownerUser._id,
+        guestDetails: { name: custUser.name, email: custUser.email, phone: custUser.phone },
+        checkInDate: new Date(Date.now() + offsetDays * 86400000),
+        checkOutDate: new Date(Date.now() + (offsetDays + 1) * 86400000),
+        nights: 1,
+        roomsBooked: 1,
+        guestsCount: 2,
+        priceBreakdown: {
+          pricePerNight: 4500,
+          roomSubtotal: 4500,
+          taxPercent: 12,
+          taxes: 540,
+          totalAmount: 5040,
+          commissionPercent: 12,
+          platformCommission: 540,
+          ownerPayout: 3960,
+        },
+        paymentMethod: 'upi',
+        status,
+      });
+
+    const confirmedNotCompleted = await makeBooking('confirmed', 60);
+    const completed1 = await makeBooking('completed', -10);
+    const completed2 = await makeBooking('completed', -20);
+    const completed3 = await makeBooking('completed', -30);
+    const completedDest = await makeBooking('completed', -40);
+
+    // 1. Verified-stay rule: confirmed (incomplete) booking rejected for both resort & destination reviews
+    const blockedResort = await request('/api/reviews', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        targetType: 'resort',
+        resortId: resort._id,
+        bookingId: confirmedNotCompleted._id,
+        rating: 5,
+        comment: 'Not checked out yet!',
+      },
+    });
+    assert.equal(blockedResort.status, 403);
+
+    const blockedDest = await request('/api/reviews', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        targetType: 'destination',
+        destinationId: dest._id,
+        bookingId: confirmedNotCompleted._id,
+        rating: 5,
+        comment: 'Not checked out destination test!',
+      },
+    });
+    assert.equal(blockedDest.status, 403);
+
+    // 2. Completed bookings: 5-star + 3-star -> average 4.0 (count 2); duplicate booking review rejected (409)
+    const rev1Res = await request('/api/reviews', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        targetType: 'resort',
+        resortId: resort._id,
+        bookingId: completed1._id,
+        rating: 5,
+        comment: 'Peaceful coffee estate cottages and great service.',
+      },
+    });
+    assert.equal(rev1Res.status, 201);
+    assert.equal(rev1Res.body.flagged, false);
+    const rev1Id = rev1Res.body.review._id;
+
+    let resortFresh = await Resort.findById(resort._id).lean();
+    assert.equal(resortFresh.averageRating, 5);
+    assert.equal(resortFresh.reviewCount, 1);
+
+    const dupBookingReview = await request('/api/reviews', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        targetType: 'resort',
+        resortId: resort._id,
+        bookingId: completed1._id,
+        rating: 4,
+        comment: 'Trying to review the same booking twice.',
+      },
+    });
+    assert.equal(dupBookingReview.status, 409);
+
+    const rev2Res = await request('/api/reviews', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        targetType: 'resort',
+        resortId: resort._id,
+        bookingId: completed2._id,
+        rating: 3,
+        comment: 'Clean property overall, breakfast arrived late.',
+      },
+    });
+    assert.equal(rev2Res.status, 201);
+    const rev2Id = rev2Res.body.review._id;
+
+    resortFresh = await Resort.findById(resort._id).lean();
+    assert.equal(resortFresh.averageRating, 4);
+    assert.equal(resortFresh.reviewCount, 2);
+
+    // Destination completed booking review recalculates destination averageRating cleanly
+    const destRevRes = await request('/api/reviews', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        targetType: 'destination',
+        destinationId: dest._id,
+        bookingId: completedDest._id,
+        rating: 4,
+        comment: 'Misty green valleys worth visiting.',
+      },
+    });
+    assert.equal(destRevRes.status, 201);
+    let destFresh = await Destination.findById(dest._id).lean();
+    assert.equal(destFresh.averageRating, 4);
+    assert.equal(destFresh.reviewCount, 1);
+
+    // 3. Abusive word filter holds review from publishing & notifies admin
+    const flaggedRes = await request('/api/reviews', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        targetType: 'resort',
+        resortId: resort._id,
+        bookingId: completed3._id,
+        rating: 1,
+        comment: 'This place was total bullshit and a scam.',
+      },
+    });
+    assert.equal(flaggedRes.status, 201);
+    assert.equal(flaggedRes.body.flagged, true);
+    assert.equal(flaggedRes.body.review.isApproved, false);
+    assert.equal(flaggedRes.body.review.moderationStatus, 'flagged');
+    assert.ok(flaggedRes.body.review.flaggedWords.includes('bullshit'));
+    // Unapproved flagged review must NOT alter rating
+    resortFresh = await Resort.findById(resort._id).lean();
+    assert.equal(resortFresh.averageRating, 4);
+    assert.equal(resortFresh.reviewCount, 2);
+
+    // 4. Owner posts one public reply; second reply blocked (409); other owner & hide blocked (403)
+    const otherOwnerReply = await request(`/api/reviews/${rev1Id}/reply`, {
+      method: 'POST',
+      token: otherOwnerToken,
+      body: { text: 'Wrong owner trying to reply.' },
+    });
+    assert.equal(otherOwnerReply.status, 403);
+
+    const ownerReply1 = await request(`/api/reviews/${rev1Id}/reply`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { text: 'Thank you for staying with us!' },
+    });
+    assert.equal(ownerReply1.status, 200);
+    assert.equal(ownerReply1.body.review.ownerReply.text, 'Thank you for staying with us!');
+
+    const ownerReplyDup = await request(`/api/reviews/${rev1Id}/reply`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { text: 'Second reply should fail.' },
+    });
+    assert.equal(ownerReplyDup.status, 409);
+
+    const ownerHideAttempt = await request(`/api/admin/reviews/${rev2Id}/hide`, {
+      method: 'PATCH',
+      token: ownerToken,
+    });
+    assert.equal(ownerHideAttempt.status, 403);
+
+    // Owner reports rev2 -> creates admin REVIEW_REPORTED alert
+    const reportRes = await request(`/api/reviews/${rev2Id}/report`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { reason: 'Guest complaint is factually inaccurate.' },
+    });
+    assert.equal(reportRes.status, 200);
+    assert.equal(reportRes.body.review.reports.length, 1);
+
+    // 5. Admin Hide -> rating becomes 5.0 (count 1); Unhide -> returns to 4.0 (count 2); Delete with reason -> 5.0 (count 1)
+    const hideRes = await request(`/api/admin/reviews/${rev2Id}/hide`, {
+      method: 'PATCH',
+      token: adminToken,
+      body: { reason: 'Under review' },
+    });
+    assert.equal(hideRes.status, 200);
+    assert.equal(hideRes.body.review.moderationStatus, 'hidden');
+    assert.equal(hideRes.body.review.isApproved, false);
+
+    resortFresh = await Resort.findById(resort._id).lean();
+    assert.equal(resortFresh.averageRating, 5);
+    assert.equal(resortFresh.reviewCount, 1);
+
+    const unhideRes = await request(`/api/admin/reviews/${rev2Id}/unhide`, {
+      method: 'PATCH',
+      token: adminToken,
+    });
+    assert.equal(unhideRes.status, 200);
+    assert.equal(unhideRes.body.review.moderationStatus, 'published');
+    assert.equal(unhideRes.body.review.isApproved, true);
+
+    resortFresh = await Resort.findById(resort._id).lean();
+    assert.equal(resortFresh.averageRating, 4);
+    assert.equal(resortFresh.reviewCount, 2);
+
+    const delRes = await request(`/api/admin/reviews/${rev2Id}`, {
+      method: 'DELETE',
+      token: adminToken,
+      body: { reason: 'Policy cleanup after investigation' },
+    });
+    assert.equal(delRes.status, 200);
+
+    resortFresh = await Resort.findById(resort._id).lean();
+    assert.equal(resortFresh.averageRating, 5);
+    assert.equal(resortFresh.reviewCount, 1);
+
+    const deletedAlert = await Notification.findOne({
+      recipient: custUser._id,
+      type: 'REVIEW_REMOVED',
+    }).lean();
+    assert.ok(deletedAlert);
+    assert.ok(deletedAlert.message.includes('Policy cleanup after investigation'));
+
+    // Also verify admin destination review hide/delete updates Destination averageRating
+    const hideDestRev = await request(`/api/admin/reviews/${destRevRes.body.review._id}/hide`, {
+      method: 'PATCH',
+      token: adminToken,
+    });
+    assert.equal(hideDestRev.status, 200);
+    destFresh = await Destination.findById(dest._id).lean();
+    assert.equal(destFresh.averageRating, 0);
+    assert.equal(destFresh.reviewCount, 0);
+
+    // 6. Contact Enquiry creates admin bell alert + customer confirmation + replied/resolved status updates
+    const enqRes = await request('/api/content/enquiries', {
+      method: 'POST',
+      body: {
+        name: custUser.name,
+        email: custUser.email,
+        phone: '9845012703',
+        subject: 'Coorg trip planning',
+        message: 'Looking for family cottages next month.',
+      },
+    });
+    assert.equal(enqRes.status, 201);
+    assert.equal(enqRes.body.enquiry.status, 'new');
+
+    const [adminEnqNotif, custConfirmNotif] = await Promise.all([
+      Notification.findOne({ type: 'NEW_ENQUIRY', 'metadata.enquiryId': String(enqRes.body.enquiry._id) }).lean(),
+      Notification.findOne({ recipient: custUser._id, type: 'ENQUIRY_RECEIVED' }).lean(),
+    ]);
+    assert.ok(adminEnqNotif, 'Admin bell notification expected for general contact enquiry');
+    assert.ok(custConfirmNotif, 'Customer confirmation notification expected');
+
+    const adminEnqs = await request('/api/admin/enquiries?status=new', { token: adminToken });
+    assert.equal(adminEnqs.status, 200);
+    assert.ok(adminEnqs.body.counts.new >= 1);
+
+    const markReplied = await request(`/api/admin/enquiries/${enqRes.body.enquiry._id}/status`, {
+      method: 'PATCH',
+      token: adminToken,
+      body: { status: 'replied' },
+    });
+    assert.equal(markReplied.status, 200);
+    assert.equal(markReplied.body.enquiry.status, 'replied');
+
+    const markResolved = await request(`/api/admin/enquiries/${enqRes.body.enquiry._id}/status`, {
+      method: 'PATCH',
+      token: adminToken,
+      body: { status: 'resolved' },
+    });
+    assert.equal(markResolved.status, 200);
+    assert.equal(markResolved.body.enquiry.status, 'resolved');
   });
 });

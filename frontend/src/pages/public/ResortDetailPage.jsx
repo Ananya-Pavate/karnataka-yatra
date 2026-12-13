@@ -55,6 +55,7 @@ export default function ResortDetailPage() {
   const [enquiryMessage, setEnquiryMessage] = useState('');
   const [enquiryBusy, setEnquiryBusy] = useState(false);
   const [enquiryStatus, setEnquiryStatus] = useState('');
+  const [reportNotice, setReportNotice] = useState('');
 
   useEffect(() => {
     if (user) {
@@ -466,19 +467,50 @@ export default function ResortDetailPage() {
             <p className="mb-4 text-xs text-hampi-700">
               Only guests who have completed a stay at {resort.name} can publish reviews (submit from your Customer Dashboard after check-out).
             </p>
+            {reportNotice && <p className="mb-3 text-xs font-semibold text-ghats-700">{reportNotice}</p>}
             {reviews.length === 0 ? (
               <p className="text-sm text-hampi-700">No verified stay reviews yet.</p>
             ) : (
               <div className="space-y-3">
                 {reviews.map((rev) => (
-                  <div key={rev._id} className="border-b border-hampi-100 pb-3 last:border-none">
-                    <div className="flex items-center justify-between text-xs">
+                  <div key={rev._id} className="border-b border-hampi-100 pb-3 last:border-none space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-bold text-hampi-900">
-                        {rev.user?.name} <span className="ml-1 rounded bg-ghats-100 px-1.5 py-0.5 text-[10px] text-ghats-900">Verified Stay</span>
+                        {rev.user?.name}{' '}
+                        <span className="ml-1 rounded bg-ghats-100 px-1.5 py-0.5 text-[10px] text-ghats-900">
+                          Verified Stay{rev.booking?.bookingCode ? ` • ${rev.booking.bookingCode}` : ''}
+                        </span>
                       </span>
-                      <span className="font-bold text-mysore-700">★ {rev.rating}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-[11px] text-hampi-600">
+                          {new Date(rev.createdAt).toLocaleDateString('en-IN')}
+                        </span>
+                        <span className="font-bold text-mysore-700">★ {rev.rating}</span>
+                      </div>
                     </div>
-                    <p className="mt-1 text-sm text-hampi-700">{rev.comment}</p>
+                    <p className="text-sm text-hampi-700">{rev.comment}</p>
+                    {rev.ownerReply?.text && (
+                      <div className="rounded-lg bg-hampi-50 px-3 py-2 text-xs text-hampi-900">
+                        <strong>Property Reply:</strong> {rev.ownerReply.text}
+                      </div>
+                    )}
+                    {user && (user.role === 'customer' || user.role === 'resort_owner') && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const reason = window.prompt('Reason for reporting this review:') || 'Inappropriate content';
+                          try {
+                            const { data } = await api.post(`/reviews/${rev._id}/report`, { reason });
+                            setReportNotice(data.message || 'Review reported to admins.');
+                          } catch (err) {
+                            setReportNotice(err.response?.data?.message || 'Unable to report review.');
+                          }
+                        }}
+                        className="text-[11px] font-semibold text-red-700 underline"
+                      >
+                        Report
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>

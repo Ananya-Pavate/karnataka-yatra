@@ -90,6 +90,9 @@ const upsertSeedUser = async (payload) => {
       acceptedTermsAt: new Date(),
     });
   } else {
+    if (payload.role === ROLES.ADMIN && payload.name) {
+      user.name = payload.name;
+    }
     user.role = payload.role;
     user.isActive = true;
     user.password = payload.password;

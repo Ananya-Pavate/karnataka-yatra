@@ -22,9 +22,11 @@ const enquirySchema = new mongoose.Schema(
     message: { type: String, trim: true, default: '' },
     status: {
       type: String,
-      enum: ['new', 'resolved'],
+      enum: ['new', 'replied', 'resolved'],
       default: 'new',
     },
+    repliedAt: { type: Date },
+    resolvedAt: { type: Date },
   },
   { timestamps: true }
 );

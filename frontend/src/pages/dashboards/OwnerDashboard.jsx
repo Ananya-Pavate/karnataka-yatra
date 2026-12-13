@@ -69,15 +69,23 @@ export default function OwnerDashboard() {
   const [claimResults, setClaimResults] = useState([]);
   const [claimBusyId, setClaimBusyId] = useState('');
 
+  // Guest Reviews State
+  const [ownerReviews, setOwnerReviews] = useState([]);
+  const [replyDrafts, setReplyDrafts] = useState({});
+  const [reportDrafts, setReportDrafts] = useState({});
+  const [reportingId, setReportingId] = useState('');
+
   const loadData = async () => {
     try {
-      const [resortsRes, bookingsRes] = await Promise.all([
+      const [resortsRes, bookingsRes, reviewsRes] = await Promise.all([
         api.get('/resorts/owner/my-resorts'),
         api.get('/bookings/owner'),
+        api.get('/reviews/owner/my-resort-reviews').catch(() => ({ data: { reviews: [] } })),
       ]);
       const rList = resortsRes.data.resorts || [];
       setResorts(rList);
       setBookings(bookingsRes.data.bookings || []);
+      setOwnerReviews(reviewsRes.data.reviews || []);
       setEarnings(bookingsRes.data.earnings || earnings);
       if (rList.length > 0 && !newRoom.resort) {
         setNewRoom((prev) => ({ ...prev, resort: rList[0]._id }));
@@ -338,6 +346,7 @@ export default function OwnerDashboard() {
           {[
             { id: 'bookings', label: `Bookings (${bookings.length})` },
             { id: 'properties', label: `My Resorts & Rooms (${resorts.length})` },
+            { id: 'reviews', label: `Guest Reviews (${ownerReviews.length})` },
             { id: 'calendar', label: 'Availability & Block Dates' },
             { id: 'notifications', label: 'Notifications' },
           ].map((t) => (
@@ -929,6 +938,105 @@ export default function OwnerDashboard() {
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {tab === 'reviews' && (
+        <div className="rounded-2xl border border-hampi-200 bg-white p-5 space-y-4">
+          <div>
+            <h2 className="font-serif text-xl font-bold text-hampi-900">Guest Reviews</h2>
+            <p className="text-xs text-hampi-700">
+              Post one public reply per verified guest review or report an inappropriate review to admins.
+            </p>
+          </div>
+          {ownerReviews.length === 0 ? (
+            <p className="text-sm text-hampi-700">No published reviews for your resorts yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {ownerReviews.map((rev) => (
+                <div key={rev._id} className="rounded-xl border border-hampi-100 bg-hampi-50/70 p-4 text-xs space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-bold text-hampi-900">
+                      {rev.resort?.name} • ★{rev.rating} by {rev.user?.name || 'Guest'}
+                    </span>
+                    <span className="text-[11px] text-hampi-700">
+                      Booking {rev.booking?.bookingCode || rev.booking?._id} • {new Date(rev.createdAt).toLocaleDateString('en-IN')}
+                    </span>
+                  </div>
+                  <p className="text-sm text-hampi-900">{rev.comment}</p>
+
+                  {rev.ownerReply?.text ? (
+                    <div className="rounded-lg border border-ghats-100 bg-white p-2.5 text-xs text-ghats-900">
+                      <strong>Your Public Reply:</strong> {rev.ownerReply.text}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      <input
+                        type="text"
+                        value={replyDrafts[rev._id] || ''}
+                        onChange={(e) => setReplyDrafts({ ...replyDrafts, [rev._id]: e.target.value })}
+                        placeholder="Write one public reply..."
+                        className="flex-1 min-w-[200px] rounded-lg border border-hampi-200 bg-white px-3 py-1.5 text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setMsg('');
+                          try {
+                            await api.post(`/reviews/${rev._id}/reply`, { text: replyDrafts[rev._id] || '' });
+                            setMsg('Public reply posted.');
+                            setReplyDrafts({ ...replyDrafts, [rev._id]: '' });
+                            await loadData();
+                          } catch (err) {
+                            setMsg(err.response?.data?.message || 'Unable to post reply.');
+                          }
+                        }}
+                        className="rounded-lg bg-hampi-900 px-3 py-1.5 font-bold text-mysore-400"
+                      >
+                        Post Reply
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setReportingId(reportingId === rev._id ? '' : rev._id)}
+                      className="text-[11px] font-semibold text-red-700 underline"
+                    >
+                      Report review to admin
+                    </button>
+                    {reportingId === rev._id && (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <input
+                          type="text"
+                          value={reportDrafts[rev._id] || ''}
+                          onChange={(e) => setReportDrafts({ ...reportDrafts, [rev._id]: e.target.value })}
+                          placeholder="Reason for reporting..."
+                          className="flex-1 rounded border border-hampi-200 bg-white px-2.5 py-1 text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await api.post(`/reviews/${rev._id}/report`, { reason: reportDrafts[rev._id] || 'Inappropriate content' });
+                              setMsg('Review reported to admin team.');
+                              setReportingId('');
+                            } catch (err) {
+                              setMsg(err.response?.data?.message || 'Unable to report review.');
+                            }
+                          }}
+                          className="rounded bg-red-600 px-3 py-1 font-bold text-white"
+                        >
+                          Submit Report
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

@@ -640,15 +640,67 @@ const deleteBlog = async (req, res, next) => {
 };
 
 // Reviews Moderation
-const listAllReviews = async (_req, res, next) => {
+const listAllReviews = async (req, res, next) => {
   try {
-    const reviews = await Review.find()
+    const filter = {};
+    if (req.query.status === 'published') filter.isApproved = true;
+    else if (req.query.status === 'hidden') filter.moderationStatus = 'hidden';
+    else if (req.query.status === 'flagged') {
+      filter.$or = [{ moderationStatus: 'flagged' }, { 'reports.0': { $exists: true } }];
+    }
+
+    const reviews = await Review.find(filter)
       .populate('user', 'name email')
-      .populate('resort', 'name')
-      .populate('destination', 'name')
+      .populate('resort', 'name slug')
+      .populate('destination', 'name slug')
+      .populate('booking', '_id bookingCode checkInDate checkOutDate')
+      .populate('ownerReply.repliedBy', 'name')
+      .populate('reports.reportedBy', 'name email role')
       .sort({ createdAt: -1 })
       .lean();
     res.status(200).json({ success: true, reviews });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const hideReview = async (req, res, next) => {
+  try {
+    const review = await Review.findById(req.params.id);
+    if (!review) return next(new AppError('Review not found.', 404));
+    review.isApproved = false;
+    review.moderationStatus = 'hidden';
+    review.hiddenReason = String(req.body?.reason || '').trim();
+    review.moderatedBy = req.user._id;
+    review.moderatedAt = new Date();
+    await review.save();
+    await recalculateRating(
+      review.targetType,
+      review.targetType === 'resort' ? review.resort : review.destination
+    );
+    res.status(200).json({ success: true, review });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const unhideReview = async (req, res, next) => {
+  try {
+    const review = await Review.findById(req.params.id);
+    if (!review) return next(new AppError('Review not found.', 404));
+    review.isApproved = true;
+    review.moderationStatus = 'published';
+    review.hiddenReason = '';
+    review.flaggedByFilter = false;
+    review.flaggedWords = [];
+    review.moderatedBy = req.user._id;
+    review.moderatedAt = new Date();
+    await review.save();
+    await recalculateRating(
+      review.targetType,
+      review.targetType === 'resort' ? review.resort : review.destination
+    );
+    res.status(200).json({ success: true, review });
   } catch (error) {
     next(error);
   }
@@ -658,7 +710,11 @@ const toggleReviewApproval = async (req, res, next) => {
   try {
     const review = await Review.findById(req.params.id);
     if (!review) return next(new AppError('Review not found.', 404));
-    review.isApproved = !review.isApproved;
+    const nextApproved = !review.isApproved;
+    review.isApproved = nextApproved;
+    review.moderationStatus = nextApproved ? 'published' : 'hidden';
+    review.moderatedBy = req.user._id;
+    review.moderatedAt = new Date();
     await review.save();
     await recalculateRating(
       review.targetType,
@@ -672,22 +728,74 @@ const toggleReviewApproval = async (req, res, next) => {
 
 const deleteReview = async (req, res, next) => {
   try {
-    const review = await Review.findByIdAndDelete(req.params.id);
+    const reason = String(req.body?.reason || req.query?.reason || '').trim();
+    const review = await Review.findById(req.params.id)
+      .populate('resort', 'name')
+      .populate('destination', 'name');
     if (!review) return next(new AppError('Review not found.', 404));
-    await recalculateRating(
-      review.targetType,
-      review.targetType === 'resort' ? review.resort : review.destination
-    );
-    res.status(200).json({ success: true, message: 'Review deleted.' });
+
+    const targetType = review.targetType;
+    const targetId = targetType === 'resort' ? review.resort?._id || review.resort : review.destination?._id || review.destination;
+    const targetName = review.resort?.name || review.destination?.name || 'One State Many Worlds';
+
+    await Review.findByIdAndDelete(req.params.id);
+    await recalculateRating(targetType, targetId);
+
+    await notificationService.notifyReviewModeration({
+      review,
+      action: 'deleted',
+      reason,
+      targetName,
+    });
+
+    res.status(200).json({ success: true, message: 'Review deleted.', reason });
   } catch (error) {
     next(error);
   }
 };
 
-const listEnquiries = async (_req, res, next) => {
+const listEnquiries = async (req, res, next) => {
   try {
-    const enquiries = await Enquiry.find().sort({ createdAt: -1 }).limit(100).lean();
-    res.status(200).json({ success: true, enquiries });
+    const includeNewsletters = req.query.includeNewsletters === 'true';
+    const baseFilter = includeNewsletters ? {} : { type: { $in: ['contact', 'stay_enquiry'] } };
+    const statusFilter =
+      req.query.status && ['new', 'replied', 'resolved'].includes(req.query.status)
+        ? { ...baseFilter, status: req.query.status }
+        : baseFilter;
+
+    const [enquiries, allForCounts] = await Promise.all([
+      Enquiry.find(statusFilter).populate('resort', 'name district').sort({ createdAt: -1 }).limit(200).lean(),
+      Enquiry.find(baseFilter).select('status').lean(),
+    ]);
+
+    const counts = {
+      all: allForCounts.length,
+      new: allForCounts.filter((e) => e.status === 'new').length,
+      replied: allForCounts.filter((e) => e.status === 'replied').length,
+      resolved: allForCounts.filter((e) => e.status === 'resolved').length,
+    };
+
+    res.status(200).json({ success: true, enquiries, counts });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const updateEnquiryStatus = async (req, res, next) => {
+  try {
+    const { status } = req.body;
+    if (!['new', 'replied', 'resolved'].includes(status)) {
+      return next(new AppError('Invalid enquiry status.', 400));
+    }
+    const enquiry = await Enquiry.findById(req.params.id);
+    if (!enquiry) return next(new AppError('Enquiry not found.', 404));
+
+    enquiry.status = status;
+    if (status === 'replied') enquiry.repliedAt = new Date();
+    if (status === 'resolved') enquiry.resolvedAt = new Date();
+    await enquiry.save();
+
+    res.status(200).json({ success: true, enquiry });
   } catch (error) {
     next(error);
   }
@@ -714,7 +822,10 @@ module.exports = {
   createBlog,
   deleteBlog,
   listAllReviews,
+  hideReview,
+  unhideReview,
   toggleReviewApproval,
   deleteReview,
   listEnquiries,
+  updateEnquiryStatus,
 };

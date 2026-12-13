@@ -162,6 +162,8 @@ const getResortDetail = async (req, res, next) => {
       Room.find({ resort: resort._id, isActive: true }).sort({ pricePerNight: 1 }).lean(),
       Review.find({ resort: resort._id, isApproved: true })
         .populate('user', 'name avatar')
+        .populate('booking', '_id bookingCode checkInDate checkOutDate')
+        .populate('ownerReply.repliedBy', 'name')
         .sort({ createdAt: -1 })
         .limit(30)
         .lean(),

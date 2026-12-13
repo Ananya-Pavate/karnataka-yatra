@@ -79,15 +79,13 @@ const submitContactEnquiry = async (req, res, next) => {
       message,
     });
 
-    if (isStayEnquiry) {
-      await notificationService.notifyStayEnquiry(enquiry, resortDoc);
-    }
+    await notificationService.notifyEnquiryReceived(enquiry, resortDoc);
 
     res.status(201).json({
       success: true,
       message: isStayEnquiry
-        ? 'Your enquiry has been sent. Our team will follow up with the property details.'
-        : 'Thank you! Your enquiry has been received by our Karnataka travel desk.',
+        ? 'Your enquiry has been received! We sent a confirmation to your email and our team will follow up shortly.'
+        : 'Thank you! Your enquiry has been received and confirmed. Our Karnataka travel desk will reply soon.',
       enquiry,
     });
   } catch (error) {
@@ -105,7 +103,12 @@ const subscribeNewsletter = async (req, res, next) => {
         message: 'You are already subscribed to One State Many Worlds updates!',
       });
     }
-    await Enquiry.create({ type: 'newsletter', email, subject: 'Newsletter Subscription' });
+    await Enquiry.create({
+      type: 'newsletter',
+      email,
+      subject: 'Newsletter Subscription',
+      status: 'resolved',
+    });
     res.status(201).json({
       success: true,
       message: 'Subscribed! Expect seasonal Karnataka travel inspiration in your inbox.',

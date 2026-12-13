@@ -19,6 +19,10 @@ export default function AdminDashboard() {
   const [payments, setPayments] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [enquiries, setEnquiries] = useState([]);
+  const [enquiryFilter, setEnquiryFilter] = useState('all');
+  const [reviewFilter, setReviewFilter] = useState('all');
+  const [deletingReviewId, setDeletingReviewId] = useState('');
+  const [deleteReviewReason, setDeleteReviewReason] = useState('');
   const [settings, setSettings] = useState({ commissionPercent: 12, freeCancellationHours: 48, partialRefundPercent: 50 });
   const [msg, setMsg] = useState('');
   const [bookingFilter, setBookingFilter] = useState('all');
@@ -234,14 +238,47 @@ export default function AdminDashboard() {
     }
   };
 
-  const toggleReview = async (id) => {
-    await api.patch(`/admin/reviews/${id}/approval`);
-    loadAll();
+  const hideReview = async (id) => {
+    try {
+      await api.patch(`/admin/reviews/${id}/hide`, {});
+      setMsg('Review hidden and ratings recalculated.');
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Unable to hide review.');
+    }
   };
 
-  const deleteReview = async (id) => {
-    await api.delete(`/admin/reviews/${id}`);
-    loadAll();
+  const unhideReview = async (id) => {
+    try {
+      await api.patch(`/admin/reviews/${id}/unhide`, {});
+      setMsg('Review published and ratings recalculated.');
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Unable to unhide review.');
+    }
+  };
+
+  const confirmDeleteReview = async (id) => {
+    try {
+      await api.delete(`/admin/reviews/${id}`, {
+        data: { reason: deleteReviewReason.trim() || 'Removed by moderator' },
+      });
+      setDeletingReviewId('');
+      setDeleteReviewReason('');
+      setMsg('Review deleted and ratings recalculated.');
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Unable to delete review.');
+    }
+  };
+
+  const updateEnquiryStatus = async (id, status) => {
+    try {
+      await api.patch(`/admin/enquiries/${id}/status`, { status });
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Unable to update enquiry status.');
+    }
   };
 
   const toggleUserActive = async (id) => {
@@ -287,6 +324,21 @@ export default function AdminDashboard() {
   const kpis = analytics?.kpis || {};
   const pendingBookingCount =
     kpis.pendingBookings ?? bookings.filter((b) => b.status === 'pending').length;
+  const visibleEnquiries = enquiries.filter((e) => e.type !== 'newsletter');
+  const newEnquiryCount = visibleEnquiries.filter((e) => e.status === 'new').length;
+  const repliedEnquiryCount = visibleEnquiries.filter((e) => e.status === 'replied').length;
+  const resolvedEnquiryCount = visibleEnquiries.filter((e) => e.status === 'resolved').length;
+  const filteredEnquiries = visibleEnquiries.filter((e) =>
+    enquiryFilter === 'all' ? true : e.status === enquiryFilter
+  );
+  const filteredReviews = reviews.filter((rev) => {
+    if (reviewFilter === 'published') return rev.isApproved;
+    if (reviewFilter === 'hidden') return rev.moderationStatus === 'hidden';
+    if (reviewFilter === 'flagged') {
+      return rev.moderationStatus === 'flagged' || (rev.reports?.length || 0) > 0;
+    }
+    return true;
+  });
 
   const filteredBookings = bookings.filter((b) => {
     if (bookingFilter === 'pending') return b.status === 'pending';
@@ -350,7 +402,7 @@ export default function AdminDashboard() {
           { id: 'listedStays', label: 'Listed stays' },
           { id: 'bookings', label: `Bookings & Payments (${bookings.length}${pendingBookingCount ? ` • ${pendingBookingCount} pending` : ''})` },
           { id: 'users', label: `Users (${users.length})` },
-          { id: 'cms', label: 'CMS & Reviews' },
+          { id: 'cms', label: `CMS & Reviews${newEnquiryCount ? ` (${newEnquiryCount} new enquiries)` : ''}` },
           { id: 'notifications', label: 'All Alerts' },
         ].map((t) => (
           <button
@@ -1155,42 +1207,254 @@ export default function AdminDashboard() {
             </button>
           </form>
 
-          <div className="rounded-2xl border border-hampi-200 bg-white p-5 space-y-3">
+          <div className="rounded-2xl border border-hampi-200 bg-white p-5 space-y-4">
             <h2 className="font-serif text-xl font-bold text-hampi-900">Reviews & Enquiries</h2>
-            <div className="max-h-56 overflow-y-auto space-y-2">
-              {reviews.map((rev) => (
-                <div key={rev._id} className="flex items-center justify-between rounded-xl bg-hampi-50 p-2.5 text-xs">
-                  <div>
-                    <p className="font-bold">{rev.user?.name || 'Deleted user'} • ★{rev.rating}</p>
-                    <p className="text-hampi-700">{rev.comment}</p>
-                  </div>
-                  <div className="flex gap-1.5">
+
+            {/* Guest Reviews Moderation */}
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-hampi-700">
+                  Reviews ({reviews.length})
+                </p>
+                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  {[
+                    { id: 'all', label: 'All' },
+                    { id: 'published', label: 'Published' },
+                    { id: 'flagged', label: 'Flagged / Reported' },
+                    { id: 'hidden', label: 'Hidden' },
+                  ].map((f) => (
                     <button
+                      key={f.id}
                       type="button"
-                      onClick={() => toggleReview(rev._id)}
-                      className="rounded-lg bg-white px-2 py-1 font-semibold border"
+                      onClick={() => setReviewFilter(f.id)}
+                      className={`rounded-full px-2.5 py-0.5 font-semibold border ${
+                        reviewFilter === f.id
+                          ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
+                          : 'bg-hampi-50 text-hampi-700 border-hampi-200'
+                      }`}
                     >
-                      {rev.isApproved ? 'Hide' : 'Approve'}
+                      {f.label}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => deleteReview(rev._id)}
-                      className="rounded-lg bg-red-50 p-1.5 text-red-600"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              <div className="max-h-72 overflow-y-auto space-y-2.5">
+                {filteredReviews.length === 0 ? (
+                  <p className="text-xs text-hampi-700">No reviews in this view.</p>
+                ) : (
+                  filteredReviews.map((rev) => {
+                    const targetLabel =
+                      rev.targetType === 'resort'
+                        ? `Resort: ${rev.resort?.name || 'Stay'}`
+                        : `Destination: ${rev.destination?.name || 'Place'}`;
+                    const bookingRef = rev.booking?.bookingCode || rev.booking?._id || '—';
+                    const isHidden = !rev.isApproved || rev.moderationStatus === 'hidden' || rev.moderationStatus === 'flagged';
+
+                    return (
+                      <div key={rev._id} className="rounded-xl border border-hampi-100 bg-hampi-50 p-3 text-xs space-y-1.5">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-bold text-hampi-900">
+                                ★{rev.rating} • {targetLabel}
+                              </span>
+                              {rev.moderationStatus === 'flagged' && (
+                                <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-800">
+                                  Flagged ({(rev.flaggedWords || []).join(', ') || 'Filter'})
+                                </span>
+                              )}
+                              {rev.moderationStatus === 'hidden' && (
+                                <span className="rounded-full bg-stone-200 px-2 py-0.5 text-[10px] font-bold text-stone-800">
+                                  Hidden
+                                </span>
+                              )}
+                              {rev.isApproved && (
+                                <span className="rounded-full bg-ghats-100 px-2 py-0.5 text-[10px] font-bold text-ghats-900">
+                                  Published
+                                </span>
+                              )}
+                              {(rev.reports?.length || 0) > 0 && (
+                                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                                  Reported ({rev.reports.length})
+                                </span>
+                              )}
+                            </div>
+                            <p className="mt-1 text-hampi-800">{rev.comment}</p>
+                            <p className="mt-1 text-[11px] text-hampi-700">
+                              Reviewer: <strong>{rev.user?.name || 'Deleted user'}</strong>
+                              {rev.user?.email ? ` (${rev.user.email})` : ''} • Booking: <strong>{bookingRef}</strong> •{' '}
+                              {new Date(rev.createdAt).toLocaleDateString('en-IN')}
+                            </p>
+                            {rev.ownerReply?.text && (
+                              <p className="mt-1 rounded bg-white px-2 py-1 text-[11px] text-ghats-900 border border-ghats-100">
+                                <strong>Owner Reply:</strong> {rev.ownerReply.text}
+                              </p>
+                            )}
+                            {(rev.reports || []).map((rep, idx) => (
+                              <p key={idx} className="mt-0.5 text-[11px] text-amber-900">
+                                Report ({rep.reporterRole || 'user'}): {rep.reason}
+                              </p>
+                            ))}
+                          </div>
+
+                          <div className="flex flex-wrap gap-1.5 shrink-0">
+                            {isHidden ? (
+                              <button
+                                type="button"
+                                onClick={() => unhideReview(rev._id)}
+                                className="rounded-lg bg-ghats-700 px-2.5 py-1 font-semibold text-white"
+                              >
+                                Unhide
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => hideReview(rev._id)}
+                                className="rounded-lg bg-white px-2.5 py-1 font-semibold border border-hampi-200 text-hampi-900"
+                              >
+                                Hide
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDeletingReviewId(deletingReviewId === rev._id ? '' : rev._id);
+                                setDeleteReviewReason('');
+                              }}
+                              aria-label="Delete review"
+                              className="rounded-lg bg-red-50 px-2 py-1 font-semibold text-red-700 border border-red-200 flex items-center gap-1"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" /> Delete
+                            </button>
+                          </div>
+                        </div>
+
+                        {deletingReviewId === rev._id && (
+                          <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-white p-2 border border-red-200">
+                            <input
+                              type="text"
+                              value={deleteReviewReason}
+                              onChange={(e) => setDeleteReviewReason(e.target.value)}
+                              placeholder="Reason for deleting review..."
+                              className="flex-1 min-w-[160px] rounded border border-hampi-200 px-2 py-1 text-xs"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => confirmDeleteReview(rev._id)}
+                              className="rounded bg-red-600 px-2.5 py-1 text-[11px] font-bold text-white"
+                            >
+                              Confirm Delete
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDeletingReviewId('');
+                                setDeleteReviewReason('');
+                              }}
+                              className="rounded border px-2 py-1 text-[11px] font-semibold"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
             </div>
-            <div className="border-t border-hampi-100 pt-3">
-              <p className="text-xs font-bold text-hampi-900 mb-1.5">Recent Enquiries ({enquiries.length})</p>
-              <div className="max-h-36 overflow-y-auto space-y-1.5 text-xs">
-                {enquiries.map((e) => (
-                  <p key={e._id} className="rounded bg-hampi-50 px-2.5 py-1">
-                    <strong>{e.type}:</strong> {e.email} — {e.message || e.subject}
-                  </p>
-                ))}
+
+            {/* Enquiries Inbox */}
+            <div className="border-t border-hampi-100 pt-3 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-hampi-900">
+                  Enquiries ({visibleEnquiries.length} • {newEnquiryCount} new)
+                </p>
+                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  {[
+                    { id: 'all', label: `All (${visibleEnquiries.length})` },
+                    { id: 'new', label: `New (${newEnquiryCount})` },
+                    { id: 'replied', label: `Replied (${repliedEnquiryCount})` },
+                    { id: 'resolved', label: `Resolved (${resolvedEnquiryCount})` },
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setEnquiryFilter(f.id)}
+                      className={`rounded-full px-2.5 py-0.5 font-semibold border ${
+                        enquiryFilter === f.id
+                          ? 'bg-ghats-700 text-white border-ghats-700'
+                          : 'bg-hampi-50 text-hampi-700 border-hampi-200'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="max-h-72 overflow-y-auto space-y-2 text-xs">
+                {filteredEnquiries.length === 0 ? (
+                  <p className="text-hampi-700">No enquiries matching this status.</p>
+                ) : (
+                  filteredEnquiries.map((e) => {
+                    const replySubject = e.subject || `Re: Your One State Many Worlds enquiry${e.resortName ? ` — ${e.resortName}` : ''}`;
+                    const replyBody = `Namaskara ${e.name || 'Traveler'},\n\nThank you for contacting One State Many Worlds regarding "${e.resortName || e.subject || 'your travel enquiry'}".\n\n`;
+                    const mailtoUrl = `mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent(replySubject)}&body=${encodeURIComponent(replyBody)}`;
+
+                    return (
+                      <div key={e._id} className="rounded-xl border border-hampi-100 bg-hampi-50 p-3 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-bold text-hampi-900">{e.name || 'Traveler'}</span>
+                            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-hampi-700 border border-hampi-200">
+                              {e.type === 'stay_enquiry' ? `Stay Enquiry${e.resortName ? `: ${e.resortName}` : ''}` : 'Contact Enquiry'}
+                            </span>
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                e.status === 'resolved'
+                                  ? 'bg-ghats-100 text-ghats-900'
+                                  : e.status === 'replied'
+                                  ? 'bg-sky-100 text-sky-900'
+                                  : 'bg-amber-100 text-amber-900'
+                              }`}
+                            >
+                              {e.status || 'new'}
+                            </span>
+                          </div>
+                          <span className="text-[11px] text-hampi-700">
+                            {new Date(e.createdAt).toLocaleDateString('en-IN')}
+                          </span>
+                        </div>
+
+                        <p className="text-[11px] text-hampi-700">
+                          <strong>Email:</strong> {e.email} • <strong>Phone:</strong> {e.phone || 'Not provided'}
+                        </p>
+                        <p className="text-hampi-900">{e.message || e.subject}</p>
+
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          <a
+                            href={mailtoUrl}
+                            onClick={() => updateEnquiryStatus(e._id, 'replied')}
+                            className="rounded-lg bg-hampi-900 px-3 py-1 text-[11px] font-bold text-mysore-400 hover:bg-hampi-700"
+                          >
+                            Reply
+                          </a>
+                          {e.status !== 'resolved' && (
+                            <button
+                              type="button"
+                              onClick={() => updateEnquiryStatus(e._id, 'resolved')}
+                              className="rounded-lg bg-ghats-700 px-3 py-1 text-[11px] font-bold text-white hover:bg-ghats-900"
+                            >
+                              Mark as resolved
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           </div>
