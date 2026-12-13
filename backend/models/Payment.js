@@ -78,8 +78,24 @@ const paymentSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    verifiedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
     paidAt: {
       type: Date,
+    },
+    rejectedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    rejectedAt: {
+      type: Date,
+    },
+    rejectionReason: {
+      type: String,
+      trim: true,
+      default: '',
     },
     refundId: {
       type: String,

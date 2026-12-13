@@ -96,7 +96,8 @@ This guide walks through deploying **One State Many Worlds** with **MongoDB Atla
 | `TWILIO_AUTH_TOKEN` | Optional | Twilio Auth Token |
 | `TWILIO_WHATSAPP_FROM` | Optional | Twilio WhatsApp sender number |
 | `DEFAULT_COMMISSION_PERCENT` | Optional | Default platform commission percentage |
-| `PENDING_BOOKING_TIMEOUT_MINUTES` | Optional | Minutes before unpaid pending online bookings auto-expire |
+| `PENDING_BOOKING_TIMEOUT_MINUTES` | Optional | Minutes before unpaid pending Razorpay orders auto-expire |
+| `PENDING_APPROVAL_HOURS` | Optional | Hours before unapproved pending UPI bookings auto-cancel (default `48`) |
 
 ### Vercel — Frontend Service (`frontend`)
 

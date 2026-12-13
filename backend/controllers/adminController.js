@@ -7,6 +7,7 @@
 const User = require('../models/User');
 const Destination = require('../models/Destination');
 const Resort = require('../models/Resort');
+const Room = require('../models/Room');
 const Booking = require('../models/Booking');
 const Payment = require('../models/Payment');
 const Review = require('../models/Review');
@@ -23,20 +24,44 @@ const {
 } = require('../config/constants');
 const { AppError } = require('../middleware/errorHandler');
 const { recalculateRating } = require('./reviewController');
+const { getStayNightKeys } = require('../utils/priceCalculator');
+const { releaseRoomNights } = require('../services/availabilityService');
+const { releaseExpiredPendingBookings } = require('../services/bookingCleanupJob');
+const notificationService = require('../services/notificationService');
 const env = require('../config/env');
+
+const APPROVED_PAYMENT_MATCH = [
+  { $match: { status: { $in: [BOOKING_STATUS.CONFIRMED, BOOKING_STATUS.COMPLETED] } } },
+  {
+    $lookup: {
+      from: 'payments',
+      localField: '_id',
+      foreignField: 'booking',
+      as: 'payments',
+    },
+  },
+  {
+    $match: {
+      'payments.status': { $in: [PAYMENT_STATUS.SUCCESS, PAYMENT_STATUS.CAPTURED] },
+    },
+  },
+];
 
 /**
  * GET /api/admin/analytics
- * Aggregated platform KPIs: revenue, commissions, popular regions/resorts,
- * and bookings over time.
+ * Aggregated platform KPIs: revenue, commissions (approved payments only),
+ * pending approvals count, popular regions/resorts, and bookings over time.
  */
 const getAnalytics = async (_req, res, next) => {
   try {
+    await releaseExpiredPendingBookings();
+
     const [
       totalUsers,
       pendingOwners,
       totalResorts,
       pendingResorts,
+      pendingBookings,
       totalDestinations,
       bookingStats,
       revenueStats,
@@ -52,20 +77,11 @@ const getAnalytics = async (_req, res, next) => {
       }),
       Resort.countDocuments(),
       Resort.countDocuments({ approvalStatus: RESORT_APPROVAL_STATUS.PENDING }),
+      Booking.countDocuments({ status: BOOKING_STATUS.PENDING }),
       Destination.countDocuments(),
       Booking.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
       Booking.aggregate([
-        {
-          $match: {
-            status: {
-              $in: [
-                BOOKING_STATUS.CONFIRMED,
-                BOOKING_STATUS.COMPLETED,
-                BOOKING_STATUS.CONFIRMED_PAY_AT_PROPERTY,
-              ],
-            },
-          },
-        },
+        ...APPROVED_PAYMENT_MATCH,
         {
           $group: {
             _id: null,
@@ -81,6 +97,7 @@ const getAnalytics = async (_req, res, next) => {
         { $group: { _id: '$region', resortCount: { $sum: 1 } } },
       ]),
       Booking.aggregate([
+        ...APPROVED_PAYMENT_MATCH,
         {
           $group: {
             _id: '$resort',
@@ -101,6 +118,7 @@ const getAnalytics = async (_req, res, next) => {
         { $unwind: { path: '$resort', preserveNullAndEmptyArrays: true } },
       ]),
       Booking.aggregate([
+        ...APPROVED_PAYMENT_MATCH,
         {
           $group: {
             _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } },
@@ -128,6 +146,8 @@ const getAnalytics = async (_req, res, next) => {
         pendingOwners,
         totalResorts,
         pendingResorts,
+        pendingBookings,
+        pendingApprovals: pendingBookings,
         totalDestinations,
         ...fin,
       },
@@ -184,14 +204,43 @@ const listAllResorts = async (req, res, next) => {
 
 const listAllBookings = async (_req, res, next) => {
   try {
-    const bookings = await Booking.find()
-      .populate('customer', 'name email phone')
-      .populate('resort', 'name district region')
-      .populate('room', 'name roomType')
-      .sort({ createdAt: -1 })
-      .limit(150)
-      .lean();
-    res.status(200).json({ success: true, bookings });
+    await releaseExpiredPendingBookings();
+
+    const [pendingBookings, recentOtherBookings] = await Promise.all([
+      Booking.find({ status: BOOKING_STATUS.PENDING })
+        .populate('customer', 'name email phone')
+        .populate('resort', 'name district region')
+        .populate('room', 'name roomType')
+        .sort({ createdAt: -1 })
+        .lean(),
+      Booking.find({ status: { $ne: BOOKING_STATUS.PENDING } })
+        .populate('customer', 'name email phone')
+        .populate('resort', 'name district region')
+        .populate('room', 'name roomType')
+        .sort({ createdAt: -1 })
+        .limit(150)
+        .lean(),
+    ]);
+
+    const bookings = [...pendingBookings, ...recentOtherBookings];
+    const bookingIds = bookings.map((b) => b._id);
+    const payments = bookingIds.length
+      ? await Payment.find({ booking: { $in: bookingIds } })
+          .select('booking method status amountCharged bookingAmount amount rejectionReason paidAt')
+          .lean()
+      : [];
+    const paymentByBooking = new Map(payments.map((p) => [String(p.booking), p]));
+
+    const enrichedBookings = bookings.map((b) => {
+      const payment = paymentByBooking.get(String(b._id)) || null;
+      return {
+        ...b,
+        payment,
+        paymentStatus: payment?.status || null,
+      };
+    });
+
+    res.status(200).json({ success: true, bookings: enrichedBookings });
   } catch (error) {
     next(error);
   }
@@ -199,14 +248,187 @@ const listAllBookings = async (_req, res, next) => {
 
 const listAllPayments = async (_req, res, next) => {
   try {
-    const payments = await Payment.find()
-      .populate('booking', 'bookingCode status checkInDate checkOutDate')
-      .populate('customer', 'name email')
-      .populate('resort', 'name')
-      .sort({ createdAt: -1 })
-      .limit(150)
-      .lean();
-    res.status(200).json({ success: true, payments });
+    const [awaitingPayments, otherPayments] = await Promise.all([
+      Payment.find({ status: PAYMENT_STATUS.AWAITING_VERIFICATION })
+        .populate('booking', 'bookingCode status checkInDate checkOutDate guestDetails priceBreakdown rejectionReason cancellation')
+        .populate('customer', 'name email phone')
+        .populate('resort', 'name district')
+        .sort({ createdAt: -1 })
+        .lean(),
+      Payment.find({ status: { $ne: PAYMENT_STATUS.AWAITING_VERIFICATION } })
+        .populate('booking', 'bookingCode status checkInDate checkOutDate guestDetails priceBreakdown rejectionReason cancellation')
+        .populate('customer', 'name email phone')
+        .populate('resort', 'name district')
+        .sort({ createdAt: -1 })
+        .limit(150)
+        .lean(),
+    ]);
+    res.status(200).json({ success: true, payments: [...awaitingPayments, ...otherPayments] });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * POST /api/admin/bookings/:id/approve
+ * Admin-only, atomic & idempotent approval of a pending booking.
+ * Transitions booking pending -> confirmed ("Booked") and payment -> SUCCESS,
+ * then notifies customer & owner.
+ */
+const approvePendingBooking = async (req, res, next) => {
+  try {
+    const now = new Date();
+    const updatedBooking = await Booking.findOneAndUpdate(
+      { _id: req.params.id, status: BOOKING_STATUS.PENDING },
+      {
+        $set: {
+          status: BOOKING_STATUS.CONFIRMED,
+          confirmedAt: now,
+          approvedBy: req.user._id,
+        },
+        $unset: { paymentExpiresAt: 1 },
+      },
+      { new: true }
+    );
+
+    if (!updatedBooking) {
+      const existing = await Booking.findById(req.params.id);
+      if (!existing) {
+        return next(new AppError('Booking not found.', 404));
+      }
+      if (existing.status === BOOKING_STATUS.CONFIRMED) {
+        const existingPayment = await Payment.findOne({ booking: existing._id });
+        return res.status(200).json({
+          success: true,
+          alreadyProcessed: true,
+          message: 'Booking is already approved.',
+          booking: existing,
+          payment: existingPayment,
+        });
+      }
+      return next(
+        new AppError(`Booking cannot be approved in "${existing.status}" status.`, 400)
+      );
+    }
+
+    const payment = await Payment.findOneAndUpdate(
+      { booking: updatedBooking._id },
+      {
+        $set: {
+          status: PAYMENT_STATUS.SUCCESS,
+          verified: true,
+          verifiedBy: req.user._id,
+          paidAt: now,
+        },
+      },
+      { new: true }
+    );
+
+    const [resort, room] = await Promise.all([
+      Resort.findById(updatedBooking.resort).populate('owner', 'name email phone'),
+      Room.findById(updatedBooking.room),
+    ]);
+
+    await notificationService.notifyBookingConfirmed(updatedBooking, payment, resort, room, {
+      skipAdmin: true,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: `Booking ${updatedBooking.bookingCode} approved and confirmed.`,
+      booking: updatedBooking,
+      payment,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * POST /api/admin/bookings/:id/reject
+ * Admin-only, atomic & idempotent rejection of a pending booking.
+ * Transitions booking pending -> cancelled, releases reserved room nights once,
+ * marks payment -> rejected, and notifies customer (with reason) & owner.
+ */
+const rejectPendingBooking = async (req, res, next) => {
+  try {
+    const now = new Date();
+    const reason = String(req.body?.reason || '').trim() || 'Rejected by admin';
+
+    const updatedBooking = await Booking.findOneAndUpdate(
+      { _id: req.params.id, status: BOOKING_STATUS.PENDING },
+      {
+        $set: {
+          status: BOOKING_STATUS.CANCELLED,
+          rejectedAt: now,
+          rejectedBy: req.user._id,
+          rejectionReason: reason,
+          'cancellation.cancelledAt': now,
+          'cancellation.cancelledBy': req.user._id,
+          'cancellation.reason': reason,
+          'cancellation.refundEligiblePercent': 0,
+          'cancellation.refundAmount': 0,
+          'cancellation.refundProcessed': false,
+        },
+        $unset: { paymentExpiresAt: 1 },
+      },
+      { new: true }
+    );
+
+    if (!updatedBooking) {
+      const existing = await Booking.findById(req.params.id);
+      if (!existing) {
+        return next(new AppError('Booking not found.', 404));
+      }
+      const existingPayment = await Payment.findOne({ booking: existing._id });
+      if (
+        existing.status === BOOKING_STATUS.CANCELLED &&
+        existingPayment?.status === PAYMENT_STATUS.REJECTED
+      ) {
+        return res.status(200).json({
+          success: true,
+          alreadyProcessed: true,
+          message: 'Booking was already rejected.',
+          booking: existing,
+          payment: existingPayment,
+        });
+      }
+      return next(
+        new AppError(`Booking cannot be rejected in "${existing.status}" status.`, 400)
+      );
+    }
+
+    const nightKeys = getStayNightKeys(updatedBooking.checkInDate, updatedBooking.checkOutDate);
+    await releaseRoomNights(updatedBooking.room, nightKeys, updatedBooking.roomsBooked);
+
+    const payment = await Payment.findOneAndUpdate(
+      { booking: updatedBooking._id },
+      {
+        $set: {
+          status: PAYMENT_STATUS.REJECTED,
+          verified: false,
+          rejectedBy: req.user._id,
+          rejectedAt: now,
+          rejectionReason: reason,
+          failureReason: reason,
+        },
+      },
+      { new: true }
+    );
+
+    const [resort, room] = await Promise.all([
+      Resort.findById(updatedBooking.resort).lean(),
+      Room.findById(updatedBooking.room).lean(),
+    ]);
+
+    await notificationService.notifyBookingRejected(updatedBooking, reason, resort, room);
+
+    res.status(200).json({
+      success: true,
+      message: `Booking ${updatedBooking.bookingCode} rejected and dates released.`,
+      booking: updatedBooking,
+      payment,
+    });
   } catch (error) {
     next(error);
   }
@@ -395,6 +617,8 @@ module.exports = {
   toggleUserActive,
   listAllResorts,
   listAllBookings,
+  approvePendingBooking,
+  rejectPendingBooking,
   listAllPayments,
   getPlatformSettings,
   updatePlatformSettings,

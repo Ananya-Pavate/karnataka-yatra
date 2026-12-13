@@ -21,7 +21,10 @@ const notificationSchema = new mongoose.Schema(
     type: {
       type: String,
       enum: [
+        'BOOKING_PENDING_APPROVAL',
         'BOOKING_CONFIRMED',
+        'BOOKING_REJECTED',
+        'BOOKING_EXPIRED',
         'BOOKING_PAY_AT_PROPERTY',
         'BOOKING_CANCELLED',
         'BOOKING_REFUNDED',

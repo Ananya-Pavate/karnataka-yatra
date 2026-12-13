@@ -137,7 +137,7 @@ const generateBookingInvoicePdf = ({ booking, resort, room, payment }) => {
         .font('Helvetica')
         .fontSize(9.5)
         .text(
-          `Method: ${String(payment?.method || booking.paymentMethod || 'UPI').toUpperCase()}   |   Payment Status: ${String(payment?.status || 'SUCCESS').toUpperCase()}`,
+          `Method: ${String(payment?.method || booking.paymentMethod || 'UPI').toUpperCase()}   |   Payment Status: ${String(payment?.status || 'SUCCESS').replace(/_/g, ' ').toUpperCase()}`,
           60,
           cursorY + 30
         )

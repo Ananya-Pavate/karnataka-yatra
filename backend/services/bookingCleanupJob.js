@@ -1,13 +1,18 @@
 // ==============================================================================
 // Pending Booking Auto-Cancel Cleanup Job
-// Automatically cancels unpaid "pending" bookings older than 15 minutes and
-// releases their reserved room nights back into RoomNightLedger.
+// Automatically cancels expired "pending" bookings (after PENDING_APPROVAL_HOURS
+// for admin-approval UPI bookings, or payment window for unpaid gateway orders),
+// releases reserved room nights back into RoomNightLedger, and notifies customer & owner.
 // ==============================================================================
 const Booking = require('../models/Booking');
 const Payment = require('../models/Payment');
+const Resort = require('../models/Resort');
+const Room = require('../models/Room');
+const env = require('../config/env');
 const { BOOKING_STATUS, PAYMENT_STATUS } = require('../config/constants');
 const { getStayNightKeys } = require('../utils/priceCalculator');
 const { releaseRoomNights } = require('./availabilityService');
+const notificationService = require('./notificationService');
 
 const releaseExpiredPendingBookings = async () => {
   const now = new Date();
@@ -19,8 +24,18 @@ const releaseExpiredPendingBookings = async () => {
   if (expiredBookings.length === 0) return 0;
 
   let cancelledCount = 0;
+  const approvalHours = env.pendingApprovalHours;
 
   for (const booking of expiredBookings) {
+    const awaitingPayment = await Payment.findOne({
+      booking: booking._id,
+      status: PAYMENT_STATUS.AWAITING_VERIFICATION,
+    }).lean();
+
+    const cancelReason = awaitingPayment
+      ? `Auto-cancelled: admin approval was not completed within ${approvalHours} hours.`
+      : 'Auto-cancelled: payment was not completed within the session window.';
+
     // Atomically transition from pending -> cancelled so concurrent sweeps never double-release
     const updated = await Booking.findOneAndUpdate(
       { _id: booking._id, status: BOOKING_STATUS.PENDING },
@@ -29,7 +44,7 @@ const releaseExpiredPendingBookings = async () => {
           status: BOOKING_STATUS.CANCELLED,
           cancellation: {
             cancelledAt: now,
-            reason: 'Auto-cancelled: payment was not completed within 15 minutes.',
+            reason: cancelReason,
             refundEligiblePercent: 0,
             refundAmount: 0,
             refundProcessed: false,
@@ -43,15 +58,35 @@ const releaseExpiredPendingBookings = async () => {
       const nightKeys = getStayNightKeys(updated.checkInDate, updated.checkOutDate);
       await releaseRoomNights(updated.room, nightKeys, updated.roomsBooked);
 
-      await Payment.updateMany(
-        { booking: updated._id, status: PAYMENT_STATUS.CREATED },
-        {
-          $set: {
-            status: PAYMENT_STATUS.FAILED,
-            failureReason: 'Payment session expired after 15 minutes.',
-          },
-        }
-      );
+      if (awaitingPayment) {
+        await Payment.updateMany(
+          { booking: updated._id, status: PAYMENT_STATUS.AWAITING_VERIFICATION },
+          {
+            $set: {
+              status: PAYMENT_STATUS.REJECTED,
+              rejectedAt: now,
+              rejectionReason: cancelReason,
+              failureReason: cancelReason,
+            },
+          }
+        );
+
+        const [resort, room] = await Promise.all([
+          Resort.findById(updated.resort).lean(),
+          Room.findById(updated.room).lean(),
+        ]);
+        await notificationService.notifyPendingBookingExpired(updated, resort, room, approvalHours);
+      } else {
+        await Payment.updateMany(
+          { booking: updated._id, status: PAYMENT_STATUS.CREATED },
+          {
+            $set: {
+              status: PAYMENT_STATUS.FAILED,
+              failureReason: 'Payment session expired.',
+            },
+          }
+        );
+      }
       cancelledCount += 1;
     }
   }

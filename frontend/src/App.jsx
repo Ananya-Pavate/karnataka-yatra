@@ -15,6 +15,7 @@ import DistrictsPage from './pages/public/DistrictsPage';
 import DistrictDetailPage from './pages/public/DistrictDetailPage';
 import ResortsPage from './pages/public/ResortsPage';
 import ResortDetailPage from './pages/public/ResortDetailPage';
+import BookingSubmittedPage from './pages/public/BookingSubmittedPage';
 import PackagesPage from './pages/public/PackagesPage';
 import StoriesPage from './pages/public/StoriesPage';
 import FestivalsPage from './pages/public/FestivalsPage';
@@ -55,6 +56,14 @@ export default function App() {
               <Route path="/districts/:name" element={<DistrictDetailPage />} />
               <Route path="/resorts" element={<ResortsPage />} />
               <Route path="/resorts/:slug" element={<ResortDetailPage />} />
+              <Route
+                path="/booking-submitted"
+                element={
+                  <ProtectedRoute>
+                    <BookingSubmittedPage />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/packages" element={<PackagesPage />} />
               <Route path="/stories" element={<StoriesPage />} />
               <Route path="/festivals" element={<FestivalsPage />} />

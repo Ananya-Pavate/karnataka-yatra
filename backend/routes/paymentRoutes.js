@@ -14,18 +14,29 @@ const router = express.Router();
 // Public payment capabilities
 router.get('/config', paymentController.getPaymentConfig);
 
-// One-click manual QR UPI booking + payment confirmation (when MANUAL_PAYMENTS is enabled)
+const manualBookingValidators = [
+  body('resortId').isMongoId().withMessage('Valid resortId is required'),
+  body('roomId').isMongoId().withMessage('Valid roomId is required'),
+  body('checkInDate').isISO8601().withMessage('Valid checkInDate is required'),
+  body('checkOutDate').isISO8601().withMessage('Valid checkOutDate is required'),
+  body('roomsBooked').optional().isInt({ min: 1, max: 10 }),
+  body('guestsCount').optional().isInt({ min: 1, max: 40 }),
+];
+
+// Submit manual QR UPI booking for admin approval (when MANUAL_PAYMENTS is enabled)
+router.post(
+  '/manual/submit',
+  protect,
+  manualBookingValidators,
+  validateRequest,
+  paymentController.manualConfirmPayment
+);
+
+// Alias kept for existing clients
 router.post(
   '/manual/confirm',
   protect,
-  [
-    body('resortId').isMongoId().withMessage('Valid resortId is required'),
-    body('roomId').isMongoId().withMessage('Valid roomId is required'),
-    body('checkInDate').isISO8601().withMessage('Valid checkInDate is required'),
-    body('checkOutDate').isISO8601().withMessage('Valid checkOutDate is required'),
-    body('roomsBooked').optional().isInt({ min: 1, max: 10 }),
-    body('guestsCount').optional().isInt({ min: 1, max: 40 }),
-  ],
+  manualBookingValidators,
   validateRequest,
   paymentController.manualConfirmPayment
 );

@@ -19,6 +19,8 @@ router.patch('/users/:id/toggle-active', [param('id').isMongoId()], validateRequ
 
 router.get('/resorts', adminController.listAllResorts);
 router.get('/bookings', adminController.listAllBookings);
+router.post('/bookings/:id/approve', [param('id').isMongoId()], validateRequest, adminController.approvePendingBooking);
+router.post('/bookings/:id/reject', [param('id').isMongoId()], validateRequest, adminController.rejectPendingBooking);
 router.get('/payments', adminController.listAllPayments);
 router.get('/enquiries', adminController.listEnquiries);
 

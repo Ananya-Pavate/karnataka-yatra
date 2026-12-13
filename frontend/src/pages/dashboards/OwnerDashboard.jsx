@@ -349,58 +349,93 @@ export default function OwnerDashboard() {
               No incoming bookings yet.
             </div>
           ) : (
-            bookings.map((b) => (
-              <div key={b._id} className="rounded-2xl border border-hampi-200 bg-white p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="font-mono font-bold text-hampi-900">{b.bookingCode}</span>
-                    <span className="rounded-full bg-hampi-100 px-2.5 py-0.5 font-bold uppercase text-hampi-900">
-                      {b.status === 'confirmed' ? 'Booked' : b.status}
-                    </span>
-                  </div>
-                  <h3 className="mt-1 font-serif text-lg font-bold text-hampi-900">
-                    {b.resort?.name} — {b.room?.name}
-                  </h3>
-                  <p className="text-xs text-hampi-700">
-                    Guest: <strong>{b.guestDetails?.name || b.customer?.name || 'Deleted user'}</strong> ({b.guestDetails?.phone}) • {b.guestsCount} guests • {b.roomsBooked} room(s)
-                  </p>
-                  <p className="text-xs text-ghats-700 font-semibold mt-0.5">
-                    {new Date(b.checkInDate).toLocaleDateString('en-IN')} → {new Date(b.checkOutDate).toLocaleDateString('en-IN')}
-                  </p>
-                </div>
+            bookings.map((b) => {
+              const isPending = b.status === 'pending';
+              const isRejected =
+                b.status === 'cancelled' && (b.paymentStatus === 'rejected' || b.rejectionReason);
+              const badgeClass = isPending
+                ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                : b.status === 'confirmed'
+                ? 'bg-ghats-100 text-ghats-900'
+                : b.status === 'confirmed - payment pending'
+                ? 'bg-blue-100 text-blue-800'
+                : b.status === 'completed'
+                ? 'bg-emerald-100 text-emerald-900'
+                : 'bg-red-100 text-red-700';
 
-                <div className="text-right space-y-2">
+              const statusLabel = isPending
+                ? 'Pending approval'
+                : b.status === 'confirmed'
+                ? 'Booked'
+                : b.status === 'confirmed - payment pending'
+                ? 'Booked (Pay at Property)'
+                : isRejected
+                ? 'Rejected'
+                : b.status;
+
+              return (
+                <div key={b._id} className="rounded-2xl border border-hampi-200 bg-white p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-lg font-bold text-hampi-900">
-                      Total: ₹{b.priceBreakdown?.totalAmount?.toLocaleString('en-IN')}
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="font-mono font-bold text-hampi-900">{b.bookingCode}</span>
+                      <span className={`rounded-full px-2.5 py-0.5 font-bold uppercase ${badgeClass}`}>
+                        {statusLabel}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 font-serif text-lg font-bold text-hampi-900">
+                      {b.resort?.name} — {b.room?.name}
+                    </h3>
+                    <p className="text-xs text-hampi-700">
+                      Guest: <strong>{b.guestDetails?.name || b.customer?.name || 'Deleted user'}</strong> ({b.guestDetails?.phone}) • {b.guestsCount} guests • {b.roomsBooked} room(s)
                     </p>
-                    <p className="text-xs font-semibold text-ghats-700">
-                      Your Payout: ₹{b.priceBreakdown?.ownerPayout?.toLocaleString('en-IN')}
+                    <p className="text-xs text-ghats-700 font-semibold mt-0.5">
+                      {new Date(b.checkInDate).toLocaleDateString('en-IN')} → {new Date(b.checkOutDate).toLocaleDateString('en-IN')}
                     </p>
+                    {isPending && (
+                      <p className="mt-1 text-xs font-medium text-amber-800">
+                        Room dates are held while awaiting admin approval.
+                      </p>
+                    )}
+                    {(b.rejectionReason || b.cancellation?.reason) && b.status === 'cancelled' && (
+                      <p className="mt-1 text-xs font-medium text-red-700">
+                        Reason: {b.rejectionReason || b.cancellation?.reason}
+                      </p>
+                    )}
                   </div>
-                  <div className="flex flex-wrap justify-end gap-2">
-                    {b.status === 'confirmed - payment pending' && (
-                      <button
-                        type="button"
-                        onClick={() => handleBookingStatus(b._id, 'confirmed')}
-                        className="flex items-center gap-1 rounded-xl bg-ghats-700 px-3 py-1.5 text-xs font-bold text-white"
-                      >
-                        <IndianRupee className="h-3.5 w-3.5" /> Confirm Payment Received
-                      </button>
-                    )}
-                    {b.status === 'confirmed' && (
-                      <button
-                        type="button"
-                        onClick={() => handleBookingStatus(b._id, 'completed')}
-                        className="flex items-center gap-1 rounded-xl bg-hampi-900 px-3 py-1.5 text-xs font-bold text-mysore-400"
-                      >
-                        <CheckCircle className="h-3.5 w-3.5" /> Mark Stay Completed
-                      </button>
-                    )}
+
+                  <div className="text-right space-y-2">
+                    <div>
+                      <p className="text-lg font-bold text-hampi-900">
+                        Total: ₹{b.priceBreakdown?.totalAmount?.toLocaleString('en-IN')}
+                      </p>
+                      <p className="text-xs font-semibold text-ghats-700">
+                        Your Payout: ₹{b.priceBreakdown?.ownerPayout?.toLocaleString('en-IN')}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-2">
+                      {b.status === 'confirmed - payment pending' && (
+                        <button
+                          type="button"
+                          onClick={() => handleBookingStatus(b._id, 'confirmed')}
+                          className="flex items-center gap-1 rounded-xl bg-ghats-700 px-3 py-1.5 text-xs font-bold text-white"
+                        >
+                          <IndianRupee className="h-3.5 w-3.5" /> Confirm Payment Received
+                        </button>
+                      )}
+                      {b.status === 'confirmed' && (
+                        <button
+                          type="button"
+                          onClick={() => handleBookingStatus(b._id, 'completed')}
+                          className="flex items-center gap-1 rounded-xl bg-hampi-900 px-3 py-1.5 text-xs font-bold text-mysore-400"
+                        >
+                          <CheckCircle className="h-3.5 w-3.5" /> Mark Stay Completed
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       )}

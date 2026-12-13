@@ -108,10 +108,93 @@ const getAdminUsers = async () => {
 };
 
 /**
- * Notify Customer (with PDF Invoice), Resort Owner, and Admins when an online
- * Razorpay booking is confirmed.
+ * Notify Customer, Resort Owner, and Admins when a manual UPI booking
+ * is submitted and awaiting admin approval.
  */
-const notifyBookingConfirmed = async (booking, payment, resort, room) => {
+const notifyBookingSubmittedForApproval = async (booking, payment, resort, room) => {
+  try {
+    const [customer, owner, admins] = await Promise.all([
+      User.findById(booking.customer),
+      User.findById(booking.owner),
+      getAdminUsers(),
+    ]);
+
+    const datesLabel = `${fmtDate(booking.checkInDate)} to ${fmtDate(booking.checkOutDate)}`;
+    const totalStr = fmtInr(booking.priceBreakdown.totalAmount);
+
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_PENDING_APPROVAL',
+        title: `Booking Pending Approval: ${booking.bookingCode}`,
+        message: `Your booking ${booking.bookingCode} at ${resort?.name || 'Resort'} (${room?.name || 'Room'}) for ${datesLabel} (${totalStr}) is pending admin approval.`,
+        emailSubject: `Booking Submitted (${booking.bookingCode}) — Pending Admin Approval`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          totalAmount: booking.priceBreakdown.totalAmount,
+          paymentStatus: payment?.status,
+        },
+      });
+    }
+
+    if (owner) {
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_PENDING_APPROVAL',
+        title: `Booking Awaiting Approval: ${booking.bookingCode}`,
+        message: `Guest ${booking.guestDetails.name} (${booking.guestDetails.phone}) submitted booking ${booking.bookingCode} for ${room?.name || 'Room'} (${datesLabel}, ${totalStr}). Room dates are held while awaiting admin approval.`,
+        emailSubject: `Booking Awaiting Approval (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          guestName: booking.guestDetails.name,
+          dates: datesLabel,
+          totalAmount: booking.priceBreakdown.totalAmount,
+        },
+      });
+    }
+
+    const adminMsg = `Booking ${booking.bookingCode} at ${resort?.name || 'Resort'} by ${booking.guestDetails.name} (${booking.guestDetails.phone}) for ${datesLabel} (${totalStr}) needs admin approval.`;
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'BOOKING_PENDING_APPROVAL',
+        title: `Approval Needed: ${booking.bookingCode}`,
+        message: adminMsg,
+        emailSubject: `Booking Needs Approval (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          totalAmount: booking.priceBreakdown.totalAmount,
+        },
+      });
+    }
+
+    if (admins.length === 0 && env.adminNotificationEmail) {
+      await sendEmail({
+        to: env.adminNotificationEmail,
+        subject: `Booking Needs Approval (${booking.bookingCode})`,
+        html: `<p>${adminMsg}</p>`,
+        text: adminMsg,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyBookingSubmittedForApproval error:', error.message);
+  }
+};
+
+/**
+ * Notify Customer (with PDF Invoice), Resort Owner, and Admins when an online
+ * Razorpay or admin-approved booking is confirmed.
+ */
+const notifyBookingConfirmed = async (booking, payment, resort, room, { skipAdmin = false } = {}) => {
   try {
     const [customer, owner, admins] = await Promise.all([
       User.findById(booking.customer),
@@ -190,32 +273,34 @@ const notifyBookingConfirmed = async (booking, payment, resort, room) => {
     }
 
     // 3. Admin alerts (full booking + payment breakdown)
-    const adminMsg = `Booking ${booking.bookingCode} confirmed at ${resort?.name} (${resort?.district}). Guest: ${booking.guestDetails.name} (${booking.guestDetails.phone}), Dates: ${datesLabel}, Total: ${totalStr}, Commission (${booking.priceBreakdown.commissionPercent}%): ${fmtInr(booking.priceBreakdown.platformCommission)}, Payment ID: ${payment?.razorpayPaymentId || payment?.razorpayOrderId}.`;
+    if (!skipAdmin) {
+      const adminMsg = `Booking ${booking.bookingCode} confirmed at ${resort?.name} (${resort?.district}). Guest: ${booking.guestDetails.name} (${booking.guestDetails.phone}), Dates: ${datesLabel}, Total: ${totalStr}, Commission (${booking.priceBreakdown.commissionPercent}%): ${fmtInr(booking.priceBreakdown.platformCommission)}, Payment ID: ${payment?.razorpayPaymentId || payment?.razorpayOrderId}.`;
 
-    for (const admin of admins) {
-      await dispatchNotification({
-        recipientUser: admin,
-        recipientRole: ROLES.ADMIN,
-        type: 'BOOKING_CONFIRMED',
-        title: `Booking Confirmed: ${booking.bookingCode}`,
-        message: adminMsg,
-        relatedBooking: booking._id,
-        relatedResort: resort?._id,
-        metadata: {
-          bookingCode: booking.bookingCode,
-          paymentId: payment?.razorpayPaymentId,
-          totalAmount: booking.priceBreakdown.totalAmount,
-          platformCommission: booking.priceBreakdown.platformCommission,
-        },
-      });
-    }
+      for (const admin of admins) {
+        await dispatchNotification({
+          recipientUser: admin,
+          recipientRole: ROLES.ADMIN,
+          type: 'BOOKING_CONFIRMED',
+          title: `Booking Confirmed: ${booking.bookingCode}`,
+          message: adminMsg,
+          relatedBooking: booking._id,
+          relatedResort: resort?._id,
+          metadata: {
+            bookingCode: booking.bookingCode,
+            paymentId: payment?.razorpayPaymentId,
+            totalAmount: booking.priceBreakdown.totalAmount,
+            platformCommission: booking.priceBreakdown.platformCommission,
+          },
+        });
+      }
 
-    if (admins.length === 0 && env.adminNotificationEmail) {
-      await sendEmail({
-        to: env.adminNotificationEmail,
-        subject: `Booking Confirmed: ${booking.bookingCode}`,
-        html: `<p>${adminMsg}</p>`,
-      });
+      if (admins.length === 0 && env.adminNotificationEmail) {
+        await sendEmail({
+          to: env.adminNotificationEmail,
+          subject: `Booking Confirmed: ${booking.bookingCode}`,
+          html: `<p>${adminMsg}</p>`,
+        });
+      }
     }
   } catch (error) {
     console.error('[NotificationService] notifyBookingConfirmed error:', error.message);
@@ -343,6 +428,94 @@ const notifyBookingCancelled = async (booking, refundInfo) => {
     }
   } catch (error) {
     console.error('[NotificationService] notifyBookingCancelled error:', error.message);
+  }
+};
+
+/**
+ * Notify Customer (with reason) and Resort Owner when an Admin rejects a pending booking.
+ */
+const notifyBookingRejected = async (booking, reason, resort, room) => {
+  try {
+    const [customer, owner] = await Promise.all([
+      User.findById(booking.customer),
+      User.findById(booking.owner),
+    ]);
+
+    const datesLabel = `${fmtDate(booking.checkInDate)} to ${fmtDate(booking.checkOutDate)}`;
+    const reasonText = reason || 'Rejected by admin';
+
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_REJECTED',
+        title: `Booking Rejected: ${booking.bookingCode}`,
+        message: `Your booking ${booking.bookingCode} at ${resort?.name || 'Resort'} (${room?.name || 'Room'}, ${datesLabel}) was rejected. Reason: ${reasonText}`,
+        emailSubject: `Booking Rejected (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id || booking.resort,
+        metadata: { bookingCode: booking.bookingCode, reason: reasonText },
+      });
+    }
+
+    if (owner) {
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_REJECTED',
+        title: `Booking Rejected: ${booking.bookingCode}`,
+        message: `Pending booking ${booking.bookingCode} for ${booking.guestDetails?.name || 'Guest'} (${datesLabel}) was rejected by admin (${reasonText}). Room dates have been released.`,
+        emailSubject: `Pending Booking Rejected (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id || booking.resort,
+        metadata: { bookingCode: booking.bookingCode, reason: reasonText },
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyBookingRejected error:', error.message);
+  }
+};
+
+/**
+ * Notify Customer and Resort Owner when a pending booking auto-cancels after PENDING_APPROVAL_HOURS.
+ */
+const notifyPendingBookingExpired = async (booking, resort, room, hours) => {
+  try {
+    const [customer, owner] = await Promise.all([
+      User.findById(booking.customer),
+      User.findById(booking.owner),
+    ]);
+
+    const datesLabel = `${fmtDate(booking.checkInDate)} to ${fmtDate(booking.checkOutDate)}`;
+    const windowLabel = `${hours} hour${hours === 1 ? '' : 's'}`;
+
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_EXPIRED',
+        title: `Booking Auto-Cancelled: ${booking.bookingCode}`,
+        message: `Your pending booking ${booking.bookingCode} at ${resort?.name || 'Resort'} (${room?.name || 'Room'}, ${datesLabel}) was automatically cancelled because admin approval was not completed within ${windowLabel}.`,
+        emailSubject: `Booking Auto-Cancelled (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id || booking.resort,
+      });
+    }
+
+    if (owner) {
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_EXPIRED',
+        title: `Pending Booking Expired: ${booking.bookingCode}`,
+        message: `Pending booking ${booking.bookingCode} by ${booking.guestDetails?.name || 'Guest'} (${datesLabel}) was auto-cancelled after ${windowLabel} without admin approval. Room dates have been released.`,
+        emailSubject: `Pending Booking Auto-Cancelled (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id || booking.resort,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyPendingBookingExpired error:', error.message);
   }
 };
 
@@ -475,7 +648,10 @@ const notifyResortReviewed = async (resort, status) => {
 
 module.exports = {
   dispatchNotification,
+  notifyBookingSubmittedForApproval,
   notifyBookingConfirmed,
+  notifyBookingRejected,
+  notifyPendingBookingExpired,
   notifyPayAtPropertyBooking,
   notifyBookingCancelled,
   notifyBookingRefunded,

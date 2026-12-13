@@ -163,6 +163,10 @@ const env = {
   // Platform defaults
   defaultCommissionPercent: parseFloat(process.env.DEFAULT_COMMISSION_PERCENT) || 12,
   pendingBookingTimeoutMinutes: parseInt(process.env.PENDING_BOOKING_TIMEOUT_MINUTES, 10) || 15,
+  get pendingApprovalHours() {
+    const parsed = parseFloat(process.env.PENDING_APPROVAL_HOURS);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 48;
+  },
 
   isPlaceholderValue,
   validateStartupEnv,

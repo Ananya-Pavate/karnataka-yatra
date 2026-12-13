@@ -3,7 +3,7 @@
 // Displays photos, room types, prices, amenities, 30-day availability calendar,
 // Leaflet map, verified-stay reviews, and Razorpay + Pay-at-Property Booking flow.
 // ==============================================================================
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { MapPin, Star, CheckCircle2, Calendar, ShieldCheck, CreditCard, Download } from 'lucide-react';
 import api from '../../api/client';
@@ -49,6 +49,7 @@ export default function ResortDetailPage() {
   const [bookingBusy, setBookingBusy] = useState(false);
   const [bookingError, setBookingError] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState(null);
+  const submitLockRef = useRef(false);
 
   useEffect(() => {
     if (user) {
@@ -114,18 +115,19 @@ export default function ResortDetailPage() {
 
   const handleBookNow = async (e) => {
     e.preventDefault();
-    if (bookingBusy) return;
+    if (bookingBusy || submitLockRef.current) return;
     if (!user) {
       navigate('/login');
       return;
     }
 
+    submitLockRef.current = true;
     setBookingBusy(true);
     setBookingError('');
 
     try {
       if (paymentMethod === 'manual_upi') {
-        const { data } = await api.post('/payments/manual/confirm', {
+        const { data } = await api.post('/payments/manual/submit', {
           resortId: resort._id,
           roomId: selectedRoom._id,
           checkInDate,
@@ -139,8 +141,10 @@ export default function ResortDetailPage() {
             specialRequests,
           },
         });
-        setConfirmedBooking({ ...data.booking, payment: data.payment });
         await fetchUnreadCount();
+        navigate(`/booking-submitted?id=${data.booking._id}`, {
+          state: { booking: data.booking, payment: data.payment, resort },
+        });
         return;
       }
 
@@ -216,6 +220,7 @@ export default function ResortDetailPage() {
     } catch (err) {
       setBookingError(err.response?.data?.message || 'Could not initiate booking.');
     } finally {
+      submitLockRef.current = false;
       setBookingBusy(false);
     }
   };
@@ -633,12 +638,12 @@ export default function ResortDetailPage() {
                   className="w-full rounded-xl bg-hampi-900 py-3 text-sm font-bold text-mysore-400 transition hover:bg-hampi-700 disabled:opacity-50"
                 >
                   {bookingBusy
-                    ? 'Processing...'
+                    ? 'Submitting...'
                     : user
                     ? paymentMethod === 'pay_at_property'
                       ? 'Confirm Pay-at-Property Booking'
                       : paymentMethod === 'manual_upi'
-                      ? 'I have paid'
+                      ? 'Submit Booking'
                       : 'Pay Now'
                     : 'Sign In to Book'}
                 </button>

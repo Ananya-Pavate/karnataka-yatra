@@ -288,15 +288,32 @@ const getOwnerBookings = async (req, res, next) => {
       .sort({ createdAt: -1 })
       .lean();
 
-    // Compute owner earnings summary across all confirmed & completed bookings
-    const earnings = bookings.reduce(
+    const bookingIds = bookings.map((b) => b._id);
+    const payments = bookingIds.length
+      ? await Payment.find({ booking: { $in: bookingIds } })
+          .select('booking method status bookingAmount amount paidAt')
+          .lean()
+      : [];
+    const paymentByBooking = new Map(payments.map((p) => [String(p.booking), p]));
+
+    const enrichedBookings = bookings.map((b) => {
+      const payment = paymentByBooking.get(String(b._id)) || null;
+      return {
+        ...b,
+        payment,
+        paymentStatus: payment?.status || null,
+      };
+    });
+
+    // Count owner revenue & commission ONLY for bookings with approved/paid payments
+    const earnings = enrichedBookings.reduce(
       (acc, b) => {
+        const payApproved = [PAYMENT_STATUS.SUCCESS, PAYMENT_STATUS.CAPTURED].includes(
+          b.paymentStatus
+        );
         if (
-          [
-            BOOKING_STATUS.CONFIRMED,
-            BOOKING_STATUS.COMPLETED,
-            BOOKING_STATUS.CONFIRMED_PAY_AT_PROPERTY,
-          ].includes(b.status)
+          [BOOKING_STATUS.CONFIRMED, BOOKING_STATUS.COMPLETED].includes(b.status) &&
+          payApproved
         ) {
           acc.grossAmount += b.priceBreakdown.totalAmount;
           acc.platformCommission += b.priceBreakdown.platformCommission;
@@ -310,9 +327,9 @@ const getOwnerBookings = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      count: bookings.length,
+      count: enrichedBookings.length,
       earnings,
-      bookings,
+      bookings: enrichedBookings,
     });
   } catch (error) {
     next(error);
@@ -421,9 +438,12 @@ const cancelBooking = async (req, res, next) => {
             : PAYMENT_STATUS.PARTIALLY_REFUNDED;
         await payment.save();
       }
-    } else if (payment && payment.status === PAYMENT_STATUS.CREATED) {
+    } else if (
+      payment &&
+      [PAYMENT_STATUS.CREATED, PAYMENT_STATUS.AWAITING_VERIFICATION].includes(payment.status)
+    ) {
       payment.status = PAYMENT_STATUS.FAILED;
-      payment.failureReason = 'Booking cancelled before payment.';
+      payment.failureReason = 'Booking cancelled before approval/payment.';
       await payment.save();
     }
 
@@ -433,6 +453,7 @@ const cancelBooking = async (req, res, next) => {
 
     const hasRefund = refundInfo.refundAmount > 0;
     booking.status = hasRefund ? BOOKING_STATUS.REFUNDED : BOOKING_STATUS.CANCELLED;
+    booking.paymentExpiresAt = undefined;
     booking.cancellation = {
       cancelledAt: new Date(),
       cancelledBy: req.user._id,
@@ -479,16 +500,29 @@ const updateBookingStatus = async (req, res, next) => {
       return next(new AppError('Allowed owner/admin transitions: confirmed or completed.', 400));
     }
 
+    if (booking.status === BOOKING_STATUS.PENDING) {
+      if (req.user.role !== ROLES.ADMIN) {
+        return next(new AppError('Only an admin can approve or reject pending bookings.', 403));
+      }
+      return next(
+        new AppError('Use /api/admin/bookings/:id/approve or /reject for pending bookings.', 400)
+      );
+    }
+
     booking.status = status;
     if (status === BOOKING_STATUS.CONFIRMED && !booking.confirmedAt) {
       booking.confirmedAt = new Date();
+      await Payment.updateOne(
+        { booking: booking._id, status: PAYMENT_STATUS.PAY_AT_PROPERTY },
+        { $set: { status: PAYMENT_STATUS.CAPTURED, verified: true, paidAt: new Date() } }
+      );
     }
     if (status === BOOKING_STATUS.COMPLETED) {
       booking.completedAt = new Date();
       // Mark pay-at-property payment captured upon completion
       await Payment.updateOne(
         { booking: booking._id, status: PAYMENT_STATUS.PAY_AT_PROPERTY },
-        { $set: { status: PAYMENT_STATUS.CAPTURED, paidAt: new Date() } }
+        { $set: { status: PAYMENT_STATUS.CAPTURED, verified: true, paidAt: new Date() } }
       );
     }
 

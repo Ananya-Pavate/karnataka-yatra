@@ -269,12 +269,13 @@ const getPaymentConfig = (_req, res) => {
 };
 
 /**
- * POST /api/payments/manual/confirm
- * One-click booking + manual QR UPI payment confirmation when MANUAL_PAYMENTS=true.
+ * POST /api/payments/manual/submit (and alias /api/payments/manual/confirm)
+ * Submits a manual QR UPI booking when MANUAL_PAYMENTS=true.
  * Atomically checks availability, prevents double-clicks and duplicate same-date
- * bookings, calculates total price server-side, creates confirmed Booking + SUCCESS
- * Payment (verified: false, amountCharged: PAYMENT_DISPLAY_AMOUNT, bookingAmount: total),
- * and notifies customer, owner, and admins.
+ * bookings, calculates total price server-side, creates a PENDING Booking (with
+ * paymentExpiresAt = now + PENDING_APPROVAL_HOURS) + AWAITING_VERIFICATION Payment
+ * (method: 'UPI', verified: false, amountCharged: PAYMENT_DISPLAY_AMOUNT, bookingAmount: total),
+ * and notifies admins (needs approval), customer (pending), and owner (awaiting approval).
  */
 const manualConfirmPayment = async (req, res, next) => {
   if (!env.manualPayments) {
@@ -394,6 +395,7 @@ const manualConfirmPayment = async (req, res, next) => {
 
     const bookingCode = generateBookingCode();
     const now = new Date();
+    const approvalTimeoutMs = env.pendingApprovalHours * 60 * 60 * 1000;
     const displayCharge = env.paymentDisplayAmount;
     let booking;
     let payment;
@@ -419,8 +421,8 @@ const manualConfirmPayment = async (req, res, next) => {
         priceBreakdown,
         paymentMethod: 'UPI',
         isDemoBooking: false,
-        status: BOOKING_STATUS.CONFIRMED,
-        confirmedAt: now,
+        status: BOOKING_STATUS.PENDING,
+        paymentExpiresAt: new Date(now.getTime() + approvalTimeoutMs),
       });
 
       payment = await Payment.create({
@@ -434,9 +436,8 @@ const manualConfirmPayment = async (req, res, next) => {
         verified: false,
         currency: 'INR',
         method: 'UPI',
-        status: PAYMENT_STATUS.SUCCESS,
+        status: PAYMENT_STATUS.AWAITING_VERIFICATION,
         razorpayPaymentId: `UPI-${booking.bookingCode}`,
-        paidAt: now,
       });
     } catch (err) {
       await releaseRoomNights(room._id, nightKeys, numRooms);
@@ -448,11 +449,11 @@ const manualConfirmPayment = async (req, res, next) => {
       return next(err);
     }
 
-    await notificationService.notifyBookingConfirmed(booking, payment, resort, room);
+    await notificationService.notifyBookingSubmittedForApproval(booking, payment, resort, room);
 
     res.status(201).json({
       success: true,
-      message: 'Payment recorded and booking confirmed!',
+      message: 'Booking submitted. Your booking is pending admin approval.',
       booking,
       payment,
     });

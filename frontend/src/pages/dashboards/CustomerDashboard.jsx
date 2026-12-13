@@ -13,7 +13,7 @@ import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
 
 const STATUS_BADGE = {
-  pending: 'bg-amber-100 text-amber-800',
+  pending: 'bg-amber-100 text-amber-900 border border-amber-300',
   confirmed: 'bg-ghats-100 text-ghats-900',
   'confirmed - payment pending': 'bg-blue-100 text-blue-800',
   cancelled: 'bg-red-100 text-red-700',
@@ -21,10 +21,17 @@ const STATUS_BADGE = {
   refunded: 'bg-purple-100 text-purple-800',
 };
 
-const formatBookingStatus = (status) => {
-  if (status === 'confirmed') return 'Booked';
-  if (status === 'confirmed - payment pending') return 'Booked';
-  return status;
+const formatBookingStatus = (booking) => {
+  if (booking.status === 'pending') return 'Pending';
+  if (booking.status === 'confirmed') return 'Booked';
+  if (booking.status === 'confirmed - payment pending') return 'Booked';
+  if (
+    booking.status === 'cancelled' &&
+    (booking.paymentStatus === 'rejected' || booking.payment?.status === 'rejected' || booking.rejectionReason)
+  ) {
+    return 'Rejected';
+  }
+  return booking.status;
 };
 
 export default function CustomerDashboard() {
@@ -152,21 +159,34 @@ export default function CustomerDashboard() {
                 (['confirmed', 'completed'].includes(b.status) && b.paymentMethod !== 'pay_at_property');
               const paymentLabel = isPaid
                 ? 'Paid'
+                : paymentStatus === 'awaiting_verification'
+                ? 'Awaiting Verification'
+                : paymentStatus === 'rejected'
+                ? 'Rejected'
                 : b.paymentMethod === 'pay_at_property'
                 ? 'Pay at Property'
                 : paymentStatus === 'failed'
                 ? 'Failed'
                 : 'Payment Pending';
 
+              const isRejected =
+                b.status === 'cancelled' && (paymentStatus === 'rejected' || b.rejectionReason);
+              const reasonText = b.rejectionReason || b.cancellation?.reason;
+
               return (
                 <div key={b._id} className="rounded-2xl border border-hampi-200 bg-white p-5 shadow-sm">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-sm font-bold text-hampi-900">{b.bookingCode}</span>
                         <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${STATUS_BADGE[b.status] || 'bg-gray-100'}`}>
-                          {formatBookingStatus(b.status)}
+                          {formatBookingStatus(b)}
                         </span>
+                        {b.status === 'pending' && (
+                          <span className="text-xs font-semibold text-amber-800">
+                            Waiting for admin approval
+                          </span>
+                        )}
                       </div>
                       <h2 className="mt-1 font-serif text-xl font-bold text-hampi-900">
                         {b.resort?.name}
@@ -179,6 +199,11 @@ export default function CustomerDashboard() {
                         {new Date(b.checkInDate).toLocaleDateString('en-IN')} →{' '}
                         {new Date(b.checkOutDate).toLocaleDateString('en-IN')} ({b.nights} nights)
                       </p>
+                      {b.status === 'cancelled' && reasonText && (
+                        <p className="mt-1.5 text-xs font-semibold text-red-700">
+                          {isRejected ? 'Rejected reason' : 'Reason'}: {reasonText}
+                        </p>
+                      )}
                     </div>
 
                     <div className="text-right space-y-1">
@@ -193,6 +218,8 @@ export default function CustomerDashboard() {
                           className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                             isPaid
                               ? 'bg-emerald-100 text-emerald-900'
+                              : paymentStatus === 'rejected' || paymentStatus === 'failed'
+                              ? 'bg-red-100 text-red-700'
                               : b.paymentMethod === 'pay_at_property'
                               ? 'bg-blue-100 text-blue-800'
                               : 'bg-amber-100 text-amber-800'

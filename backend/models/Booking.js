@@ -91,12 +91,28 @@ const bookingSchema = new mongoose.Schema(
       enum: Object.values(BOOKING_STATUS),
       default: BOOKING_STATUS.PENDING,
     },
-    // Pending online bookings expire after 15 minutes if unpaid
+    // Pending bookings expire after PENDING_APPROVAL_HOURS (or 15m for unpaid Razorpay orders)
     paymentExpiresAt: {
       type: Date,
     },
     confirmedAt: {
       type: Date,
+    },
+    approvedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    rejectedAt: {
+      type: Date,
+    },
+    rejectedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
+    rejectionReason: {
+      type: String,
+      trim: true,
+      default: '',
     },
     completedAt: {
       type: Date,

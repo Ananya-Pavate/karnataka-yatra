@@ -68,8 +68,8 @@ const FAQS = [
     a: 'Yes! Resorts supporting Pay at Property let you lock your room instantly with status "confirmed - payment pending" and pay directly at check-in.',
   },
   {
-    q: 'What happens if my online payment fails or times out?',
-    a: 'Pending bookings are automatically cancelled after 15 minutes and the reserved rooms are released back into live inventory. If Razorpay captures payment during a dropped connection, our server webhook automatically confirms your booking.',
+    q: 'What happens after I submit a booking for admin approval?',
+    a: 'Your selected room and dates are immediately held while our admin team reviews and approves your booking. Pending bookings awaiting verification stay held for up to 48 hours; if rejected or not approved in time, the reserved room dates are automatically released back into inventory.',
   },
   {
     q: 'Who can leave resort reviews?',

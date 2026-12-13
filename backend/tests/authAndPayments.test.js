@@ -648,9 +648,11 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     }
   });
 
-  it('12. One-click /manual/confirm creates confirmed booking + SUCCESS UPI payment, blocks double bookings, includes owner/admin revenue, respects MANUAL_PAYMENTS=false, & preserves Razorpay', async () => {
+  it('12. Manual checkout submits pending booking + awaiting_verification payment, holds dates, enforces admin-only approve/reject, handles double-clicks, expires after PENDING_APPROVAL_HOURS, counts only approved revenue, respects MANUAL_PAYMENTS=false, & preserves Razorpay', async () => {
+    const { releaseExpiredPendingBookings } = require('../services/bookingCleanupJob');
     const prevManual = process.env.MANUAL_PAYMENTS;
     const prevDisplayAmt = process.env.PAYMENT_DISPLAY_AMOUNT;
+    const prevApprovalHours = process.env.PENDING_APPROVAL_HOURS;
     const prevNodeEnv = process.env.NODE_ENV;
     const prevRzpId = process.env.RAZORPAY_KEY_ID;
     const prevRzpSecret = process.env.RAZORPAY_KEY_SECRET;
@@ -659,6 +661,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       process.env.NODE_ENV = 'test';
       process.env.MANUAL_PAYMENTS = 'true';
       process.env.PAYMENT_DISPLAY_AMOUNT = '0';
+      process.env.PENDING_APPROVAL_HOURS = '48';
 
       const [adminUser, ownerUser, custA, custB] = await Promise.all([
         User.create({
@@ -766,8 +769,9 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       const d1 = new Date(Date.now() + 20 * 86400000).toISOString().split('T')[0];
       const d2 = new Date(Date.now() + 21 * 86400000).toISOString().split('T')[0];
 
-      // 1. One-click /api/payments/manual/confirm creates confirmed booking + SUCCESS UPI payment (verified: false)
-      const payRes = await request('/api/payments/manual/confirm', {
+      // 1. Submit at checkout creates a PENDING booking + AWAITING_VERIFICATION UPI payment
+      const beforeSubmitMs = Date.now();
+      const payRes = await request('/api/payments/manual/submit', {
         method: 'POST',
         token: tokenA,
         body: {
@@ -777,31 +781,39 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
           checkOutDate: d2,
           roomsBooked: 1,
           guestsCount: 2,
+          priceBreakdown: { totalAmount: 1 }, // tampered client amount ignored
           guestDetails: { name: 'Meera Nair', email: custA.email, phone: custA.phone },
         },
       });
       assert.equal(payRes.status, 201);
       const createdBooking = payRes.body.booking;
       const createdPayment = payRes.body.payment;
-      assert.equal(createdBooking.status, 'confirmed');
+      assert.equal(createdBooking.status, 'pending');
       assert.equal(createdBooking.paymentMethod, 'UPI');
       assert.equal(String(createdBooking.owner), String(ownerUser._id));
       assert.equal(createdBooking.priceBreakdown.totalAmount, 5600);
+      assert.ok(createdBooking.paymentExpiresAt);
+      const expiresHours =
+        (new Date(createdBooking.paymentExpiresAt).getTime() - beforeSubmitMs) / 3600000;
+      assert.ok(expiresHours > 47.9 && expiresHours <= 48.1, 'Expected ~48h expiry from PENDING_APPROVAL_HOURS');
       assert.equal(createdPayment.method, 'UPI');
-      assert.equal(createdPayment.status, 'SUCCESS');
+      assert.equal(createdPayment.status, 'awaiting_verification');
       assert.equal(createdPayment.verified, false);
       assert.equal(createdPayment.amountCharged, 0);
       assert.equal(createdPayment.bookingAmount, 5600);
 
-      // Notifications sent to Customer, Owner, and Admin
-      const notifs = await Notification.find({ relatedBooking: createdBooking._id }).lean();
-      const notifRoles = new Set(notifs.map((n) => n.recipientRole));
-      assert.ok(notifRoles.has(ROLES.CUSTOMER), 'Customer notification missing');
-      assert.ok(notifRoles.has(ROLES.RESORT_OWNER), 'Owner notification missing');
-      assert.ok(notifRoles.has(ROLES.ADMIN), 'Admin notification missing');
+      // Submit notifications sent to Customer (pending), Owner (awaiting approval), and Admin (needs approval)
+      const submitNotifs = await Notification.find({
+        relatedBooking: createdBooking._id,
+        type: 'BOOKING_PENDING_APPROVAL',
+      }).lean();
+      const submitRoles = new Set(submitNotifs.map((n) => n.recipientRole));
+      assert.ok(submitRoles.has(ROLES.CUSTOMER), 'Customer pending notification missing');
+      assert.ok(submitRoles.has(ROLES.RESORT_OWNER), 'Owner awaiting-approval notification missing');
+      assert.ok(submitRoles.has(ROLES.ADMIN), 'Admin approval-needed notification missing');
 
-      // 2. Same dates & room cannot be booked twice (neither by same user nor another user when sold out)
-      const repeatSameUser = await request('/api/payments/manual/confirm', {
+      // 2. Pending booking holds room & dates (cannot be double-booked by same user or another user)
+      const repeatSameUser = await request('/api/payments/manual/submit', {
         method: 'POST',
         token: tokenA,
         body: {
@@ -815,7 +827,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       });
       assert.equal(repeatSameUser.status, 409);
 
-      const soldOutOtherUser = await request('/api/payments/manual/confirm', {
+      const soldOutOtherUser = await request('/api/payments/manual/submit', {
         method: 'POST',
         token: tokenB,
         body: {
@@ -829,11 +841,11 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       });
       assert.equal(soldOutOtherUser.status, 409);
 
-      // Even on multi-unit room, double-clicking concurrently for the same user & dates allows only 1 booking
+      // Concurrent double-click on multi-unit room allows only 1 pending booking
       const d3 = new Date(Date.now() + 25 * 86400000).toISOString().split('T')[0];
       const d4 = new Date(Date.now() + 26 * 86400000).toISOString().split('T')[0];
       const [click1, click2] = await Promise.all([
-        request('/api/payments/manual/confirm', {
+        request('/api/payments/manual/submit', {
           method: 'POST',
           token: tokenB,
           body: {
@@ -845,7 +857,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
             guestsCount: 2,
           },
         }),
-        request('/api/payments/manual/confirm', {
+        request('/api/payments/manual/submit', {
           method: 'POST',
           token: tokenB,
           body: {
@@ -860,19 +872,119 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       ]);
       const statuses = [click1.status, click2.status].sort();
       assert.deepEqual(statuses, [201, 409]);
+      const pendingBookingB = click1.status === 201 ? click1.body.booking : click2.body.booking;
 
-      // 3. Owner sees the booking as confirmed ("Booked" in UI) and earnings include it
+      // 3. Before approval: revenue & commission DO NOT count pending bookings; pending count updates
+      const pendingAnalytics = await request('/api/admin/analytics', { token: adminToken });
+      assert.equal(pendingAnalytics.status, 200);
+      assert.equal(pendingAnalytics.body.kpis.grossRevenue, baselineGross);
+      assert.equal(pendingAnalytics.body.kpis.totalCommission, baselineCommission);
+      assert.ok(pendingAnalytics.body.kpis.pendingBookings >= 2);
+
+      const ownerPendingRes = await request('/api/bookings/owner', { token: ownerToken });
+      assert.equal(ownerPendingRes.status, 200);
+      assert.equal(ownerPendingRes.body.earnings.grossAmount, 0);
+      const ownerPendingRow = ownerPendingRes.body.bookings.find(
+        (b) => String(b._id) === String(createdBooking._id)
+      );
+      assert.equal(ownerPendingRow.status, 'pending');
+
+      // Customer sees booking as pending + awaiting_verification
+      const custPendingRes = await request('/api/bookings/my', { token: tokenA });
+      const custPendingRow = custPendingRes.body.bookings.find(
+        (b) => String(b._id) === String(createdBooking._id)
+      );
+      assert.equal(custPendingRow.status, 'pending');
+      assert.equal(custPendingRow.paymentStatus, 'awaiting_verification');
+
+      // Admin bookings list returns pending bookings first
+      const adminListRes = await request('/api/admin/bookings', { token: adminToken });
+      assert.equal(adminListRes.status, 200);
+      assert.equal(adminListRes.body.bookings[0].status, 'pending');
+
+      // 4. Customer and Resort Owner CANNOT approve or reject pending bookings (403)
+      const [custTryApprove, ownerTryApprove, ownerTryStatus, ownerTryReject] = await Promise.all([
+        request(`/api/admin/bookings/${createdBooking._id}/approve`, {
+          method: 'POST',
+          token: tokenA,
+        }),
+        request(`/api/admin/bookings/${createdBooking._id}/approve`, {
+          method: 'POST',
+          token: ownerToken,
+        }),
+        request(`/api/bookings/${createdBooking._id}/status`, {
+          method: 'PATCH',
+          token: ownerToken,
+          body: { status: 'confirmed' },
+        }),
+        request(`/api/admin/bookings/${createdBooking._id}/reject`, {
+          method: 'POST',
+          token: ownerToken,
+          body: { reason: 'Owner trying to reject' },
+        }),
+      ]);
+      assert.equal(custTryApprove.status, 403);
+      assert.equal(ownerTryApprove.status, 403);
+      assert.equal(ownerTryStatus.status, 403);
+      assert.equal(ownerTryReject.status, 403);
+
+      // 5. Admin approves booking A (idempotent against repeated clicks)
+      const [approve1, approve2] = await Promise.all([
+        request(`/api/admin/bookings/${createdBooking._id}/approve`, {
+          method: 'POST',
+          token: adminToken,
+        }),
+        request(`/api/admin/bookings/${createdBooking._id}/approve`, {
+          method: 'POST',
+          token: adminToken,
+        }),
+      ]);
+      assert.equal(approve1.status, 200);
+      assert.equal(approve2.status, 200);
+      const approveRepeat = await request(`/api/admin/bookings/${createdBooking._id}/approve`, {
+        method: 'POST',
+        token: adminToken,
+      });
+      assert.equal(approveRepeat.status, 200);
+      assert.equal(approveRepeat.body.alreadyProcessed, true);
+      assert.equal(approveRepeat.body.booking.status, 'confirmed');
+      assert.equal(approveRepeat.body.payment.status, 'SUCCESS');
+      assert.equal(approveRepeat.body.payment.verified, true);
+
+      // Customer & Owner receive exactly 1 confirmation notification each (no duplicates on repeat click)
+      const confirmNotifs = await Notification.find({
+        relatedBooking: createdBooking._id,
+        type: 'BOOKING_CONFIRMED',
+      }).lean();
+      assert.equal(
+        confirmNotifs.filter((n) => n.recipientRole === ROLES.CUSTOMER).length,
+        1
+      );
+      assert.equal(
+        confirmNotifs.filter((n) => n.recipientRole === ROLES.RESORT_OWNER).length,
+        1
+      );
+
+      // Rejecting an already-approved booking is rejected safely (400)
+      const rejectAfterApprove = await request(`/api/admin/bookings/${createdBooking._id}/reject`, {
+        method: 'POST',
+        token: adminToken,
+        body: { reason: 'Too late' },
+      });
+      assert.equal(rejectAfterApprove.status, 400);
+
+      // 6. Owner & Customer see approved booking as confirmed ("Booked") + revenue counts ONLY approved payment
       const ownerBookingsRes = await request('/api/bookings/owner', { token: ownerToken });
       assert.equal(ownerBookingsRes.status, 200);
       const ownerRow = ownerBookingsRes.body.bookings.find(
         (b) => String(b._id) === String(createdBooking._id)
       );
-      assert.ok(ownerRow, 'Resort owner should see the confirmed booking');
+      assert.ok(ownerRow);
       assert.equal(ownerRow.status, 'confirmed');
-      assert.ok(ownerBookingsRes.body.earnings.grossAmount >= 5600 + 3360);
+      // Only Booking A (5600) is approved; pendingBookingB (3360) is NOT counted yet
+      assert.equal(ownerBookingsRes.body.earnings.grossAmount, 5600);
       assert.ok(ownerBookingsRes.body.earnings.netOwnerPayout > 0);
 
-      // 4. Customer sees booking with status confirmed ("Booked") & payment SUCCESS ("Paid")
       const custBookingsRes = await request('/api/bookings/my', { token: tokenA });
       assert.equal(custBookingsRes.status, 200);
       const custRow = custBookingsRes.body.bookings.find(
@@ -882,7 +994,6 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       assert.equal(custRow.status, 'confirmed');
       assert.equal(custRow.paymentStatus, 'SUCCESS');
 
-      // 5. Admin sees the SUCCESS UPI payment & revenue cards include these bookings
       const adminPaymentsRes = await request('/api/admin/payments', { token: adminToken });
       assert.equal(adminPaymentsRes.status, 200);
       const payRow = adminPaymentsRes.body.payments.find(
@@ -892,13 +1003,99 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       assert.equal(payRow.status, 'SUCCESS');
       assert.equal(payRow.method, 'UPI');
       assert.equal(payRow.bookingAmount, 5600);
-      assert.equal(payRow.verified, false);
+      assert.equal(payRow.verified, true);
       assert.equal(payRow.customer.name, 'Meera Nair');
 
-      const afterPayAnalytics = await request('/api/admin/analytics', { token: adminToken });
-      assert.equal(afterPayAnalytics.status, 200);
-      assert.equal(afterPayAnalytics.body.kpis.grossRevenue, baselineGross + 5600 + 3360);
-      assert.ok(afterPayAnalytics.body.kpis.totalCommission > baselineCommission);
+      const afterApproveAnalytics = await request('/api/admin/analytics', { token: adminToken });
+      assert.equal(afterApproveAnalytics.status, 200);
+      assert.equal(afterApproveAnalytics.body.kpis.grossRevenue, baselineGross + 5600);
+      assert.ok(afterApproveAnalytics.body.kpis.totalCommission > baselineCommission);
+
+      // 7. Admin rejects pendingBookingB with reason -> cancels booking, marks payment rejected,
+      //    releases dates once (safe against repeated clicks), notifies customer & owner, and keeps revenue unchanged
+      const rejectRes = await request(`/api/admin/bookings/${pendingBookingB._id}/reject`, {
+        method: 'POST',
+        token: adminToken,
+        body: { reason: 'Payment screenshot unclear' },
+      });
+      assert.equal(rejectRes.status, 200);
+      assert.equal(rejectRes.body.booking.status, 'cancelled');
+      assert.equal(rejectRes.body.booking.rejectionReason, 'Payment screenshot unclear');
+      assert.equal(rejectRes.body.payment.status, 'rejected');
+
+      // Repeated reject call is idempotent & does not double-release room inventory
+      const rejectRepeat = await request(`/api/admin/bookings/${pendingBookingB._id}/reject`, {
+        method: 'POST',
+        token: adminToken,
+        body: { reason: 'Duplicate click' },
+      });
+      assert.equal(rejectRepeat.status, 200);
+      assert.equal(rejectRepeat.body.alreadyProcessed, true);
+
+      const rejectNotifs = await Notification.find({
+        relatedBooking: pendingBookingB._id,
+        type: 'BOOKING_REJECTED',
+      }).lean();
+      assert.equal(rejectNotifs.filter((n) => n.recipientRole === ROLES.CUSTOMER).length, 1);
+      assert.match(
+        rejectNotifs.find((n) => n.recipientRole === ROLES.CUSTOMER).message,
+        /Payment screenshot unclear/
+      );
+      assert.equal(rejectNotifs.filter((n) => n.recipientRole === ROLES.RESORT_OWNER).length, 1);
+
+      // Rejected booking does not add revenue/commission
+      const afterRejectAnalytics = await request('/api/admin/analytics', { token: adminToken });
+      assert.equal(afterRejectAnalytics.body.kpis.grossRevenue, baselineGross + 5600);
+
+      // Released dates on roomMulti are immediately available again (full 3 units open!)
+      const availAfterReject = await request(
+        `/api/rooms/${roomMulti._id}/availability?checkIn=${d3}&checkOut=${d4}&rooms=3`
+      );
+      assert.equal(availAfterReject.status, 200);
+      assert.equal(availAfterReject.body.available, true);
+      assert.equal(availAfterReject.body.minAvailableUnits, 3);
+
+      // Customer A can book those released dates now (and let's test PENDING_APPROVAL_HOURS expiry)
+      const rebookRes = await request('/api/payments/manual/submit', {
+        method: 'POST',
+        token: tokenA,
+        body: {
+          resortId: resort._id,
+          roomId: roomMulti._id,
+          checkInDate: d3,
+          checkOutDate: d4,
+          roomsBooked: 3,
+          guestsCount: 4,
+        },
+      });
+      assert.equal(rebookRes.status, 201);
+      const expiringBooking = rebookRes.body.booking;
+
+      // Fast-forward expiry past PENDING_APPROVAL_HOURS window and run cleanup job
+      await Booking.updateOne(
+        { _id: expiringBooking._id },
+        { $set: { paymentExpiresAt: new Date(Date.now() - 60000) } }
+      );
+      const expiredCount = await releaseExpiredPendingBookings();
+      assert.equal(expiredCount, 1);
+
+      const expiredDoc = await Booking.findById(expiringBooking._id).lean();
+      assert.equal(expiredDoc.status, 'cancelled');
+      assert.match(expiredDoc.cancellation.reason, /48 hours/);
+
+      // Customer & Owner notified of expiry cancellation and room dates released
+      const expiredNotifs = await Notification.find({
+        relatedBooking: expiringBooking._id,
+        type: 'BOOKING_EXPIRED',
+      }).lean();
+      assert.equal(expiredNotifs.filter((n) => n.recipientRole === ROLES.CUSTOMER).length, 1);
+      assert.equal(expiredNotifs.filter((n) => n.recipientRole === ROLES.RESORT_OWNER).length, 1);
+
+      const availAfterExpire = await request(
+        `/api/rooms/${roomMulti._id}/availability?checkIn=${d3}&checkOut=${d4}&rooms=3`
+      );
+      assert.equal(availAfterExpire.body.available, true);
+      assert.equal(availAfterExpire.body.minAvailableUnits, 3);
 
       // 6. Refused (403) when MANUAL_PAYMENTS is false or NODE_ENV=production without MANUAL_PAYMENTS=true
       const d5 = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
@@ -1030,6 +1227,8 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       else process.env.MANUAL_PAYMENTS = prevManual;
       if (prevDisplayAmt === undefined) delete process.env.PAYMENT_DISPLAY_AMOUNT;
       else process.env.PAYMENT_DISPLAY_AMOUNT = prevDisplayAmt;
+      if (prevApprovalHours === undefined) delete process.env.PENDING_APPROVAL_HOURS;
+      else process.env.PENDING_APPROVAL_HOURS = prevApprovalHours;
       if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
       else process.env.NODE_ENV = prevNodeEnv;
       if (prevRzpId === undefined) delete process.env.RAZORPAY_KEY_ID;

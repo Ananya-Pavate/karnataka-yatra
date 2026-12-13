@@ -21,6 +21,10 @@ export default function AdminDashboard() {
   const [enquiries, setEnquiries] = useState([]);
   const [settings, setSettings] = useState({ commissionPercent: 12, freeCancellationHours: 48, partialRefundPercent: 50 });
   const [msg, setMsg] = useState('');
+  const [bookingFilter, setBookingFilter] = useState('all');
+  const [bookingActionId, setBookingActionId] = useState('');
+  const [rejectingId, setRejectingId] = useState('');
+  const [rejectReason, setRejectReason] = useState('');
 
   // Quick Add Destination CMS Form
   const [newDest, setNewDest] = useState({
@@ -144,8 +148,53 @@ export default function AdminDashboard() {
     loadAll();
   };
 
+  const approveBooking = async (bookingId) => {
+    if (bookingActionId) return;
+    setBookingActionId(bookingId);
+    setMsg('');
+    try {
+      const { data } = await api.post(`/admin/bookings/${bookingId}/approve`);
+      setMsg(data.message);
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Approval failed.');
+    } finally {
+      setBookingActionId('');
+    }
+  };
+
+  const confirmRejectBooking = async (bookingId) => {
+    if (bookingActionId) return;
+    setBookingActionId(bookingId);
+    setMsg('');
+    try {
+      const { data } = await api.post(`/admin/bookings/${bookingId}/reject`, {
+        reason: rejectReason.trim(),
+      });
+      setMsg(data.message);
+      setRejectingId('');
+      setRejectReason('');
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Rejection failed.');
+    } finally {
+      setBookingActionId('');
+    }
+  };
+
   const owners = users.filter((u) => u.role === 'resort_owner');
   const kpis = analytics?.kpis || {};
+  const pendingBookingCount =
+    kpis.pendingBookings ?? bookings.filter((b) => b.status === 'pending').length;
+
+  const filteredBookings = bookings.filter((b) => {
+    if (bookingFilter === 'pending') return b.status === 'pending';
+    if (bookingFilter === 'confirmed') {
+      return ['confirmed', 'confirmed - payment pending', 'completed'].includes(b.status);
+    }
+    if (bookingFilter === 'cancelled') return ['cancelled', 'refunded'].includes(b.status);
+    return true;
+  });
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
@@ -155,7 +204,7 @@ export default function AdminDashboard() {
           <h1 className="font-serif text-3xl font-bold">Admin Command Center</h1>
           <Link to="/change-password" className="mt-1 inline-block text-xs underline text-mysore-400">Change Password</Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
           <div className="rounded-2xl bg-white/10 px-4 py-2.5">
             <p className="text-[11px] text-hampi-200">Gross Revenue</p>
             <p className="text-lg font-bold">₹{(kpis.grossRevenue || 0).toLocaleString('en-IN')}</p>
@@ -164,6 +213,17 @@ export default function AdminDashboard() {
             <p className="text-[11px] font-bold">Commission ({settings.commissionPercent}%)</p>
             <p className="text-lg font-bold">₹{(kpis.totalCommission || 0).toLocaleString('en-IN')}</p>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setTab('bookings');
+              setBookingFilter('pending');
+            }}
+            className="rounded-2xl bg-amber-400/20 border border-amber-300/40 px-4 py-2.5 text-center hover:bg-amber-400/30 transition"
+          >
+            <p className="text-[11px] text-mysore-200">Pending Approvals</p>
+            <p className="text-lg font-bold text-mysore-400">{pendingBookingCount}</p>
+          </button>
           <div className="rounded-2xl bg-white/10 px-4 py-2.5">
             <p className="text-[11px] text-hampi-200">Pending Owners</p>
             <p className="text-lg font-bold">{kpis.pendingOwners || 0}</p>
@@ -186,7 +246,7 @@ export default function AdminDashboard() {
         {[
           { id: 'analytics', label: 'Analytics & Settings' },
           { id: 'approvals', label: `Approvals (${(kpis.pendingOwners || 0) + (kpis.pendingResorts || 0)})` },
-          { id: 'bookings', label: `Bookings & Payments (${bookings.length})` },
+          { id: 'bookings', label: `Bookings & Payments (${bookings.length}${pendingBookingCount ? ` • ${pendingBookingCount} pending` : ''})` },
           { id: 'users', label: `Users (${users.length})` },
           { id: 'cms', label: 'CMS & Reviews' },
           { id: 'notifications', label: 'All Alerts' },
@@ -398,6 +458,174 @@ export default function AdminDashboard() {
       {/* Tab 3: Bookings & Payments + Refunds */}
       {tab === 'bookings' && (
         <div className="space-y-6">
+          <div className="rounded-2xl border border-hampi-200 bg-white p-5 space-y-4 overflow-x-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-serif text-xl font-bold text-hampi-900">
+                Bookings & Approvals ({filteredBookings.length})
+              </h2>
+              <div className="flex flex-wrap gap-1.5 text-xs">
+                {[
+                  { id: 'all', label: `All (${bookings.length})` },
+                  { id: 'pending', label: `Pending (${pendingBookingCount})` },
+                  { id: 'confirmed', label: 'Booked' },
+                  { id: 'cancelled', label: 'Cancelled / Rejected' },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setBookingFilter(f.id)}
+                    className={`rounded-full px-3 py-1 font-bold border transition ${
+                      bookingFilter === f.id
+                        ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
+                        : 'bg-hampi-50 text-hampi-700 border-hampi-200 hover:bg-hampi-100'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-hampi-200 text-hampi-700">
+                  <th className="py-2 pr-3">Booking</th>
+                  <th className="py-2 pr-3">Guest</th>
+                  <th className="py-2 pr-3">Resort</th>
+                  <th className="py-2 pr-3">Dates</th>
+                  <th className="py-2 pr-3">Amount</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredBookings.map((b) => {
+                  const isPending = b.status === 'pending';
+                  const isRejected = b.status === 'cancelled' && (b.paymentStatus === 'rejected' || b.rejectionReason);
+                  const statusLabel = isPending
+                    ? 'Pending'
+                    : b.status === 'confirmed' || b.status === 'confirmed - payment pending'
+                    ? 'Booked'
+                    : isRejected
+                    ? 'Rejected'
+                    : b.status;
+
+                  const badgeClass = isPending
+                    ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                    : b.status === 'confirmed' || b.status === 'completed'
+                    ? 'bg-ghats-100 text-ghats-900'
+                    : b.status === 'confirmed - payment pending'
+                    ? 'bg-blue-100 text-blue-800'
+                    : 'bg-red-100 text-red-700';
+
+                  return (
+                    <tr key={b._id} className="border-b border-hampi-100 align-top">
+                      <td className="py-2.5 pr-3">
+                        <span className="font-mono font-bold text-hampi-900">{b.bookingCode}</span>
+                        {b.paymentStatus && (
+                          <p className="mt-0.5 text-[10px] uppercase text-hampi-600">
+                            {b.paymentStatus.replace(/_/g, ' ')}
+                          </p>
+                        )}
+                      </td>
+                      <td className="py-2.5 pr-3">
+                        <p className="font-semibold text-hampi-900">{b.guestDetails?.name || b.customer?.name || 'Guest'}</p>
+                        <p className="text-[11px] text-hampi-600">{b.guestDetails?.phone || b.customer?.phone || ''}</p>
+                      </td>
+                      <td className="py-2.5 pr-3">
+                        <p className="font-semibold text-hampi-900">{b.resort?.name || 'Resort'}</p>
+                        <p className="text-[11px] text-hampi-600">{b.room?.name || ''}</p>
+                      </td>
+                      <td className="py-2.5 pr-3 whitespace-nowrap">
+                        {new Date(b.checkInDate).toLocaleDateString('en-IN')} →{' '}
+                        {new Date(b.checkOutDate).toLocaleDateString('en-IN')}
+                        <p className="text-[11px] text-hampi-600">{b.nights} night(s)</p>
+                      </td>
+                      <td className="py-2.5 pr-3 font-bold text-hampi-900">
+                        ₹{Number(b.priceBreakdown?.totalAmount || 0).toLocaleString('en-IN')}
+                      </td>
+                      <td className="py-2.5 pr-3">
+                        <span className={`inline-block rounded-full px-2.5 py-0.5 font-bold uppercase ${badgeClass}`}>
+                          {statusLabel}
+                        </span>
+                        {(b.rejectionReason || b.cancellation?.reason) && b.status === 'cancelled' && (
+                          <p className="mt-1 max-w-[180px] text-[11px] text-red-700">
+                            {b.rejectionReason || b.cancellation?.reason}
+                          </p>
+                        )}
+                      </td>
+                      <td className="py-2.5">
+                        {isPending && (
+                          <div className="space-y-1.5">
+                            <div className="flex flex-wrap gap-1.5">
+                              <button
+                                type="button"
+                                disabled={bookingActionId === b._id}
+                                onClick={() => approveBooking(b._id)}
+                                className="inline-flex items-center gap-1 rounded-lg bg-ghats-700 px-2.5 py-1.5 font-bold text-white hover:bg-ghats-900 disabled:opacity-50"
+                              >
+                                <Check className="h-3.5 w-3.5" /> Approve
+                              </button>
+                              <button
+                                type="button"
+                                disabled={bookingActionId === b._id}
+                                onClick={() => {
+                                  setRejectingId(rejectingId === b._id ? '' : b._id);
+                                  setRejectReason('');
+                                }}
+                                className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1.5 font-bold text-white hover:bg-red-700 disabled:opacity-50"
+                              >
+                                <X className="h-3.5 w-3.5" /> Reject
+                              </button>
+                            </div>
+                            {rejectingId === b._id && (
+                              <div className="flex flex-col gap-1.5 rounded-xl border border-red-200 bg-red-50/70 p-2">
+                                <input
+                                  type="text"
+                                  value={rejectReason}
+                                  onChange={(e) => setRejectReason(e.target.value)}
+                                  placeholder="Optional rejection reason"
+                                  className="w-48 rounded-lg border border-red-200 bg-white px-2 py-1 text-xs"
+                                />
+                                <div className="flex gap-1.5">
+                                  <button
+                                    type="button"
+                                    disabled={bookingActionId === b._id}
+                                    onClick={() => confirmRejectBooking(b._id)}
+                                    className="rounded-lg bg-red-700 px-2.5 py-1 text-[11px] font-bold text-white"
+                                  >
+                                    Confirm Reject
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setRejectingId('');
+                                      setRejectReason('');
+                                    }}
+                                    className="rounded-lg border border-hampi-200 bg-white px-2 py-1 text-[11px] font-semibold text-hampi-700"
+                                  >
+                                    Cancel
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+                {filteredBookings.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-4 text-center text-hampi-600">
+                      No bookings match this filter.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
           <div className="rounded-2xl border border-hampi-200 bg-white p-5 overflow-x-auto">
             <h2 className="font-serif text-xl font-bold text-hampi-900 mb-3">All Payments & Refunds</h2>
             <table className="w-full text-left text-xs">
@@ -415,13 +643,14 @@ export default function AdminDashboard() {
                 {payments.map((p) => {
                   const displayMethod = p.method?.replace(/_/g, ' ');
                   const displayAmount = p.bookingAmount || p.amount || 0;
+                  const displayStatus = p.status?.replace(/_/g, ' ');
                   return (
                     <tr key={p._id} className="border-b border-hampi-100">
                       <td className="py-2 pr-3 font-mono font-bold">{p.booking?.bookingCode}</td>
                       <td className="py-2 pr-3">{p.customer?.name || 'Deleted user'}</td>
                       <td className="py-2 pr-3 uppercase">{displayMethod}</td>
                       <td className="py-2 pr-3 font-bold">₹{Number(displayAmount).toLocaleString('en-IN')}</td>
-                      <td className="py-2 pr-3 uppercase font-semibold">{p.status}</td>
+                      <td className="py-2 pr-3 uppercase font-semibold">{displayStatus}</td>
                       <td className="py-2">
                         {p.status === 'captured' && (
                           <button
