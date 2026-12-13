@@ -46,7 +46,7 @@ This guide walks through deploying **One State Many Worlds** with **MongoDB Atla
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
    - `frontend/vercel.json` is included to rewrite all SPA client routes (`/(.*)`) to `/index.html`.
-3. Add the frontend environment variables from Section 4 (`VITE_API_URL` pointing to `https://<your-render-service>.onrender.com/api`, plus optional `VITE_WHATSAPP_NUMBER`).
+3. Add the frontend environment variables from Section 4 (`VITE_API_URL` pointing to `https://<your-render-service>.onrender.com/api`).
 4. Deploy on Vercel and copy your live Vercel URL (e.g. `https://<your-project>.vercel.app`, with no trailing slash).
 5. Return to **Render → Environment** and set `CLIENT_URL` to that exact Vercel URL so CORS with credentials allows your frontend origin.
 6. **Optional Checkout QR Image**:
@@ -104,4 +104,3 @@ This guide walks through deploying **One State Many Worlds** with **MongoDB Atla
 | Variable Name | Required | Purpose |
 | --- | --- | --- |
 | `VITE_API_URL` | Yes | Full backend API base URL ending in `/api` (falls back to `/api` locally) |
-| `VITE_WHATSAPP_NUMBER` | Optional | WhatsApp travel desk phone number used in footer and contact links |

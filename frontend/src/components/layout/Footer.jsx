@@ -2,13 +2,11 @@
 // One State Many Worlds Footer
 // ==============================================================================
 import { Link } from 'react-router-dom';
-import { Compass, PhoneCall, Mail } from 'lucide-react';
+import { Compass, Mail } from 'lucide-react';
 
 const REGIONS = ['Coastal', 'Malnad', 'North Karnataka', 'Old Mysore', 'Bengaluru region'];
 
 export default function Footer() {
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '919845000000';
-
   return (
     <footer className="mt-16 bg-hampi-900 text-hampi-100">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
@@ -52,16 +50,13 @@ export default function Footer() {
 
         <div>
           <h4 className="font-serif text-base font-bold text-mysore-400">Travel Desk</h4>
-          <div className="mt-3 space-y-2 text-sm">
-            <p className="flex items-center gap-2"><PhoneCall className="h-4 w-4 text-mysore-400" /> +91 80 4123 7890</p>
-            <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-mysore-400" /> support@karnatakatourism.in</p>
+          <div className="mt-3 text-sm">
             <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Namaskara! I would like help planning a Karnataka trip.')}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-ghats-500 px-4 py-2 text-xs font-bold text-white hover:bg-ghats-700"
+              href="mailto:pavate.ananya@gmail.com"
+              className="inline-flex items-center gap-2 hover:text-mysore-400 transition break-all"
             >
-              Chat on WhatsApp
+              <Mail className="h-4 w-4 shrink-0 text-mysore-400" />
+              <span>pavate.ananya@gmail.com</span>
             </a>
           </div>
         </div>

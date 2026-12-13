@@ -1,9 +1,9 @@
 // ==============================================================================
-// About, Contact (Enquiry Form + WhatsApp), FAQs & Travel Tips Page
+// About, Contact (Enquiry Form + Email), FAQs & Travel Tips Page
 // ==============================================================================
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { MessageCircle, HelpCircle, Compass, Send, Camera } from 'lucide-react';
+import { Mail, HelpCircle, Compass, Send, Camera } from 'lucide-react';
 import api from '../../api/client';
 
 const PHOTO_CREDITS = [
@@ -97,8 +97,6 @@ export default function AboutContactFaqPage() {
     }
   }, [location.pathname, location.hash]);
 
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '919845000000';
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
@@ -128,10 +126,16 @@ export default function AboutContactFaqPage() {
       </section>
 
       <div className="grid gap-8 lg:grid-cols-2">
-        {/* Contact & WhatsApp */}
+        {/* Contact & Email */}
         <section className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-sm">
           <h2 className="font-serif text-2xl font-bold text-hampi-900">Contact & Trip Enquiry</h2>
-          <p className="mt-1 text-xs text-hampi-700">Need a custom itinerary or resort assistance? Message us directly.</p>
+          <p className="mt-1 text-xs text-hampi-700">
+            Need a custom itinerary or resort assistance? Send us an enquiry below or email{' '}
+            <a href="mailto:pavate.ananya@gmail.com" className="font-semibold text-ghats-700 underline">
+              pavate.ananya@gmail.com
+            </a>
+            .
+          </p>
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-3 text-sm">
             <div className="grid gap-3 sm:grid-cols-2">
@@ -182,12 +186,10 @@ export default function AboutContactFaqPage() {
                 <Send className="h-4 w-4" /> {submitting ? 'Sending...' : 'Send Enquiry'}
               </button>
               <a
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello One State Many Worlds team, I have a travel enquiry.')}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 rounded-xl bg-ghats-500 px-5 py-2.5 text-xs font-bold text-white hover:bg-ghats-700"
+                href="mailto:pavate.ananya@gmail.com"
+                className="flex items-center gap-2 rounded-xl border border-hampi-200 bg-hampi-50 px-5 py-2.5 text-xs font-bold text-hampi-900 hover:bg-hampi-100"
               >
-                <MessageCircle className="h-4 w-4" /> WhatsApp Travel Desk
+                <Mail className="h-4 w-4 text-ghats-700" /> pavate.ananya@gmail.com
               </a>
             </div>
             {statusMsg && <p className="text-xs font-semibold text-ghats-700">{statusMsg}</p>}
