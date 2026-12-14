@@ -95,6 +95,7 @@ const resortSchema = new mongoose.Schema(
         'Camp Site',
         'Lodge',
         'Budget Stay',
+        'Government Bungalow',
       ],
       default: 'Hotel',
     },
@@ -131,9 +132,37 @@ const resortSchema = new mongoose.Schema(
       enum: [...BUDGET_LEVELS, null, ''],
       default: null,
     },
-    // Starting nightly rate across active rooms (null when unverified / not partnered)
+    // Starting nightly rate across active rooms (ONLY verified/official/owner prices; NEVER estimates)
     startingPricePerNight: {
       type: Number,
+      default: null,
+    },
+    priceSource: {
+      type: String,
+      enum: ['verified', 'estimate', 'none'],
+      default: function () {
+        return Number(this.startingPricePerNight) > 0 ? 'verified' : 'none';
+      },
+    },
+    estimated: {
+      type: Boolean,
+      default: false,
+    },
+    priceMin: {
+      type: Number,
+      default: null,
+    },
+    priceMax: {
+      type: Number,
+      default: null,
+    },
+    priceBasis: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    priceCheckedAt: {
+      type: Date,
       default: null,
     },
     priceSourceUrl: {

@@ -65,41 +65,13 @@ export default function DestinationDetailPage() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   // Where-to-stay filters & sort state
+  // Order of operations: backend selects nearby stays by DISTANCE ONLY first (5->10->15->25 km);
+  // frontend applies type/budget/rating filters to that nearby list without ever widening the radius.
   const [stayTypeFilter, setStayTypeFilter] = useState('All');
   const [stayBudget, setStayBudget] = useState('');
-  const [budgetStays, setBudgetStays] = useState(null);
-  const [budgetWidenedMeta, setBudgetWidenedMeta] = useState({ widened: false, radiusKm: 25 });
+  const [hideUnpricedStays, setHideUnpricedStays] = useState(false);
   const [stayRatingFilter, setStayRatingFilter] = useState(0);
   const [staySort, setStaySort] = useState('distance');
-
-  // Query backend directly when user applies a budget on a destination page
-  // so nearby-town widening (25 km -> 60 km) and affordable-first DB recommendations work
-  useEffect(() => {
-    const budgetNum = stayBudget !== '' ? Number(stayBudget) : null;
-    if (!slug || !Number.isFinite(budgetNum) || budgetNum <= 0) {
-      setBudgetStays(null);
-      setBudgetWidenedMeta({ widened: false, radiusKm: 25 });
-      return undefined;
-    }
-    let active = true;
-    api
-      .get(`/resorts?destinationSlug=${encodeURIComponent(slug)}&budgetPerNight=${budgetNum}&limit=36`)
-      .then((res) => {
-        if (!active) return;
-        setBudgetStays(res.data.resorts || []);
-        setBudgetWidenedMeta({
-          widened: Boolean(res.data.widenedToNearbyTowns),
-          radiusKm: res.data.effectiveRadiusKm || 25,
-        });
-      })
-      .catch(() => {
-        if (!active) return;
-        setBudgetStays(null);
-      });
-    return () => {
-      active = false;
-    };
-  }, [slug, stayBudget]);
 
   const loadDetail = async () => {
     setLoading(true);
@@ -899,20 +871,22 @@ export default function DestinationDetailPage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-ghats-700">Accommodations</p>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-hampi-900">
-              Where to stay near {destination.name}
+              Where to stay near {displayName}
             </h2>
             {payload.staySearchMeta?.noNearbyWithin25 ? (
               <p className="mt-1 text-xs font-medium text-amber-800">
-                No genuine accommodations found near {destination.name}. Unrelated stays from other places are excluded.
+                No stays within 25 km of {displayName}. Showing the closest ones.
               </p>
-            ) : payload.staySearchMeta?.effectiveRadiusKm > 15 ? (
+            ) : payload.staySearchMeta?.radiusWidenedForLowCount ? (
               <p className="mt-1 text-xs text-hampi-700">
-                Showing nearby stays around {destination.name}. Stays beyond 15 km are labeled{' '}
-                <em>“Stays nearby (X km away)”</em>.
+                Showing stays within {payload.staySearchMeta.effectiveRadiusKm} km because fewer than 3 stays were listed closer to {displayName}.
+                {payload.staySearchMeta.effectiveRadiusKm > 15 && (
+                  <> Stays beyond 15 km are labeled <em>“Stays nearby (X km away)”</em>.</>
+                )}
               </p>
             ) : (
               <p className="mt-1 text-xs text-hampi-700">
-                Showing genuine nearby stays around {destination.name}.
+                Showing genuine stays within {payload.staySearchMeta?.effectiveRadiusKm || 5} km of {displayName}.
               </p>
             )}
           </div>
@@ -930,139 +904,254 @@ export default function DestinationDetailPage() {
           </select>
         </div>
 
-        {/* Stay Filter Chips + Custom Budget */}
-        <div className="mb-6 space-y-3 rounded-2xl border border-hampi-200 bg-white p-4 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-hampi-700 mr-1">Type:</span>
-            {STAY_GROUPS.map((grp) => (
-              <button
-                key={grp}
-                type="button"
-                onClick={() => setStayTypeFilter(grp)}
-                className={`rounded-full px-3 py-1 font-semibold border transition ${
-                  stayTypeFilter === grp
-                    ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
-                    : 'bg-hampi-50 text-hampi-700 border-hampi-200 hover:bg-hampi-100'
-                }`}
-              >
-                {grp}
-              </button>
-            ))}
-
-            <select
-              value={stayRatingFilter}
-              onChange={(e) => setStayRatingFilter(Number(e.target.value))}
-              className="ml-auto rounded-full border border-hampi-200 bg-hampi-50 px-3 py-1 font-semibold"
-            >
-              <option value={0}>Rating: Any</option>
-              <option value={4}>4.0+ Stars</option>
-              <option value={4.5}>4.5+ Stars</option>
-            </select>
-          </div>
-
-          <CustomBudgetFilter
-            budget={stayBudget}
-            onApply={(val) => setStayBudget(val)}
-            onClear={() => setStayBudget('')}
-            compact
-          />
-        </div>
-
         {(() => {
           const budgetNum = stayBudget !== '' ? Number(stayBudget) : null;
           const hasBudgetLimit = Number.isFinite(budgetNum) && budgetNum > 0;
-          const stayPool = hasBudgetLimit && Array.isArray(budgetStays) ? budgetStays : nearbyResorts;
+          const closestBeyond25 = payload.closestBeyond25 || [];
+          const baseStayPool =
+            payload.staySearchMeta?.noNearbyWithin25 && nearbyResorts.length === 0
+              ? closestBeyond25
+              : nearbyResorts;
 
-          const filteredStays = stayPool
-            .filter((r) => {
-              const group = r.stayGroup || 'Hotels';
-              if (stayTypeFilter !== 'All' && group !== stayTypeFilter) return false;
-              if (hasBudgetLimit) {
-                const p = Number(r.startingPricePerNight);
-                if (!Number.isFinite(p) || p <= 0 || p > budgetNum) return false;
+          const getStayPricingState = (r) => {
+            const verified = Number(r.startingPricePerNight);
+            if (Number.isFinite(verified) && verified > 0 && r.priceSource !== 'estimate') {
+              return { kind: 'verified', minPrice: verified, maxPrice: verified };
+            }
+            if (r.priceSource === 'estimate' && Number(r.priceMin) > 0 && Number(r.priceMax) > 0) {
+              return { kind: 'estimate', minPrice: Number(r.priceMin), maxPrice: Number(r.priceMax) };
+            }
+            return { kind: 'none', minPrice: null, maxPrice: null };
+          };
+
+          const sortStayList = (list) =>
+            [...list].sort((a, b) => {
+              const pa = getStayPricingState(a);
+              const pb = getStayPricingState(b);
+              if (staySort === 'price_asc') {
+                const aVal = pa.minPrice ?? Number.MAX_SAFE_INTEGER;
+                const bVal = pb.minPrice ?? Number.MAX_SAFE_INTEGER;
+                return aVal - bVal || (a.distanceKm ?? 0) - (b.distanceKm ?? 0);
               }
-              if ((r.averageRating || 0) < stayRatingFilter) return false;
-              if (typeof r.distanceKm !== 'number' || !Number.isFinite(r.distanceKm)) return false;
-              return true;
-            })
-            .sort((a, b) => {
-              if (staySort === 'price_asc' || (hasBudgetLimit && staySort === 'distance')) {
-                return (
-                  (a.startingPricePerNight ?? Number.MAX_SAFE_INTEGER) -
-                    (b.startingPricePerNight ?? Number.MAX_SAFE_INTEGER) ||
-                  a.distanceKm - b.distanceKm
-                );
+              if (staySort === 'price_desc') {
+                return (pb.maxPrice || 0) - (pa.maxPrice || 0) || (a.distanceKm ?? 0) - (b.distanceKm ?? 0);
               }
-              if (staySort === 'price_desc') return (b.startingPricePerNight || 0) - (a.startingPricePerNight || 0);
-              if (staySort === 'rating') return (b.averageRating || 0) - (a.averageRating || 0);
-              return a.distanceKm - b.distanceKm;
+              if (staySort === 'rating') {
+                return (b.averageRating || 0) - (a.averageRating || 0) || (a.distanceKm ?? 0) - (b.distanceKm ?? 0);
+              }
+              return (a.distanceKm ?? Number.MAX_SAFE_INTEGER) - (b.distanceKm ?? Number.MAX_SAFE_INTEGER);
             });
 
-          if (filteredStays.length === 0) {
-            return (
-              <div className="rounded-2xl border border-hampi-200 bg-white p-8 text-center">
-                <p className="font-serif text-xl font-bold text-hampi-900">
-                  {hasBudgetLimit
-                    ? `No stays found up to ₹${budgetNum.toLocaleString('en-IN')} per night`
-                    : `No accommodations found near ${displayName}`}
-                </p>
-                <p className="mt-1 text-xs text-hampi-700">
-                  No genuine OpenStreetMap or owner-managed stays match these filters near {displayName}.
-                  {hasBudgetLimit
-                    ? ' Filtering by budget only includes stays with a published per-night tariff — try a higher budget or clear the budget filter.'
-                    : ' Try adjusting the filters above or send us an enquiry.'}
-                </p>
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                  {hasBudgetLimit && (
-                    <button
-                      type="button"
-                      onClick={() => setStayBudget('')}
-                      className="rounded-xl border border-hampi-300 px-4 py-2 text-xs font-semibold text-hampi-900 hover:bg-hampi-100"
-                    >
-                      Clear Budget
-                    </button>
-                  )}
-                  <Link
-                    to="/contact"
-                    className="inline-block rounded-xl bg-hampi-900 px-5 py-2 text-xs font-bold text-mysore-400"
-                  >
-                    Contact Travel Desk
-                  </Link>
-                </div>
-              </div>
-            );
-          }
+          // Apply rating & distance validity first; separate priced (within budget) vs unpriced
+          const ratingEligible = baseStayPool.filter(
+            (r) =>
+              (r.averageRating || 0) >= stayRatingFilter &&
+              typeof r.distanceKm === 'number' &&
+              Number.isFinite(r.distanceKm)
+          );
 
-          if (stayTypeFilter !== 'All') {
-            return (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredStays.map((stay) => (
-                  <ResortCard key={stay._id} resort={stay} />
-                ))}
-              </div>
-            );
-          }
+          const passesBudgetOrUnpriced = (r) => {
+            const p = getStayPricingState(r);
+            if (!hasBudgetLimit) {
+              if (hideUnpricedStays && p.kind === 'none') return false;
+              return true;
+            }
+            if (p.kind === 'none') return !hideUnpricedStays;
+            return p.minPrice <= budgetNum;
+          };
 
-          const groupsOrder = ['Resorts', 'Hotels', 'Homestays', 'Budget stays'];
+          const allMatchingForCounts = ratingEligible.filter(passesBudgetOrUnpriced);
+          const typeCounts = STAY_GROUPS.reduce((acc, grp) => {
+            acc[grp] =
+              grp === 'All'
+                ? allMatchingForCounts.length
+                : allMatchingForCounts.filter((s) => (s.stayGroup || 'Hotels') === grp).length;
+            return acc;
+          }, {});
+
+          const typeFiltered = ratingEligible.filter((r) => {
+            const group = r.stayGroup || 'Hotels';
+            return stayTypeFilter === 'All' || group === stayTypeFilter;
+          });
+
+          const withinBudgetStays = sortStayList(
+            typeFiltered.filter((r) => {
+              const p = getStayPricingState(r);
+              if (!hasBudgetLimit) return p.kind !== 'none';
+              return p.kind !== 'none' && p.minPrice <= budgetNum;
+            })
+          );
+
+          const unpricedStays = sortStayList(
+            typeFiltered.filter((r) => getStayPricingState(r).kind === 'none')
+          );
+
+          const visibleUnpricedStays = hideUnpricedStays ? [] : unpricedStays;
+          const totalVisible = withinBudgetStays.length + visibleUnpricedStays.length;
+
           return (
-            <div className="space-y-8">
-              {groupsOrder.map((grp) => {
-                const items = filteredStays.filter((s) => (s.stayGroup || 'Hotels') === grp);
-                if (items.length === 0) return null;
-                return (
-                  <div key={grp}>
-                    <h3 className="font-serif text-xl font-bold text-hampi-900 mb-3">
-                      {grp} ({items.length})
-                    </h3>
-                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                      {items.map((stay) => (
-                        <ResortCard key={stay._id} resort={stay} />
-                      ))}
-                    </div>
+            <>
+              {/* Stay Filter Chips + Custom Budget */}
+              <div className="mb-6 space-y-3 rounded-2xl border border-hampi-200 bg-white p-4 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-hampi-700 mr-1">Type:</span>
+                  {STAY_GROUPS.map((grp) => (
+                    <button
+                      key={grp}
+                      type="button"
+                      onClick={() => setStayTypeFilter(grp)}
+                      className={`rounded-full px-3 py-1 font-semibold border transition ${
+                        stayTypeFilter === grp
+                          ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
+                          : 'bg-hampi-50 text-hampi-700 border-hampi-200 hover:bg-hampi-100'
+                      }`}
+                    >
+                      {grp} ({typeCounts[grp] || 0})
+                    </button>
+                  ))}
+
+                  <select
+                    value={stayRatingFilter}
+                    onChange={(e) => setStayRatingFilter(Number(e.target.value))}
+                    className="ml-auto rounded-full border border-hampi-200 bg-hampi-50 px-3 py-1 font-semibold"
+                  >
+                    <option value={0}>Rating: Any</option>
+                    <option value={4}>4.0+ Stars</option>
+                    <option value={4.5}>4.5+ Stars</option>
+                  </select>
+                </div>
+
+                <CustomBudgetFilter
+                  budget={stayBudget}
+                  onApply={(val) => setStayBudget(val)}
+                  onClear={() => setStayBudget('')}
+                  compact
+                />
+
+                <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-medium text-hampi-800 pt-1">
+                  <input
+                    type="checkbox"
+                    checked={hideUnpricedStays}
+                    onChange={(e) => setHideUnpricedStays(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded border-hampi-300 accent-hampi-900"
+                  />
+                  Hide stays without a listed price
+                </label>
+              </div>
+
+              {/* Summary Line */}
+              {hasBudgetLimit && (
+                <p className="mb-4 text-xs font-semibold text-hampi-800">
+                  {withinBudgetStays.length} {withinBudgetStays.length === 1 ? 'stay' : 'stays'} within ₹
+                  {budgetNum.toLocaleString('en-IN')} / night.{' '}
+                  {unpricedStays.length > 0 && (
+                    <span>
+                      {unpricedStays.length} more nearby {unpricedStays.length === 1 ? 'stay has' : 'stays have'} no listed price.
+                    </span>
+                  )}
+                </p>
+              )}
+
+              {totalVisible === 0 ? (
+                <div className="rounded-2xl border border-hampi-200 bg-white p-8 text-center">
+                  <p className="font-serif text-xl font-bold text-hampi-900">
+                    {hasBudgetLimit
+                      ? `No stays found within ₹${budgetNum.toLocaleString('en-IN')} / night`
+                      : `No accommodations found near ${displayName}`}
+                  </p>
+                  <p className="mt-1 text-xs text-hampi-700">
+                    No genuine nearby stays match these filters near {displayName}.
+                    {hasBudgetLimit
+                      ? ' Try entering a higher budget or clearing the budget filter.'
+                      : ' Try adjusting the filters above or contact our travel desk.'}
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    {hasBudgetLimit && (
+                      <button
+                        type="button"
+                        onClick={() => setStayBudget('')}
+                        className="rounded-xl border border-hampi-300 px-4 py-2 text-xs font-semibold text-hampi-900 hover:bg-hampi-100"
+                      >
+                        Clear Budget
+                      </button>
+                    )}
+                    <Link
+                      to="/contact"
+                      className="inline-block rounded-xl bg-hampi-900 px-5 py-2 text-xs font-bold text-mysore-400"
+                    >
+                      Contact Travel Desk
+                    </Link>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              ) : hasBudgetLimit ? (
+                <div className="space-y-8">
+                  {withinBudgetStays.length > 0 && (
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-hampi-900 mb-3">
+                        Within your budget ({withinBudgetStays.length})
+                      </h3>
+                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {withinBudgetStays.map((stay) => {
+                          const p = getStayPricingState(stay);
+                          return (
+                            <ResortCard
+                              key={stay._id}
+                              resort={stay}
+                              budgetMatchLabel={p.kind === 'estimate' ? 'Estimated within budget' : ''}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {visibleUnpricedStays.length > 0 && (
+                    <div>
+                      <div className="mb-3">
+                        <h3 className="font-serif text-xl font-bold text-hampi-900">
+                          Price not listed ({visibleUnpricedStays.length})
+                        </h3>
+                        <p className="text-xs text-hampi-700">
+                          Price confirmed after approval.
+                        </p>
+                      </div>
+                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {visibleUnpricedStays.map((stay) => (
+                          <ResortCard key={stay._id} resort={stay} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : stayTypeFilter !== 'All' ? (
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {sortStayList([...withinBudgetStays, ...visibleUnpricedStays]).map((stay) => (
+                    <ResortCard key={stay._id} resort={stay} />
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-8">
+                  {['Resorts', 'Hotels', 'Homestays', 'Budget stays'].map((grp) => {
+                    const items = sortStayList([...withinBudgetStays, ...visibleUnpricedStays]).filter(
+                      (s) => (s.stayGroup || 'Hotels') === grp
+                    );
+                    if (items.length === 0) return null;
+                    return (
+                      <div key={grp}>
+                        <h3 className="font-serif text-xl font-bold text-hampi-900 mb-3">
+                          {grp} ({items.length})
+                        </h3>
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                          {items.map((stay) => (
+                            <ResortCard key={stay._id} resort={stay} />
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
           );
         })()}
       </section>

@@ -445,12 +445,43 @@ export default function ResortDetailPage() {
               <p className="text-xs text-hampi-200">Check-in {resort.checkInTime} • Check-out {resort.checkOutTime}</p>
             )}
             {hasPrice ? (
-              <p className="mt-1 text-2xl font-bold text-mysore-400">
-                ₹{resort.startingPricePerNight.toLocaleString('en-IN')}{' '}
-                <span className="text-xs font-normal text-hampi-100">/ night onwards</span>
-              </p>
+              <div className="mt-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-emerald-400/20 border border-emerald-300/40 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                    Verified
+                  </span>
+                  {resort.priceSourceUrl && (
+                    <a
+                      href={resort.priceSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-semibold text-mysore-300 underline hover:text-white"
+                    >
+                      View official source
+                    </a>
+                  )}
+                </div>
+                <p className="mt-1 text-2xl font-bold text-mysore-400">
+                  ₹{Number(resort.startingPricePerNight).toLocaleString('en-IN')}{' '}
+                  <span className="text-xs font-normal text-hampi-100">/ night</span>
+                </p>
+              </div>
+            ) : resort.priceSource === 'estimate' && Number(resort.priceMin) > 0 && Number(resort.priceMax) > 0 ? (
+              <div className="mt-1">
+                <p className="text-lg font-bold text-mysore-400">
+                  Est. ₹{Number(resort.priceMin).toLocaleString('en-IN')} to ₹
+                  {Number(resort.priceMax).toLocaleString('en-IN')} / night
+                </p>
+                <p className="mt-0.5 text-[11px] text-hampi-100">
+                  Estimate. Final price confirmed when the booking is approved.
+                  {resort.priceBasis ? ` (${resort.priceBasis})` : ''}
+                </p>
+              </div>
             ) : (
-              <p className="mt-1 text-lg font-bold text-mysore-400">Price on request</p>
+              <div className="mt-1">
+                <p className="text-lg font-bold text-mysore-400">Price on request</p>
+                <p className="mt-0.5 text-[11px] text-hampi-100">Price confirmed after approval.</p>
+              </div>
             )}
             {hasPublicSource && (
               <p className="mt-1 text-[11px] text-hampi-200">

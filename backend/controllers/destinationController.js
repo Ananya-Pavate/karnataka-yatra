@@ -16,6 +16,7 @@ const {
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { getWeatherByCoords } = require('../services/weatherService');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
+const { computeStayPriceEstimate } = require('../config/priceEstimates');
 const { AppError } = require('../middleware/errorHandler');
 
 /**
@@ -260,6 +261,8 @@ const getDestinationBySlug = async (req, res, next) => {
         })
       : { stays: [], overpassStatus: 'invalid_coordinates' };
 
+    const verifiedPool = approvedResorts.filter((r) => Number(r.startingPricePerNight) > 0);
+
     const allWithDistance = destHasValidCoords
       ? discoveredStays
           .filter(
@@ -280,8 +283,34 @@ const getDestinationBySlug = async (req, res, next) => {
               (r.source === 'OpenStreetMap'
                 ? osmDiscoveryService.buildOsmUrl(r.osmType, r.osmId, r.sourceId)
                 : '');
+
+            // Ensure consistent three-level pricing (verified / estimate / none) even for live OSM stays
+            let pricingPatch = {};
+            if (Number(r.startingPricePerNight) > 0) {
+              pricingPatch = {
+                priceSource: 'verified',
+                estimated: false,
+                priceMin: null,
+                priceMax: null,
+              };
+            } else if (!r.priceSource || (r.priceSource === 'none' && r.propertyType)) {
+              const est = computeStayPriceEstimate(
+                { propertyType: r.propertyType, latitude: r.latitude, longitude: r.longitude },
+                verifiedPool
+              );
+              pricingPatch = {
+                startingPricePerNight: null,
+                priceSource: est.priceSource,
+                estimated: est.estimated,
+                priceMin: est.priceMin,
+                priceMax: est.priceMax,
+                priceBasis: est.priceBasis,
+              };
+            }
+
             return {
               ...r,
+              ...pricingPatch,
               stayGroup: normalizedStayGroup,
               osmUrl,
               distanceKm,
@@ -298,6 +327,44 @@ const getDestinationBySlug = async (req, res, next) => {
           .sort((a, b) => a.distanceKm - b.distanceKm)
       : [];
 
+    // 1. ORDER OF OPERATIONS: Select nearby stays by DISTANCE ONLY first (5 -> 10 -> 15 -> 25 km).
+    // Filters (type, budget, rating) MUST NEVER trigger a wider radius.
+    const baseWithin5 = allWithDistance.filter((r) => r.distanceKm <= 5);
+    const baseWithin10 = allWithDistance.filter((r) => r.distanceKm <= 10);
+    const baseWithin15 = allWithDistance.filter((r) => r.distanceKm <= 15);
+    const baseWithin25 = allWithDistance.filter((r) => r.distanceKm <= 25);
+
+    let effectiveRadiusKm = 25;
+    let radiusWidenedForLowCount = false;
+    let noNearbyWithin25 = false;
+    let baseNearbyResorts = baseWithin25;
+
+    if (requestedMaxDistance !== null) {
+      effectiveRadiusKm = requestedMaxDistance;
+      baseNearbyResorts = allWithDistance.filter((r) => r.distanceKm <= requestedMaxDistance);
+      noNearbyWithin25 = requestedMaxDistance >= 25 && baseNearbyResorts.length === 0;
+    } else if (baseWithin5.length >= 3) {
+      effectiveRadiusKm = 5;
+      baseNearbyResorts = baseWithin5;
+    } else if (baseWithin10.length >= 3) {
+      effectiveRadiusKm = 10;
+      radiusWidenedForLowCount = true;
+      baseNearbyResorts = baseWithin10;
+    } else if (baseWithin15.length >= 3) {
+      effectiveRadiusKm = 15;
+      radiusWidenedForLowCount = true;
+      baseNearbyResorts = baseWithin15;
+    } else if (baseWithin25.length > 0) {
+      effectiveRadiusKm = 25;
+      radiusWidenedForLowCount = true;
+      baseNearbyResorts = baseWithin25;
+    } else {
+      effectiveRadiusKm = 25;
+      baseNearbyResorts = [];
+      noNearbyWithin25 = true;
+    }
+
+    // 2. Apply attribute filters (type, budget, rating) ONLY to the already-selected nearby list
     const matchesStayAttributes = (r) => {
       if (stayGroupFilter && (r.stayGroup || inferStayGroup(r.propertyType)) !== stayGroupFilter) {
         return false;
@@ -308,47 +375,26 @@ const getDestinationBySlug = async (req, res, next) => {
       const hasMinPrice = Number.isFinite(minPriceFilter) && minPriceFilter > 0;
       const hasMaxPrice = Number.isFinite(maxPriceFilter) && maxPriceFilter >= 0;
       if (hasMinPrice || hasMaxPrice) {
-        const price = Number(r.startingPricePerNight);
-        if (!Number.isFinite(price) || price <= 0) return false;
-        if (hasMinPrice && price < minPriceFilter) return false;
-        if (hasMaxPrice && price > maxPriceFilter) return false;
+        const verifiedPrice = Number(r.startingPricePerNight);
+        const estMin = r.priceSource === 'estimate' ? Number(r.priceMin) : NaN;
+        const effectivePrice =
+          Number.isFinite(verifiedPrice) && verifiedPrice > 0
+            ? verifiedPrice
+            : Number.isFinite(estMin) && estMin > 0
+            ? estMin
+            : null;
+        if (effectivePrice === null) return false;
+        if (hasMinPrice && effectivePrice < minPriceFilter) return false;
+        if (hasMaxPrice && effectivePrice > maxPriceFilter) return false;
       }
       return true;
     };
 
-    const filteredWithDistance = allWithDistance.filter(matchesStayAttributes);
-
-    const within5 = filteredWithDistance.filter((r) => r.distanceKm <= 5);
-    const within10 = filteredWithDistance.filter((r) => r.distanceKm <= 10);
-    const within15 = filteredWithDistance.filter((r) => r.distanceKm <= 15);
-    const within25 = filteredWithDistance.filter((r) => r.distanceKm <= 25);
-
-    let effectiveRadiusKm = 25;
-    let noNearbyWithin25 = false;
-    let nearbyResorts = within25;
-
-    if (requestedMaxDistance !== null) {
-      effectiveRadiusKm = requestedMaxDistance;
-      nearbyResorts = filteredWithDistance.filter((r) => r.distanceKm <= requestedMaxDistance);
-      noNearbyWithin25 = requestedMaxDistance >= 25 && nearbyResorts.length === 0;
-    } else if (within5.length >= 3) {
-      effectiveRadiusKm = 5;
-      nearbyResorts = within5;
-    } else if (within10.length >= 3) {
-      effectiveRadiusKm = 10;
-      nearbyResorts = within10;
-    } else if (within15.length >= 3) {
-      effectiveRadiusKm = 15;
-      nearbyResorts = within15;
-    } else if (within25.length > 0) {
-      effectiveRadiusKm = 25;
-      nearbyResorts = within25;
-    } else {
-      // Never return unrelated accommodations (> 25 km) as fallback results
-      effectiveRadiusKm = 25;
-      nearbyResorts = [];
-      noNearbyWithin25 = true;
-    }
+    const nearbyResorts = baseNearbyResorts.filter(matchesStayAttributes);
+    const closestBeyond25 =
+      noNearbyWithin25 && requestedMaxDistance === null
+        ? allWithDistance.filter(matchesStayAttributes).slice(0, 8)
+        : [];
 
     res.status(200).json({
       success: true,
@@ -356,17 +402,19 @@ const getDestinationBySlug = async (req, res, next) => {
       weather,
       nearbyDestinations,
       nearbyResorts: nearbyResorts.slice(0, 500),
+      closestBeyond25,
       staySearchMeta: {
         effectiveRadiusKm,
+        radiusWidenedForLowCount,
         requestedMaxDistanceKm: requestedMaxDistance,
         beyond25Fallback: false,
-        noNearbyWithin5: within5.length === 0,
+        noNearbyWithin5: baseWithin5.length === 0,
         noNearbyWithin25,
         overpassStatus,
-        totalWithin5: within5.length,
-        totalWithin10: within10.length,
-        totalWithin15: within15.length,
-        totalWithin25: within25.length,
+        totalWithin5: baseWithin5.length,
+        totalWithin10: baseWithin10.length,
+        totalWithin15: baseWithin15.length,
+        totalWithin25: baseWithin25.length,
         referenceCoordinates: destHasValidCoords
           ? { latitude: destination.latitude, longitude: destination.longitude }
           : null,

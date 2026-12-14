@@ -10,7 +10,7 @@ import ImageWithFallback from '../common/ImageWithFallback';
 import { useAuth } from '../../context/AuthContext';
 import { formatDisplayName } from '../../utils/formatters';
 
-export default function ResortCard({ resort }) {
+export default function ResortCard({ resort, budgetMatchLabel = '' }) {
   const { isWishlisted, toggleWishlist } = useAuth();
   const navigate = useNavigate();
   const saved = isWishlisted('resort', resort._id);
@@ -22,7 +22,13 @@ export default function ResortCard({ resort }) {
   const hasPublicSource =
     isListed || isOsm || Boolean(resort.priceSourceNote) || Boolean(resort.priceSourceUrl);
   const canWishlist = typeof resort._id === 'string' && /^[0-9a-fA-F]{24}$/.test(resort._id);
-  const hasPrice = Number(resort.startingPricePerNight) > 0;
+  const hasVerifiedPrice =
+    Number(resort.startingPricePerNight) > 0 && resort.priceSource !== 'estimate';
+  const hasEstimatedPrice =
+    !hasVerifiedPrice &&
+    resort.priceSource === 'estimate' &&
+    Number(resort.priceMin) > 0 &&
+    Number(resort.priceMax) > 0;
   const hasRating = Number(resort.averageRating) > 0;
 
   const handleWishlist = async (e) => {
@@ -117,7 +123,12 @@ export default function ResortCard({ resort }) {
             </span>
           ) : (
             <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">
-              Booking Request / Enquire
+              Booking Request
+            </span>
+          )}
+          {budgetMatchLabel && (
+            <span className="inline-flex items-center rounded-full bg-sky-50 border border-sky-200 px-2 py-0.5 text-[10px] font-bold text-sky-900">
+              {budgetMatchLabel}
             </span>
           )}
         </div>
@@ -145,22 +156,52 @@ export default function ResortCard({ resort }) {
           </p>
         )}
 
-        <div className="mt-auto flex items-center justify-between border-t border-hampi-100 pt-3 mt-3">
-          <div>
-            {hasPrice ? (
+        <div className="mt-auto flex items-end justify-between gap-2 border-t border-hampi-100 pt-3 mt-3">
+          <div className="min-w-0">
+            {hasVerifiedPrice ? (
               <>
-                <span className="text-[11px] text-hampi-500 block">Starting rate</span>
-                <span className="text-base font-bold text-hampi-900">
-                  ₹{resort.startingPricePerNight.toLocaleString('en-IN')}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                    Verified
+                  </span>
+                  {resort.priceSourceUrl && (
+                    <a
+                      href={resort.priceSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[10px] font-semibold text-ghats-700 underline hover:text-ghats-900"
+                    >
+                      Source
+                    </a>
+                  )}
+                </div>
+                <div className="mt-0.5">
+                  <span className="text-base font-bold text-hampi-900">
+                    ₹{Number(resort.startingPricePerNight).toLocaleString('en-IN')}
+                  </span>
+                  <span className="text-xs text-hampi-700"> / night</span>
+                </div>
+              </>
+            ) : hasEstimatedPrice ? (
+              <>
+                <span className="text-sm font-bold text-hampi-900 block">
+                  Est. ₹{Number(resort.priceMin).toLocaleString('en-IN')} to ₹
+                  {Number(resort.priceMax).toLocaleString('en-IN')} / night
                 </span>
-                <span className="text-xs text-hampi-700"> per night</span>
+                <span className="text-[10px] text-hampi-600 block leading-snug">
+                  Estimate. Final price confirmed when the booking is approved.
+                </span>
               </>
             ) : (
-              <span className="text-xs font-bold text-hampi-800">Price on request</span>
+              <>
+                <span className="text-xs font-bold text-hampi-800 block">Price on request</span>
+                <span className="text-[10px] text-hampi-600 block">Price confirmed after approval</span>
+              </>
             )}
           </div>
-          <span className="rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
-            {isBookable ? 'Book Now' : 'Enquire / Book'}
+          <span className="shrink-0 rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
+            Book now
           </span>
         </div>
       </div>

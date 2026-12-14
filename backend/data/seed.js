@@ -30,6 +30,7 @@ const {
 const { DEMO_RESTORE_SLUGS, restoreDemoSampleStays } = require('./restoreDemoStays');
 const { PACKAGES_SEED, BLOGS_SEED, FESTIVALS_SEED } = require('./content.seed');
 const env = require('../config/env');
+const { computeStayPriceEstimate } = require('../config/priceEstimates');
 
 const BATCH_FILES = [
   'destinations-north-karnataka.json',
@@ -267,6 +268,16 @@ const seedRealStays = async () => {
   const operations = [];
   let skippedPartnered = 0;
 
+  // Build verified reference pool (official published tariffs only) for 50 km median estimation
+  const verifiedSeedReference = rawStays
+    .filter((item) => Number.isFinite(Number(item.startingPricePerNight)) && Number(item.startingPricePerNight) > 0)
+    .map((item) => ({
+      propertyType: (OSM_TYPE_MAP[item.type] || { propertyType: 'Hotel' }).propertyType,
+      latitude: item.latitude,
+      longitude: item.longitude,
+      startingPricePerNight: Number(item.startingPricePerNight),
+    }));
+
   for (const item of rawStays) {
     const existing = existingBySourceId.get(item.sourceId);
     if (existing && existing.listingStatus === 'partnered') {
@@ -303,6 +314,23 @@ const seedRealStays = async () => {
       Number.isFinite(Number(item.startingPricePerNight)) && Number(item.startingPricePerNight) > 0
         ? Number(item.startingPricePerNight)
         : null;
+    const isVerifiedPrice = parsedPrice !== null;
+    const estimateInfo = isVerifiedPrice
+      ? {
+          priceSource: 'verified',
+          estimated: false,
+          priceMin: null,
+          priceMax: null,
+          priceBasis: '',
+        }
+      : computeStayPriceEstimate(
+          {
+            propertyType: typeInfo.propertyType,
+            latitude: item.latitude,
+            longitude: item.longitude,
+          },
+          verifiedSeedReference
+        );
     const derivedBudgetLevel = parsedPrice
       ? parsedPrice <= 2000
         ? 'budget'
@@ -350,8 +378,14 @@ const seedRealStays = async () => {
       sampleLabel: '',
       budgetLevel: derivedBudgetLevel,
       startingPricePerNight: parsedPrice,
-      priceSourceUrl: item.priceSourceUrl || '',
-      priceSourceNote: item.priceSourceNote || '',
+      priceSource: estimateInfo.priceSource,
+      estimated: estimateInfo.estimated,
+      priceMin: estimateInfo.priceMin,
+      priceMax: estimateInfo.priceMax,
+      priceBasis: estimateInfo.priceBasis,
+      priceCheckedAt: isVerifiedPrice ? (item.lastVerified ? new Date(item.lastVerified) : new Date()) : null,
+      priceSourceUrl: isVerifiedPrice ? item.priceSourceUrl || item.verifiedUrl || item.website || '' : '',
+      priceSourceNote: isVerifiedPrice ? item.priceSourceNote || '' : '',
       amenities: [],
       images: stayImages,
       contactPhone: item.phone || '',

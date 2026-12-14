@@ -27,8 +27,8 @@ const syncCuratedDestinationsIfNeeded = async () => {
         source: { $in: ['KSTDC (Public Tariff)', 'Jungle Lodges & Resorts'] },
       }),
       Resort.countDocuments({
-        name: 'The Hans Hotel',
-        'images.2.url': { $exists: true, $ne: '' },
+        priceSource: 'estimate',
+        priceMin: { $gt: 0 },
       }),
     ]);
     if (totalCount < 224 || incompleteCount > 0) {

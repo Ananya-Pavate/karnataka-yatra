@@ -3745,30 +3745,38 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     const { seedRealStays } = require('../data/seed');
     await seedRealStays();
 
-    // 1. Test single-input Your Budget Per Night (₹1,000, ₹2,500, ₹5,000, ₹10,000) — affordable first!
+    // 1. Test single-input Your Budget Per Night (₹1,000, ₹2,500, ₹5,000, ₹10,000) — matches verified <= budget & estimated priceMin <= budget, sorted low-to-high
     for (const budgetCap of [1000, 2500, 5000, 10000]) {
       const res = await request(`/api/resorts?budgetPerNight=${budgetCap}&limit=60`);
       assert.equal(res.status, 200);
-      assert.ok(res.body.resorts.length >= 1, `Expected >= 1 priced stay up to ₹${budgetCap}`);
-      const prices = res.body.resorts.map((r) => r.startingPricePerNight);
+      assert.ok(res.body.resorts.length >= 1, `Expected >= 1 matching stay up to ₹${budgetCap}`);
+      const effectivePrices = res.body.resorts.map((r) =>
+        Number(r.startingPricePerNight) > 0 ? Number(r.startingPricePerNight) : Number(r.priceMin)
+      );
       assert.ok(
-        prices.every((p) => Number.isFinite(p) && p > 0 && p <= budgetCap),
+        effectivePrices.every((p) => Number.isFinite(p) && p > 0 && p <= budgetCap),
         `Found stay exceeding budget ₹${budgetCap}`
       );
-      for (let i = 1; i < prices.length; i++) {
-        assert.ok(prices[i - 1] <= prices[i], `Expected affordable-first ordering for budget ₹${budgetCap}`);
+      for (let i = 1; i < effectivePrices.length; i++) {
+        assert.ok(
+          effectivePrices[i - 1] <= effectivePrices[i],
+          `Expected affordable-first ordering for budget ₹${budgetCap}`
+        );
       }
     }
 
-    // 1b. Destination + ₹1,000 budget returns nearby stays within ₹1,000 (e.g. Gokarna & Mysuru)
+    // 1b. Destination + ₹1,000 budget returns nearby stays within ₹1,000 without widening beyond 25 km
     const gokarna1000 = await request('/api/resorts?destinationSlug=gokarna&budgetPerNight=1000');
     assert.equal(gokarna1000.status, 200);
     assert.ok(gokarna1000.body.resorts.length >= 1, 'Expected budget stay <= ₹1,000 near Gokarna');
     assert.ok(
-      gokarna1000.body.resorts.every((r) => r.region === 'North Karnataka' && r.startingPricePerNight <= 1000)
+      gokarna1000.body.resorts.every((r) => {
+        const eff = Number(r.startingPricePerNight) > 0 ? Number(r.startingPricePerNight) : Number(r.priceMin);
+        return r.region === 'North Karnataka' && r.distanceKm <= 25 && eff <= 1000;
+      })
     );
 
-    // 1c. Test all 4 INR budget brackets (inclusive boundaries)
+    // 1c. Test all 4 INR verified budget brackets (inclusive boundaries)
     for (const [minP, maxP] of [
       [500, 1500],
       [1500, 3000],
@@ -3789,24 +3797,27 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       );
     }
 
-    // 2. Formatted currency query strings (e.g. ₹4,250 - ₹5,250) near Gokak Falls widen cleanly to nearby town (Belagavi <= 60 km)
+    // 2. Filters NEVER widen search radius beyond 25 km (e.g. Gokak Falls strict ₹4,250-₹5,250 does NOT pull in 45+ km Belagavi stays)
     const gokakRange = await request(
       `/api/resorts?destinationSlug=gokak-falls&minPrice=${encodeURIComponent('₹4,250')}&maxPrice=${encodeURIComponent('₹5,250')}`
     );
     assert.equal(gokakRange.status, 200);
-    assert.ok(gokakRange.body.resorts.length >= 1, 'Expected UK 27 The Fern Belagavi (₹4,500) within 60 km of Gokak Falls');
-    assert.equal(gokakRange.body.widenedToNearbyTowns, true);
-    assert.ok(
-      gokakRange.body.resorts.every(
-        (r) =>
-          r.region === 'North Karnataka' &&
-          r.distanceKm <= 60 &&
-          r.startingPricePerNight >= 4250 &&
-          r.startingPricePerNight <= 5250
-      )
-    );
+    assert.equal(gokakRange.body.widenedToNearbyTowns, false);
+    assert.ok(gokakRange.body.resorts.every((r) => r.distanceKm <= 25));
 
-    // 3. Sorting by price ascending works accurately
+    // 3. Three-level pricing integrity: estimated stays never copy estimates into startingPricePerNight
+    const sampleEst = await Resort.findOne({ priceSource: 'estimate' }).lean();
+    assert.ok(sampleEst, 'Expected estimated stays to be seeded with priceSource=estimate');
+    assert.equal(sampleEst.estimated, true);
+    assert.equal(sampleEst.startingPricePerNight, null);
+    assert.ok(sampleEst.priceMin > 0 && sampleEst.priceMax >= sampleEst.priceMin);
+    assert.ok(sampleEst.priceBasis && sampleEst.priceBasis.length > 0);
+
+    const sampleVerified = await Resort.findOne({ priceSource: 'verified', startingPricePerNight: { $gt: 0 } }).lean();
+    assert.ok(sampleVerified, 'Expected verified stays with priceSource=verified');
+    assert.equal(sampleVerified.estimated, false);
+
+    // 4. Sorting by price ascending works accurately
     const sortedAsc = await request('/api/resorts?minPrice=1000&maxPrice=10000&sort=price_asc&limit=40');
     assert.equal(sortedAsc.status, 200);
     const prices = sortedAsc.body.resorts.map((r) => r.startingPricePerNight);
@@ -3814,7 +3825,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       assert.ok(prices[i - 1] <= prices[i], 'Expected ascending price order');
     }
 
-    // 4. Clearing budget restores all stays (including unpriced public-source OSM listings)
+    // 5. Clearing budget restores all stays
     const cleared = await request('/api/resorts?region=North%20Karnataka&limit=20');
     assert.equal(cleared.status, 200);
     assert.ok(cleared.body.total > 100);
