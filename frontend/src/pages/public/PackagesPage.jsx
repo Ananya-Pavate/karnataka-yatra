@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom';
 import { Calendar, Check } from 'lucide-react';
 import api from '../../api/client';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
-import BudgetEstimator from '../../components/common/BudgetEstimator';
 
 export default function PackagesPage() {
   const [packages, setPackages] = useState([]);
@@ -32,8 +31,7 @@ export default function PackagesPage() {
         </h1>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="space-y-6">
           {packages.map((pkg) => (
             <div
               key={pkg._id}
@@ -101,11 +99,6 @@ export default function PackagesPage() {
               )}
             </div>
           ))}
-        </div>
-
-        <aside className="space-y-6">
-          <BudgetEstimator destinationName="Karnataka Package" />
-        </aside>
       </div>
     </div>
   );

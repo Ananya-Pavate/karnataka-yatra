@@ -36,7 +36,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useUserLocation } from '../../context/LocationContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
 import WeatherWidget from '../../components/common/WeatherWidget';
-import BudgetEstimator from '../../components/common/BudgetEstimator';
 import SearchMap from '../../components/search/SearchMap';
 import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
@@ -820,13 +819,11 @@ export default function DestinationDetailPage() {
           </section>
         </div>
 
-        {/* Sidebar: Weather + Budget Estimator */}
+        {/* Sidebar: Live Weather */}
         <aside className="space-y-6">
-          <WeatherWidget weather={weather} placeName={destination.name} />
-          <BudgetEstimator
-            defaultTier={destination.budget_level}
-            destinationName={destination.name}
-          />
+          <div className="lg:sticky lg:top-24">
+            <WeatherWidget weather={weather} placeName={displayName} />
+          </div>
         </aside>
       </div>
 
