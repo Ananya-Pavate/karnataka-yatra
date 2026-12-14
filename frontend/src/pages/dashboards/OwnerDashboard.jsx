@@ -393,6 +393,8 @@ export default function OwnerDashboard() {
           ) : (
             bookings.map((b) => {
               const isPending = b.status === 'pending';
+              const hasConfirmedAmount = (b.priceBreakdown?.totalAmount ?? b.amount) != null;
+              const isRequest = Boolean(b.isBookingRequest) || !hasConfirmedAmount;
               const isRejected =
                 b.status === 'cancelled' && (b.paymentStatus === 'rejected' || b.rejectionReason);
               const badgeClass = isPending
@@ -406,7 +408,9 @@ export default function OwnerDashboard() {
                 : 'bg-red-100 text-red-700';
 
               const statusLabel = isPending
-                ? 'Pending approval'
+                ? isRequest
+                  ? 'Pending (request)'
+                  : 'Pending approval'
                 : b.status === 'confirmed'
                 ? 'Booked'
                 : b.status === 'confirmed - payment pending'
@@ -425,7 +429,8 @@ export default function OwnerDashboard() {
                       </span>
                     </div>
                     <h3 className="mt-1 font-serif text-lg font-bold text-hampi-900">
-                      {b.resort?.name} — {b.room?.name}
+                      {b.resort?.name}
+                      {b.room?.name ? ` — ${b.room.name}` : ''}
                     </h3>
                     <p className="text-xs text-hampi-700">
                       Guest: <strong>{b.guestDetails?.name || b.customer?.name || 'Deleted user'}</strong> ({b.guestDetails?.phone}) • {b.guestsCount} guests • {b.roomsBooked} room(s)
@@ -435,7 +440,9 @@ export default function OwnerDashboard() {
                     </p>
                     {isPending && (
                       <p className="mt-1 text-xs font-medium text-amber-800">
-                        Room dates are held while awaiting admin approval.
+                        {isRequest
+                          ? 'Dates held. Price will be confirmed by admin on approval.'
+                          : 'Room dates are held while awaiting admin approval.'}
                       </p>
                     )}
                     {(b.rejectionReason || b.cancellation?.reason) && b.status === 'cancelled' && (
@@ -447,12 +454,20 @@ export default function OwnerDashboard() {
 
                   <div className="text-right space-y-2">
                     <div>
-                      <p className="text-lg font-bold text-hampi-900">
-                        Total: ₹{b.priceBreakdown?.totalAmount?.toLocaleString('en-IN')}
-                      </p>
-                      <p className="text-xs font-semibold text-ghats-700">
-                        Your Payout: ₹{b.priceBreakdown?.ownerPayout?.toLocaleString('en-IN')}
-                      </p>
+                      {hasConfirmedAmount ? (
+                        <>
+                          <p className="text-lg font-bold text-hampi-900">
+                            Total: ₹{Number(b.priceBreakdown?.totalAmount ?? b.amount).toLocaleString('en-IN')}
+                          </p>
+                          <p className="text-xs font-semibold text-ghats-700">
+                            Your Payout: ₹{Number(b.priceBreakdown?.ownerPayout || 0).toLocaleString('en-IN')}
+                          </p>
+                        </>
+                      ) : (
+                        <p className="text-sm font-bold text-amber-900">
+                          Price confirmed after approval
+                        </p>
+                      )}
                     </div>
                     <div className="flex flex-wrap justify-end gap-2">
                       {b.status === 'confirmed - payment pending' && (

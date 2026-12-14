@@ -29,6 +29,7 @@ export default function AdminDashboard() {
   const [bookingActionId, setBookingActionId] = useState('');
   const [rejectingId, setRejectingId] = useState('');
   const [rejectReason, setRejectReason] = useState('');
+  const [approvingBooking, setApprovingBooking] = useState(null);
   const [resortSearch, setResortSearch] = useState('');
   const [listedStays, setListedStays] = useState([]);
   const [listedTotal, setListedTotal] = useState(0);
@@ -313,13 +314,59 @@ export default function AdminDashboard() {
     loadAll();
   };
 
-  const approveBooking = async (bookingId) => {
+  const approveBooking = async (booking) => {
+    const needsPrice =
+      Boolean(booking.isBookingRequest) ||
+      (booking.amount == null && booking.priceBreakdown?.totalAmount == null);
+
+    if (needsPrice) {
+      setApprovingBooking({
+        _id: booking._id,
+        bookingCode: booking.bookingCode,
+        resortName: booking.resort?.name || 'Stay',
+        nights: booking.nights || 1,
+        roomsBooked: booking.roomsBooked || 1,
+        pricePerNight: '',
+        sourceNote: booking.resort?.verifiedUrl || booking.resort?.website || '',
+      });
+      return;
+    }
+
     if (bookingActionId) return;
-    setBookingActionId(bookingId);
+    setBookingActionId(booking._id);
     setMsg('');
     try {
-      const { data } = await api.post(`/admin/bookings/${bookingId}/approve`);
+      const { data } = await api.post(`/admin/bookings/${booking._id}/approve`);
       setMsg(data.message);
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Approval failed.');
+    } finally {
+      setBookingActionId('');
+    }
+  };
+
+  const submitApproveBookingWithPrice = async (e) => {
+    e.preventDefault();
+    if (!approvingBooking || bookingActionId) return;
+    const pricePerNight = Number(approvingBooking.pricePerNight);
+    if (!Number.isFinite(pricePerNight) || pricePerNight < 500) {
+      setMsg('Confirmed price per night must be at least ₹500.');
+      return;
+    }
+    if (!approvingBooking.sourceNote.trim()) {
+      setMsg('Please enter a source note explaining where the price came from.');
+      return;
+    }
+    setBookingActionId(approvingBooking._id);
+    setMsg('');
+    try {
+      const { data } = await api.post(`/admin/bookings/${approvingBooking._id}/approve`, {
+        pricePerNight,
+        sourceNote: approvingBooking.sourceNote.trim(),
+      });
+      setMsg(data.message);
+      setApprovingBooking(null);
       await loadAll();
     } catch (err) {
       setMsg(err.response?.data?.message || 'Approval failed.');
@@ -968,9 +1015,13 @@ export default function AdminDashboard() {
               <tbody>
                 {filteredBookings.map((b) => {
                   const isPending = b.status === 'pending';
+                  const hasConfirmedAmount = (b.priceBreakdown?.totalAmount ?? b.amount) != null;
+                  const isRequest = Boolean(b.isBookingRequest) || !hasConfirmedAmount;
                   const isRejected = b.status === 'cancelled' && (b.paymentStatus === 'rejected' || b.rejectionReason);
                   const statusLabel = isPending
-                    ? 'Pending'
+                    ? isRequest
+                      ? 'Pending (request)'
+                      : 'Pending'
                     : b.status === 'confirmed' || b.status === 'confirmed - payment pending'
                     ? 'Booked'
                     : isRejected
@@ -1001,15 +1052,17 @@ export default function AdminDashboard() {
                       </td>
                       <td className="py-2.5 pr-3">
                         <p className="font-semibold text-hampi-900">{b.resort?.name || 'Resort'}</p>
-                        <p className="text-[11px] text-hampi-600">{b.room?.name || ''}</p>
+                        <p className="text-[11px] text-hampi-600">{b.room?.name || (isRequest ? 'Requested stay' : '')}</p>
                       </td>
                       <td className="py-2.5 pr-3 whitespace-nowrap">
                         {new Date(b.checkInDate).toLocaleDateString('en-IN')} →{' '}
                         {new Date(b.checkOutDate).toLocaleDateString('en-IN')}
-                        <p className="text-[11px] text-hampi-600">{b.nights} night(s)</p>
+                        <p className="text-[11px] text-hampi-600">{b.nights} night(s) • {b.guestsCount} guest(s)</p>
                       </td>
                       <td className="py-2.5 pr-3 font-bold text-hampi-900">
-                        ₹{Number(b.priceBreakdown?.totalAmount || 0).toLocaleString('en-IN')}
+                        {hasConfirmedAmount
+                          ? `₹${Number(b.priceBreakdown?.totalAmount ?? b.amount).toLocaleString('en-IN')}`
+                          : 'Price confirmed after approval'}
                       </td>
                       <td className="py-2.5 pr-3">
                         <span className={`inline-block rounded-full px-2.5 py-0.5 font-bold uppercase ${badgeClass}`}>
@@ -1028,7 +1081,7 @@ export default function AdminDashboard() {
                               <button
                                 type="button"
                                 disabled={bookingActionId === b._id}
-                                onClick={() => approveBooking(b._id)}
+                                onClick={() => approveBooking(b)}
                                 className="inline-flex items-center gap-1 rounded-lg bg-ghats-700 px-2.5 py-1.5 font-bold text-white hover:bg-ghats-900 disabled:opacity-50"
                               >
                                 <Check className="h-3.5 w-3.5" /> Approve
@@ -1551,6 +1604,64 @@ export default function AdminDashboard() {
                 className="rounded-xl bg-hampi-900 px-4 py-2 text-xs font-bold text-mysore-400 hover:bg-hampi-700 disabled:opacity-50"
               >
                 {makeBookableBusy ? 'Saving...' : 'Save & Make Bookable'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {approvingBooking && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <form
+            onSubmit={submitApproveBookingWithPrice}
+            className="w-full max-w-md space-y-3 rounded-2xl border border-hampi-200 bg-white p-6 shadow-xl"
+          >
+            <div>
+              <h3 className="font-serif text-xl font-bold text-hampi-900">Confirm Price & Approve Request</h3>
+              <p className="mt-0.5 text-xs text-hampi-700">
+                Enter the confirmed nightly rate for <strong>{approvingBooking.resortName}</strong> (
+                <span className="font-mono">{approvingBooking.bookingCode}</span> • {approvingBooking.nights} night(s) ×{' '}
+                {approvingBooking.roomsBooked} room(s)). The server calculates taxes & commission on approval.
+              </p>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-hampi-900">Confirmed price per night (₹)</label>
+              <input
+                type="number"
+                required
+                min={500}
+                step="1"
+                value={approvingBooking.pricePerNight}
+                onChange={(e) => setApprovingBooking({ ...approvingBooking, pricePerNight: e.target.value })}
+                placeholder="Minimum ₹500"
+                className="mt-1 w-full rounded-xl border border-hampi-200 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-hampi-900">Source note</label>
+              <input
+                type="text"
+                required
+                value={approvingBooking.sourceNote}
+                onChange={(e) => setApprovingBooking({ ...approvingBooking, sourceNote: e.target.value })}
+                placeholder="Where the price came from (e.g. property website or phone confirmation)"
+                className="mt-1 w-full rounded-xl border border-hampi-200 px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setApprovingBooking(null)}
+                className="rounded-xl border border-hampi-200 px-4 py-2 text-xs font-semibold text-hampi-700"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={bookingActionId === approvingBooking._id}
+                className="rounded-xl bg-ghats-700 px-4 py-2 text-xs font-bold text-white hover:bg-ghats-900 disabled:opacity-50"
+              >
+                {bookingActionId === approvingBooking._id ? 'Approving...' : 'Confirm Price & Approve'}
               </button>
             </div>
           </form>

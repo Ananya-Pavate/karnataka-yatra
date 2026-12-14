@@ -4,6 +4,7 @@
 // inventory counters in RoomNightLedger combined with owner blockedDates.
 // ==============================================================================
 const RoomNightLedger = require('../models/RoomNightLedger');
+const StayNightHold = require('../models/StayNightHold');
 const { toUtcDateKey, getStayNightKeys } = require('../utils/priceCalculator');
 
 /**
@@ -169,9 +170,72 @@ const getRoomCalendar = async (room, startDateInput, daysCount = 30) => {
   });
 };
 
+/**
+ * Check date availability for stays without pre-configured room pricing (unpriced booking requests).
+ */
+const checkStayRequestAvailability = async (resortId, checkInDate, checkOutDate) => {
+  const nightKeys = getStayNightKeys(checkInDate, checkOutDate);
+  const existingHolds = await StayNightHold.find({
+    resort: resortId,
+    dateKey: { $in: nightKeys },
+  })
+    .select('dateKey')
+    .lean();
+
+  const conflictDates = existingHolds.map((h) => h.dateKey);
+  return {
+    available: conflictDates.length === 0,
+    minAvailableUnits: conflictDates.length === 0 ? 1 : 0,
+    nights: nightKeys.length,
+    nightKeys,
+    conflictDates,
+  };
+};
+
+/**
+ * Atomically hold requested nights for an unpriced stay so overlapping dates cannot be double-requested.
+ */
+const reserveStayRequestNights = async (resortId, nightKeys, bookingId = null) => {
+  const heldSoFar = [];
+  try {
+    for (const dateKey of nightKeys) {
+      try {
+        await StayNightHold.create({ resort: resortId, dateKey, booking: bookingId });
+        heldSoFar.push(dateKey);
+      } catch (err) {
+        if (err.code === 11000) {
+          throw new Error(
+            `Selected dates are already held on ${dateKey} for another pending or confirmed booking.`
+          );
+        }
+        throw err;
+      }
+    }
+  } catch (error) {
+    if (heldSoFar.length > 0) {
+      await StayNightHold.deleteMany({ resort: resortId, dateKey: { $in: heldSoFar } });
+    }
+    throw error;
+  }
+};
+
+/**
+ * Release previously held request nights (on rejection, cancellation, or timeout expiry).
+ */
+const releaseStayRequestNights = async (resortId, nightKeys) => {
+  if (!resortId || !nightKeys || nightKeys.length === 0) return;
+  await StayNightHold.deleteMany({
+    resort: resortId,
+    dateKey: { $in: nightKeys },
+  });
+};
+
 module.exports = {
   checkRoomAvailability,
   reserveRoomNights,
   releaseRoomNights,
   getRoomCalendar,
+  checkStayRequestAvailability,
+  reserveStayRequestNights,
+  releaseStayRequestNights,
 };

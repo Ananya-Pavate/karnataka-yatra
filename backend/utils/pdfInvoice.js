@@ -97,14 +97,17 @@ const generateBookingInvoicePdf = ({ booking, resort, room, payment }) => {
         .text('DESCRIPTION', 58, tableY + 7)
         .text('AMOUNT', 450, tableY + 7, { width: 85, align: 'right' });
 
-      const pb = booking.priceBreakdown;
-      const rows = [
-        [
-          `${room?.name || 'Room'} × ${booking.roomsBooked} room(s) × ${booking.nights} night(s) @ ${formatInr(pb.pricePerNight)}`,
-          formatInr(pb.roomSubtotal),
-        ],
-        [`GST & Hospitality Taxes (${pb.taxPercent}%)`, formatInr(pb.taxes)],
-      ];
+      const pb = booking.priceBreakdown || {};
+      const hasPrice = pb.totalAmount != null;
+      const rows = hasPrice
+        ? [
+            [
+              `${room?.name || 'Requested stay'} × ${booking.roomsBooked} room(s) × ${booking.nights} night(s) @ ${formatInr(pb.pricePerNight)}`,
+              formatInr(pb.roomSubtotal),
+            ],
+            [`GST & Hospitality Taxes (${pb.taxPercent}%)`, formatInr(pb.taxes)],
+          ]
+        : [[`${room?.name || 'Requested stay'} × ${booking.roomsBooked} room(s) × ${booking.nights} night(s)`, 'Pending quote']];
 
       let cursorY = tableY + 34;
       doc.font('Helvetica').fillColor('#1F2937').fontSize(10);
@@ -122,7 +125,10 @@ const generateBookingInvoicePdf = ({ booking, resort, room, payment }) => {
         .fontSize(12)
         .fillColor('#3E2723')
         .text('TOTAL PAYABLE', 58, cursorY)
-        .text(formatInr(pb.totalAmount), 430, cursorY, { width: 105, align: 'right' });
+        .text(hasPrice ? formatInr(pb.totalAmount) : 'Confirmed on approval', 430, cursorY, {
+          width: 105,
+          align: 'right',
+        });
 
       // Payment Summary Box
       cursorY += 42;

@@ -462,7 +462,7 @@ export default function DestinationDetailPage() {
                     to="/contact"
                     className="inline-block rounded-xl bg-hampi-900 px-5 py-2 text-xs font-bold text-mysore-400"
                   >
-                    Enquire
+                    Contact Travel Desk
                   </Link>
                 </div>
               </div>

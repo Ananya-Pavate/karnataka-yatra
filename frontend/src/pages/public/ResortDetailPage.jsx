@@ -5,7 +5,7 @@
 // ==============================================================================
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { MapPin, Star, CheckCircle2, Calendar, ShieldCheck, CreditCard, Download, PhoneCall, Globe, Send } from 'lucide-react';
+import { MapPin, Star, CheckCircle2, Calendar, ShieldCheck, CreditCard, Download } from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
@@ -50,11 +50,6 @@ export default function ResortDetailPage() {
   const [bookingError, setBookingError] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState(null);
   const submitLockRef = useRef(false);
-
-  // Listed Stay Enquiry State
-  const [enquiryMessage, setEnquiryMessage] = useState('');
-  const [enquiryBusy, setEnquiryBusy] = useState(false);
-  const [enquiryStatus, setEnquiryStatus] = useState('');
   const [reportNotice, setReportNotice] = useState('');
 
   useEffect(() => {
@@ -105,19 +100,37 @@ export default function ResortDetailPage() {
   }, [selectedRoom]);
 
   useEffect(() => {
-    if (!selectedRoom?._id || !checkInDate || !checkOutDate) return;
-    api
-      .get(
-        `/rooms/${selectedRoom._id}/availability?checkIn=${checkInDate}&checkOut=${checkOutDate}&rooms=${roomsBooked}`
-      )
-      .then((res) => setAvailabilityInfo(res.data))
-      .catch((err) =>
-        setAvailabilityInfo({
-          available: false,
-          error: err.response?.data?.message || 'Select valid dates',
-        })
-      );
-  }, [selectedRoom, checkInDate, checkOutDate, roomsBooked]);
+    if (!resort?._id || !checkInDate || !checkOutDate) return;
+    const isPriced =
+      resort.listingStatus !== 'listed' &&
+      resort.bookable !== false &&
+      rooms.length > 0 &&
+      Number(resort.startingPricePerNight) > 0;
+
+    if (isPriced && selectedRoom?._id) {
+      api
+        .get(
+          `/rooms/${selectedRoom._id}/availability?checkIn=${checkInDate}&checkOut=${checkOutDate}&rooms=${roomsBooked}`
+        )
+        .then((res) => setAvailabilityInfo(res.data))
+        .catch((err) =>
+          setAvailabilityInfo({
+            available: false,
+            error: err.response?.data?.message || 'Select valid dates',
+          })
+        );
+    } else {
+      api
+        .get(`/resorts/${resort._id}/request-availability?checkIn=${checkInDate}&checkOut=${checkOutDate}`)
+        .then((res) => setAvailabilityInfo(res.data))
+        .catch((err) =>
+          setAvailabilityInfo({
+            available: false,
+            error: err.response?.data?.message || 'Select valid dates',
+          })
+        );
+    }
+  }, [resort, rooms.length, selectedRoom, checkInDate, checkOutDate, roomsBooked]);
 
   const handleBookNow = async (e) => {
     e.preventDefault();
@@ -127,11 +140,39 @@ export default function ResortDetailPage() {
       return;
     }
 
+    const isPricedStay =
+      resort?.listingStatus !== 'listed' &&
+      resort?.bookable !== false &&
+      rooms.length > 0 &&
+      Number(resort?.startingPricePerNight) > 0 &&
+      Boolean(selectedRoom?._id);
+
     submitLockRef.current = true;
     setBookingBusy(true);
     setBookingError('');
 
     try {
+      if (!isPricedStay) {
+        const { data } = await api.post('/bookings/request', {
+          resortId: resort._id,
+          checkInDate,
+          checkOutDate,
+          roomsBooked,
+          guestsCount,
+          guestDetails: {
+            name: guestName,
+            email: guestEmail,
+            phone: guestPhone,
+            specialRequests,
+          },
+        });
+        await fetchUnreadCount();
+        navigate(`/booking-submitted?id=${data.booking._id}`, {
+          state: { booking: data.booking, resort },
+        });
+        return;
+      }
+
       if (paymentMethod === 'manual_upi') {
         const { data } = await api.post('/payments/manual/submit', {
           resortId: resort._id,
@@ -242,33 +283,15 @@ export default function ResortDetailPage() {
     link.remove();
   };
 
-  const handleListedEnquiry = async (e) => {
-    e.preventDefault();
-    if (enquiryBusy) return;
-    setEnquiryBusy(true);
-    setEnquiryStatus('');
-    try {
-      const { data } = await api.post('/content/enquiries', {
-        resortId: resort._id,
-        resortName: resort.name,
-        name: guestName,
-        email: guestEmail,
-        phone: guestPhone,
-        message: enquiryMessage,
-      });
-      setEnquiryStatus(data.message || 'Enquiry submitted!');
-      setEnquiryMessage('');
-    } catch (err) {
-      setEnquiryStatus(err.response?.data?.message || 'Unable to send enquiry right now.');
-    } finally {
-      setEnquiryBusy(false);
-    }
-  };
-
   if (loading) return <div className="mx-auto max-w-7xl px-4 py-16 text-center">Loading stay...</div>;
   if (!resort) return <div className="mx-auto max-w-4xl px-4 py-16 text-center">Stay not found.</div>;
 
-  const isBookable = resort.bookable === true && resort.listingStatus !== 'listed';
+  const hasPricedStay =
+    resort.listingStatus !== 'listed' &&
+    resort.bookable !== false &&
+    rooms.length > 0 &&
+    Number(resort.startingPricePerNight) > 0;
+  const isBookable = hasPricedStay;
   const isDemoListing = resort.isSampleListing === true;
   const hasPublicSource =
     !isBookable ||
@@ -540,99 +563,10 @@ export default function ResortDetailPage() {
           </section>
         </div>
 
-        {/* Sticky Booking or Enquiry Panel */}
-        <aside>
+        {/* Sticky Booking Panel (unified for both priced stays and booking-request stays) */}
+        <aside id="book-stay">
           <div className="sticky top-24 rounded-3xl border border-hampi-200 bg-white p-6 shadow-xl">
-            {!isBookable ? (
-              <div className="space-y-4">
-                <div>
-                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase text-amber-900">
-                    Public Listing
-                  </span>
-                  <h3 className="mt-2 font-serif text-xl font-bold text-hampi-900">Enquire with Property</h3>
-                  <p className="mt-1 text-xs text-hampi-700">
-                    Details from public sources. Confirm with the property.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  {resort.contactPhone && (
-                    <a
-                      href={`tel:${resort.contactPhone}`}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-ghats-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-ghats-900"
-                    >
-                      <PhoneCall className="h-4 w-4" /> Call {resort.contactPhone}
-                    </a>
-                  )}
-                  {externalWebsite && (
-                    <a
-                      href={externalWebsite}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-hampi-300 bg-hampi-50 px-4 py-2.5 text-xs font-bold text-hampi-900 hover:bg-hampi-100"
-                    >
-                      <Globe className="h-4 w-4" /> Visit Website
-                    </a>
-                  )}
-                </div>
-
-                <form onSubmit={handleListedEnquiry} className="space-y-2.5 border-t border-hampi-100 pt-4 text-xs">
-                  <p className="font-bold text-hampi-900">Send an Enquiry</p>
-                  <input
-                    type="text"
-                    required
-                    value={guestName}
-                    onChange={(e) => setGuestName(e.target.value)}
-                    placeholder="Your Name"
-                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
-                  />
-                  <input
-                    type="email"
-                    required
-                    value={guestEmail}
-                    onChange={(e) => setGuestEmail(e.target.value)}
-                    placeholder="Your Email"
-                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
-                  />
-                  <input
-                    type="tel"
-                    value={guestPhone}
-                    onChange={(e) => setGuestPhone(e.target.value)}
-                    placeholder="Phone Number (optional)"
-                    className="w-full rounded-xl border border-hampi-200 px-3 py-2"
-                  />
-                  <textarea
-                    required
-                    minLength={5}
-                    rows={3}
-                    value={enquiryMessage}
-                    onChange={(e) => setEnquiryMessage(e.target.value)}
-                    placeholder={`Ask about room availability & rates at ${resort.name}...`}
-                    className="w-full rounded-xl border border-hampi-200 p-3"
-                  />
-                  <button
-                    type="submit"
-                    disabled={enquiryBusy}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-hampi-900 py-3 text-sm font-bold text-mysore-400 hover:bg-hampi-700 disabled:opacity-50"
-                  >
-                    <Send className="h-4 w-4" /> {enquiryBusy ? 'Sending...' : 'Enquire'}
-                  </button>
-                  {enquiryStatus && (
-                    <p className="text-xs font-semibold text-ghats-700">{enquiryStatus}</p>
-                  )}
-                </form>
-
-                <p className="border-t border-hampi-100 pt-3 text-center text-[11px] text-hampi-600">
-                  Own or manage {resort.name}?{' '}
-                  <Link
-                    to={user?.role === 'resort_owner' ? '/dashboard/owner' : '/signup?role=resort_owner'}
-                    className="font-bold text-ghats-700 underline"
-                  >
-                    Claim this listing
-                  </Link>
-                </p>
-              </div>
-            ) : confirmedBooking ? (
+            {confirmedBooking ? (
               <div className="space-y-4">
                 <div className="text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-ghats-500" />
@@ -698,9 +632,15 @@ export default function ResortDetailPage() {
             ) : (
               <form onSubmit={handleBookNow} className="space-y-3.5">
                 <h3 className="font-serif text-xl font-bold text-hampi-900">Book Your Stay</h3>
-                <p className="text-xs text-hampi-700">
-                  Selected: <strong>{selectedRoom?.name}</strong>
-                </p>
+                {hasPricedStay ? (
+                  <p className="text-xs text-hampi-700">
+                    Selected: <strong>{selectedRoom?.name}</strong>
+                  </p>
+                ) : (
+                  <p className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950">
+                    Booking request. Details come from public sources and are confirmed on approval.
+                  </p>
+                )}
 
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div>
@@ -733,7 +673,7 @@ export default function ResortDetailPage() {
                     <input
                       type="number"
                       min="1"
-                      max={selectedRoom?.totalUnits || 5}
+                      max={hasPricedStay ? selectedRoom?.totalUnits || 5 : 5}
                       value={roomsBooked}
                       onChange={(e) => setRoomsBooked(Number(e.target.value))}
                       className="w-full rounded-xl border border-hampi-200 px-2.5 py-2"
@@ -744,7 +684,7 @@ export default function ResortDetailPage() {
                     <input
                       type="number"
                       min="1"
-                      max={(selectedRoom?.maxGuests || 2) * roomsBooked}
+                      max={hasPricedStay ? (selectedRoom?.maxGuests || 2) * roomsBooked : 16}
                       value={guestsCount}
                       onChange={(e) => setGuestsCount(Number(e.target.value))}
                       className="w-full rounded-xl border border-hampi-200 px-2.5 py-2"
@@ -761,8 +701,10 @@ export default function ResortDetailPage() {
                     }`}
                   >
                     {availabilityInfo.available
-                      ? `✓ Available (${availabilityInfo.minAvailableUnits} room(s) open for ${availabilityInfo.nights} night(s))`
-                      : availabilityInfo.error || 'Sold out for selected dates'}
+                      ? hasPricedStay
+                        ? `✓ Available (${availabilityInfo.minAvailableUnits} room(s) open for ${availabilityInfo.nights} night(s))`
+                        : `✓ Dates available (${availabilityInfo.nights} night(s))`
+                      : availabilityInfo.error || 'Selected dates are already held for another booking'}
                   </p>
                 )}
 
@@ -800,66 +742,77 @@ export default function ResortDetailPage() {
                   />
                 </div>
 
-                {/* Payment Method */}
-                <div className="text-xs space-y-1.5">
-                  <label className="font-bold text-hampi-900 flex items-center gap-1.5">
-                    <CreditCard className="h-4 w-4 text-mysore-700" /> Payment Option
-                  </label>
-                  <select
-                    value={paymentMethod}
-                    onChange={(e) => setPaymentMethod(e.target.value)}
-                    className="w-full rounded-xl border border-hampi-200 bg-hampi-50 px-3 py-2 font-semibold"
-                  >
-                    {paymentConfig.manualPayments && (
-                      <option value="manual_upi">UPI QR Payment</option>
-                    )}
-                    {paymentConfig.razorpayEnabled && (
-                      <>
-                        <option value="upi">Razorpay — UPI (GPay / PhonePe / BHIM)</option>
-                        <option value="card">Razorpay — Credit / Debit Card</option>
-                        <option value="netbanking">Razorpay — Net Banking</option>
-                      </>
-                    )}
-                    {resort.supportsPayAtProperty && (
-                      <option value="pay_at_property">Pay at Property (Upon Check-in)</option>
-                    )}
-                  </select>
-                </div>
+                {hasPricedStay ? (
+                  <>
+                    {/* Payment Method */}
+                    <div className="text-xs space-y-1.5">
+                      <label className="font-bold text-hampi-900 flex items-center gap-1.5">
+                        <CreditCard className="h-4 w-4 text-mysore-700" /> Payment Option
+                      </label>
+                      <select
+                        value={paymentMethod}
+                        onChange={(e) => setPaymentMethod(e.target.value)}
+                        className="w-full rounded-xl border border-hampi-200 bg-hampi-50 px-3 py-2 font-semibold"
+                      >
+                        {paymentConfig.manualPayments && (
+                          <option value="manual_upi">UPI QR Payment</option>
+                        )}
+                        {paymentConfig.razorpayEnabled && (
+                          <>
+                            <option value="upi">Razorpay — UPI (GPay / PhonePe / BHIM)</option>
+                            <option value="card">Razorpay — Credit / Debit Card</option>
+                            <option value="netbanking">Razorpay — Net Banking</option>
+                          </>
+                        )}
+                        {resort.supportsPayAtProperty && (
+                          <option value="pay_at_property">Pay at Property (Upon Check-in)</option>
+                        )}
+                      </select>
+                    </div>
 
-                {/* Server-mirrored Estimate */}
-                <div className="rounded-xl bg-hampi-50 p-3 text-xs space-y-1">
-                  <div className="flex justify-between">
-                    <span>Room ({estNights} night × {roomsBooked})</span>
-                    <span>₹{estSubtotal.toLocaleString('en-IN')}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>GST & Taxes</span>
-                    <span>₹{estTaxes.toLocaleString('en-IN')}</span>
-                  </div>
-                  <div className="flex justify-between border-t border-hampi-200 pt-1.5 text-sm font-bold text-hampi-900">
-                    <span>Booking Total</span>
-                    <span>₹{estTotal.toLocaleString('en-IN')}</span>
-                  </div>
-                </div>
-
-                {paymentMethod === 'manual_upi' && paymentConfig.manualPayments && (
-                  <div className="rounded-2xl border border-hampi-200 bg-hampi-50/70 p-4 text-center space-y-2.5">
-                    <p className="text-sm font-bold text-hampi-900">Scan to pay</p>
-                    {qrMissing ? (
-                      <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-xl border-2 border-dashed border-hampi-300 bg-white px-4 text-xs font-semibold text-hampi-700">
-                        QR not added yet
+                    {/* Server-mirrored Estimate */}
+                    <div className="rounded-xl bg-hampi-50 p-3 text-xs space-y-1">
+                      <div className="flex justify-between">
+                        <span>Room ({estNights} night × {roomsBooked})</span>
+                        <span>₹{estSubtotal.toLocaleString('en-IN')}</span>
                       </div>
-                    ) : (
-                      <img
-                        src="/payment-qr.png"
-                        alt="UPI payment QR code"
-                        onError={() => setQrMissing(true)}
-                        className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
-                      />
+                      <div className="flex justify-between">
+                        <span>GST & Taxes</span>
+                        <span>₹{estTaxes.toLocaleString('en-IN')}</span>
+                      </div>
+                      <div className="flex justify-between border-t border-hampi-200 pt-1.5 text-sm font-bold text-hampi-900">
+                        <span>Booking Total</span>
+                        <span>₹{estTotal.toLocaleString('en-IN')}</span>
+                      </div>
+                    </div>
+
+                    {paymentMethod === 'manual_upi' && paymentConfig.manualPayments && (
+                      <div className="rounded-2xl border border-hampi-200 bg-hampi-50/70 p-4 text-center space-y-2.5">
+                        <p className="text-sm font-bold text-hampi-900">Scan to pay</p>
+                        {qrMissing ? (
+                          <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-xl border-2 border-dashed border-hampi-300 bg-white px-4 text-xs font-semibold text-hampi-700">
+                            QR not added yet
+                          </div>
+                        ) : (
+                          <img
+                            src="/payment-qr.png"
+                            alt="UPI payment QR code"
+                            onError={() => setQrMissing(true)}
+                            className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
+                          />
+                        )}
+                        <p className="text-xs text-hampi-700">
+                          Booking total: <strong className="text-hampi-900">₹{estTotal.toLocaleString('en-IN')}</strong>
+                        </p>
+                      </div>
                     )}
-                    <p className="text-xs text-hampi-700">
-                      Booking total: <strong className="text-hampi-900">₹{estTotal.toLocaleString('en-IN')}</strong>
-                    </p>
+                  </>
+                ) : (
+                  <div className="rounded-xl bg-hampi-50 p-3 text-xs space-y-1">
+                    <div className="flex justify-between items-center gap-2 text-sm font-bold text-hampi-900">
+                      <span>Booking Total</span>
+                      <span className="text-xs font-bold text-amber-900">Price confirmed after approval</span>
+                    </div>
                   </div>
                 )}
 
@@ -872,6 +825,8 @@ export default function ResortDetailPage() {
                 >
                   {bookingBusy
                     ? 'Submitting...'
+                    : !hasPricedStay
+                    ? 'Submit Booking Request'
                     : user
                     ? paymentMethod === 'pay_at_property'
                       ? 'Confirm Pay-at-Property Booking'
@@ -882,8 +837,23 @@ export default function ResortDetailPage() {
                 </button>
 
                 <p className="flex items-center justify-center gap-1 text-[11px] text-hampi-700">
-                  <ShieldCheck className="h-3.5 w-3.5 text-ghats-500" /> Free cancellation up to 48 hours before check-in
+                  <ShieldCheck className="h-3.5 w-3.5 text-ghats-500" />{' '}
+                  {hasPricedStay
+                    ? 'Free cancellation up to 48 hours before check-in'
+                    : 'Cancel before approval at no cost'}
                 </p>
+
+                {(!hasPricedStay || resort.listingStatus === 'listed') && (
+                  <p className="border-t border-hampi-100 pt-3 text-center text-[11px] text-hampi-600">
+                    Own or manage {resort.name}?{' '}
+                    <Link
+                      to={user?.role === 'resort_owner' ? '/dashboard/owner' : '/signup?role=resort_owner'}
+                      className="font-bold text-ghats-700 underline"
+                    >
+                      Claim this listing
+                    </Link>
+                  </p>
+                )}
               </form>
             )}
           </div>

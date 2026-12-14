@@ -24,14 +24,19 @@ const {
 } = require('../config/constants');
 const { AppError } = require('../middleware/errorHandler');
 const { recalculateRating } = require('./reviewController');
-const { getStayNightKeys } = require('../utils/priceCalculator');
-const { releaseRoomNights } = require('../services/availabilityService');
+const { getStayNightKeys, calculateBookingPrice } = require('../utils/priceCalculator');
+const { releaseRoomNights, releaseStayRequestNights } = require('../services/availabilityService');
 const { releaseExpiredPendingBookings } = require('../services/bookingCleanupJob');
 const notificationService = require('../services/notificationService');
 const env = require('../config/env');
 
 const APPROVED_PAYMENT_MATCH = [
-  { $match: { status: { $in: [BOOKING_STATUS.CONFIRMED, BOOKING_STATUS.COMPLETED] } } },
+  {
+    $match: {
+      status: { $in: [BOOKING_STATUS.CONFIRMED, BOOKING_STATUS.COMPLETED] },
+      'priceBreakdown.totalAmount': { $gt: 0 },
+    },
+  },
   {
     $lookup: {
       from: 'payments',
@@ -321,7 +326,7 @@ const listAllBookings = async (_req, res, next) => {
       return {
         ...b,
         payment,
-        paymentStatus: payment?.status || null,
+        paymentStatus: payment?.status || b.paymentStatus || null,
       };
     });
 
@@ -363,55 +368,142 @@ const listAllPayments = async (_req, res, next) => {
 const approvePendingBooking = async (req, res, next) => {
   try {
     const now = new Date();
+    const existing = await Booking.findById(req.params.id);
+    if (!existing) {
+      return next(new AppError('Booking not found.', 404));
+    }
+
+    if (existing.status === BOOKING_STATUS.CONFIRMED) {
+      const existingPayment = await Payment.findOne({ booking: existing._id });
+      return res.status(200).json({
+        success: true,
+        alreadyProcessed: true,
+        message: 'Booking is already approved.',
+        booking: existing,
+        payment: existingPayment,
+      });
+    }
+
+    if (existing.status !== BOOKING_STATUS.PENDING) {
+      return next(
+        new AppError(`Booking cannot be approved in "${existing.status}" status.`, 400)
+      );
+    }
+
+    const needsPriceConfirmation =
+      Boolean(existing.isBookingRequest) ||
+      existing.amount == null ||
+      existing.priceBreakdown?.totalAmount == null;
+
+    const updateSet = {
+      status: BOOKING_STATUS.CONFIRMED,
+      confirmedAt: now,
+      approvedBy: req.user._id,
+      paymentStatus: PAYMENT_STATUS.SUCCESS,
+    };
+
+    let calculatedTotal = existing.priceBreakdown?.totalAmount ?? existing.amount ?? 0;
+
+    if (needsPriceConfirmation) {
+      const numericPrice = Number(req.body?.pricePerNight);
+      if (!Number.isFinite(numericPrice) || numericPrice < 500) {
+        return next(
+          new AppError(
+            'Confirmed pricePerNight (at least ₹500) is required to approve a booking request.',
+            400
+          )
+        );
+      }
+
+      const sourceNote = String(req.body?.sourceNote || req.body?.priceSourceNote || '').trim();
+      if (!sourceNote) {
+        return next(
+          new AppError('A source note explaining where the price came from is required.', 400)
+        );
+      }
+
+      const settings = await PlatformSettings.getSettings();
+      const priceBreakdown = calculateBookingPrice({
+        pricePerNight: numericPrice,
+        taxPercent: 12,
+        nights: existing.nights,
+        roomsBooked: existing.roomsBooked || 1,
+        commissionPercent: settings.commissionPercent,
+      });
+
+      updateSet.priceBreakdown = priceBreakdown;
+      updateSet.amount = priceBreakdown.totalAmount;
+      updateSet.priceSourceNote = sourceNote;
+      calculatedTotal = priceBreakdown.totalAmount;
+    } else if (existing.amount == null && existing.priceBreakdown?.totalAmount != null) {
+      updateSet.amount = existing.priceBreakdown.totalAmount;
+    }
+
     const updatedBooking = await Booking.findOneAndUpdate(
       { _id: req.params.id, status: BOOKING_STATUS.PENDING },
       {
-        $set: {
-          status: BOOKING_STATUS.CONFIRMED,
-          confirmedAt: now,
-          approvedBy: req.user._id,
-        },
+        $set: updateSet,
         $unset: { paymentExpiresAt: 1 },
       },
       { new: true }
     );
 
     if (!updatedBooking) {
-      const existing = await Booking.findById(req.params.id);
-      if (!existing) {
-        return next(new AppError('Booking not found.', 404));
-      }
-      if (existing.status === BOOKING_STATUS.CONFIRMED) {
-        const existingPayment = await Payment.findOne({ booking: existing._id });
+      const latest = await Booking.findById(req.params.id);
+      if (latest?.status === BOOKING_STATUS.CONFIRMED) {
+        const existingPayment = await Payment.findOne({ booking: latest._id });
         return res.status(200).json({
           success: true,
           alreadyProcessed: true,
           message: 'Booking is already approved.',
-          booking: existing,
+          booking: latest,
           payment: existingPayment,
         });
       }
-      return next(
-        new AppError(`Booking cannot be approved in "${existing.status}" status.`, 400)
+      return next(new AppError('Booking could not be approved because its status changed.', 409));
+    }
+
+    let payment;
+    if (needsPriceConfirmation) {
+      payment = await Payment.findOneAndUpdate(
+        { booking: updatedBooking._id },
+        {
+          $set: {
+            customer: updatedBooking.customer,
+            resort: updatedBooking.resort,
+            amount: calculatedTotal,
+            bookingAmount: calculatedTotal,
+            amountCharged: 0,
+            method:
+              updatedBooking.paymentMethod === 'not_applicable'
+                ? 'UPI'
+                : updatedBooking.paymentMethod || 'UPI',
+            status: PAYMENT_STATUS.SUCCESS,
+            verified: true,
+            verifiedBy: req.user._id,
+            paidAt: now,
+          },
+        },
+        { new: true, upsert: true }
+      );
+    } else {
+      payment = await Payment.findOneAndUpdate(
+        { booking: updatedBooking._id },
+        {
+          $set: {
+            status: PAYMENT_STATUS.SUCCESS,
+            verified: true,
+            verifiedBy: req.user._id,
+            paidAt: now,
+          },
+        },
+        { new: true }
       );
     }
 
-    const payment = await Payment.findOneAndUpdate(
-      { booking: updatedBooking._id },
-      {
-        $set: {
-          status: PAYMENT_STATUS.SUCCESS,
-          verified: true,
-          verifiedBy: req.user._id,
-          paidAt: now,
-        },
-      },
-      { new: true }
-    );
-
     const [resort, room] = await Promise.all([
       Resort.findById(updatedBooking.resort).populate('owner', 'name email phone'),
-      Room.findById(updatedBooking.room),
+      updatedBooking.room ? Room.findById(updatedBooking.room) : Promise.resolve(null),
     ]);
 
     await notificationService.notifyBookingConfirmed(updatedBooking, payment, resort, room, {
@@ -420,7 +512,11 @@ const approvePendingBooking = async (req, res, next) => {
 
     res.status(200).json({
       success: true,
-      message: `Booking ${updatedBooking.bookingCode} approved and confirmed.`,
+      message: needsPriceConfirmation
+        ? `Booking request ${updatedBooking.bookingCode} approved with confirmed rate ₹${Number(
+            req.body.pricePerNight
+          ).toLocaleString('en-IN')}/night (Total: ₹${calculatedTotal.toLocaleString('en-IN')}).`
+        : `Booking ${updatedBooking.bookingCode} approved and confirmed.`,
       booking: updatedBooking,
       payment,
     });
@@ -445,6 +541,7 @@ const rejectPendingBooking = async (req, res, next) => {
       {
         $set: {
           status: BOOKING_STATUS.CANCELLED,
+          paymentStatus: PAYMENT_STATUS.REJECTED,
           rejectedAt: now,
           rejectedBy: req.user._id,
           rejectionReason: reason,
@@ -468,7 +565,8 @@ const rejectPendingBooking = async (req, res, next) => {
       const existingPayment = await Payment.findOne({ booking: existing._id });
       if (
         existing.status === BOOKING_STATUS.CANCELLED &&
-        existingPayment?.status === PAYMENT_STATUS.REJECTED
+        (existingPayment?.status === PAYMENT_STATUS.REJECTED ||
+          existing.paymentStatus === PAYMENT_STATUS.REJECTED)
       ) {
         return res.status(200).json({
           success: true,
@@ -484,7 +582,11 @@ const rejectPendingBooking = async (req, res, next) => {
     }
 
     const nightKeys = getStayNightKeys(updatedBooking.checkInDate, updatedBooking.checkOutDate);
-    await releaseRoomNights(updatedBooking.room, nightKeys, updatedBooking.roomsBooked);
+    if (updatedBooking.room) {
+      await releaseRoomNights(updatedBooking.room, nightKeys, updatedBooking.roomsBooked);
+    } else {
+      await releaseStayRequestNights(updatedBooking.resort, nightKeys);
+    }
 
     const payment = await Payment.findOneAndUpdate(
       { booking: updatedBooking._id },
@@ -503,7 +605,7 @@ const rejectPendingBooking = async (req, res, next) => {
 
     const [resort, room] = await Promise.all([
       Resort.findById(updatedBooking.resort).lean(),
-      Room.findById(updatedBooking.room).lean(),
+      updatedBooking.room ? Room.findById(updatedBooking.room).lean() : Promise.resolve(null),
     ]);
 
     await notificationService.notifyBookingRejected(updatedBooking, reason, resort, room);

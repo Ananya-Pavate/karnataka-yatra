@@ -11,7 +11,7 @@ const Room = require('../models/Room');
 const env = require('../config/env');
 const { BOOKING_STATUS, PAYMENT_STATUS } = require('../config/constants');
 const { getStayNightKeys } = require('../utils/priceCalculator');
-const { releaseRoomNights } = require('./availabilityService');
+const { releaseRoomNights, releaseStayRequestNights } = require('./availabilityService');
 const notificationService = require('./notificationService');
 
 const releaseExpiredPendingBookings = async () => {
@@ -32,7 +32,8 @@ const releaseExpiredPendingBookings = async () => {
       status: PAYMENT_STATUS.AWAITING_VERIFICATION,
     }).lean();
 
-    const cancelReason = awaitingPayment
+    const isApprovalFlow = Boolean(awaitingPayment || booking.isBookingRequest);
+    const cancelReason = isApprovalFlow
       ? `Auto-cancelled: admin approval was not completed within ${approvalHours} hours.`
       : 'Auto-cancelled: payment was not completed within the session window.';
 
@@ -42,6 +43,7 @@ const releaseExpiredPendingBookings = async () => {
       {
         $set: {
           status: BOOKING_STATUS.CANCELLED,
+          ...(booking.isBookingRequest ? { paymentStatus: PAYMENT_STATUS.REJECTED } : {}),
           cancellation: {
             cancelledAt: now,
             reason: cancelReason,
@@ -56,24 +58,30 @@ const releaseExpiredPendingBookings = async () => {
 
     if (updated) {
       const nightKeys = getStayNightKeys(updated.checkInDate, updated.checkOutDate);
-      await releaseRoomNights(updated.room, nightKeys, updated.roomsBooked);
+      if (updated.room) {
+        await releaseRoomNights(updated.room, nightKeys, updated.roomsBooked);
+      } else {
+        await releaseStayRequestNights(updated.resort, nightKeys);
+      }
 
-      if (awaitingPayment) {
-        await Payment.updateMany(
-          { booking: updated._id, status: PAYMENT_STATUS.AWAITING_VERIFICATION },
-          {
-            $set: {
-              status: PAYMENT_STATUS.REJECTED,
-              rejectedAt: now,
-              rejectionReason: cancelReason,
-              failureReason: cancelReason,
-            },
-          }
-        );
+      if (isApprovalFlow) {
+        if (awaitingPayment) {
+          await Payment.updateMany(
+            { booking: updated._id, status: PAYMENT_STATUS.AWAITING_VERIFICATION },
+            {
+              $set: {
+                status: PAYMENT_STATUS.REJECTED,
+                rejectedAt: now,
+                rejectionReason: cancelReason,
+                failureReason: cancelReason,
+              },
+            }
+          );
+        }
 
         const [resort, room] = await Promise.all([
           Resort.findById(updated.resort).lean(),
-          Room.findById(updated.room).lean(),
+          updated.room ? Room.findById(updated.room).lean() : Promise.resolve(null),
         ]);
         await notificationService.notifyPendingBookingExpired(updated, resort, room, approvalHours);
       } else {

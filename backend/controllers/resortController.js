@@ -11,6 +11,8 @@ const { RESORT_APPROVAL_STATUS, ROLES } = require('../config/constants');
 const { AppError } = require('../middleware/errorHandler');
 const notificationService = require('../services/notificationService');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
+const { checkStayRequestAvailability } = require('../services/availabilityService');
+const { releaseExpiredPendingBookings } = require('../services/bookingCleanupJob');
 
 const slugify = (text) =>
   String(text)
@@ -551,9 +553,35 @@ const verifyAndEnableListing = async (req, res, next) => {
   }
 };
 
+/**
+ * GET /api/resorts/:id/request-availability?checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD
+ * Public endpoint to check whether dates are open for an unpriced booking request stay.
+ */
+const getStayRequestAvailability = async (req, res, next) => {
+  try {
+    await releaseExpiredPendingBookings();
+
+    const resort = await Resort.findById(req.params.id).select('_id isActive approvalStatus').lean();
+    if (!resort || !resort.isActive) {
+      return next(new AppError('Stay not found or inactive.', 404));
+    }
+
+    const { checkIn, checkOut } = req.query;
+    if (!checkIn || !checkOut) {
+      return next(new AppError('Please provide both checkIn and checkOut dates.', 400));
+    }
+
+    const availability = await checkStayRequestAvailability(resort._id, checkIn, checkOut);
+    res.status(200).json({ success: true, ...availability });
+  } catch (error) {
+    next(new AppError(error.message || 'Invalid dates provided.', 400));
+  }
+};
+
 module.exports = {
   listResorts,
   getResortDetail,
+  getStayRequestAvailability,
   getMyResorts,
   createResort,
   updateResort,

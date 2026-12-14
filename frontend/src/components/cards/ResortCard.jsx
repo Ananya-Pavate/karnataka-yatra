@@ -145,7 +145,7 @@ export default function ResortCard({ resort }) {
             )}
           </div>
           <span className="rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
-            {isBookable ? 'Book now' : 'Enquire'}
+            Book now
           </span>
         </div>
       </div>

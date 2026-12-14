@@ -7,11 +7,13 @@ const Booking = require('../models/Booking');
 const Payment = require('../models/Payment');
 const Resort = require('../models/Resort');
 const Room = require('../models/Room');
+const User = require('../models/User');
 const PlatformSettings = require('../models/PlatformSettings');
 const env = require('../config/env');
 const {
   BOOKING_STATUS,
   PAYMENT_STATUS,
+  OWNER_APPROVAL_STATUS,
   ROLES,
   RESORT_APPROVAL_STATUS,
 } = require('../config/constants');
@@ -23,7 +25,12 @@ const {
   calculateBookingPrice,
   calculateCancellationRefund,
 } = require('../utils/priceCalculator');
-const { reserveRoomNights, releaseRoomNights } = require('../services/availabilityService');
+const {
+  reserveRoomNights,
+  releaseRoomNights,
+  reserveStayRequestNights,
+  releaseStayRequestNights,
+} = require('../services/availabilityService');
 const { createRazorpayOrder, initiateRazorpayRefund } = require('../services/razorpayService');
 const { releaseExpiredPendingBookings } = require('../services/bookingCleanupJob');
 const notificationService = require('../services/notificationService');
@@ -229,6 +236,176 @@ const createBooking = async (req, res, next) => {
   }
 };
 
+const inFlightRequestLocks = new Set();
+
+/**
+ * POST /api/bookings/request
+ * Submits a booking request for a stay that has no pre-configured price/rooms yet.
+ * Creates Booking in "pending" status with amount: null, paymentStatus: "not_applicable",
+ * holds the requested dates atomically, and notifies admin & resort owner account.
+ */
+const createBookingRequest = async (req, res, next) => {
+  const {
+    resortId,
+    checkInDate,
+    checkOutDate,
+    roomsBooked = 1,
+    guestsCount = 2,
+    guestDetails,
+  } = req.body;
+
+  const lockKey = `${req.user._id}:req:${resortId}`;
+  if (inFlightRequestLocks.has(lockKey)) {
+    return next(new AppError('A booking request is already in progress for this stay.', 409));
+  }
+  inFlightRequestLocks.add(lockKey);
+
+  try {
+    await releaseExpiredPendingBookings();
+
+    const resort = await Resort.findById(resortId).populate('owner', 'name email phone');
+    if (!resort || !resort.isActive || resort.approvalStatus !== RESORT_APPROVAL_STATUS.APPROVED) {
+      return next(new AppError('Selected stay is unavailable for booking.', 404));
+    }
+
+    const activeRoomsCount = await Room.countDocuments({ resort: resort._id, isActive: true });
+    if (
+      resort.bookable === true &&
+      resort.listingStatus !== 'listed' &&
+      Number(resort.startingPricePerNight) > 0 &&
+      activeRoomsCount > 0
+    ) {
+      return next(
+        new AppError('This stay has published room pricing. Please submit a standard booking.', 400)
+      );
+    }
+
+    const numRooms = Math.max(parseInt(roomsBooked, 10) || 1, 1);
+    const numGuests = Math.max(parseInt(guestsCount, 10) || 1, 1);
+    const todayMidnight = toUtcMidnight(new Date());
+    const checkInMidnight = toUtcMidnight(checkInDate);
+    const checkOutMidnight = toUtcMidnight(checkOutDate);
+
+    if (checkInMidnight < todayMidnight) {
+      return next(new AppError('Check-in date cannot be in the past.', 400));
+    }
+
+    let nightKeys;
+    try {
+      nightKeys = getStayNightKeys(checkInDate, checkOutDate);
+    } catch (err) {
+      return next(new AppError(err.message, 400));
+    }
+
+    const existingBooking = await Booking.findOne({
+      customer: req.user._id,
+      resort: resort._id,
+      status: {
+        $in: [
+          BOOKING_STATUS.PENDING,
+          BOOKING_STATUS.CONFIRMED,
+          BOOKING_STATUS.CONFIRMED_PAY_AT_PROPERTY,
+        ],
+      },
+      checkInDate: { $lt: checkOutMidnight },
+      checkOutDate: { $gt: checkInMidnight },
+    }).select('_id bookingCode');
+
+    if (existingBooking) {
+      return next(
+        new AppError('A booking request already exists for these dates at this stay.', 409)
+      );
+    }
+
+    // Resolve owner account (resort's owner, or platform approved resort_owner account)
+    let ownerId = resort.owner?._id || resort.owner || null;
+    if (!ownerId) {
+      const approvedOwner = await User.findOne({
+        role: ROLES.RESORT_OWNER,
+        'ownerProfile.approvalStatus': OWNER_APPROVAL_STATUS.APPROVED,
+        isActive: true,
+      })
+        .sort({ createdAt: 1 })
+        .select('_id')
+        .lean();
+      const anyOwner =
+        approvedOwner ||
+        (await User.findOne({ role: ROLES.RESORT_OWNER, isActive: true })
+          .sort({ createdAt: 1 })
+          .select('_id')
+          .lean());
+      ownerId = anyOwner?._id || null;
+    }
+
+    try {
+      await reserveStayRequestNights(resort._id, nightKeys);
+    } catch (err) {
+      return next(new AppError(err.message, 409));
+    }
+
+    const bookingCode = generateBookingCode();
+    const approvalTimeoutMs = env.pendingApprovalHours * 60 * 60 * 1000;
+    let booking;
+
+    try {
+      booking = await Booking.create({
+        bookingCode,
+        customer: req.user._id,
+        resort: resort._id,
+        room: null,
+        owner: ownerId,
+        guestDetails: {
+          name: guestDetails?.name || req.user.name,
+          email: guestDetails?.email || req.user.email,
+          phone: guestDetails?.phone || req.user.phone,
+          specialRequests: guestDetails?.specialRequests || '',
+        },
+        checkInDate: checkInMidnight,
+        checkOutDate: checkOutMidnight,
+        nights: nightKeys.length,
+        roomsBooked: numRooms,
+        guestsCount: numGuests,
+        amount: null,
+        isBookingRequest: true,
+        paymentMethod: 'not_applicable',
+        paymentStatus: PAYMENT_STATUS.NOT_APPLICABLE,
+        priceBreakdown: {
+          pricePerNight: null,
+          roomSubtotal: null,
+          taxPercent: null,
+          taxes: null,
+          totalAmount: null,
+          commissionPercent: null,
+          platformCommission: null,
+          ownerPayout: null,
+        },
+        isDemoBooking: false,
+        status: BOOKING_STATUS.PENDING,
+        paymentExpiresAt: new Date(Date.now() + approvalTimeoutMs),
+      });
+    } catch (err) {
+      await releaseStayRequestNights(resort._id, nightKeys);
+      if (booking?._id) await Booking.findByIdAndDelete(booking._id);
+      if (err.code === 11000) {
+        return next(new AppError('A booking request already exists for these dates.', 409));
+      }
+      return next(err);
+    }
+
+    await notificationService.notifyBookingRequestSubmitted(booking, resort);
+
+    res.status(201).json({
+      success: true,
+      message: 'Booking request submitted. Details come from public sources and are confirmed on approval.',
+      booking,
+    });
+  } catch (error) {
+    next(error);
+  } finally {
+    inFlightRequestLocks.delete(lockKey);
+  }
+};
+
 /**
  * GET /api/bookings/my
  * Customer's booking history (including payment details).
@@ -256,7 +433,7 @@ const getMyBookings = async (req, res, next) => {
       return {
         ...b,
         payment,
-        paymentStatus: payment?.status || null,
+        paymentStatus: payment?.status || b.paymentStatus || null,
       };
     });
 
@@ -310,11 +487,11 @@ const getOwnerBookings = async (req, res, next) => {
       return {
         ...b,
         payment,
-        paymentStatus: payment?.status || null,
+        paymentStatus: payment?.status || b.paymentStatus || null,
       };
     });
 
-    // Count owner revenue & commission ONLY for bookings with approved/paid payments
+    // Count owner revenue & commission ONLY for bookings with approved/paid payments & confirmed positive amount
     const earnings = enrichedBookings.reduce(
       (acc, b) => {
         const payApproved = [PAYMENT_STATUS.SUCCESS, PAYMENT_STATUS.CAPTURED].includes(
@@ -322,7 +499,8 @@ const getOwnerBookings = async (req, res, next) => {
         );
         if (
           [BOOKING_STATUS.CONFIRMED, BOOKING_STATUS.COMPLETED].includes(b.status) &&
-          payApproved
+          payApproved &&
+          Number(b.priceBreakdown?.totalAmount) > 0
         ) {
           acc.grossAmount += b.priceBreakdown.totalAmount;
           acc.platformCommission += b.priceBreakdown.platformCommission;
@@ -420,7 +598,10 @@ const cancelBooking = async (req, res, next) => {
     let refundInfo = {
       refundEligiblePercent: 0,
       refundAmount: 0,
-      policyApplied: 'No payment captured',
+      policyApplied:
+        booking.status === BOOKING_STATUS.PENDING && (booking.isBookingRequest || booking.amount == null)
+          ? 'Cancelled before approval at no cost'
+          : 'No payment captured',
     };
 
     if (payment && payment.status === PAYMENT_STATUS.CAPTURED) {
@@ -456,9 +637,13 @@ const cancelBooking = async (req, res, next) => {
       await payment.save();
     }
 
-    // Release reserved room nights
+    // Release reserved room nights or stay request dates
     const nightKeys = getStayNightKeys(booking.checkInDate, booking.checkOutDate);
-    await releaseRoomNights(booking.room._id, nightKeys, booking.roomsBooked);
+    if (booking.room) {
+      await releaseRoomNights(booking.room._id || booking.room, nightKeys, booking.roomsBooked);
+    } else {
+      await releaseStayRequestNights(booking.resort._id || booking.resort, nightKeys);
+    }
 
     const hasRefund = refundInfo.refundAmount > 0;
     booking.status = hasRefund ? BOOKING_STATUS.REFUNDED : BOOKING_STATUS.CANCELLED;
@@ -592,6 +777,7 @@ const downloadBookingInvoice = async (req, res, next) => {
 
 module.exports = {
   createBooking,
+  createBookingRequest,
   getMyBookings,
   getOwnerBookings,
   getBookingById,

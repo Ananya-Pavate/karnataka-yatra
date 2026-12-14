@@ -107,6 +107,91 @@ const getAdminUsers = async () => {
   );
 };
 
+const notifyBookingRequestSubmitted = async (booking, resort) => {
+  try {
+    const [customer, owner, admins] = await Promise.all([
+      User.findById(booking.customer),
+      booking.owner ? User.findById(booking.owner) : Promise.resolve(null),
+      getAdminUsers(),
+    ]);
+
+    const datesLabel = `${fmtDate(booking.checkInDate)} to ${fmtDate(booking.checkOutDate)}`;
+    const stayName = resort?.name || 'Stay';
+    const requestTitle = `New booking request at ${stayName}`;
+    const staffMessage = `New booking request at ${stayName} (${booking.bookingCode}) — Guest: ${booking.guestDetails.name}, Phone: ${booking.guestDetails.phone}, Dates: ${datesLabel}, Guests: ${booking.guestsCount}. Dates are held pending admin price confirmation and approval.`;
+
+    if (customer) {
+      await dispatchNotification({
+        recipientUser: customer,
+        recipientRole: ROLES.CUSTOMER,
+        type: 'BOOKING_REQUEST_SUBMITTED',
+        title: `Booking Request Submitted: ${booking.bookingCode}`,
+        message: `Your booking request ${booking.bookingCode} at ${stayName} for ${datesLabel} (${booking.guestsCount} guest${booking.guestsCount > 1 ? 's' : ''}) has been submitted. Price will be confirmed after admin approval.`,
+        emailSubject: `Booking Request Submitted (${booking.bookingCode}) — ${stayName}`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          dates: datesLabel,
+          guestsCount: booking.guestsCount,
+          paymentStatus: 'not_applicable',
+        },
+      });
+    }
+
+    if (owner) {
+      await dispatchNotification({
+        recipientUser: owner,
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_REQUEST_SUBMITTED',
+        title: requestTitle,
+        message: staffMessage,
+        emailSubject: `${requestTitle} (${booking.bookingCode})`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          guestName: booking.guestDetails.name,
+          guestPhone: booking.guestDetails.phone,
+          dates: datesLabel,
+          guestsCount: booking.guestsCount,
+        },
+      });
+    }
+
+    for (const admin of admins) {
+      await dispatchNotification({
+        recipientUser: admin,
+        recipientRole: ROLES.ADMIN,
+        type: 'BOOKING_REQUEST_SUBMITTED',
+        title: requestTitle,
+        message: staffMessage,
+        emailSubject: `${requestTitle} (${booking.bookingCode})`,
+        relatedBooking: booking._id,
+        relatedResort: resort?._id,
+        metadata: {
+          bookingCode: booking.bookingCode,
+          guestName: booking.guestDetails.name,
+          guestPhone: booking.guestDetails.phone,
+          dates: datesLabel,
+          guestsCount: booking.guestsCount,
+        },
+      });
+    }
+
+    if (admins.length === 0 && env.adminNotificationEmail) {
+      await sendEmail({
+        to: env.adminNotificationEmail,
+        subject: `${requestTitle} (${booking.bookingCode})`,
+        html: `<p>${staffMessage}</p>`,
+        text: staffMessage,
+      });
+    }
+  } catch (error) {
+    console.error('[NotificationService] notifyBookingRequestSubmitted error:', error.message);
+  }
+};
+
 /**
  * Notify Customer, Resort Owner, and Admins when a manual UPI booking
  * is submitted and awaiting admin approval.
@@ -204,7 +289,10 @@ const notifyBookingConfirmed = async (booking, payment, resort, room, { skipAdmi
 
     const pdfBuffer = await generateBookingInvoicePdf({ booking, resort, room, payment });
     const datesLabel = `${fmtDate(booking.checkInDate)} to ${fmtDate(booking.checkOutDate)}`;
-    const totalStr = fmtInr(booking.priceBreakdown.totalAmount);
+    const totalStr = fmtInr(booking.priceBreakdown?.totalAmount ?? booking.amount);
+    const roomLabel = room?.name
+      ? `${room.name}${room.roomType ? ` (${room.roomType})` : ''}`
+      : 'Requested stay';
 
     // 1. Customer notification + PDF invoice email
     if (customer) {
@@ -213,7 +301,9 @@ const notifyBookingConfirmed = async (booking, payment, resort, room, { skipAdmi
         recipientRole: ROLES.CUSTOMER,
         type: 'BOOKING_CONFIRMED',
         title: `Booking Confirmed: ${booking.bookingCode}`,
-        message: `Your stay at ${resort?.name || 'Resort'} (${room?.name || 'Room'}) from ${datesLabel} is confirmed! Total paid: ${totalStr}.`,
+        message: booking.isBookingRequest
+          ? `Your booking request ${booking.bookingCode} at ${resort?.name || 'Stay'} from ${datesLabel} is approved and confirmed! Confirmed rate: ${fmtInr(booking.priceBreakdown?.pricePerNight)}/night • Total: ${totalStr}.`
+          : `Your stay at ${resort?.name || 'Resort'} (${roomLabel}) from ${datesLabel} is confirmed! Total paid: ${totalStr}.`,
         emailSubject: `Booking Confirmed (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
         emailHtml: `
           <div style="font-family:sans-serif;max-width:620px;margin:auto;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden">
@@ -225,10 +315,10 @@ const notifyBookingConfirmed = async (booking, payment, resort, room, { skipAdmi
               <p>Namaskara <strong>${booking.guestDetails.name}</strong>,</p>
               <p>Your reservation <strong>${booking.bookingCode}</strong> at <strong>${resort?.name}</strong> (${resort?.district}) is confirmed.</p>
               <ul>
-                <li><strong>Room:</strong> ${room?.name} (${room?.roomType}) × ${booking.roomsBooked}</li>
+                <li><strong>Room:</strong> ${roomLabel} × ${booking.roomsBooked}</li>
                 <li><strong>Dates:</strong> ${datesLabel} (${booking.nights} nights)</li>
                 <li><strong>Guests:</strong> ${booking.guestsCount}</li>
-                <li><strong>Total Paid:</strong> ${totalStr} (Payment ID: ${payment?.razorpayPaymentId || booking.bookingCode})</li>
+                <li><strong>Confirmed Total:</strong> ${totalStr} (Ref: ${payment?.razorpayPaymentId || booking.bookingCode})</li>
               </ul>
               <p>Your PDF confirmation and invoice are attached to this email.</p>
             </div>
@@ -242,13 +332,13 @@ const notifyBookingConfirmed = async (booking, payment, resort, room, { skipAdmi
         ],
         relatedBooking: booking._id,
         relatedResort: resort?._id,
-        metadata: { bookingCode: booking.bookingCode, totalAmount: booking.priceBreakdown.totalAmount },
+        metadata: { bookingCode: booking.bookingCode, totalAmount: booking.priceBreakdown?.totalAmount ?? booking.amount },
       });
     }
 
     // 2. Resort Owner alert (guest name, phone, dates, room type, guests, amount)
     if (owner) {
-      const ownerMsg = `New confirmed booking ${booking.bookingCode} — Guest: ${booking.guestDetails.name} (${booking.guestDetails.phone}), Room: ${room?.name} (${room?.roomType}) × ${booking.roomsBooked}, Guests: ${booking.guestsCount}, Dates: ${datesLabel}, Total: ${totalStr} (Your Payout: ${fmtInr(booking.priceBreakdown.ownerPayout)}).`;
+      const ownerMsg = `New confirmed booking ${booking.bookingCode} — Guest: ${booking.guestDetails.name} (${booking.guestDetails.phone}), Room: ${roomLabel} × ${booking.roomsBooked}, Guests: ${booking.guestsCount}, Dates: ${datesLabel}, Total: ${totalStr} (Your Payout: ${fmtInr(booking.priceBreakdown?.ownerPayout)}).`;
 
       await dispatchNotification({
         recipientUser: owner,
@@ -264,10 +354,10 @@ const notifyBookingConfirmed = async (booking, payment, resort, room, { skipAdmi
           guestName: booking.guestDetails.name,
           guestPhone: booking.guestDetails.phone,
           dates: datesLabel,
-          roomType: `${room?.name} (${room?.roomType})`,
+          roomType: roomLabel,
           guestsCount: booking.guestsCount,
-          amount: booking.priceBreakdown.totalAmount,
-          ownerPayout: booking.priceBreakdown.ownerPayout,
+          amount: booking.priceBreakdown?.totalAmount ?? booking.amount,
+          ownerPayout: booking.priceBreakdown?.ownerPayout,
         },
       });
     }
@@ -450,7 +540,7 @@ const notifyBookingRejected = async (booking, reason, resort, room) => {
         recipientRole: ROLES.CUSTOMER,
         type: 'BOOKING_REJECTED',
         title: `Booking Rejected: ${booking.bookingCode}`,
-        message: `Your booking ${booking.bookingCode} at ${resort?.name || 'Resort'} (${room?.name || 'Room'}, ${datesLabel}) was rejected. Reason: ${reasonText}`,
+        message: `Your booking ${booking.bookingCode} at ${resort?.name || 'Stay'} (${room?.name || 'Requested stay'}, ${datesLabel}) was rejected. Reason: ${reasonText}`,
         emailSubject: `Booking Rejected (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
         relatedBooking: booking._id,
         relatedResort: resort?._id || booking.resort,
@@ -495,7 +585,7 @@ const notifyPendingBookingExpired = async (booking, resort, room, hours) => {
         recipientRole: ROLES.CUSTOMER,
         type: 'BOOKING_EXPIRED',
         title: `Booking Auto-Cancelled: ${booking.bookingCode}`,
-        message: `Your pending booking ${booking.bookingCode} at ${resort?.name || 'Resort'} (${room?.name || 'Room'}, ${datesLabel}) was automatically cancelled because admin approval was not completed within ${windowLabel}.`,
+        message: `Your pending booking ${booking.bookingCode} at ${resort?.name || 'Stay'} (${room?.name || 'Requested stay'}, ${datesLabel}) was automatically cancelled because admin approval was not completed within ${windowLabel}.`,
         emailSubject: `Booking Auto-Cancelled (${booking.bookingCode}) — ${resort?.name || 'One State Many Worlds'}`,
         relatedBooking: booking._id,
         relatedResort: resort?._id || booking.resort,
@@ -793,6 +883,7 @@ const notifyReviewModeration = async ({ review, action, actorUser, reason = '', 
 
 module.exports = {
   dispatchNotification,
+  notifyBookingRequestSubmitted,
   notifyBookingSubmittedForApproval,
   notifyBookingConfirmed,
   notifyBookingRejected,

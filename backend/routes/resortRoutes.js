@@ -15,11 +15,17 @@ const router = express.Router();
 router.get('/', resortController.listResorts);
 
 // Owner routes (must come before /:slugOrId)
-router.get(
-  '/owner/my-resorts',
+router.get('/owner/my-resorts',
   protect,
   authorize(ROLES.RESORT_OWNER, ROLES.ADMIN),
   resortController.getMyResorts
+);
+
+router.get(
+  '/:id/request-availability',
+  [param('id').isMongoId().withMessage('Invalid resort ID')],
+  validateRequest,
+  resortController.getStayRequestAvailability
 );
 
 router.get('/:slugOrId', optionalAuth, resortController.getResortDetail);

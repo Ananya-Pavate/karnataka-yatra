@@ -22,7 +22,10 @@ const STATUS_BADGE = {
 };
 
 const formatBookingStatus = (booking) => {
-  if (booking.status === 'pending') return 'Pending';
+  const isRequest =
+    Boolean(booking.isBookingRequest) ||
+    (booking.amount == null && booking.priceBreakdown?.totalAmount == null);
+  if (booking.status === 'pending') return isRequest ? 'Pending (request)' : 'Pending';
   if (booking.status === 'confirmed') return 'Booked';
   if (booking.status === 'confirmed - payment pending') return 'Booked';
   if (
@@ -60,12 +63,20 @@ export default function CustomerDashboard() {
     refreshProfile();
   }, []);
 
-  const handleCancel = async (bookingId) => {
-    if (!window.confirm('Cancel this booking? Free cancellation applies 48+ hours before check-in; 50% partial refund within 48 hours.')) {
+  const handleCancel = async (booking) => {
+    const isUnapprovedRequest =
+      booking.status === 'pending' &&
+      (booking.isBookingRequest || (booking.amount == null && booking.priceBreakdown?.totalAmount == null));
+    const confirmCopy = isUnapprovedRequest
+      ? 'Cancel this booking request? Cancelling before approval is free at no cost.'
+      : 'Cancel this booking? Free cancellation applies 48+ hours before check-in; 50% partial refund within 48 hours.';
+    if (!window.confirm(confirmCopy)) {
       return;
     }
     try {
-      const { data } = await api.post(`/bookings/${bookingId}/cancel`, { reason: 'Customer requested cancellation' });
+      const { data } = await api.post(`/bookings/${booking._id}/cancel`, {
+        reason: 'Customer requested cancellation',
+      });
       setStatusMessage(data.message);
       loadBookings();
     } catch (err) {
@@ -160,20 +171,25 @@ export default function CustomerDashboard() {
           ) : (
             bookings.map((b) => {
               const paymentStatus = b.payment?.status || b.paymentStatus;
+              const hasConfirmedAmount = (b.priceBreakdown?.totalAmount ?? b.amount) != null;
+              const isRequest = Boolean(b.isBookingRequest) || !hasConfirmedAmount;
               const isPaid =
                 ['SUCCESS', 'captured'].includes(paymentStatus) ||
                 (['confirmed', 'completed'].includes(b.status) && b.paymentMethod !== 'pay_at_property');
-              const paymentLabel = isPaid
-                ? 'Paid'
-                : paymentStatus === 'awaiting_verification'
-                ? 'Awaiting Verification'
-                : paymentStatus === 'rejected'
-                ? 'Rejected'
-                : b.paymentMethod === 'pay_at_property'
-                ? 'Pay at Property'
-                : paymentStatus === 'failed'
-                ? 'Failed'
-                : 'Payment Pending';
+              const paymentLabel =
+                paymentStatus === 'not_applicable' || isRequest
+                  ? 'Not Applicable'
+                  : isPaid
+                  ? 'Paid'
+                  : paymentStatus === 'awaiting_verification'
+                  ? 'Awaiting Verification'
+                  : paymentStatus === 'rejected'
+                  ? 'Rejected'
+                  : b.paymentMethod === 'pay_at_property'
+                  ? 'Pay at Property'
+                  : paymentStatus === 'failed'
+                  ? 'Failed'
+                  : 'Payment Pending';
 
               const isRejected =
                 b.status === 'cancelled' && (paymentStatus === 'rejected' || b.rejectionReason);
@@ -190,7 +206,9 @@ export default function CustomerDashboard() {
                         </span>
                         {b.status === 'pending' && (
                           <span className="text-xs font-semibold text-amber-800">
-                            Waiting for admin approval
+                            {isRequest
+                              ? 'Waiting for admin approval & price confirmation'
+                              : 'Waiting for admin approval'}
                           </span>
                         )}
                       </div>
@@ -198,7 +216,8 @@ export default function CustomerDashboard() {
                         {b.resort?.name}
                       </h2>
                       <p className="text-xs text-hampi-700">
-                        {b.room?.name} ({b.room?.roomType}) × {b.roomsBooked} room(s) • {b.guestsCount} guests
+                        {b.room?.name ? `${b.room.name}${b.room.roomType ? ` (${b.room.roomType})` : ''} • ` : ''}
+                        {b.roomsBooked} room(s) • {b.guestsCount} guests
                       </p>
                       <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-ghats-700">
                         <Calendar className="h-3.5 w-3.5" />
@@ -213,12 +232,18 @@ export default function CustomerDashboard() {
                     </div>
 
                     <div className="text-right space-y-1">
-                      <p className="text-xl font-bold text-hampi-900">
-                        ₹{b.priceBreakdown?.totalAmount?.toLocaleString('en-IN')}
-                      </p>
+                      {hasConfirmedAmount ? (
+                        <p className="text-xl font-bold text-hampi-900">
+                          ₹{Number(b.priceBreakdown?.totalAmount ?? b.amount).toLocaleString('en-IN')}
+                        </p>
+                      ) : (
+                        <p className="text-sm font-bold text-amber-900">
+                          Price confirmed after approval
+                        </p>
+                      )}
                       <div className="flex items-center justify-end gap-1.5">
                         <span className="text-[11px] text-hampi-500 uppercase">
-                          {b.paymentMethod?.replace(/_/g, ' ')}
+                          {isRequest ? 'Booking Request' : b.paymentMethod?.replace(/_/g, ' ')}
                         </span>
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
@@ -228,6 +253,8 @@ export default function CustomerDashboard() {
                               ? 'bg-red-100 text-red-700'
                               : b.paymentMethod === 'pay_at_property'
                               ? 'bg-blue-100 text-blue-800'
+                              : paymentStatus === 'not_applicable' || isRequest
+                              ? 'bg-stone-100 text-stone-700'
                               : 'bg-amber-100 text-amber-800'
                           }`}
                         >
@@ -238,18 +265,20 @@ export default function CustomerDashboard() {
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-hampi-100 pt-3">
-                    <button
-                      type="button"
-                      onClick={() => downloadInvoice(b._id, b.bookingCode)}
-                      className="flex items-center gap-1.5 rounded-xl bg-hampi-100 px-3 py-1.5 text-xs font-bold text-hampi-900 hover:bg-hampi-200"
-                    >
-                      <Download className="h-3.5 w-3.5" /> PDF Invoice
-                    </button>
+                    {hasConfirmedAmount && (
+                      <button
+                        type="button"
+                        onClick={() => downloadInvoice(b._id, b.bookingCode)}
+                        className="flex items-center gap-1.5 rounded-xl bg-hampi-100 px-3 py-1.5 text-xs font-bold text-hampi-900 hover:bg-hampi-200"
+                      >
+                        <Download className="h-3.5 w-3.5" /> PDF Invoice
+                      </button>
+                    )}
 
                   {['pending', 'confirmed', 'confirmed - payment pending'].includes(b.status) && (
                     <button
                       type="button"
-                      onClick={() => handleCancel(b._id)}
+                      onClick={() => handleCancel(b)}
                       className="flex items-center gap-1.5 rounded-xl bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700 hover:bg-red-100"
                     >
                       <XCircle className="h-3.5 w-3.5" /> Cancel Booking

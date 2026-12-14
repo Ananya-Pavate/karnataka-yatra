@@ -30,6 +30,20 @@ router.post(
   bookingController.createBooking
 );
 
+router.post(
+  '/request',
+  protect,
+  [
+    body('resortId').isMongoId().withMessage('Valid resortId is required'),
+    body('checkInDate').isISO8601().withMessage('Valid checkInDate is required'),
+    body('checkOutDate').isISO8601().withMessage('Valid checkOutDate is required'),
+    body('roomsBooked').optional().isInt({ min: 1, max: 10 }),
+    body('guestsCount').optional().isInt({ min: 1, max: 40 }),
+  ],
+  validateRequest,
+  bookingController.createBookingRequest
+);
+
 router.get('/my', protect, bookingController.getMyBookings);
 
 router.get(

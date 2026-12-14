@@ -61,6 +61,7 @@ const PAYMENT_METHODS = Object.freeze([
   'netbanking',
   'wallet',
   'pay_at_property',
+  'not_applicable',
 ]);
 
 const PAYMENT_STATUS = Object.freeze({
@@ -71,6 +72,7 @@ const PAYMENT_STATUS = Object.freeze({
   SUCCESS: 'SUCCESS',
   REJECTED: 'rejected',
   PAY_AT_PROPERTY: 'pay_at_property',
+  NOT_APPLICABLE: 'not_applicable',
   FAILED: 'failed',
   REFUNDED: 'refunded',
   PARTIALLY_REFUNDED: 'partially_refunded',

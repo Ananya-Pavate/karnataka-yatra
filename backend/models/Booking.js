@@ -4,7 +4,7 @@
 // owner payout, 15-minute payment expiry, and cancellation/refund state.
 // ==============================================================================
 const mongoose = require('mongoose');
-const { BOOKING_STATUS, PAYMENT_METHODS } = require('../config/constants');
+const { BOOKING_STATUS, PAYMENT_METHODS, PAYMENT_STATUS } = require('../config/constants');
 
 const bookingSchema = new mongoose.Schema(
   {
@@ -28,12 +28,12 @@ const bookingSchema = new mongoose.Schema(
     room: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Room',
-      required: true,
+      default: null,
     },
     owner: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
-      required: true,
+      default: null,
     },
     guestDetails: {
       name: { type: String, required: true, trim: true },
@@ -66,16 +66,35 @@ const bookingSchema = new mongoose.Schema(
       min: 1,
       default: 2,
     },
-    // All financial amounts are strictly calculated on the server
+    // Null until admin confirms rate for stays without pre-listed pricing;
+    // otherwise strictly calculated on the server
+    amount: {
+      type: Number,
+      default: null,
+    },
+    isBookingRequest: {
+      type: Boolean,
+      default: false,
+    },
+    paymentStatus: {
+      type: String,
+      enum: [...Object.values(PAYMENT_STATUS), null],
+      default: null,
+    },
+    priceSourceNote: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     priceBreakdown: {
-      pricePerNight: { type: Number, required: true },
-      roomSubtotal: { type: Number, required: true },
-      taxPercent: { type: Number, required: true },
-      taxes: { type: Number, required: true },
-      totalAmount: { type: Number, required: true },
-      commissionPercent: { type: Number, required: true },
-      platformCommission: { type: Number, required: true },
-      ownerPayout: { type: Number, required: true },
+      pricePerNight: { type: Number, default: null },
+      roomSubtotal: { type: Number, default: null },
+      taxPercent: { type: Number, default: null },
+      taxes: { type: Number, default: null },
+      totalAmount: { type: Number, default: null },
+      commissionPercent: { type: Number, default: null },
+      platformCommission: { type: Number, default: null },
+      ownerPayout: { type: Number, default: null },
     },
     paymentMethod: {
       type: String,
@@ -138,7 +157,7 @@ bookingSchema.index({ customer: 1, createdAt: -1 });
 bookingSchema.index({ owner: 1, createdAt: -1 });
 bookingSchema.index({ resort: 1, status: 1 });
 bookingSchema.index(
-  { customer: 1, room: 1, checkInDate: 1, checkOutDate: 1 },
+  { customer: 1, resort: 1, room: 1, checkInDate: 1, checkOutDate: 1 },
   {
     unique: true,
     partialFilterExpression: {
@@ -152,5 +171,14 @@ bookingSchema.index(
     },
   }
 );
+
+bookingSchema.pre('validate', function syncTopLevelAmount(next) {
+  if (!this.isBookingRequest && (this.amount === undefined || this.amount === null)) {
+    if (this.priceBreakdown && typeof this.priceBreakdown.totalAmount === 'number') {
+      this.amount = this.priceBreakdown.totalAmount;
+    }
+  }
+  next();
+});
 
 module.exports = mongoose.model('Booking', bookingSchema);

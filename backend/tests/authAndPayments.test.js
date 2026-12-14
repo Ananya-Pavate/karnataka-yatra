@@ -2810,4 +2810,241 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       assert.ok(nearby[i].distanceKm >= nearby[i - 1].distanceKm, 'Stays must remain sorted closest-first');
     }
   });
+
+  it('20. Unpriced stays accept booking requests with amount null & paymentStatus not_applicable, hold dates, require admin price on approval, notify admin/owner/customer, & allow free customer cancel', async () => {
+    const [adminUser, ownerUser, custUser1, custUser2] = await Promise.all([
+      User.create({
+        name: 'Req Flow Admin',
+        email: 'reqflow.admin@example.com',
+        phone: '9845013101',
+        password: 'AdminReq#2026!',
+        role: ROLES.ADMIN,
+      }),
+      User.create({
+        name: 'Req Flow Owner',
+        email: 'reqflow.owner@example.com',
+        phone: '9845013102',
+        password: 'OwnerReq#2026!',
+        role: ROLES.RESORT_OWNER,
+        ownerProfile: {
+          businessName: 'OSM Hospitality Partner',
+          approvalStatus: OWNER_APPROVAL_STATUS.APPROVED,
+        },
+      }),
+      User.create({
+        name: 'Req Flow Traveler 1',
+        email: 'reqflow.cust1@example.com',
+        phone: '9845013103',
+        password: 'CustReq1#2026!',
+        role: ROLES.CUSTOMER,
+      }),
+      User.create({
+        name: 'Req Flow Traveler 2',
+        email: 'reqflow.cust2@example.com',
+        phone: '9845013104',
+        password: 'CustReq2#2026!',
+        role: ROLES.CUSTOMER,
+      }),
+    ]);
+
+    const [loginAdmin, loginOwner, loginCust1, loginCust2] = await Promise.all([
+      request('/api/auth/login', { method: 'POST', body: { email: adminUser.email, password: 'AdminReq#2026!' } }),
+      request('/api/auth/login', { method: 'POST', body: { email: ownerUser.email, password: 'OwnerReq#2026!' } }),
+      request('/api/auth/login', { method: 'POST', body: { email: custUser1.email, password: 'CustReq1#2026!' } }),
+      request('/api/auth/login', { method: 'POST', body: { email: custUser2.email, password: 'CustReq2#2026!' } }),
+    ]);
+    const adminToken = loginAdmin.body.token;
+    const ownerToken = loginOwner.body.token;
+    const custToken1 = loginCust1.body.token;
+    const custToken2 = loginCust2.body.token;
+
+    // Listed stay without price or rooms
+    const unpricedStay = await Resort.create({
+      name: 'Gokarna Sunset Guesthouse OSM',
+      slug: 'gokarna-sunset-guesthouse-osm-20',
+      district: 'Uttara Kannada',
+      region: 'Coastal',
+      latitude: 14.544,
+      longitude: 74.318,
+      propertyType: 'Guest House',
+      stayGroup: 'Homestays',
+      listingStatus: 'listed',
+      bookable: false,
+      isSampleListing: false,
+      startingPricePerNight: null,
+      source: 'OpenStreetMap',
+      sourceId: 'node/99920001',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    const analyticsBefore = await request('/api/admin/analytics', { token: adminToken });
+    assert.equal(analyticsBefore.status, 200);
+    const revenueBefore = analyticsBefore.body.kpis.grossRevenue;
+    const commissionBefore = analyticsBefore.body.kpis.totalCommission;
+
+    const dIn = new Date(Date.now() + 70 * 86400000).toISOString().split('T')[0];
+    const dMid = new Date(Date.now() + 71 * 86400000).toISOString().split('T')[0];
+    const dOut = new Date(Date.now() + 72 * 86400000).toISOString().split('T')[0];
+
+    // 1. Customer 1 submits booking request -> pending, amount null, paymentStatus not_applicable
+    const reqRes = await request('/api/bookings/request', {
+      method: 'POST',
+      token: custToken1,
+      body: {
+        resortId: unpricedStay._id,
+        checkInDate: dIn,
+        checkOutDate: dOut,
+        guestsCount: 3,
+        roomsBooked: 1,
+        guestDetails: { name: 'Kavya Rao', email: custUser1.email, phone: '9845013103' },
+      },
+    });
+    assert.equal(reqRes.status, 201);
+    const booking1 = reqRes.body.booking;
+    assert.equal(booking1.status, 'pending');
+    assert.equal(booking1.amount, null);
+    assert.equal(booking1.priceBreakdown.totalAmount, null);
+    assert.equal(booking1.paymentStatus, 'not_applicable');
+    assert.equal(booking1.isBookingRequest, true);
+    assert.equal(booking1.guestsCount, 3);
+    assert.equal(booking1.nights, 2);
+
+    // Notifications: Admin & Owner both alerted with "New booking request at <stay name>" + guest, phone, dates, guests
+    const [adminReqNotif, ownerReqNotif] = await Promise.all([
+      Notification.findOne({
+        recipient: adminUser._id,
+        type: 'BOOKING_REQUEST_SUBMITTED',
+        relatedBooking: booking1._id,
+      }).lean(),
+      Notification.findOne({
+        recipientRole: ROLES.RESORT_OWNER,
+        type: 'BOOKING_REQUEST_SUBMITTED',
+        relatedBooking: booking1._id,
+      }).lean(),
+    ]);
+    assert.ok(adminReqNotif, 'Admin must receive booking request notification');
+    assert.ok(adminReqNotif.title.includes(`New booking request at ${unpricedStay.name}`));
+    assert.ok(adminReqNotif.message.includes('Kavya Rao'));
+    assert.ok(adminReqNotif.message.includes('9845013103'));
+    assert.ok(adminReqNotif.message.includes('3'));
+    assert.ok(ownerReqNotif, 'Owner account must receive booking request notification');
+    assert.ok(ownerReqNotif.title.includes(`New booking request at ${unpricedStay.name}`));
+
+    // 2. Dates are held -> availability check false & Customer 2 overlapping request blocked (409)
+    const availDuring = await request(`/api/resorts/${unpricedStay._id}/request-availability?checkIn=${dIn}&checkOut=${dOut}`);
+    assert.equal(availDuring.status, 200);
+    assert.equal(availDuring.body.available, false);
+
+    const conflictTry = await request('/api/bookings/request', {
+      method: 'POST',
+      token: custToken2,
+      body: {
+        resortId: unpricedStay._id,
+        checkInDate: dMid,
+        checkOutDate: dOut,
+        guestsCount: 2,
+      },
+    });
+    assert.equal(conflictTry.status, 409);
+
+    // Before approval: revenue & commission are unchanged
+    const analyticsPending = await request('/api/admin/analytics', { token: adminToken });
+    assert.equal(analyticsPending.body.kpis.grossRevenue, revenueBefore);
+    assert.equal(analyticsPending.body.kpis.totalCommission, commissionBefore);
+
+    // 3. Only Admin can approve (Customer & Owner -> 403), and Admin must enter pricePerNight + sourceNote (400 if missing)
+    const custApproveTry = await request(`/api/admin/bookings/${booking1._id}/approve`, {
+      method: 'POST',
+      token: custToken1,
+      body: { pricePerNight: 2500, sourceNote: 'Website tariff' },
+    });
+    assert.equal(custApproveTry.status, 403);
+
+    const ownerApproveTry = await request(`/api/admin/bookings/${booking1._id}/approve`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { pricePerNight: 2500, sourceNote: 'Website tariff' },
+    });
+    assert.equal(ownerApproveTry.status, 403);
+
+    const noPriceTry = await request(`/api/admin/bookings/${booking1._id}/approve`, {
+      method: 'POST',
+      token: adminToken,
+      body: {},
+    });
+    assert.equal(noPriceTry.status, 400);
+
+    const noSourceTry = await request(`/api/admin/bookings/${booking1._id}/approve`, {
+      method: 'POST',
+      token: adminToken,
+      body: { pricePerNight: 2500 },
+    });
+    assert.equal(noSourceTry.status, 400);
+
+    // 4. Customer cancels request before approval at no cost -> releases dates
+    const cancelRes = await request(`/api/bookings/${booking1._id}/cancel`, {
+      method: 'POST',
+      token: custToken1,
+      body: { reason: 'Plans changed' },
+    });
+    assert.equal(cancelRes.status, 200);
+    assert.equal(cancelRes.body.booking.status, 'cancelled');
+    assert.equal(cancelRes.body.booking.amount, null);
+    assert.equal(cancelRes.body.refundInfo.refundAmount, 0);
+
+    const availAfterCancel = await request(`/api/resorts/${unpricedStay._id}/request-availability?checkIn=${dIn}&checkOut=${dOut}`);
+    assert.equal(availAfterCancel.status, 200);
+    assert.equal(availAfterCancel.body.available, true);
+
+    // 5. Customer 2 now requests the released dates -> Admin approves with confirmed rate & source note
+    const reqRes2 = await request('/api/bookings/request', {
+      method: 'POST',
+      token: custToken2,
+      body: {
+        resortId: unpricedStay._id,
+        checkInDate: dIn,
+        checkOutDate: dOut,
+        guestsCount: 2,
+        roomsBooked: 1,
+        guestDetails: { name: 'Rohan Shetty', email: custUser2.email, phone: '9845013104' },
+      },
+    });
+    assert.equal(reqRes2.status, 201);
+    const booking2 = reqRes2.body.booking;
+
+    const approveWithPrice = await request(`/api/admin/bookings/${booking2._id}/approve`, {
+      method: 'POST',
+      token: adminToken,
+      body: {
+        pricePerNight: 3000,
+        sourceNote: 'Confirmed tariff from property website',
+      },
+    });
+    assert.equal(approveWithPrice.status, 200);
+    const approvedB = approveWithPrice.body.booking;
+    // 2 nights * 3000 = 6000 subtotal + 12% GST (720) = 6720
+    assert.equal(approvedB.status, 'confirmed');
+    assert.equal(approvedB.amount, 6720);
+    assert.equal(approvedB.priceBreakdown.totalAmount, 6720);
+    assert.equal(approvedB.priceSourceNote, 'Confirmed tariff from property website');
+    assert.equal(approveWithPrice.body.payment.status, 'SUCCESS');
+
+    // Customer notified with confirmed price
+    const custApprovedNotif = await Notification.findOne({
+      recipient: custUser2._id,
+      type: 'BOOKING_CONFIRMED',
+      relatedBooking: booking2._id,
+    }).lean();
+    assert.ok(custApprovedNotif);
+    assert.ok(custApprovedNotif.message.includes('6,720') || custApprovedNotif.message.includes('6720'));
+
+    // Revenue and commission count the booking ONLY after approval with price
+    const analyticsAfter = await request('/api/admin/analytics', { token: adminToken });
+    assert.equal(analyticsAfter.body.kpis.grossRevenue, revenueBefore + 6720);
+    assert.equal(
+      analyticsAfter.body.kpis.totalCommission,
+      commissionBefore + approvedB.priceBreakdown.platformCommission
+    );
+  });
 });

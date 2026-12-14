@@ -52,6 +52,10 @@ export default function BookingSubmittedPage() {
   }
 
   const isConfirmed = booking.status === 'confirmed';
+  const isRequest =
+    Boolean(booking.isBookingRequest) ||
+    (booking.amount == null && booking.priceBreakdown?.totalAmount == null);
+  const displayAmount = booking.priceBreakdown?.totalAmount ?? booking.amount;
   const resortName = resort?.name || booking.resort?.name || 'Selected Resort';
 
   return (
@@ -66,6 +70,8 @@ export default function BookingSubmittedPage() {
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-hampi-900">
             {isConfirmed
               ? 'Booking Confirmed!'
+              : isRequest
+              ? 'Booking request submitted. Pending admin approval.'
               : 'Booking submitted. Your booking is pending admin approval.'}
           </h1>
           <p className="text-xs text-hampi-700">
@@ -77,7 +83,7 @@ export default function BookingSubmittedPage() {
         <div className="rounded-2xl bg-hampi-50 p-5 text-xs sm:text-sm space-y-3 text-hampi-800">
           <div className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-1.5 text-hampi-600">
-              <Building2 className="h-4 w-4 text-hampi-500" /> Resort
+              <Building2 className="h-4 w-4 text-hampi-500" /> Stay
             </span>
             <strong className="text-right text-hampi-900">{resortName}</strong>
           </div>
@@ -96,7 +102,9 @@ export default function BookingSubmittedPage() {
           <div className="flex items-center justify-between gap-3">
             <span className="text-hampi-600">Amount</span>
             <strong className="text-base text-hampi-900">
-              ₹{Number(booking.priceBreakdown?.totalAmount || 0).toLocaleString('en-IN')}
+              {displayAmount != null
+                ? `₹${Number(displayAmount).toLocaleString('en-IN')}`
+                : 'Price confirmed after approval'}
             </strong>
           </div>
 
@@ -109,13 +117,15 @@ export default function BookingSubmittedPage() {
                   : 'bg-amber-100 text-amber-900 border border-amber-300'
               }`}
             >
-              {isConfirmed ? 'Booked' : 'Pending'}
+              {isConfirmed ? 'Booked' : isRequest ? 'Pending (request)' : 'Pending'}
             </span>
           </div>
         </div>
 
         <p className="text-center text-xs text-hampi-700">
-          Your selected room and dates are held while our admin verifies and approves your booking.
+          {isRequest
+            ? 'Booking request. Details come from public sources and are confirmed on approval.'
+            : 'Your selected room and dates are held while our admin verifies and approves your booking.'}
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
