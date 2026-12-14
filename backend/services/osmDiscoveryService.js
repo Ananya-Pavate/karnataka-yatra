@@ -409,9 +409,9 @@ const discoverStaysForCoordinates = async (
 
   const radiusKm = Math.max(Number(maxRadiusKm) || 25, 1);
 
-  // Separate genuine DB stays within search radius (never synthetic sample listings)
+  // Genuine DB stays within search radius (and active bookable demo stays; exclude archived/unbookable samples)
   const genuineDbWithinRadius = (dbStays || []).filter((r) => {
-    if (r.isSampleListing === true) return false;
+    if (r.isSampleListing === true && (r.isActive === false || r.bookable !== true)) return false;
     if (!hasValidCoordinates(r.latitude, r.longitude)) return false;
     const d = haversineDistanceKm(lat, lon, r.latitude, r.longitude);
     return Number.isFinite(d) && d <= radiusKm;

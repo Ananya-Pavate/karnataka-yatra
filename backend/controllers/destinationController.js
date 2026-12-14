@@ -116,7 +116,7 @@ const getDestinationBySlug = async (req, res, next) => {
       Resort.find({
         approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
         isActive: true,
-        isSampleListing: { $ne: true },
+        $or: [{ isSampleListing: { $ne: true } }, { bookable: true }],
       })
         .populate('destination', 'name slug')
         .lean(),
@@ -160,7 +160,11 @@ const getDestinationBySlug = async (req, res, next) => {
 
     const allWithDistance = destHasValidCoords
       ? discoveredStays
-          .filter((r) => r.isSampleListing !== true && hasValidCoordinates(r.latitude, r.longitude))
+          .filter(
+            (r) =>
+              (r.isSampleListing !== true || (r.isActive !== false && r.bookable === true)) &&
+              hasValidCoordinates(r.latitude, r.longitude)
+          )
           .map((r) => {
             const distanceKm = haversineDistanceKm(
               destination.latitude,
@@ -276,7 +280,7 @@ const listAllDistricts = async (_req, res, next) => {
           $match: {
             approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
             isActive: true,
-            isSampleListing: { $ne: true },
+            $or: [{ isSampleListing: { $ne: true } }, { bookable: true }],
           },
         },
         { $group: { _id: '$district', count: { $sum: 1 } } },
@@ -326,7 +330,7 @@ const getDistrictDetail = async (req, res, next) => {
         district: districtObj.district,
         approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
         isActive: true,
-        isSampleListing: { $ne: true },
+        $or: [{ isSampleListing: { $ne: true } }, { bookable: true }],
       }).lean(),
       Destination.find({ district: { $ne: districtObj.district } }).lean(),
     ]);

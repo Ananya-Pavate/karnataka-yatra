@@ -37,6 +37,8 @@ export default function AdminDashboard() {
   const [listedSearch, setListedSearch] = useState('');
   const [listedActiveFilter, setListedActiveFilter] = useState('all');
   const [editingListed, setEditingListed] = useState(null);
+  const [makingBookable, setMakingBookable] = useState(null);
+  const [makeBookableBusy, setMakeBookableBusy] = useState(false);
 
   // Quick Add Destination CMS Form
   const [newDest, setNewDest] = useState({
@@ -102,23 +104,48 @@ export default function AdminDashboard() {
     loadAll();
   };
 
-  const verifyListedStayWithRoom = async (r) => {
-    const roomName = window.prompt('Verified room name:', 'Standard Room');
-    if (!roomName) return;
-    const priceRaw = window.prompt('Verified nightly price (INR, min 500):', '2500');
-    const pricePerNight = Number(priceRaw);
-    if (!Number.isFinite(pricePerNight) || pricePerNight < 500) {
-      setMsg('Valid price >= ₹500 is required.');
+  const openMakeBookableModal = (r) => {
+    setMakingBookable({
+      _id: r._id,
+      name: r.name,
+      roomName: 'Standard Room',
+      pricePerNight: r.startingPricePerNight ? String(r.startingPricePerNight) : '',
+      sourceNote: r.priceSourceNote || r.verifiedUrl || r.website || '',
+    });
+  };
+
+  const submitMakeBookable = async (e) => {
+    e.preventDefault();
+    if (!makingBookable || makeBookableBusy) return;
+    const pricePerNight = Number(makingBookable.pricePerNight);
+    if (!makingBookable.roomName.trim()) {
+      setMsg('Room name is required.');
       return;
     }
-    const priceSourceUrl = window.prompt('Official price source URL (optional):', r.verifiedUrl || r.website || '') || '';
-    const { data } = await api.post(`/resorts/${r._id}/verify-listing`, {
-      roomName: roomName.trim(),
-      pricePerNight,
-      priceSourceUrl: priceSourceUrl.trim(),
-    });
-    setMsg(data.message);
-    loadAll();
+    if (!Number.isFinite(pricePerNight) || pricePerNight < 500) {
+      setMsg('Price per night must be at least ₹500.');
+      return;
+    }
+    if (!makingBookable.sourceNote.trim()) {
+      setMsg('Source note explaining where the price came from is required.');
+      return;
+    }
+    try {
+      setMakeBookableBusy(true);
+      const { data } = await api.post(`/resorts/${makingBookable._id}/verify-listing`, {
+        roomName: makingBookable.roomName.trim(),
+        pricePerNight,
+        sourceNote: makingBookable.sourceNote.trim(),
+      });
+      setMsg(data.message || `"${makingBookable.name}" is now bookable.`);
+      setMakingBookable(null);
+      loadListedStays(listedPage, listedSearch, listedActiveFilter);
+      loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Failed to make stay bookable.');
+    } finally {
+      setMakeBookableBusy(false);
+    }
   };
 
   const searchAdminResorts = async (e) => {
@@ -622,11 +649,11 @@ export default function AdminDashboard() {
                       {r.listingStatus === 'listed' && (
                         <button
                           type="button"
-                          onClick={() => verifyListedStayWithRoom(r)}
+                          onClick={() => openMakeBookableModal(r)}
                           className="rounded-lg bg-mysore-400 px-2.5 py-1 text-[11px] font-bold text-hampi-900"
-                          title="Add verified room & price to make bookable"
+                          title="Add verified room, price & source note to make bookable"
                         >
-                          Set Price & Room
+                          Make bookable
                         </button>
                       )}
                       <button
@@ -807,10 +834,10 @@ export default function AdminDashboard() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => verifyListedStayWithRoom(r)}
+                      onClick={() => openMakeBookableModal(r)}
                       className="rounded-lg bg-mysore-400 px-2.5 py-1.5 font-bold text-hampi-900"
                     >
-                      Set Price & Room
+                      Make bookable
                     </button>
                   </div>
                 </div>
@@ -1462,6 +1489,73 @@ export default function AdminDashboard() {
       )}
 
       {tab === 'notifications' && <NotificationPanel />}
+
+      {makingBookable && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <form
+            onSubmit={submitMakeBookable}
+            className="w-full max-w-md space-y-3 rounded-2xl border border-hampi-200 bg-white p-6 shadow-xl"
+          >
+            <div>
+              <h3 className="font-serif text-xl font-bold text-hampi-900">Make Stay Bookable</h3>
+              <p className="mt-0.5 text-xs text-hampi-700">
+                Link <strong>{makingBookable.name}</strong> to the resort owner account, create a room, enable booking, and keep the public-source note.
+              </p>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-hampi-900">Room name</label>
+              <input
+                type="text"
+                required
+                value={makingBookable.roomName}
+                onChange={(e) => setMakingBookable({ ...makingBookable, roomName: e.target.value })}
+                placeholder="e.g. Standard Room or Riverfront Cottage"
+                className="mt-1 w-full rounded-xl border border-hampi-200 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-hampi-900">Price per night (₹)</label>
+              <input
+                type="number"
+                required
+                min={500}
+                step="1"
+                value={makingBookable.pricePerNight}
+                onChange={(e) => setMakingBookable({ ...makingBookable, pricePerNight: e.target.value })}
+                placeholder="Minimum ₹500"
+                className="mt-1 w-full rounded-xl border border-hampi-200 px-3 py-2 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-hampi-900">Source note</label>
+              <input
+                type="text"
+                required
+                value={makingBookable.sourceNote}
+                onChange={(e) => setMakingBookable({ ...makingBookable, sourceNote: e.target.value })}
+                placeholder="Where the price came from (e.g. property's website)"
+                className="mt-1 w-full rounded-xl border border-hampi-200 px-3 py-2 text-xs"
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setMakingBookable(null)}
+                className="rounded-xl border border-hampi-200 px-4 py-2 text-xs font-semibold text-hampi-700"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={makeBookableBusy}
+                className="rounded-xl bg-hampi-900 px-4 py-2 text-xs font-bold text-mysore-400 hover:bg-hampi-700 disabled:opacity-50"
+              >
+                {makeBookableBusy ? 'Saving...' : 'Save & Make Bookable'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

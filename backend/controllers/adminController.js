@@ -199,7 +199,10 @@ const listAllResorts = async (req, res, next) => {
     else if (req.query.isActive === 'false') filter.isActive = false;
 
     if (req.query.includeArchived !== 'true') {
-      filter.isSampleListing = { $ne: true };
+      filter.$and = filter.$and || [];
+      filter.$and.push({
+        $or: [{ isSampleListing: { $ne: true } }, { isActive: true, bookable: true }],
+      });
     }
     if (req.query.q) {
       const rx = { $regex: req.query.q, $options: 'i' };

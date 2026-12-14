@@ -22,7 +22,7 @@ const Package = require('../models/Package');
 const Blog = require('../models/Blog');
 const Festival = require('../models/Festival');
 const { ROLES, OWNER_APPROVAL_STATUS, RESORT_APPROVAL_STATUS } = require('../config/constants');
-const RESORTS_SEED = require('./resorts.seed');
+const { DEMO_RESTORE_SLUGS, restoreDemoSampleStays } = require('./restoreDemoStays');
 const { PACKAGES_SEED, BLOGS_SEED, FESTIVALS_SEED } = require('./content.seed');
 const env = require('../config/env');
 
@@ -211,15 +211,7 @@ const seedDemoUsersAndResorts = async () => {
     });
   }
 
-  const archivedRes = await Resort.updateMany(
-    { isSampleListing: true, isActive: true },
-    { $set: { isActive: false, sampleLabel: 'Archived sample listing' } }
-  );
-  if (archivedRes.modifiedCount > 0) {
-    console.log(
-      `[Seed] Archived ${archivedRes.modifiedCount} old sample stay(s) without deleting rooms or bookings.`
-    );
-  }
+  await restoreDemoSampleStays({ ownerUser: stayOwner });
 };
 
 const OSM_TYPE_MAP = {
@@ -247,10 +239,10 @@ const seedRealStays = async () => {
     return;
   }
 
-  // Ensure any legacy sample stays remain archived (never deleted)
+  // Ensure legacy non-demo sample stays remain archived (never deleted)
   await Resort.updateMany(
-    { isSampleListing: true, isActive: true },
-    { $set: { isActive: false, sampleLabel: 'Archived sample listing' } }
+    { isSampleListing: true, slug: { $nin: DEMO_RESTORE_SLUGS }, isActive: true },
+    { $set: { isActive: false, bookable: false, sampleLabel: 'Archived sample listing' } }
   );
 
   const rawStays = JSON.parse(fs.readFileSync(realStaysPath, 'utf8'));

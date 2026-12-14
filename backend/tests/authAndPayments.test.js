@@ -28,6 +28,7 @@ const PlatformSettings = require('../models/PlatformSettings');
 const { ROLES, OWNER_APPROVAL_STATUS, RESORT_APPROVAL_STATUS } = require('../config/constants');
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
+const { restoreDemoSampleStays, DEMO_RESTORE_CONFIG } = require('../data/restoreDemoStays');
 
 let server;
 let baseUrl;
@@ -2591,5 +2592,222 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     });
     assert.equal(markResolved.status, 200);
     assert.equal(markResolved.body.enquiry.status, 'resolved');
+  });
+
+  it('19. Admin Make bookable enforces RBAC + source note, links to owner, and demo sample restoration preserves rooms, bookings & closest-first sorting', async () => {
+    const [adminUser, ownerUser, custUser] = await Promise.all([
+      User.create({
+        name: 'Demo Bookable Admin',
+        email: 'makebookable.admin@example.com',
+        phone: '9845012901',
+        password: 'AdminPass#2026!',
+        role: ROLES.ADMIN,
+      }),
+      User.create({
+        name: 'Demo Bookable Owner',
+        email: 'makebookable.owner@example.com',
+        phone: '9845012902',
+        password: 'OwnerPass#2026!',
+        role: ROLES.RESORT_OWNER,
+        ownerProfile: {
+          businessName: 'Karnataka Stays Owner',
+          approvalStatus: OWNER_APPROVAL_STATUS.APPROVED,
+        },
+      }),
+      User.create({
+        name: 'Demo Bookable Customer',
+        email: 'makebookable.cust@example.com',
+        phone: '9845012903',
+        password: 'CustPass#2026!',
+        role: ROLES.CUSTOMER,
+      }),
+    ]);
+
+    const [loginAdmin, loginOwner, loginCust] = await Promise.all([
+      request('/api/auth/login', { method: 'POST', body: { email: adminUser.email, password: 'AdminPass#2026!' } }),
+      request('/api/auth/login', { method: 'POST', body: { email: ownerUser.email, password: 'OwnerPass#2026!' } }),
+      request('/api/auth/login', { method: 'POST', body: { email: custUser.email, password: 'CustPass#2026!' } }),
+    ]);
+    const adminToken = loginAdmin.body.token;
+    const ownerToken = loginOwner.body.token;
+    const custToken = loginCust.body.token;
+
+    // 1. Public OSM listed stay
+    const osmStay = await Resort.create({
+      name: 'Riverside Lodge OSM',
+      slug: 'riverside-lodge-osm-19',
+      district: 'Vijayanagara',
+      region: 'North Karnataka',
+      latitude: 15.336,
+      longitude: 76.462,
+      propertyType: 'Guest House',
+      stayGroup: 'Homestays',
+      listingStatus: 'listed',
+      bookable: false,
+      isSampleListing: false,
+      source: 'OpenStreetMap',
+      sourceId: 'node/99919001',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    // Owner or Customer cannot call Make bookable (403)
+    const ownerTry = await request(`/api/resorts/${osmStay._id}/verify-listing`, {
+      method: 'POST',
+      token: ownerToken,
+      body: { roomName: 'River Room', pricePerNight: 2200, sourceNote: 'https://riverside.example.com' },
+    });
+    assert.equal(ownerTry.status, 403);
+
+    const custTry = await request(`/api/resorts/${osmStay._id}/verify-listing`, {
+      method: 'POST',
+      token: custToken,
+      body: { roomName: 'River Room', pricePerNight: 2200, sourceNote: 'https://riverside.example.com' },
+    });
+    assert.equal(custTry.status, 403);
+
+    // Admin must provide a sourceNote explaining where price came from (400 if empty)
+    const missingSourceTry = await request(`/api/resorts/${osmStay._id}/verify-listing`, {
+      method: 'POST',
+      token: adminToken,
+      body: { roomName: 'River Room', pricePerNight: 2200 },
+    });
+    assert.equal(missingSourceTry.status, 400);
+
+    // Admin "Make bookable" succeeds -> links to resort_owner account, creates Room, sets bookable true, keeps OpenStreetMap source + priceSourceNote
+    const verifyRes = await request(`/api/resorts/${osmStay._id}/verify-listing`, {
+      method: 'POST',
+      token: adminToken,
+      body: {
+        roomName: 'Tungabhadra River Deluxe',
+        pricePerNight: 2600,
+        sourceNote: 'Official tariff page on property website',
+      },
+    });
+    assert.equal(verifyRes.status, 200);
+    assert.equal(verifyRes.body.resort.bookable, true);
+    assert.equal(verifyRes.body.resort.listingStatus, 'partnered');
+    assert.equal(verifyRes.body.resort.source, 'OpenStreetMap');
+    assert.equal(verifyRes.body.resort.priceSourceNote, 'Official tariff page on property website');
+    assert.equal(verifyRes.body.room.name, 'Tungabhadra River Deluxe');
+    assert.equal(verifyRes.body.room.pricePerNight, 2600);
+    const linkedOwner = await User.findById(verifyRes.body.resort.owner).lean();
+    assert.equal(linkedOwner.role, ROLES.RESORT_OWNER);
+
+    // 2. Restore archived sample stays: create 1 archived demo-eligible stay (with an existing room & past booking) + 1 non-demo archived sample
+    const hampiDest = await Destination.create({
+      name: 'Hampi Test Cluster',
+      name_kn: 'ಹಂಪಿ ಟೆಸ್ಟ್',
+      slug: 'hampi-demo-cluster-test',
+      district: 'Vijayanagara',
+      region: 'North Karnataka',
+      latitude: 15.335,
+      longitude: 76.46,
+      location: { type: 'Point', coordinates: [76.46, 15.335] },
+      category: 'Heritage',
+      best_season: 'Winter',
+      budget_level: 'mid-range',
+      short_description: 'UNESCO heritage stone ruins test cluster.',
+      image: '/images/destinations/hampi.jpg',
+    });
+
+    const firstDemo = DEMO_RESTORE_CONFIG[0];
+    const archivedDemoStay = await Resort.create({
+      name: 'Old NonGeneric Business Name',
+      slug: firstDemo.slug,
+      destination: hampiDest._id,
+      district: 'Vijayanagara',
+      region: 'North Karnataka',
+      latitude: 15.3189, // ~1.9 km from Hampi center
+      longitude: 76.4721,
+      propertyType: 'Heritage Resort',
+      stayGroup: 'Resorts',
+      isSampleListing: true,
+      sampleLabel: 'Archived sample listing',
+      listingStatus: 'listed',
+      bookable: false,
+      isActive: false,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+    });
+    const existingDemoRoom = await Room.create({
+      resort: archivedDemoStay._id,
+      name: 'Preserved Courtyard Room',
+      pricePerNight: 4500,
+      totalUnits: 3,
+      maxGuests: 2,
+      isActive: true,
+    });
+    const pastBooking = await Booking.create({
+      bookingCode: `KY-DEMO-${Date.now().toString(36).slice(-4).toUpperCase()}`,
+      customer: custUser._id,
+      resort: archivedDemoStay._id,
+      room: existingDemoRoom._id,
+      owner: ownerUser._id,
+      guestDetails: { name: custUser.name, email: custUser.email, phone: custUser.phone },
+      checkInDate: new Date(Date.now() + 60 * 86400000),
+      checkOutDate: new Date(Date.now() + 62 * 86400000),
+      nights: 2,
+      roomsBooked: 1,
+      guestsCount: 2,
+      priceBreakdown: {
+        pricePerNight: 4500,
+        roomSubtotal: 9000,
+        taxPercent: 12,
+        taxes: 1080,
+        totalAmount: 10080,
+        commissionPercent: 12,
+        platformCommission: 1080,
+        ownerPayout: 7920,
+      },
+      paymentMethod: 'upi',
+      status: 'confirmed',
+    });
+
+    const unrelatedArchivedSample = await Resort.create({
+      name: 'Hidden Old Sample Stay',
+      slug: 'hidden-old-sample-stay-19',
+      district: 'Vijayanagara',
+      region: 'North Karnataka',
+      latitude: 15.3355,
+      longitude: 76.4605,
+      propertyType: 'Hotel',
+      isSampleListing: true,
+      sampleLabel: 'Archived sample listing',
+      isActive: false,
+      bookable: false,
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+    });
+
+    await restoreDemoSampleStays({ ownerUser });
+
+    const restoredDoc = await Resort.findById(archivedDemoStay._id).lean();
+    assert.equal(restoredDoc.name, firstDemo.name);
+    assert.equal(restoredDoc.isActive, true);
+    assert.equal(restoredDoc.bookable, true);
+    assert.equal(restoredDoc.sampleLabel, 'Demo listing - sample data');
+    assert.equal(String(restoredDoc.owner), String(ownerUser._id));
+
+    // Rooms and past bookings remain linked and untouched
+    const roomsStill = await Room.find({ resort: archivedDemoStay._id }).lean();
+    assert.equal(roomsStill.length, 1);
+    assert.equal(String(roomsStill[0]._id), String(existingDemoRoom._id));
+    const bookingStill = await Booking.findById(pastBooking._id).populate('resort', 'name sampleLabel').lean();
+    assert.ok(bookingStill);
+    assert.equal(bookingStill.resort.name, firstDemo.name);
+
+    // Non-demo archived sample remains hidden (never restored or deleted)
+    const nonDemoStill = await Resort.findById(unrelatedArchivedSample._id).lean();
+    assert.equal(nonDemoStill.isActive, false);
+
+    // Closest stays first in Where to stay: OSM lodge (~0.24 km) appears BEFORE Demo resort (~2.2 km), and hidden archived sample does NOT appear
+    const destPage = await request(`/api/destinations/${hampiDest.slug}`);
+    assert.equal(destPage.status, 200);
+    const nearby = destPage.body.nearbyResorts;
+    assert.ok(nearby.some((r) => String(r._id) === String(osmStay._id)), 'OSM stay should appear');
+    assert.ok(nearby.some((r) => String(r._id) === String(archivedDemoStay._id)), 'Restored demo stay should appear');
+    assert.ok(!nearby.some((r) => String(r._id) === String(unrelatedArchivedSample._id)), 'Archived non-demo stay must stay hidden');
+    for (let i = 1; i < nearby.length; i += 1) {
+      assert.ok(nearby[i].distanceKm >= nearby[i - 1].distanceKm, 'Stays must remain sorted closest-first');
+    }
   });
 });

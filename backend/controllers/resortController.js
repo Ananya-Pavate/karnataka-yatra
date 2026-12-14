@@ -43,7 +43,9 @@ const listResorts = async (req, res, next) => {
     const filter = {
       approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
       isActive: true,
-      isSampleListing: { $ne: true },
+      $and: [
+        { $or: [{ isSampleListing: { $ne: true } }, { bookable: true }] },
+      ],
     };
 
     if (region) filter.region = region;
@@ -57,11 +59,13 @@ const listResorts = async (req, res, next) => {
     if (featured === 'true') filter.isFeatured = true;
     if (maxPrice) filter.startingPricePerNight = { $lte: Number(maxPrice), $gt: 0 };
     if (q) {
-      filter.$or = [
-        { name: { $regex: q, $options: 'i' } },
-        { district: { $regex: q, $options: 'i' } },
-        { address: { $regex: q, $options: 'i' } },
-      ];
+      filter.$and.push({
+        $or: [
+          { name: { $regex: q, $options: 'i' } },
+          { district: { $regex: q, $options: 'i' } },
+          { address: { $regex: q, $options: 'i' } },
+        ],
+      });
     }
 
     const pageNum = Math.max(parseInt(page, 10) || 1, 1);
@@ -446,7 +450,8 @@ const reviewClaimApproval = async (req, res, next) => {
 
 /**
  * POST /api/resorts/:id/verify-listing
- * Admin enters a verified price & room by hand on a listed stay to make it bookable.
+ * Admin enters a verified room name, nightly price, and source note on a listed stay
+ * to link it to a resort owner account and make it bookable while keeping public-source attribution.
  */
 const verifyAndEnableListing = async (req, res, next) => {
   try {
@@ -458,11 +463,28 @@ const verifyAndEnableListing = async (req, res, next) => {
       maxGuests = 2,
       taxPercent = 12,
       priceSourceUrl = '',
+      sourceNote = '',
+      priceSourceNote = '',
     } = req.body;
+
+    const cleanRoomName = String(roomName || '').trim();
+    if (!cleanRoomName) {
+      return next(new AppError('Room name is required.', 400));
+    }
 
     const numericPrice = Number(pricePerNight);
     if (!Number.isFinite(numericPrice) || numericPrice < 500) {
       return next(new AppError('Verified pricePerNight must be at least ₹500.', 400));
+    }
+
+    const resolvedSourceNote = String(sourceNote || priceSourceNote || priceSourceUrl || '').trim();
+    if (!resolvedSourceNote) {
+      return next(
+        new AppError(
+          'Source note explaining where the price came from is required (for example, property website).',
+          400
+        )
+      );
     }
 
     const resort = await Resort.findById(req.params.id);
@@ -470,9 +492,28 @@ const verifyAndEnableListing = async (req, res, next) => {
       return next(new AppError('Resort not found.', 404));
     }
 
+    let ownerId = resort.owner;
+    if (!ownerId) {
+      const approvedOwner = await User.findOne({
+        role: ROLES.RESORT_OWNER,
+        'ownerProfile.approvalStatus': 'approved',
+        isActive: true,
+      })
+        .sort({ createdAt: 1 })
+        .select('_id')
+        .lean();
+      const anyOwner =
+        approvedOwner ||
+        (await User.findOne({ role: ROLES.RESORT_OWNER, isActive: true })
+          .sort({ createdAt: 1 })
+          .select('_id')
+          .lean());
+      ownerId = anyOwner?._id || req.user._id;
+    }
+
     const room = await Room.create({
       resort: resort._id,
-      name: String(roomName).trim() || 'Standard Room',
+      name: cleanRoomName,
       roomType,
       pricePerNight: numericPrice,
       totalUnits: Math.max(parseInt(totalUnits, 10) || 1, 1),
@@ -483,11 +524,18 @@ const verifyAndEnableListing = async (req, res, next) => {
 
     const activeRooms = await Room.find({ resort: resort._id, isActive: true }).select('pricePerNight').lean();
     resort.startingPricePerNight = Math.min(...activeRooms.map((r) => r.pricePerNight));
-    resort.priceSourceUrl = String(priceSourceUrl || resort.verifiedUrl || resort.website || '').trim();
+    resort.priceSourceNote = resolvedSourceNote;
+    resort.priceSourceUrl = String(
+      priceSourceUrl ||
+        (/^https?:\/\//i.test(resolvedSourceNote) ? resolvedSourceNote : '') ||
+        resort.verifiedUrl ||
+        resort.website ||
+        ''
+    ).trim();
     resort.listingStatus = 'partnered';
     resort.bookable = true;
     resort.approvalStatus = RESORT_APPROVAL_STATUS.APPROVED;
-    resort.owner = resort.owner || req.user._id;
+    resort.owner = ownerId;
     resort.approvedBy = req.user._id;
     resort.approvedAt = resort.approvedAt || new Date();
     await resort.save();

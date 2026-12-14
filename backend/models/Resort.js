@@ -136,6 +136,11 @@ const resortSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    priceSourceNote: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     amenities: {
       type: [String],
       default: [],

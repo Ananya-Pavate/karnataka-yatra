@@ -206,7 +206,7 @@ const smartSearch = async (req, res, next) => {
       Resort.find({
         approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
         isActive: true,
-        isSampleListing: { $ne: true },
+        $or: [{ isSampleListing: { $ne: true } }, { bookable: true }],
       }).lean(),
     ]);
 
@@ -387,7 +387,11 @@ const smartSearch = async (req, res, next) => {
 
       const nearbyResorts = centerValid
         ? candidateResorts
-            .filter((r) => r.isSampleListing !== true && hasValidCoordinates(r.latitude, r.longitude))
+            .filter(
+              (r) =>
+                (r.isSampleListing !== true || (r.isActive !== false && r.bookable === true)) &&
+                hasValidCoordinates(r.latitude, r.longitude)
+            )
             .map((r) => {
               const distanceKm = haversineDistanceKm(
                 centerPoint.latitude,

@@ -268,7 +268,13 @@ export default function ResortDetailPage() {
   if (loading) return <div className="mx-auto max-w-7xl px-4 py-16 text-center">Loading stay...</div>;
   if (!resort) return <div className="mx-auto max-w-4xl px-4 py-16 text-center">Stay not found.</div>;
 
-  const isBookable = resort.listingStatus !== 'listed' && resort.bookable !== false;
+  const isBookable = resort.bookable === true && resort.listingStatus !== 'listed';
+  const isDemoListing = resort.isSampleListing === true;
+  const hasPublicSource =
+    !isBookable ||
+    resort.source === 'OpenStreetMap' ||
+    Boolean(resort.priceSourceNote) ||
+    Boolean(resort.priceSourceUrl);
   const hasPrice = Number(resort.startingPricePerNight) > 0;
   const hasRating = Number(resort.averageRating) > 0;
   const externalWebsite = resort.verifiedUrl || resort.website || '';
@@ -298,9 +304,19 @@ export default function ResortDetailPage() {
               <span className="rounded-full bg-mysore-400 px-3 py-0.5 text-xs font-bold text-hampi-900">
                 {resort.propertyType}
               </span>
-              <span className="rounded-full bg-white/15 px-3 py-0.5 text-xs font-semibold text-white">
-                {isBookable ? 'Owner-Managed • Bookable' : `${resort.source || 'OpenStreetMap'} Listing`}
-              </span>
+              {isDemoListing ? (
+                <span className="rounded-full bg-amber-300 px-3 py-0.5 text-xs font-bold text-hampi-900">
+                  {resort.sampleLabel || 'Demo listing - sample data'}
+                </span>
+              ) : (
+                <span className="rounded-full bg-white/15 px-3 py-0.5 text-xs font-semibold text-white">
+                  {isBookable
+                    ? resort.source === 'OpenStreetMap'
+                      ? 'Public Source • Bookable'
+                      : 'Owner-Managed • Bookable'
+                    : `${resort.source || 'OpenStreetMap'} Listing`}
+                </span>
+              )}
             </div>
             <h1 className="mt-3 font-serif text-2xl sm:text-3xl font-bold">{resort.name}</h1>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-hampi-100">
@@ -326,9 +342,10 @@ export default function ResortDetailPage() {
             ) : (
               <p className="mt-1 text-lg font-bold text-mysore-400">Contact for price</p>
             )}
-            {!isBookable && (
+            {hasPublicSource && (
               <p className="mt-1 text-[11px] text-hampi-200">
                 Details from public sources. Confirm with the property.
+                {resort.priceSourceNote ? ` Price source: ${resort.priceSourceNote}.` : ''}
               </p>
             )}
           </div>
@@ -345,6 +362,11 @@ export default function ResortDetailPage() {
             ) : (
               <p className="mt-2 text-sm text-hampi-700 leading-relaxed">
                 Details from public sources ({resort.source || 'OpenStreetMap'}). Confirm pricing, rooms, and availability directly with the property.
+              </p>
+            )}
+            {resort.priceSourceNote && (
+              <p className="mt-2 text-xs text-hampi-700">
+                <strong>Verified Price Source:</strong> {resort.priceSourceNote}
               </p>
             )}
             {externalWebsite && (

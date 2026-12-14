@@ -14,8 +14,12 @@ export default function ResortCard({ resort }) {
   const navigate = useNavigate();
   const saved = isWishlisted('resort', resort._id);
 
-  const isListed = resort.listingStatus === 'listed' || resort.bookable === false;
+  const isBookable = resort.bookable === true && resort.listingStatus !== 'listed';
+  const isListed = !isBookable;
   const isOsm = resort.source === 'OpenStreetMap';
+  const isDemoListing = resort.isSampleListing === true;
+  const hasPublicSource =
+    isListed || isOsm || Boolean(resort.priceSourceNote) || Boolean(resort.priceSourceUrl);
   const canWishlist = typeof resort._id === 'string' && /^[0-9a-fA-F]{24}$/.test(resort._id);
   const hasPrice = Number(resort.startingPricePerNight) > 0;
   const hasRating = Number(resort.averageRating) > 0;
@@ -45,13 +49,17 @@ export default function ResortCard({ resort }) {
           <span className="rounded-full bg-hampi-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-mysore-400">
             {resort.propertyType}
           </span>
-          {isListed ? (
+          {isDemoListing ? (
+            <span className="rounded-full bg-mysore-400 px-2 py-0.5 text-[10px] font-bold text-hampi-900">
+              {resort.sampleLabel || 'Demo listing - sample data'}
+            </span>
+          ) : isListed ? (
             <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-hampi-800">
               {isOsm ? 'OSM Listing' : 'Public Listing'}
             </span>
           ) : (
             <span className="rounded-full bg-ghats-700/90 px-2 py-0.5 text-[10px] font-bold text-white">
-              Owner Managed
+              {isOsm ? 'Public Source • Bookable' : 'Owner Managed'}
             </span>
           )}
         </div>
@@ -115,9 +123,10 @@ export default function ResortCard({ resort }) {
           </p>
         )}
 
-        {isListed && (
+        {hasPublicSource && (
           <p className="mt-2 text-[10px] text-hampi-600">
-            {isOsm ? 'Source: OpenStreetMap. Confirm details directly with property.' : 'Details from public sources. Confirm with the property.'}
+            Details from public sources. Confirm with the property.
+            {resort.priceSourceNote ? ` Price source: ${resort.priceSourceNote}.` : ''}
           </p>
         )}
 
@@ -136,7 +145,7 @@ export default function ResortCard({ resort }) {
             )}
           </div>
           <span className="rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
-            {isListed ? 'Enquire' : 'Book now'}
+            {isBookable ? 'Book now' : 'Enquire'}
           </span>
         </div>
       </div>
