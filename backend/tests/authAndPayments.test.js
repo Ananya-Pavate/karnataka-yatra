@@ -3711,4 +3711,33 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     const skLakeSlugs = skLakes.body.destinations.map((d) => d.slug);
     assert.ok(skLakeSlugs.includes('krs-reservoir') && skLakeSlugs.includes('kabini-backwaters') && skLakeSlugs.includes('bhadra-reservoir') && skLakeSlugs.includes('honnemaradu'));
   });
+
+  it('27. How to Reach directions endpoint supports all 5 travel modes, validates coordinates, separates straight-line distance, & provides external navigation links', async () => {
+    const badRes = await request('/api/location/directions?fromLat=invalid&fromLon=77&toLat=15&toLon=76&mode=driving');
+    assert.equal(badRes.status, 400);
+
+    for (const mode of ['driving', 'two_wheeler', 'walking', 'cycling', 'transit']) {
+      const res = await request(
+        `/api/location/directions?fromLat=12.9716&fromLon=77.5946&toLat=15.335&toLon=76.46&mode=${mode}`
+      );
+      assert.equal(res.status, 200, `Failed for mode ${mode}`);
+      assert.equal(res.body.mode, mode);
+      assert.ok(
+        res.body.straightLineKm > 280 && res.body.straightLineKm < 300,
+        `Expected ~290 km straight-line for Bengaluru->Hampi, got ${res.body.straightLineKm}`
+      );
+      assert.ok(res.body.externalLinks?.googleMaps?.includes('google.com/maps/dir'));
+      assert.ok(res.body.externalLinks?.openStreetMap?.includes('openstreetmap.org/directions'));
+
+      if (mode === 'transit') {
+        assert.equal(res.body.isExternalOnly, true);
+        assert.ok(res.body.externalLinks.ksrtcPortal);
+        assert.ok(res.body.externalLinks.irctcPortal);
+      } else {
+        assert.equal(res.body.isExternalOnly, false);
+        assert.ok(Array.isArray(res.body.routes));
+        assert.match(res.body.trafficDisclaimer, /not live traffic/i);
+      }
+    }
+  });
 });

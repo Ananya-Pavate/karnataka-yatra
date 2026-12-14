@@ -16,6 +16,88 @@ const USER_AGENT =
 const ROUTE_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const MAX_ROUTE_CACHE = 500;
 const routeCache = new Map();
+const directionsCache = new Map();
+
+const VALID_TRAVEL_MODES = new Set(['driving', 'two_wheeler', 'walking', 'cycling', 'transit']);
+
+const OSRM_PROFILE_ENDPOINTS = {
+  driving: ['https://router.project-osrm.org/route/v1/driving'],
+  two_wheeler: ['https://router.project-osrm.org/route/v1/driving'],
+  walking: [
+    'https://routing.openstreetmap.de/routed-foot/route/v1/foot',
+    'https://router.project-osrm.org/route/v1/foot',
+  ],
+  cycling: [
+    'https://routing.openstreetmap.de/routed-bike/route/v1/bike',
+    'https://router.project-osrm.org/route/v1/cycling',
+  ],
+};
+
+const downsampleLatLngs = (coords = [], maxPoints = 320) => {
+  if (!Array.isArray(coords) || coords.length <= maxPoints) {
+    return coords.map(([lon, lat]) => [Number(lat.toFixed(5)), Number(lon.toFixed(5))]);
+  }
+  const step = (coords.length - 1) / (maxPoints - 1);
+  const out = [];
+  for (let i = 0; i < maxPoints; i++) {
+    const idx = Math.min(coords.length - 1, Math.round(i * step));
+    const [lon, lat] = coords[idx];
+    out.push([Number(lat.toFixed(5)), Number(lon.toFixed(5))]);
+  }
+  return out;
+};
+
+const buildStepInstruction = (step = {}) => {
+  const m = step.maneuver || {};
+  const type = m.type || 'continue';
+  const modifier = m.modifier ? m.modifier.replace(/_/g, ' ') : '';
+  const road = step.name || step.ref || '';
+
+  if (type === 'depart') return road ? `Head ${modifier || 'out'} on ${road}` : `Depart ${modifier || 'from start'}`;
+  if (type === 'arrive') return 'Arrive at destination';
+  if (type === 'roundabout' || type === 'rotary') {
+    const exitText = m.exit ? `take exit ${m.exit}` : 'exit the roundabout';
+    return road ? `At the roundabout, ${exitText} onto ${road}` : `At the roundabout, ${exitText}`;
+  }
+  if (step.mode === 'ferry') return road ? `Take the ferry (${road})` : 'Take the ferry crossing';
+  if (type === 'turn' || type === 'end of road' || type === 'fork' || type === 'off ramp' || type === 'on ramp') {
+    const verb = modifier ? `Turn ${modifier}` : 'Continue';
+    return road ? `${verb} onto ${road}` : verb;
+  }
+  if (type === 'merge') return road ? `Merge ${modifier || ''} onto ${road}`.replace(/\s+/g, ' ') : 'Merge ahead';
+  return road ? `Continue on ${road}` : 'Continue straight';
+};
+
+const buildExternalMapLinks = (fromLat, fromLon, toLat, toLon, mode) => {
+  const gMode =
+    mode === 'walking'
+      ? 'walking'
+      : mode === 'cycling'
+      ? 'bicycling'
+      : mode === 'transit'
+      ? 'transit'
+      : mode === 'two_wheeler'
+      ? 'two-wheeler'
+      : 'driving';
+
+  const osmEngine =
+    mode === 'walking'
+      ? 'fossgis_osrm_foot'
+      : mode === 'cycling'
+      ? 'fossgis_osrm_bike'
+      : 'fossgis_osrm_car';
+
+  return {
+    googleMaps: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+      `${fromLat},${fromLon}`
+    )}&destination=${encodeURIComponent(`${toLat},${toLon}`)}&travelmode=${encodeURIComponent(gMode)}`,
+    openStreetMap: `https://www.openstreetmap.org/directions?engine=${osmEngine}&route=${encodeURIComponent(
+      `${fromLat},${fromLon};${toLat},${toLon}`
+    )}`,
+    ksrtcPortal: 'https://ksrtc.in',
+    irctcPortal: 'https://www.irctc.co.in',
+  };
+};
 
 const fetchJsonWithTimeout = async (url, timeoutMs = 4500) => {
   const controller = new AbortController();
@@ -312,8 +394,153 @@ const getRouteDistance = async (req, res, next) => {
   }
 };
 
+/**
+ * GET /api/location/directions?fromLat=...&fromLon=...&toLat=...&toLon=...&mode=driving|two_wheeler|walking|cycling|transit
+ * Returns full multi-mode OpenStreetMap OSRM route geometry, road names, turn-by-turn steps,
+ * alternative routes, toll/ferry notes where available, and external navigation links.
+ */
+const getDirections = async (req, res, next) => {
+  try {
+    const fromLat = Number(req.query.fromLat);
+    const fromLon = Number(req.query.fromLon);
+    const toLat = Number(req.query.toLat);
+    const toLon = Number(req.query.toLon);
+    const rawMode = String(req.query.mode || 'driving').trim().toLowerCase();
+    const mode = VALID_TRAVEL_MODES.has(rawMode) ? rawMode : 'driving';
+
+    if (!hasValidCoordinates(fromLat, fromLon) || !hasValidCoordinates(toLat, toLon)) {
+      return next(
+        new AppError('Valid fromLat, fromLon, toLat, and toLon coordinates are required.', 400)
+      );
+    }
+
+    const straightLineKm = haversineDistanceKm(fromLat, fromLon, toLat, toLon);
+    const externalLinks = buildExternalMapLinks(fromLat, fromLon, toLat, toLon, mode);
+
+    if (mode === 'transit') {
+      return res.status(200).json({
+        success: true,
+        mode: 'transit',
+        straightLineKm,
+        isExternalOnly: true,
+        notice:
+          'Live public transport schedules (KSRTC buses, trains, metro) are not hosted internally. Use the external journey planners below for up-to-date public transit options.',
+        routes: [],
+        externalLinks,
+      });
+    }
+
+    const cacheKey = `${mode}:${fromLat.toFixed(3)},${fromLon.toFixed(3)}->${toLat.toFixed(
+      3
+    )},${toLon.toFixed(3)}`;
+    const cached = directionsCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return res.status(200).json({
+        ...cached.payload,
+        straightLineKm,
+        externalLinks,
+        cached: true,
+      });
+    }
+
+    let osrmRoutes = [];
+    let providerName = null;
+
+    if (process.env.NODE_ENV !== 'test') {
+      const endpoints = OSRM_PROFILE_ENDPOINTS[mode] || OSRM_PROFILE_ENDPOINTS.driving;
+      for (const base of endpoints) {
+        const url = `${base}/${fromLon},${fromLat};${toLon},${toLat}?overview=full&geometries=geojson&steps=true&alternatives=true`;
+        const data = await fetchJsonWithTimeout(url, 6000);
+        if (data?.code === 'Ok' && Array.isArray(data.routes) && data.routes.length > 0) {
+          osrmRoutes = data.routes.slice(0, 3);
+          providerName = base.includes('openstreetmap.de')
+            ? 'OpenStreetMap Routing (FOSSGIS OSRM)'
+            : 'OpenStreetMap Routing (OSRM)';
+          break;
+        }
+      }
+    }
+
+    const formattedRoutes = osrmRoutes.map((route, idx) => {
+      const distanceKm = Number((route.distance / 1000).toFixed(1));
+      const durationMinutes = Math.max(1, Math.round(route.duration / 60));
+      const legs = Array.isArray(route.legs) ? route.legs : [];
+      const summary =
+        legs
+          .map((l) => l.summary)
+          .filter(Boolean)
+          .join(' → ') || `Route ${idx + 1}`;
+
+      const rawSteps = legs.flatMap((l) => (Array.isArray(l.steps) ? l.steps : []));
+      let hasFerry = false;
+      let hasTollHint = false;
+
+      const steps = rawSteps.slice(0, 80).map((s) => {
+        const isFerry = s.mode === 'ferry';
+        const roadLabel = [s.name, s.ref].filter(Boolean).join(' / ');
+        const isToll = /\b(toll|expressway|nh\s*48|nh\s*275|nice\s*road)\b/i.test(roadLabel);
+        if (isFerry) hasFerry = true;
+        if (isToll) hasTollHint = true;
+        return {
+          instruction: buildStepInstruction(s),
+          roadName: roadLabel,
+          distanceKm: Number((Number(s.distance || 0) / 1000).toFixed(2)),
+          durationMinutes: Math.max(0, Math.round(Number(s.duration || 0) / 60)),
+          isFerry,
+          isToll,
+        };
+      });
+
+      const geometry = downsampleLatLngs(route.geometry?.coordinates || []);
+
+      return {
+        index: idx,
+        label: idx === 0 ? 'Recommended Route' : `Alternative Route ${idx}`,
+        summary,
+        distanceKm,
+        durationMinutes,
+        hasFerry,
+        hasTollHint,
+        geometry,
+        steps,
+      };
+    });
+
+    const payload = {
+      success: true,
+      mode,
+      straightLineKm,
+      isExternalOnly: false,
+      provider: providerName,
+      trafficDisclaimer:
+        'Estimated travel time based on OpenStreetMap road data (not live traffic).',
+      modeNote:
+        mode === 'two_wheeler'
+          ? 'Two-wheeler route uses the OpenStreetMap road network; verify any expressway two-wheeler restrictions locally.'
+          : '',
+      routes: formattedRoutes,
+      externalLinks,
+      cached: false,
+    };
+
+    if (directionsCache.size >= MAX_ROUTE_CACHE) {
+      const firstKey = directionsCache.keys().next().value;
+      if (firstKey) directionsCache.delete(firstKey);
+    }
+    directionsCache.set(cacheKey, {
+      payload,
+      expiresAt: Date.now() + 3 * 60 * 60 * 1000,
+    });
+
+    return res.status(200).json(payload);
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   geocodeLocation,
   reverseGeocodeLocation,
   getRouteDistance,
+  getDirections,
 };

@@ -4,44 +4,33 @@
 // - Supports manual city / area / PIN code fallback when permission is denied or unavailable
 // - Persists active location across pages so distances update everywhere immediately
 // ==============================================================================
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import api from '../api/client';
 import { hasValidCoords } from '../utils/distance';
 
-const STORAGE_KEY = 'osmw_user_location_v1';
-
-const loadSavedLocation = () => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && hasValidCoords(parsed.latitude, parsed.longitude)) {
-      return parsed;
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return null;
-};
+const LEGACY_STORAGE_KEY = 'osmw_user_location_v1';
 
 const LocationContext = createContext(null);
 
 export function LocationProvider({ children }) {
-  const [userLocation, setUserLocationState] = useState(loadSavedLocation);
+  // Keep precise user location in memory for the active session only (never persisted permanently)
+  const [userLocation, setUserLocationState] = useState(null);
   // status: 'idle' | 'locating' | 'granted' | 'denied' | 'unavailable' | 'manual'
-  const [status, setStatus] = useState(() => (loadSavedLocation() ? 'manual' : 'idle'));
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const saveLocation = useCallback((loc, nextStatus) => {
     setUserLocationState(loc);
     setStatus(nextStatus);
     setErrorMsg('');
-    try {
-      if (loc) localStorage.setItem(STORAGE_KEY, JSON.stringify(loc));
-      else localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore storage errors
-    }
   }, []);
 
   const requestCurrentLocation = useCallback(() => {

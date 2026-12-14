@@ -41,6 +41,7 @@ import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
 import CustomBudgetFilter from '../../components/filters/CustomBudgetFilter';
 import LocationBar from '../../components/location/LocationBar';
+import HowToReachPanel from '../../components/location/HowToReachPanel';
 import { formatDisplayName } from '../../utils/formatters';
 import { haversineKm, formatDistanceKm, formatDurationMinutes } from '../../utils/distance';
 
@@ -49,11 +50,12 @@ const STAY_GROUPS = ['All', 'Resorts', 'Hotels', 'Homestays', 'Budget stays'];
 export default function DestinationDetailPage() {
   const { slug } = useParams();
   const { user, isWishlisted, toggleWishlist } = useAuth();
-  const { userLocation } = useUserLocation();
+  const { userLocation, requestCurrentLocation } = useUserLocation();
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(true);
   const [routeInfo, setRouteInfo] = useState(null);
   const [routeLoading, setRouteLoading] = useState(false);
+  const [directionTarget, setDirectionTarget] = useState(null);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [reviewBookingId, setReviewBookingId] = useState('');
@@ -81,8 +83,20 @@ export default function DestinationDetailPage() {
   };
 
   useEffect(() => {
+    setDirectionTarget(null);
     loadDetail();
   }, [slug]);
+
+  const openHowToReach = (targetPlace) => {
+    if (targetPlace) setDirectionTarget(targetPlace);
+    if (!userLocation) {
+      requestCurrentLocation();
+    }
+    setTimeout(() => {
+      const el = document.getElementById('how-to-reach-navigation');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  };
 
   useEffect(() => {
     const dest = payload?.destination;
@@ -370,14 +384,24 @@ export default function DestinationDetailPage() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => toggleWishlist('destination', destination._id)}
-            className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-hampi-900 shadow hover:bg-hampi-100"
-          >
-            <Heart className={`h-4 w-4 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
-            {saved ? 'Saved in Wishlist' : 'Save Place'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openHowToReach(destination)}
+              className="flex items-center gap-2 rounded-full bg-mysore-400 px-4 py-2 text-xs font-bold text-hampi-900 shadow hover:bg-mysore-300"
+            >
+              <Navigation className="h-4 w-4" />
+              How to Reach
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleWishlist('destination', destination._id)}
+              className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-hampi-900 shadow hover:bg-hampi-100"
+            >
+              <Heart className={`h-4 w-4 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
+              {saved ? 'Saved in Wishlist' : 'Save Place'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -680,8 +704,15 @@ export default function DestinationDetailPage() {
             </div>
           </section>
 
+          {/* Interactive How to Reach – Navigation & Multi-Mode Directions */}
+          <HowToReachPanel
+            target={directionTarget || destination}
+            mainDestination={destination}
+            onResetToMain={() => setDirectionTarget(destination)}
+          />
+
           <section className="rounded-2xl border border-hampi-200 bg-white p-6 shadow-sm">
-            <h2 className="font-serif text-xl font-bold text-hampi-900 mb-4">How to Reach</h2>
+            <h2 className="font-serif text-xl font-bold text-hampi-900 mb-4">Travel Connections Overview</h2>
             <div className="grid gap-4 sm:grid-cols-3 text-sm">
               <div className="rounded-xl bg-hampi-50 p-3.5">
                 <p className="flex items-center gap-1.5 font-bold text-hampi-900"><Plane className="h-4 w-4 text-hampi-500" /> By Air</p>
@@ -1026,11 +1057,22 @@ export default function DestinationDetailPage() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {nearbyDestinations.map((dest) => (
-              <DestinationCard
-                key={dest._id}
-                destination={dest}
-                referencePlaceName={displayName}
-              />
+              <div key={dest._id} className="flex flex-col gap-2">
+                <div className="flex-1">
+                  <DestinationCard
+                    destination={dest}
+                    referencePlaceName={displayName}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openHowToReach(dest)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-hampi-200 bg-white px-3 py-2 text-xs font-semibold text-ghats-800 shadow-sm transition hover:border-ghats-700 hover:bg-emerald-50"
+                >
+                  <Navigation className="h-3.5 w-3.5" />
+                  Directions to {formatDisplayName(dest.name)}
+                </button>
+              </div>
             ))}
           </div>
         </section>
