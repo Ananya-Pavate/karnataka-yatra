@@ -27,8 +27,8 @@ const syncCuratedDestinationsIfNeeded = async () => {
         source: { $in: ['KSTDC (Public Tariff)', 'Jungle Lodges & Resorts'] },
       }),
       Resort.countDocuments({
-        name: 'Hotel Mayura Hoysala Mysuru (KSTDC)',
-        'images.0.url': { $exists: true, $ne: '' },
+        name: 'The Hans Hotel',
+        'images.2.url': { $exists: true, $ne: '' },
       }),
     ]);
     if (totalCount < 224 || incompleteCount > 0) {

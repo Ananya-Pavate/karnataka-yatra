@@ -5,7 +5,19 @@
 // ==============================================================================
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { MapPin, Star, CheckCircle2, Calendar, ShieldCheck, CreditCard, Download } from 'lucide-react';
+import {
+  MapPin,
+  Star,
+  CheckCircle2,
+  Calendar,
+  ShieldCheck,
+  CreditCard,
+  Download,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Images,
+} from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
@@ -28,6 +40,8 @@ export default function ResortDetailPage() {
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [calendar, setCalendar] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   // Booking Form State
   const [checkInDate, setCheckInDate] = useState(addDaysIso(3));
@@ -333,19 +347,66 @@ export default function ResortDetailPage() {
   const estTaxes = Math.round((estSubtotal * (selectedRoom?.taxPercent || 12)) / 100);
   const estTotal = estSubtotal + estTaxes;
 
+  const galleryImages = (resort.images || []).filter((img) => img && img.url);
+  const primaryPhoto = galleryImages[activePhotoIndex] || galleryImages[0] || null;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      {/* Header & Gallery */}
+      {/* Header & Property Photo Gallery */}
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="md:col-span-2 overflow-hidden rounded-3xl h-72 sm:h-96 bg-hampi-100">
-          <ImageWithFallback
-            src={resort.images?.[0]?.url}
-            title={resort.name}
-            subtitle={`${resort.district} • ${resort.propertyType}`}
-            region={resort.region}
-            alt={resort.images?.[0]?.alt || `${resort.name} in ${resort.district}`}
-            className="h-full w-full object-cover"
-          />
+        <div className="md:col-span-2 space-y-3">
+          <div className="relative overflow-hidden rounded-3xl h-72 sm:h-96 bg-stone-100">
+            <button
+              type="button"
+              onClick={() => galleryImages.length > 0 && setLightboxIndex(activePhotoIndex)}
+              disabled={galleryImages.length === 0}
+              className="block h-full w-full text-left disabled:cursor-default"
+              aria-label={`View ${resort.name} photo gallery`}
+            >
+              <ImageWithFallback
+                src={primaryPhoto?.url}
+                title={resort.name}
+                subtitle={`${resort.district} • ${resort.propertyType}`}
+                region={resort.region}
+                alt={primaryPhoto?.alt || `${resort.name} in ${resort.district}`}
+                className="h-full w-full object-cover"
+              />
+            </button>
+            {galleryImages.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(activePhotoIndex)}
+                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-hampi-900/85 px-3 py-1.5 text-xs font-bold text-white shadow hover:bg-hampi-900"
+              >
+                <Images className="h-3.5 w-3.5 text-mysore-400" />
+                View Gallery ({galleryImages.length} photos)
+              </button>
+            )}
+          </div>
+
+          {galleryImages.length > 1 && (
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
+              {galleryImages.slice(0, 4).map((img, idx) => (
+                <button
+                  key={`${img.url}-${idx}`}
+                  type="button"
+                  onClick={() => setActivePhotoIndex(idx)}
+                  className={`overflow-hidden rounded-xl border-2 aspect-[16/10] bg-stone-100 transition ${
+                    activePhotoIndex === idx
+                      ? 'border-hampi-900 ring-2 ring-mysore-400/60'
+                      : 'border-transparent opacity-80 hover:opacity-100'
+                  }`}
+                >
+                  <ImageWithFallback
+                    src={img.url}
+                    alt={img.alt || `${resort.name} photo ${idx + 1}`}
+                    title={resort.name}
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="rounded-3xl bg-hampi-900 p-6 text-white flex flex-col justify-between">
           <div>
@@ -389,7 +450,7 @@ export default function ResortDetailPage() {
                 <span className="text-xs font-normal text-hampi-100">/ night onwards</span>
               </p>
             ) : (
-              <p className="mt-1 text-lg font-bold text-mysore-400">Contact for price</p>
+              <p className="mt-1 text-lg font-bold text-mysore-400">Price on request</p>
             )}
             {hasPublicSource && (
               <p className="mt-1 text-[11px] text-hampi-200">
@@ -911,6 +972,66 @@ export default function ResortDetailPage() {
           </div>
         </aside>
       </div>
+
+      {/* Full Property Photo Gallery Lightbox */}
+      {lightboxIndex !== null && galleryImages[lightboxIndex] && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          onClick={() => setLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${resort.name} full photo gallery`}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(null)}
+            aria-label="Close gallery"
+            className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
+          >
+            <X className="h-6 w-6" />
+          </button>
+
+          {galleryImages.length > 1 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIndex((i) => (i - 1 + galleryImages.length) % galleryImages.length);
+              }}
+              aria-label="Previous photo"
+              className="absolute left-3 sm:left-6 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+          )}
+
+          <div className="max-h-[85vh] max-w-4xl text-center" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={galleryImages[lightboxIndex].url}
+              alt={galleryImages[lightboxIndex].alt || `${resort.name} photo ${lightboxIndex + 1}`}
+              referrerPolicy="no-referrer"
+              className="mx-auto max-h-[75vh] w-auto rounded-2xl object-contain"
+            />
+            <p className="mt-3 text-xs text-white/85">
+              {galleryImages[lightboxIndex].alt || resort.name} ({lightboxIndex + 1} / {galleryImages.length})
+            </p>
+          </div>
+
+          {galleryImages.length > 1 && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxIndex((i) => (i + 1) % galleryImages.length);
+              }}
+              aria-label="Next photo"
+              className="absolute right-3 sm:right-6 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
