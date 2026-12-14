@@ -43,8 +43,11 @@ const listResorts = async (req, res, next) => {
       bookable,
       featured,
       q,
+      budgetPerNight,
       minPrice,
       maxPrice,
+      minRating,
+      sort,
       page = 1,
       limit = 20,
     } = req.query;
@@ -68,14 +71,30 @@ const listResorts = async (req, res, next) => {
     if (bookable === 'false') filter.bookable = false;
     if (featured === 'true') filter.isFeatured = true;
 
-    const hasMin = minPrice !== undefined && String(minPrice).trim() !== '' && Number.isFinite(Number(minPrice));
-    const hasMax = maxPrice !== undefined && String(maxPrice).trim() !== '' && Number.isFinite(Number(maxPrice));
+    const parsePriceParam = (raw) => {
+      if (raw === undefined || raw === null) return null;
+      const cleaned = String(raw).replace(/[₹,\s]/g, '').trim();
+      if (cleaned === '') return null;
+      const num = Number(cleaned);
+      return Number.isFinite(num) && num >= 0 ? num : null;
+    };
+
+    const minPriceNum = parsePriceParam(minPrice);
+    const maxPriceNum = parsePriceParam(budgetPerNight !== undefined ? budgetPerNight : maxPrice);
+    const hasMin = minPriceNum !== null && minPriceNum > 0;
+    const hasMax = maxPriceNum !== null && maxPriceNum > 0;
     if (hasMin || hasMax) {
       const priceCond = { $gt: 0 };
-      if (hasMin && Number(minPrice) > 0) priceCond.$gte = Number(minPrice);
-      if (hasMax && Number(maxPrice) >= 0) priceCond.$lte = Number(maxPrice);
+      if (hasMin) priceCond.$gte = minPriceNum;
+      if (hasMax) priceCond.$lte = maxPriceNum;
       filter.startingPricePerNight = priceCond;
     }
+
+    const minRatingNum = Number(minRating);
+    if (Number.isFinite(minRatingNum) && minRatingNum > 0) {
+      filter.averageRating = { $gte: minRatingNum };
+    }
+
     if (q) {
       filter.$and.push({
         $or: [
@@ -88,6 +107,29 @@ const listResorts = async (req, res, next) => {
 
     const pageNum = Math.max(parseInt(page, 10) || 1, 1);
     const limitNum = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 60);
+
+    const sortStaysArray = (arr, sortKey) => {
+      const key = String(sortKey || '').toLowerCase();
+      return [...arr].sort((a, b) => {
+        if (key === 'price_asc') {
+          const pa = Number(a.startingPricePerNight) > 0 ? Number(a.startingPricePerNight) : Number.MAX_SAFE_INTEGER;
+          const pb = Number(b.startingPricePerNight) > 0 ? Number(b.startingPricePerNight) : Number.MAX_SAFE_INTEGER;
+          return pa - pb || (a.distanceKm ?? 0) - (b.distanceKm ?? 0);
+        }
+        if (key === 'price_desc') {
+          const pa = Number(a.startingPricePerNight) > 0 ? Number(a.startingPricePerNight) : 0;
+          const pb = Number(b.startingPricePerNight) > 0 ? Number(b.startingPricePerNight) : 0;
+          return pb - pa || (a.distanceKm ?? 0) - (b.distanceKm ?? 0);
+        }
+        if (key === 'rating') {
+          return (b.averageRating || 0) - (a.averageRating || 0) || (a.distanceKm ?? 0) - (b.distanceKm ?? 0);
+        }
+        return (
+          (a.distanceKm ?? Number.MAX_SAFE_INTEGER) - (b.distanceKm ?? Number.MAX_SAFE_INTEGER) ||
+          Number(Boolean(b.bookable)) - Number(Boolean(a.bookable))
+        );
+      });
+    };
 
     const destKey = String(destinationSlug || destination || '').trim();
     if (destKey) {
@@ -113,11 +155,13 @@ const listResorts = async (req, res, next) => {
         });
       }
 
-      const matchingDb = await Resort.find(filter)
+      // Enforce destination's own region so nearby-town expansion never crosses regions
+      const destFilter = { ...filter, region: destDoc.region };
+      const matchingDb = await Resort.find(destFilter)
         .populate('destination', 'name name_kn slug')
         .lean();
 
-      const nearDest = matchingDb
+      const scored = matchingDb
         .filter((r) => hasValidCoordinates(r.latitude, r.longitude))
         .map((r) => {
           const distanceKm = haversineDistanceKm(
@@ -133,15 +177,26 @@ const listResorts = async (req, res, next) => {
             nearestDestinationName: r.destination?.name || destDoc.name,
           };
         })
-        .filter((r) => Number.isFinite(r.distanceKm) && r.distanceKm <= 25)
-        .sort(
-          (a, b) =>
-            a.distanceKm - b.distanceKm ||
-            Number(Boolean(b.bookable)) - Number(Boolean(a.bookable))
-        );
+        .filter((r) => Number.isFinite(r.distanceKm));
 
-      const totalNear = nearDest.length;
-      const paged = nearDest.slice((pageNum - 1) * limitNum, pageNum * limitNum);
+      const within25 = scored.filter((r) => r.distanceKm <= 25);
+      let effectiveRadiusKm = 25;
+      let widenedToNearbyTowns = false;
+      let selected = within25;
+
+      if (within25.length === 0) {
+        const within60 = scored.filter((r) => r.distanceKm <= 60);
+        if (within60.length > 0) {
+          effectiveRadiusKm = 60;
+          widenedToNearbyTowns = true;
+          selected = within60;
+        }
+      }
+
+      const effectiveDestSort = sort || (hasMax ? 'price_asc' : 'distance');
+      const sortedNear = sortStaysArray(selected, effectiveDestSort);
+      const totalNear = sortedNear.length;
+      const paged = sortedNear.slice((pageNum - 1) * limitNum, pageNum * limitNum);
 
       return res.status(200).json({
         success: true,
@@ -149,6 +204,8 @@ const listResorts = async (req, res, next) => {
         total: totalNear,
         page: pageNum,
         totalPages: Math.ceil(totalNear / limitNum),
+        effectiveRadiusKm,
+        widenedToNearbyTowns,
         selectedDestination: {
           name: destDoc.name,
           slug: destDoc.slug,
@@ -159,10 +216,21 @@ const listResorts = async (req, res, next) => {
       });
     }
 
+    const dbSort =
+      sort === 'price_asc' || (!sort && hasMax)
+        ? { startingPricePerNight: 1, bookable: -1, averageRating: -1, name: 1 }
+        : sort === 'price_desc'
+        ? { startingPricePerNight: -1, name: 1 }
+        : sort === 'rating'
+        ? { averageRating: -1, reviewCount: -1, name: 1 }
+        : hasMax
+        ? { startingPricePerNight: 1, bookable: -1, averageRating: -1, name: 1 }
+        : { bookable: -1, startingPricePerNight: -1, isFeatured: -1, averageRating: -1, name: 1 };
+
     const [dbResorts, dbTotal] = await Promise.all([
       Resort.find(filter)
         .populate('destination', 'name name_kn slug')
-        .sort({ bookable: -1, isFeatured: -1, averageRating: -1, name: 1 })
+        .sort(dbSort)
         .skip((pageNum - 1) * limitNum)
         .limit(limitNum)
         .lean(),

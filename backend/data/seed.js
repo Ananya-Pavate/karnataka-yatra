@@ -299,6 +299,26 @@ const seedRealStays = async () => {
       usedSlugs.add(slug);
     }
 
+    const parsedPrice =
+      Number.isFinite(Number(item.startingPricePerNight)) && Number(item.startingPricePerNight) > 0
+        ? Number(item.startingPricePerNight)
+        : null;
+    const derivedBudgetLevel = parsedPrice
+      ? parsedPrice <= 2000
+        ? 'budget'
+        : parsedPrice <= 5000
+        ? 'mid-range'
+        : 'luxury'
+      : null;
+    const stayImages = item.imageUrl
+      ? [
+          {
+            url: item.imageUrl,
+            alt: `${item.name} (${typeInfo.propertyType}) in ${districtName}, Karnataka`,
+          },
+        ]
+      : [];
+
     const doc = {
       name: item.name,
       slug,
@@ -317,11 +337,12 @@ const seedRealStays = async () => {
       bookable: false,
       isSampleListing: false,
       sampleLabel: '',
-      budgetLevel: null,
-      startingPricePerNight: null,
-      priceSourceUrl: '',
+      budgetLevel: derivedBudgetLevel,
+      startingPricePerNight: parsedPrice,
+      priceSourceUrl: item.priceSourceUrl || '',
+      priceSourceNote: item.priceSourceNote || '',
       amenities: [],
-      images: [],
+      images: stayImages,
       contactPhone: item.phone || '',
       contactEmail: '',
       website: item.website || '',

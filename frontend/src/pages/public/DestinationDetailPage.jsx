@@ -36,6 +36,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useUserLocation } from '../../context/LocationContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
 import WeatherWidget from '../../components/common/WeatherWidget';
+import BudgetEstimator from '../../components/common/BudgetEstimator';
 import SearchMap from '../../components/search/SearchMap';
 import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
@@ -65,8 +66,7 @@ export default function DestinationDetailPage() {
 
   // Where-to-stay filters & sort state
   const [stayTypeFilter, setStayTypeFilter] = useState('All');
-  const [minStayBudget, setMinStayBudget] = useState('');
-  const [maxStayBudget, setMaxStayBudget] = useState('');
+  const [stayBudget, setStayBudget] = useState('');
   const [stayRatingFilter, setStayRatingFilter] = useState(0);
   const [staySort, setStaySort] = useState('distance');
 
@@ -850,10 +850,14 @@ export default function DestinationDetailPage() {
           </section>
         </div>
 
-        {/* Sidebar: Live Weather */}
+        {/* Sidebar: Live Weather + Trip Budget Estimator */}
         <aside className="space-y-6">
-          <div className="lg:sticky lg:top-24">
+          <div className="lg:sticky lg:top-24 space-y-6">
             <WeatherWidget weather={weather} placeName={displayName} />
+            <BudgetEstimator
+              defaultTier={destination.budget_level}
+              destinationName={displayName}
+            />
           </div>
         </aside>
       </div>
@@ -926,40 +930,36 @@ export default function DestinationDetailPage() {
           </div>
 
           <CustomBudgetFilter
-            minBudget={minStayBudget}
-            maxBudget={maxStayBudget}
-            onChange={({ minBudget: nextMin, maxBudget: nextMax }) => {
-              setMinStayBudget(nextMin);
-              setMaxStayBudget(nextMax);
-            }}
+            budget={stayBudget}
+            onApply={(val) => setStayBudget(val)}
+            onClear={() => setStayBudget('')}
             compact
           />
         </div>
 
         {(() => {
-          const minPriceNum = minStayBudget !== '' ? Number(minStayBudget) : null;
-          const maxPriceNum = maxStayBudget !== '' ? Number(maxStayBudget) : null;
-          const hasBudgetRange =
-            (Number.isFinite(minPriceNum) && minPriceNum > 0) ||
-            (Number.isFinite(maxPriceNum) && maxPriceNum >= 0);
+          const budgetNum = stayBudget !== '' ? Number(stayBudget) : null;
+          const hasBudgetLimit = Number.isFinite(budgetNum) && budgetNum > 0;
 
           const filteredStays = nearbyResorts
             .filter((r) => {
               const group = r.stayGroup || 'Hotels';
               if (stayTypeFilter !== 'All' && group !== stayTypeFilter) return false;
-              if (hasBudgetRange) {
+              if (hasBudgetLimit) {
                 const p = Number(r.startingPricePerNight);
-                if (!Number.isFinite(p) || p <= 0) return false;
-                if (Number.isFinite(minPriceNum) && minPriceNum > 0 && p < minPriceNum) return false;
-                if (Number.isFinite(maxPriceNum) && maxPriceNum >= 0 && p > maxPriceNum) return false;
+                if (!Number.isFinite(p) || p <= 0 || p > budgetNum) return false;
               }
               if ((r.averageRating || 0) < stayRatingFilter) return false;
               if (typeof r.distanceKm !== 'number' || !Number.isFinite(r.distanceKm)) return false;
               return true;
             })
             .sort((a, b) => {
-              if (staySort === 'price_asc') {
-                return (a.startingPricePerNight ?? Number.MAX_SAFE_INTEGER) - (b.startingPricePerNight ?? Number.MAX_SAFE_INTEGER);
+              if (staySort === 'price_asc' || (hasBudgetLimit && staySort === 'distance')) {
+                return (
+                  (a.startingPricePerNight ?? Number.MAX_SAFE_INTEGER) -
+                    (b.startingPricePerNight ?? Number.MAX_SAFE_INTEGER) ||
+                  a.distanceKm - b.distanceKm
+                );
               }
               if (staySort === 'price_desc') return (b.startingPricePerNight || 0) - (a.startingPricePerNight || 0);
               if (staySort === 'rating') return (b.averageRating || 0) - (a.averageRating || 0);
@@ -970,27 +970,24 @@ export default function DestinationDetailPage() {
             return (
               <div className="rounded-2xl border border-hampi-200 bg-white p-8 text-center">
                 <p className="font-serif text-xl font-bold text-hampi-900">
-                  {hasBudgetRange
-                    ? 'No stays found within your selected budget'
+                  {hasBudgetLimit
+                    ? `No stays found up to ₹${budgetNum.toLocaleString('en-IN')} per night`
                     : `No accommodations found near ${displayName}`}
                 </p>
                 <p className="mt-1 text-xs text-hampi-700">
                   No genuine OpenStreetMap or owner-managed stays match these filters near {displayName}.
-                  {hasBudgetRange
-                    ? ' Filtering by a custom INR price only includes stays with a published per-night tariff — try clearing the budget range.'
+                  {hasBudgetLimit
+                    ? ' Filtering by budget only includes stays with a published per-night tariff — try a higher budget or clear the budget filter.'
                     : ' Try adjusting the filters above or send us an enquiry.'}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                  {hasBudgetRange && (
+                  {hasBudgetLimit && (
                     <button
                       type="button"
-                      onClick={() => {
-                        setMinStayBudget('');
-                        setMaxStayBudget('');
-                      }}
+                      onClick={() => setStayBudget('')}
                       className="rounded-xl border border-hampi-300 px-4 py-2 text-xs font-semibold text-hampi-900 hover:bg-hampi-100"
                     >
-                      Clear Budget Filter
+                      Clear Budget
                     </button>
                   )}
                   <Link

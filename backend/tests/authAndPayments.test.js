@@ -3740,4 +3740,154 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       }
     }
   });
+
+  it('28. Accommodation budget filter across ₹500–₹1,500, ₹1,500–₹3,000, ₹3,000–₹5,000, ₹5,000–₹10,000, nearby-town widening, sorting & rating filters', async () => {
+    const { seedRealStays } = require('../data/seed');
+    await seedRealStays();
+
+    // 1. Test single-input Your Budget Per Night (₹1,000, ₹2,500, ₹5,000, ₹10,000) — affordable first!
+    for (const budgetCap of [1000, 2500, 5000, 10000]) {
+      const res = await request(`/api/resorts?budgetPerNight=${budgetCap}&limit=60`);
+      assert.equal(res.status, 200);
+      assert.ok(res.body.resorts.length >= 1, `Expected >= 1 priced stay up to ₹${budgetCap}`);
+      const prices = res.body.resorts.map((r) => r.startingPricePerNight);
+      assert.ok(
+        prices.every((p) => Number.isFinite(p) && p > 0 && p <= budgetCap),
+        `Found stay exceeding budget ₹${budgetCap}`
+      );
+      for (let i = 1; i < prices.length; i++) {
+        assert.ok(prices[i - 1] <= prices[i], `Expected affordable-first ordering for budget ₹${budgetCap}`);
+      }
+    }
+
+    // 1b. Destination + ₹1,000 budget returns nearby stays within ₹1,000 (e.g. Gokarna & Mysuru)
+    const gokarna1000 = await request('/api/resorts?destinationSlug=gokarna&budgetPerNight=1000');
+    assert.equal(gokarna1000.status, 200);
+    assert.ok(gokarna1000.body.resorts.length >= 1, 'Expected budget stay <= ₹1,000 near Gokarna');
+    assert.ok(
+      gokarna1000.body.resorts.every((r) => r.region === 'North Karnataka' && r.startingPricePerNight <= 1000)
+    );
+
+    // 1c. Test all 4 INR budget brackets (inclusive boundaries)
+    for (const [minP, maxP] of [
+      [500, 1500],
+      [1500, 3000],
+      [3000, 5000],
+      [5000, 10000],
+    ]) {
+      const res = await request(`/api/resorts?minPrice=${minP}&maxPrice=${maxP}&limit=60`);
+      assert.equal(res.status, 200);
+      assert.ok(res.body.resorts.length >= 1, `Expected >= 1 priced stay in ₹${minP}-₹${maxP}`);
+      assert.ok(
+        res.body.resorts.every(
+          (r) =>
+            Number.isFinite(r.startingPricePerNight) &&
+            r.startingPricePerNight >= minP &&
+            r.startingPricePerNight <= maxP
+        ),
+        `Found stay outside ₹${minP}-₹${maxP}`
+      );
+    }
+
+    // 2. Formatted currency query strings (e.g. ₹4,250 - ₹5,250) near Gokak Falls widen cleanly to nearby town (Belagavi <= 60 km)
+    const gokakRange = await request(
+      `/api/resorts?destinationSlug=gokak-falls&minPrice=${encodeURIComponent('₹4,250')}&maxPrice=${encodeURIComponent('₹5,250')}`
+    );
+    assert.equal(gokakRange.status, 200);
+    assert.ok(gokakRange.body.resorts.length >= 1, 'Expected UK 27 The Fern Belagavi (₹4,500) within 60 km of Gokak Falls');
+    assert.equal(gokakRange.body.widenedToNearbyTowns, true);
+    assert.ok(
+      gokakRange.body.resorts.every(
+        (r) =>
+          r.region === 'North Karnataka' &&
+          r.distanceKm <= 60 &&
+          r.startingPricePerNight >= 4250 &&
+          r.startingPricePerNight <= 5250
+      )
+    );
+
+    // 3. Sorting by price ascending works accurately
+    const sortedAsc = await request('/api/resorts?minPrice=1000&maxPrice=10000&sort=price_asc&limit=40');
+    assert.equal(sortedAsc.status, 200);
+    const prices = sortedAsc.body.resorts.map((r) => r.startingPricePerNight);
+    for (let i = 1; i < prices.length; i++) {
+      assert.ok(prices[i - 1] <= prices[i], 'Expected ascending price order');
+    }
+
+    // 4. Clearing budget restores all stays (including unpriced public-source OSM listings)
+    const cleared = await request('/api/resorts?region=North%20Karnataka&limit=20');
+    assert.equal(cleared.status, 200);
+    assert.ok(cleared.body.total > 100);
+  });
+
+  it('29. Trip Budget Estimator handles 1, 2, 4, 5, and 10 travellers with shared rooms/transport & rejects invalid inputs', async () => {
+    const cases = [
+      { travellers: 1, expectedRooms: 1, expectedVehicleMatch: /Sedan/i },
+      { travellers: 2, expectedRooms: 1, expectedVehicleMatch: /Sedan/i },
+      { travellers: 4, expectedRooms: 2, expectedVehicleMatch: /Sedan/i },
+      { travellers: 5, expectedRooms: 3, expectedVehicleMatch: /SUV/i },
+      { travellers: 10, expectedRooms: 5, expectedVehicleMatch: /Tempo Traveller/i },
+    ];
+
+    const results = {};
+    for (const c of cases) {
+      const res = await request(
+        `/api/content/budget-estimate?travellers=${c.travellers}&days=3&tier=mid-range&transportMode=shared_cab&destinationName=Hampi`
+      );
+      assert.equal(res.status, 200, `Expected 200 for ${c.travellers} travellers`);
+      const est = res.body.estimate;
+      assert.equal(est.travellers, c.travellers);
+      assert.equal(est.days, 3);
+      assert.equal(est.nights, 2);
+      assert.equal(est.roomsRequired, c.expectedRooms);
+      assert.match(est.vehiclePlan.vehicleLabel, c.expectedVehicleMatch);
+
+      const sum =
+        est.breakdown.accommodation +
+        est.breakdown.food +
+        est.breakdown.localTransport +
+        est.breakdown.activities +
+        est.breakdown.otherExpenses;
+      assert.equal(est.totalGroupBudget, sum);
+      assert.equal(est.costPerPerson, Math.round(sum / c.travellers));
+      results[c.travellers] = est;
+    }
+
+    // Shared expenses must NOT be blindly multiplied by traveller count:
+    // 1 and 2 travellers share 1 room and 1 sedan -> identical accommodation & transport costs
+    assert.equal(results[1].breakdown.accommodation, results[2].breakdown.accommodation);
+    assert.equal(results[1].breakdown.localTransport, results[2].breakdown.localTransport);
+    // 4 travellers still share 1 sedan (same transport as 1 traveller!)
+    assert.equal(results[1].breakdown.localTransport, results[4].breakdown.localTransport);
+    // 5 travellers upgrades to 1 SUV (far less than 5x single cab)
+    assert.ok(results[5].breakdown.localTransport > results[4].breakdown.localTransport);
+    assert.ok(results[5].breakdown.localTransport < results[1].breakdown.localTransport * 2);
+    // 10 travellers uses 1 Tempo Traveller (far less than 10x single cab)
+    assert.ok(results[10].breakdown.localTransport > results[5].breakdown.localTransport);
+    assert.ok(results[10].breakdown.localTransport < results[1].breakdown.localTransport * 3);
+    // Per-person cost drops when sharing room & cab (2 travellers < 1 traveller)
+    assert.ok(results[2].costPerPerson < results[1].costPerPerson);
+
+    // POST endpoint works identically & supports public_transit scaling
+    const postRes = await request('/api/content/budget-estimate', {
+      method: 'POST',
+      body: {
+        travellers: 5,
+        days: 4,
+        tier: 'budget',
+        transportMode: 'public_transit',
+        destinationName: 'Gokarna',
+      },
+    });
+    assert.equal(postRes.status, 200);
+    assert.equal(postRes.body.estimate.roomsRequired, 3);
+    assert.equal(postRes.body.estimate.nights, 3);
+    assert.equal(postRes.body.estimate.vehiclePlan.isShared, false);
+
+    // Invalid traveller counts (0, negative, >20, fractional) must be rejected with 400
+    for (const bad of [0, -1, -5, 21, 2.5]) {
+      const badRes = await request(`/api/content/budget-estimate?travellers=${bad}&days=3`);
+      assert.equal(badRes.status, 400, `Expected 400 for travellers=${bad}`);
+    }
+  });
 });

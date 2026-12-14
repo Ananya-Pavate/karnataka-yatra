@@ -1,148 +1,126 @@
 // ==============================================================================
-// Custom INR Budget Filter Component (Per Night)
-// Allows users to set any custom minimum and maximum budget via range sliders
-// and editable numeric INR fields instead of fixed Low / Mid / Luxury tiers.
+// Single-Input Accommodation Budget Filter Component (Per Night)
+// Replaces Min-Max inputs & sliders with one "Your Budget Per Night" numeric
+// field, Apply Budget button, Clear Budget button, and positive-number validation.
 // ==============================================================================
-import { IndianRupee, RotateCcw } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { IndianRupee, RotateCcw, Check } from 'lucide-react';
 
 export default function CustomBudgetFilter({
-  minBudget = '',
-  maxBudget = '',
-  onChange,
-  maxLimit = 25000,
-  step = 250,
+  budget = '',
+  onApply,
+  onClear,
   compact = false,
   className = '',
 }) {
-  const numericMin = minBudget !== '' && Number.isFinite(Number(minBudget)) ? Math.max(0, Number(minBudget)) : 0;
-  const numericMax =
-    maxBudget !== '' && Number.isFinite(Number(maxBudget))
-      ? Math.min(maxLimit, Math.max(0, Number(maxBudget)))
-      : maxLimit;
-  const isActive = minBudget !== '' || maxBudget !== '';
+  const [draft, setDraft] = useState(budget !== '' && budget !== null ? String(budget) : '');
+  const [error, setError] = useState('');
 
-  const handleMinChange = (raw) => {
-    if (raw === '') {
-      onChange({ minBudget: '', maxBudget });
+  const isActive = budget !== '' && budget !== null && Number(budget) > 0;
+
+  useEffect(() => {
+    setDraft(budget !== '' && budget !== null ? String(budget) : '');
+    setError('');
+  }, [budget]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const cleaned = String(draft).replace(/[₹,\s]/g, '').trim();
+    if (!cleaned) {
+      setError('Please enter your budget per night (a positive amount in ₹).');
       return;
     }
-    const parsed = Math.max(0, Math.min(Number(raw) || 0, maxLimit));
-    const adjustedMax =
-      maxBudget !== '' && Number(maxBudget) < parsed ? String(parsed) : maxBudget;
-    onChange({ minBudget: String(parsed), maxBudget: adjustedMax });
-  };
-
-  const handleMaxChange = (raw) => {
-    if (raw === '') {
-      onChange({ minBudget, maxBudget: '' });
+    const parsed = Number(cleaned);
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      setError('Please enter a positive budget amount greater than ₹0.');
       return;
     }
-    const parsed = Math.max(0, Math.min(Number(raw) || 0, maxLimit));
-    const adjustedMin =
-      minBudget !== '' && Number(minBudget) > parsed ? String(parsed) : minBudget;
-    onChange({ minBudget: adjustedMin, maxBudget: String(parsed) });
+    setError('');
+    const rounded = Math.round(parsed);
+    setDraft(String(rounded));
+    if (onApply) onApply(String(rounded));
   };
 
-  const handleReset = () => {
-    onChange({ minBudget: '', maxBudget: '' });
+  const handleClear = () => {
+    setDraft('');
+    setError('');
+    if (onClear) onClear();
+    else if (onApply) onApply('');
   };
 
   return (
-    <div
+    <form
+      onSubmit={handleSubmit}
+      noValidate
       className={`rounded-2xl border border-hampi-200 bg-white ${
-        compact ? 'p-3' : 'p-4'
+        compact ? 'p-3.5' : 'p-4'
       } ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <IndianRupee className="h-3.5 w-3.5 text-ghats-700" />
-          <span className="text-xs font-bold text-hampi-900">Custom Budget (INR / night)</span>
+          <span className="text-xs font-bold text-hampi-900">Enter Your Budget (₹)</span>
         </div>
         {isActive && (
-          <button
-            type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1 rounded-full bg-hampi-100 px-2.5 py-0.5 text-[11px] font-semibold text-hampi-800 hover:bg-hampi-200"
-          >
-            <RotateCcw className="h-3 w-3" /> Any Price
-          </button>
+          <span className="inline-flex items-center gap-1 rounded-full bg-ghats-50 border border-ghats-200 px-2.5 py-0.5 text-[11px] font-semibold text-ghats-900">
+            <Check className="h-3 w-3 text-ghats-700" />
+            Up to ₹{Number(budget).toLocaleString('en-IN')} / night
+          </span>
         )}
       </div>
 
-      {/* Editable Minimum & Maximum Inputs */}
-      <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-        <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wide text-hampi-600">
-            Min Budget (₹ / night)
+      <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row sm:items-end">
+        <div className="flex-1">
+          <label
+            htmlFor="accommodation-budget-input"
+            className="block text-[11px] font-bold text-hampi-700"
+          >
+            Your Budget Per Night
           </label>
-          <div className="mt-1 flex items-center rounded-xl border border-hampi-200 bg-hampi-50/40 px-2.5 py-1.5 focus-within:border-hampi-700 focus-within:bg-white">
-            <span className="mr-1 text-xs font-bold text-hampi-600">₹</span>
+          <div className="mt-1 flex items-center rounded-xl border border-hampi-200 bg-hampi-50/50 px-3 py-2 focus-within:border-ghats-600 focus-within:bg-white">
+            <span className="mr-1.5 text-sm font-bold text-hampi-700">₹</span>
             <input
+              id="accommodation-budget-input"
               type="number"
-              min={0}
-              max={maxLimit}
-              step={100}
-              value={minBudget}
-              placeholder="0"
-              aria-label="Minimum budget per night in INR"
-              onChange={(e) => handleMinChange(e.target.value)}
-              className="w-full bg-transparent text-xs font-semibold text-hampi-900 outline-none"
+              inputMode="numeric"
+              min="1"
+              step="100"
+              value={draft}
+              placeholder="e.g. 2500"
+              aria-label="Your Budget Per Night"
+              onChange={(e) => {
+                setDraft(e.target.value);
+                if (error) setError('');
+              }}
+              className="w-full bg-transparent text-sm font-semibold text-hampi-900 outline-none placeholder:font-normal placeholder:text-hampi-400"
             />
           </div>
         </div>
 
-        <div>
-          <label className="block text-[10px] font-bold uppercase tracking-wide text-hampi-600">
-            Max Budget (₹ / night)
-          </label>
-          <div className="mt-1 flex items-center rounded-xl border border-hampi-200 bg-hampi-50/40 px-2.5 py-1.5 focus-within:border-hampi-700 focus-within:bg-white">
-            <span className="mr-1 text-xs font-bold text-hampi-600">₹</span>
-            <input
-              type="number"
-              min={0}
-              max={maxLimit}
-              step={100}
-              value={maxBudget}
-              placeholder={`${maxLimit.toLocaleString('en-IN')}+`}
-              aria-label="Maximum budget per night in INR"
-              onChange={(e) => handleMaxChange(e.target.value)}
-              className="w-full bg-transparent text-xs font-semibold text-hampi-900 outline-none"
-            />
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="submit"
+            className="flex-1 sm:flex-none rounded-xl bg-hampi-900 px-4 py-2.5 text-xs font-bold text-mysore-400 transition hover:bg-hampi-700"
+          >
+            Apply Budget
+          </button>
+          <button
+            type="button"
+            onClick={handleClear}
+            disabled={!isActive && draft === ''}
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 rounded-xl border border-hampi-200 bg-hampi-50 px-3.5 py-2.5 text-xs font-semibold text-hampi-800 transition hover:bg-hampi-100 disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Clear Budget
+          </button>
         </div>
       </div>
 
-      {/* Synchronized Range Sliders */}
-      <div className="mt-3 space-y-2">
-        <div className="flex items-center gap-3">
-          <span className="w-12 text-[10px] font-semibold text-hampi-600">Min: ₹{numericMin.toLocaleString('en-IN')}</span>
-          <input
-            type="range"
-            min={0}
-            max={maxLimit}
-            step={step}
-            value={numericMin}
-            aria-label="Minimum budget slider"
-            onChange={(e) => handleMinChange(e.target.value)}
-            className="h-1.5 flex-1 cursor-pointer accent-ghats-700"
-          />
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="w-12 text-[10px] font-semibold text-hampi-600">
-            Max: {maxBudget === '' ? 'Any' : `₹${numericMax.toLocaleString('en-IN')}`}
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={maxLimit}
-            step={step}
-            value={numericMax}
-            aria-label="Maximum budget slider"
-            onChange={(e) => handleMaxChange(e.target.value)}
-            className="h-1.5 flex-1 cursor-pointer accent-hampi-900"
-          />
-        </div>
-      </div>
-    </div>
+      {error && (
+        <p className="mt-2 text-xs font-medium text-red-600" role="alert">
+          {error}
+        </p>
+      )}
+    </form>
   );
 }

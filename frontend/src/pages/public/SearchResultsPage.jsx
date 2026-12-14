@@ -24,8 +24,7 @@ export default function SearchResultsPage() {
   const [region, setRegion] = useState(searchParams.get('region') || '');
   const [category, setCategory] = useState(searchParams.get('category') || '');
   const [distance, setDistance] = useState(Number(searchParams.get('distance')) || 100);
-  const [minBudget, setMinBudget] = useState('');
-  const [maxBudget, setMaxBudget] = useState('');
+  const [budgetPerNight, setBudgetPerNight] = useState('');
   const [season, setSeason] = useState(searchParams.get('season') || '');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -39,8 +38,10 @@ export default function SearchResultsPage() {
         if (region) params.set('region', region);
         if (category) params.set('category', category);
         if (distance) params.set('distance', String(distance));
-        if (minBudget !== '') params.set('minPrice', minBudget);
-        if (maxBudget !== '') params.set('maxPrice', maxBudget);
+        if (budgetPerNight !== '' && Number(budgetPerNight) > 0) {
+          params.set('budgetPerNight', budgetPerNight);
+          params.set('maxPrice', budgetPerNight);
+        }
         if (season) params.set('season', season);
 
         const res = await api.get(`/search?${params.toString()}`);
@@ -52,7 +53,7 @@ export default function SearchResultsPage() {
       }
     };
     runSearch();
-  }, [q, region, category, distance, minBudget, maxBudget, season]);
+  }, [q, region, category, distance, budgetPerNight, season]);
 
   const handleNewSearch = (newQuery) => {
     const next = new URLSearchParams(searchParams);
@@ -149,12 +150,9 @@ export default function SearchResultsPage() {
           </div>
 
           <CustomBudgetFilter
-            minBudget={minBudget}
-            maxBudget={maxBudget}
-            onChange={({ minBudget: nextMin, maxBudget: nextMax }) => {
-              setMinBudget(nextMin);
-              setMaxBudget(nextMax);
-            }}
+            budget={budgetPerNight}
+            onApply={(val) => setBudgetPerNight(val)}
+            onClear={() => setBudgetPerNight('')}
             compact
           />
         </div>

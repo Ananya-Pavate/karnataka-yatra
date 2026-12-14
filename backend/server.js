@@ -7,13 +7,14 @@ const env = require('./config/env');
 const connectDB = require('./config/db');
 const PlatformSettings = require('./models/PlatformSettings');
 const Destination = require('./models/Destination');
-const { seedDestinations } = require('./data/seed');
+const Resort = require('./models/Resort');
+const { seedDestinations, seedRealStays } = require('./data/seed');
 const { startBookingCleanupJob } = require('./services/bookingCleanupJob');
 
 const syncCuratedDestinationsIfNeeded = async () => {
   if (env.nodeEnv === 'test') return;
   try {
-    const [totalCount, incompleteCount] = await Promise.all([
+    const [totalCount, incompleteCount, publishedTariffStays, budgetHostelSynced] = await Promise.all([
       Destination.countDocuments(),
       Destination.countDocuments({
         $or: [
@@ -22,6 +23,10 @@ const syncCuratedDestinationsIfNeeded = async () => {
           { 'details.overview': { $in: ['', null] } },
         ],
       }),
+      Resort.countDocuments({
+        source: { $in: ['KSTDC (Public Tariff)', 'Jungle Lodges & Resorts'] },
+      }),
+      Resort.countDocuments({ sourceId: 'zostel:mysuru' }),
     ]);
     if (totalCount < 224 || incompleteCount > 0) {
       console.log(
@@ -29,8 +34,14 @@ const syncCuratedDestinationsIfNeeded = async () => {
       );
       await seedDestinations();
     }
+    if (publishedTariffStays === 0 || budgetHostelSynced === 0) {
+      console.log(
+        '[StartupSync] Syncing public-source stays with published tariffs and official property photos...'
+      );
+      await seedRealStays();
+    }
   } catch (err) {
-    console.warn('[StartupSync] Curated destination sync skipped:', err.message);
+    console.warn('[StartupSync] Curated data sync skipped:', err.message);
   }
 };
 

@@ -1,7 +1,8 @@
 // ==============================================================================
 // Resorts Listing Page
 // Combines Region (All / North Karnataka / South Karnataka), Destination
-// selector, Stay Type, Search Text, and Customised INR Budget Filter.
+// selector, Stay Type, Minimum Rating, Sort (Nearest / Price / Rating),
+// Search Text, and Customised INR Budget Filter without resetting other filters.
 // ==============================================================================
 import { useState, useEffect } from 'react';
 import api from '../../api/client';
@@ -18,17 +19,21 @@ export default function ResortsPage() {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [widenedMeta, setWidenedMeta] = useState({ widened: false, radiusKm: 25, destName: '' });
+
   const [region, setRegion] = useState('');
   const [destinationSlug, setDestinationSlug] = useState('');
   const [stayGroup, setStayGroup] = useState('');
-  const [minBudget, setMinBudget] = useState('');
-  const [maxBudget, setMaxBudget] = useState('');
+  const [minRating, setMinRating] = useState(0);
+  const [sortBy, setSortBy] = useState('recommended');
+  const [budgetPerNight, setBudgetPerNight] = useState('');
   const [q, setQ] = useState('');
   const [loading, setLoading] = useState(true);
 
-  const hasBudgetFilter = minBudget !== '' || maxBudget !== '';
+  const hasBudgetFilter = budgetPerNight !== '' && Number(budgetPerNight) > 0;
+  const selectedDestObj = destinationsList.find((d) => d.slug === destinationSlug);
 
-  // Load destinations for the selected region so the Destination filter stays region-accurate
+  // Load destinations for the selected region so the Destination dropdown stays region-accurate
   useEffect(() => {
     const params = new URLSearchParams();
     if (region) params.set('region', region);
@@ -47,16 +52,21 @@ export default function ResortsPage() {
 
   useEffect(() => {
     setPage(1);
-  }, [region, destinationSlug, stayGroup, minBudget, maxBudget, q]);
+  }, [region, destinationSlug, stayGroup, minRating, sortBy, budgetPerNight, q]);
 
   useEffect(() => {
+    let active = true;
     setLoading(true);
     const params = new URLSearchParams();
     if (region) params.set('region', region);
     if (destinationSlug) params.set('destinationSlug', destinationSlug);
     if (stayGroup) params.set('stayGroup', stayGroup);
-    if (minBudget !== '') params.set('minPrice', minBudget);
-    if (maxBudget !== '') params.set('maxPrice', maxBudget);
+    if (minRating > 0) params.set('minRating', String(minRating));
+    if (sortBy && sortBy !== 'recommended') params.set('sort', sortBy);
+    if (hasBudgetFilter) {
+      params.set('budgetPerNight', budgetPerNight);
+      params.set('maxPrice', budgetPerNight);
+    }
     if (q) params.set('q', q);
     params.set('page', String(page));
     params.set('limit', '36');
@@ -64,17 +74,35 @@ export default function ResortsPage() {
     api
       .get(`/resorts?${params.toString()}`)
       .then((res) => {
+        if (!active) return;
         setResorts(res.data.resorts || []);
         setTotal(res.data.total || 0);
         setTotalPages(res.data.totalPages || 1);
+        setWidenedMeta({
+          widened: Boolean(res.data.widenedToNearbyTowns),
+          radiusKm: res.data.effectiveRadiusKm || 25,
+          destName: res.data.selectedDestination?.name || '',
+        });
       })
       .catch(() => {
+        if (!active) return;
         setResorts([]);
         setTotal(0);
         setTotalPages(1);
+        setWidenedMeta({ widened: false, radiusKm: 25, destName: '' });
       })
-      .finally(() => setLoading(false));
-  }, [region, destinationSlug, stayGroup, minBudget, maxBudget, q, page]);
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [region, destinationSlug, stayGroup, minRating, sortBy, budgetPerNight, hasBudgetFilter, q, page]);
+
+  const budgetLabel = hasBudgetFilter
+    ? `up to ₹${Number(budgetPerNight).toLocaleString('en-IN')} per night`
+    : '';
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -86,18 +114,19 @@ export default function ResortsPage() {
         {total > 0 && (
           <p className="mt-1 text-xs text-hampi-700">
             Showing {resorts.length} of {total.toLocaleString('en-IN')} matching stay{total === 1 ? '' : 's'}
-            {region ? ` in ${region}` : ' across North & South Karnataka'}.
+            {selectedDestObj ? ` near ${formatDisplayName(selectedDestObj.name)}` : region ? ` in ${region}` : ' across North & South Karnataka'}
+            {hasBudgetFilter ? ` (${budgetLabel})` : ''}.
           </p>
         )}
       </div>
 
       <div className="mb-8 space-y-4 rounded-2xl border border-hampi-200 bg-white p-4 shadow-sm">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <input
             type="text"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search resort, homestay or district..."
+            placeholder="Search hotel, resort, homestay or district..."
             className="rounded-xl border border-hampi-200 bg-hampi-50 px-3 py-2 text-sm"
           />
           <select
@@ -124,6 +153,9 @@ export default function ResortsPage() {
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
           <select
             value={stayGroup}
             onChange={(e) => setStayGroup(e.target.value)}
@@ -135,18 +167,45 @@ export default function ResortsPage() {
               <option key={t} value={t}>{t}</option>
             ))}
           </select>
+
+          <select
+            value={minRating}
+            onChange={(e) => setMinRating(Number(e.target.value))}
+            aria-label="Filter stays by minimum rating"
+            className="rounded-xl border border-hampi-200 bg-hampi-50 px-3 py-2 text-sm"
+          >
+            <option value={0}>Rating: Any</option>
+            <option value={4}>4.0+ Stars</option>
+            <option value={4.5}>4.5+ Stars</option>
+          </select>
+
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            aria-label="Sort stays"
+            className="rounded-xl border border-hampi-200 bg-hampi-50 px-3 py-2 text-sm font-semibold text-hampi-900"
+          >
+            <option value="recommended">Sort: Recommended (Affordable First)</option>
+            <option value="distance">Sort: Nearest First</option>
+            <option value="price_asc">Sort: Price (Low to High)</option>
+            <option value="price_desc">Sort: Price (High to Low)</option>
+            <option value="rating">Sort: Highest Rated</option>
+          </select>
         </div>
 
         <CustomBudgetFilter
-          minBudget={minBudget}
-          maxBudget={maxBudget}
-          onChange={({ minBudget: nextMin, maxBudget: nextMax }) => {
-            setMinBudget(nextMin);
-            setMaxBudget(nextMax);
-          }}
+          budget={budgetPerNight}
+          onApply={(val) => setBudgetPerNight(val)}
+          onClear={() => setBudgetPerNight('')}
           compact
         />
       </div>
+
+      {widenedMeta.widened && resorts.length > 0 && (
+        <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-950">
+          No matching stays were listed immediately beside <strong>{formatDisplayName(widenedMeta.destName)}</strong> — showing genuine stays in nearby towns within <strong>{widenedMeta.radiusKm} km</strong> with exact distances shown on each card.
+        </div>
+      )}
 
       {loading ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -155,36 +214,38 @@ export default function ResortsPage() {
       ) : resorts.length === 0 ? (
         <div className="rounded-2xl border border-hampi-200 bg-white p-10 text-center">
           <p className="font-serif text-xl font-bold text-hampi-900">
-            {hasBudgetFilter ? 'No stays found within your selected budget' : 'No stays match your filters'}
-          </p>
-          <p className="mt-1.5 text-xs text-hampi-700">
             {hasBudgetFilter
-              ? 'Try widening your minimum or maximum INR budget per night, or clear the budget filter to view public-source listings too.'
+              ? `No stays found ${budgetLabel}`
+              : 'No stays match your selected filters'}
+          </p>
+          <p className="mt-1.5 max-w-xl mx-auto text-xs text-hampi-700 leading-relaxed">
+            {hasBudgetFilter
+              ? `No priced properties are currently listed ${budgetLabel}${
+                  selectedDestObj ? ` near ${formatDisplayName(selectedDestObj.name)}` : region ? ` in ${region}` : ''
+                }. Try entering a higher budget, choosing a nearby town, or clearing the budget filter to view all public-source stays too.`
               : 'Try selecting another destination, stay type, or region.'}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {hasBudgetFilter && (
               <button
                 type="button"
-                onClick={() => {
-                  setMinBudget('');
-                  setMaxBudget('');
-                }}
+                onClick={() => setBudgetPerNight('')}
                 className="rounded-xl bg-hampi-900 px-4 py-2 text-xs font-bold text-mysore-400 hover:bg-hampi-700"
               >
-                Adjust / Clear Budget
+                Clear Budget
               </button>
             )}
-            {(region || destinationSlug || stayGroup || q) && (
+            {(region || destinationSlug || stayGroup || minRating > 0 || q) && (
               <button
                 type="button"
                 onClick={() => {
                   setRegion('');
                   setDestinationSlug('');
                   setStayGroup('');
+                  setMinRating(0);
+                  setSortBy('recommended');
                   setQ('');
-                  setMinBudget('');
-                  setMaxBudget('');
+                  setBudgetPerNight('');
                 }}
                 className="rounded-xl border border-hampi-300 px-4 py-2 text-xs font-semibold text-hampi-900 hover:bg-hampi-100"
               >

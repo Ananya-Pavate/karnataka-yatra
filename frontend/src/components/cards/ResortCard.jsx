@@ -37,7 +37,7 @@ export default function ResortCard({ resort }) {
       to={`/resorts/${resort.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hampi-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
     >
-      <div className="relative h-48 shrink-0 overflow-hidden bg-hampi-100">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-stone-100">
         <ImageWithFallback
           src={resort.images?.[0]?.url}
           title={resort.name}
@@ -160,7 +160,7 @@ export default function ResortCard({ resort }) {
             )}
           </div>
           <span className="rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
-            Book now
+            {isBookable ? 'Book Now' : 'Enquire / Book'}
           </span>
         </div>
       </div>

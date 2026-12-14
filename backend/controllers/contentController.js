@@ -10,6 +10,7 @@ const Enquiry = require('../models/Enquiry');
 const Resort = require('../models/Resort');
 const notificationService = require('../services/notificationService');
 const { AppError } = require('../middleware/errorHandler');
+const { calculateTripBudget } = require('../utils/tripBudgetCalculator');
 
 const listPackages = async (req, res, next) => {
   try {
@@ -118,6 +119,30 @@ const subscribeNewsletter = async (req, res, next) => {
   }
 };
 
+const estimateTripBudget = (req, res, next) => {
+  try {
+    const source = req.method === 'POST' ? req.body : req.query;
+    const travellersRaw = source.travellers !== undefined ? source.travellers : source.travelers;
+    const estimate = calculateTripBudget({
+      travellers: travellersRaw !== undefined ? Number(travellersRaw) : 1,
+      days: source.days !== undefined ? Number(source.days) : 3,
+      tier: source.tier || source.budgetTier || 'mid-range',
+      transportMode: source.transportMode || source.transport || 'shared_cab',
+      destinationName: source.destinationName || source.destination || 'Karnataka',
+    });
+
+    res.status(200).json({
+      success: true,
+      estimate,
+    });
+  } catch (error) {
+    if (error.statusCode === 400) {
+      return next(new AppError(error.message, 400));
+    }
+    next(error);
+  }
+};
+
 module.exports = {
   listPackages,
   getPackageBySlug,
@@ -125,4 +150,5 @@ module.exports = {
   listFestivals,
   submitContactEnquiry,
   subscribeNewsletter,
+  estimateTripBudget,
 };

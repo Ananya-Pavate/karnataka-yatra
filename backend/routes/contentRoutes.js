@@ -12,6 +12,8 @@ router.get('/packages', contentController.listPackages);
 router.get('/packages/:slug', contentController.getPackageBySlug);
 router.get('/blogs', contentController.listBlogs);
 router.get('/festivals', contentController.listFestivals);
+router.get('/budget-estimate', contentController.estimateTripBudget);
+router.post('/budget-estimate', contentController.estimateTripBudget);
 
 router.post(
   '/enquiries',
