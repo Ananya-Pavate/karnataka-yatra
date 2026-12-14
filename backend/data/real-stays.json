@@ -82803,14 +82803,14 @@
     "latitude": 16.3304,
     "longitude": 75.8878,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/mayura-krishna-almatti/",
     "address": "Almatti Dam Site, Nidagundi Taluk, Vijayapura, Karnataka",
     "osmId": "kstdc/mayura-krishna-almatti",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-krishna-almatti",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/mayura-krishna-almatti/",
     "startingPricePerNight": 1890,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting cottage tariff (excl. GST)",
@@ -82822,7 +82822,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2020/09/resize-1602762160609955072MAYURAKRISHNA45.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2020/09/resize-1602762160609955072MAYURAKRISHNA45.jpg",
+        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2020/09/1.jpg",
+        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2020/09/2.jpg",
+        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2020/09/3.jpg",
+        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Adil Shahi (KSTDC)",
@@ -82830,14 +82849,14 @@
     "latitude": 16.8276,
     "longitude": 75.7242,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-adil-shahi-vijaypura/",
     "address": "Anand Mahal Road, Vijayapura, Karnataka",
     "osmId": "kstdc/mayura-adil-shahi-vijayapura",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-adil-shahi-vijayapura",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-adil-shahi-vijaypura/",
     "startingPricePerNight": 1440,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting AC room tariff (excl. GST)",
@@ -82849,7 +82868,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-1603195341675585779MAYURAADILSHAHI6.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-1603195341675585779MAYURAADILSHAHI6.jpg",
+        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-15.jpg",
+        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-32.jpg",
+        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-28.jpg",
+        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Chalukya (KSTDC)",
@@ -82857,14 +82895,14 @@
     "latitude": 15.9205,
     "longitude": 75.6768,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-chalukya-badami/",
     "address": "Ramadurg Road, Badami, Bagalkot, Karnataka",
     "osmId": "kstdc/mayura-chalukya-badami",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-chalukya-badami",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-chalukya-badami/",
     "startingPricePerNight": 2200,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting room tariff (excl. GST)",
@@ -82876,7 +82914,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/1-19.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-19.jpg",
+        "alt": "Hotel Mayura Chalukya (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-20-scaled.jpg",
+        "alt": "Hotel Mayura Chalukya (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-16-scaled.jpg",
+        "alt": "Hotel Mayura Chalukya (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-13-scaled.jpg",
+        "alt": "Hotel Mayura Chalukya (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Bhuvaneshwari (KSTDC)",
@@ -82884,14 +82941,14 @@
     "latitude": 15.3016,
     "longitude": 76.4735,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-bhuvaneshwari-hampi/",
     "address": "Kamalapur, Near Hampi, Vijayanagara, Karnataka",
     "osmId": "kstdc/mayura-bhuvaneshwari-hampi",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-bhuvaneshwari-hampi",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-bhuvaneshwari-hampi/",
     "startingPricePerNight": 3000,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting room tariff (excl. GST)",
@@ -82903,7 +82960,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/m6.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/m6.jpg",
+        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-7.jpg",
+        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-6.jpg",
+        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-6.jpg",
+        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hampi Heritage & Wilderness Resort (JLR)",
@@ -82911,14 +82987,14 @@
     "latitude": 15.2784,
     "longitude": 76.4981,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/hampi-heritage-wilderness-resort/",
     "address": "Kamalapur – Daroji Road, Near Hampi, Vijayanagara, Karnataka",
     "osmId": "jlr/hampi-heritage-wilderness-resort",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/hampi-heritage-wilderness-resort",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/hampi-heritage-wilderness-resort/",
     "startingPricePerNight": 3700,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting per-person tariff",
@@ -82930,7 +83006,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2021/02/01-1.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2021/02/01-1.jpg",
+        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2021/02/02-1.jpg",
+        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2021/02/03-1.jpg",
+        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2021/12/wellness-menu.jpg",
+        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Om Beach Resort Gokarna (JLR)",
@@ -82938,14 +83033,14 @@
     "latitude": 14.5205,
     "longitude": 74.3238,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/om-beach-resort/",
     "address": "Bungle Gudda, Near Om Beach, Gokarna, Uttara Kannada, Karnataka",
     "osmId": "jlr/om-beach-resort-gokarna",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/om-beach-resort-gokarna",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/om-beach-resort/",
     "startingPricePerNight": 3300,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting per-person tariff",
@@ -82957,7 +83052,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2022/03/wildlife.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2022/03/wildlife.jpg",
+        "alt": "Om Beach Resort Gokarna (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/07/safari.jpg",
+        "alt": "Om Beach Resort Gokarna (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/07/elephant.jpg",
+        "alt": "Om Beach Resort Gokarna (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/07/rafting.jpg",
+        "alt": "Om Beach Resort Gokarna (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Sadashivgad Sea View Resort (JLR)",
@@ -82965,14 +83079,14 @@
     "latitude": 14.8462,
     "longitude": 74.1292,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/sadashivgad-sea-view-resort/",
     "address": "Sadashivgad Hill, Karwar, Uttara Kannada, Karnataka",
     "osmId": "jlr/sadashivgad-sea-view-resort",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/sadashivgad-sea-view-resort",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/sadashivgad-sea-view-resort/",
     "startingPricePerNight": 3500,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting per-person tariff",
@@ -82984,7 +83098,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2022/03/jetski.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2022/03/jetski.jpg",
+        "alt": "Sadashivgad Sea View Resort (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/07/photo.jpg",
+        "alt": "Sadashivgad Sea View Resort (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/07/video.jpg",
+        "alt": "Sadashivgad Sea View Resort (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/03/slider2-1.jpeg",
+        "alt": "Sadashivgad Sea View Resort (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Kali Adventure Camp (JLR)",
@@ -82992,14 +83125,14 @@
     "latitude": 15.2423,
     "longitude": 74.6197,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/kali-adventure-camp/",
     "address": "Kogilban, Dandeli, Uttara Kannada, Karnataka",
     "osmId": "jlr/kali-adventure-camp-dandeli",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/kali-adventure-camp-dandeli",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/kali-adventure-camp/",
     "startingPricePerNight": 3500,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting per-person tariff",
@@ -83011,7 +83144,26 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5296-scaled_935x518_acf_cropped.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5296-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kali Adventure Camp (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG6169-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kali Adventure Camp (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5542-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kali Adventure Camp (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5509-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kali Adventure Camp (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Empire Gokak",
@@ -83101,14 +83253,14 @@
     "latitude": 12.4165,
     "longitude": 75.7368,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-valley-view-madikeri/",
     "address": "Raja Seat Road, Madikeri, Kodagu, Karnataka",
     "osmId": "kstdc/mayura-valley-view-madikeri",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-valley-view-madikeri",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-valley-view-madikeri/",
     "startingPricePerNight": 2519,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting double room tariff (excl. GST)",
@@ -83120,7 +83272,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/1-10.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-10.jpg",
+        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-1.jpg",
+        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-1.jpg",
+        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-1.jpg",
+        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Gerusoppa Jog Falls (KSTDC)",
@@ -83128,14 +83299,14 @@
     "latitude": 14.2298,
     "longitude": 74.8129,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-gerusoppa-jogfalls/",
     "address": "Jog Falls Viewpoint Road, Sagara Taluk, Shivamogga, Karnataka",
     "osmId": "kstdc/mayura-gerusoppa-jog-falls",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-gerusoppa-jog-falls",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-gerusoppa-jogfalls/",
     "startingPricePerNight": 2000,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting room tariff (excl. GST)",
@@ -83147,7 +83318,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-16033686591585662406MAYURAJOGFALLS12.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-16033686591585662406MAYURAJOGFALLS12.jpg",
+        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-6.jpg",
+        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-5.jpg",
+        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-5.jpg",
+        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Hoysala Mysuru (KSTDC)",
@@ -83155,14 +83345,14 @@
     "latitude": 12.3137,
     "longitude": 76.6448,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-hoysala-mysuru/",
     "address": "Jhansi Lakshmibai Road, Mysuru, Karnataka",
     "osmId": "kstdc/mayura-hoysala-mysuru",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-hoysala-mysuru",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-hoysala-mysuru/",
     "startingPricePerNight": 2069,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting heritage deluxe tariff (excl. GST)",
@@ -83174,7 +83364,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602138895621052124MayuraHoysala1.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602138895621052124MayuraHoysala1.jpg",
+        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-18.jpg",
+        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-15.jpg",
+        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-12.jpg",
+        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Riverview Srirangapatna (KSTDC)",
@@ -83182,14 +83391,14 @@
     "latitude": 12.4184,
     "longitude": 76.6939,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-riverview-srirangapatna/",
     "address": "Kaveri River Bank, Srirangapatna, Mandya, Karnataka",
     "osmId": "kstdc/mayura-riverview-srirangapatna",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-riverview-srirangapatna",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-riverview-srirangapatna/",
     "startingPricePerNight": 3200,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting AC executive room tariff (excl. GST)",
@@ -83201,7 +83410,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602827841858811890Mayurariverview38.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602827841858811890Mayurariverview38.jpg",
+        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-3.jpg",
+        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-3.jpg",
+        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-3.jpg",
+        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Pine Top Nandi Hills (KSTDC)",
@@ -83209,14 +83437,14 @@
     "latitude": 13.3708,
     "longitude": 77.6836,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-pine-top-nandi-hills/",
     "address": "Nandi Hilltop, Chikkaballapur, Karnataka",
     "osmId": "kstdc/mayura-pine-top-nandi-hills",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-pine-top-nandi-hills",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-pine-top-nandi-hills/",
     "startingPricePerNight": 2200,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting Nehru Nilaya tariff (excl. GST)",
@@ -83228,7 +83456,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/2-13.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-13.jpg",
+        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1.jpeg",
+        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2.jpeg",
+        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/3.jpeg",
+        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Hotel Mayura Velapuri Belur (KSTDC)",
@@ -83236,14 +83483,14 @@
     "latitude": 13.1636,
     "longitude": 75.8625,
     "phone": null,
-    "website": "https://www.kstdc.co/",
+    "website": "https://kstdc.co/hotels/hotel-mayura-velapuri-belur/",
     "address": "Temple Road, Belur, Hassan, Karnataka",
     "osmId": "kstdc/mayura-velapuri-belur",
     "osmType": "verified",
     "source": "KSTDC (Public Tariff)",
     "sourceId": "kstdc/mayura-velapuri-belur",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.kstdc.co/",
+    "verifiedUrl": "https://kstdc.co/hotels/hotel-mayura-velapuri-belur/",
     "startingPricePerNight": 2399,
     "priceSourceUrl": "https://www.kstdc.co/",
     "priceSourceNote": "KSTDC published starting AC double room tariff (excl. GST)",
@@ -83255,7 +83502,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/sd.jpg",
+    "images": [
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/sd.jpg",
+        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 1"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-10.jpg",
+        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 2"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/4-6.jpg",
+        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 3"
+      },
+      {
+        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-34.jpg",
+        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 4"
+      }
+    ]
   },
   {
     "name": "Kemmannugundi Hill Resort (JLR)",
@@ -83263,14 +83529,14 @@
     "latitude": 13.5498,
     "longitude": 75.7582,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/kemmanagundi-hill-resort/",
     "address": "Kemmangundi Hill Station, Tarikere Taluk, Chikkamagaluru, Karnataka",
     "osmId": "jlr/kemmannugundi-hill-resort",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/kemmannugundi-hill-resort",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/kemmanagundi-hill-resort/",
     "startingPricePerNight": 2400,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting per-person tariff",
@@ -83282,7 +83548,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2025/03/Building-Full-View-KHR-4-scaled_935x518_acf_cropped.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2025/03/Building-Full-View-KHR-4-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kemmannugundi Hill Resort (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2025/03/Hebbe-Falls-2-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kemmannugundi Hill Resort (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2025/03/Watchtower-View-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kemmannugundi Hill Resort (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2025/03/Z-Point-Sunrise-2-scaled_935x518_acf_cropped.jpg",
+        "alt": "Kemmannugundi Hill Resort (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Bhagawathi Nature Camp Kudremukh (JLR)",
@@ -83290,14 +83575,14 @@
     "latitude": 13.2145,
     "longitude": 75.2528,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/bhagawathi-nature-camp/",
     "address": "Kudremukh National Park, Chikkamagaluru, Karnataka",
     "osmId": "jlr/bhagawathi-nature-camp-kudremukh",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/bhagawathi-nature-camp-kudremukh",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/bhagawathi-nature-camp/",
     "startingPricePerNight": 2600,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting per-person tariff",
@@ -83309,7 +83594,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/04/1-4.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/04/1-4.jpg",
+        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/04/1-14.jpg",
+        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/03/1-42.jpg",
+        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/04/bhagawathi-1.jpg",
+        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Sakrebyle Elephant Camp Stay (JLR)",
@@ -83317,14 +83621,14 @@
     "latitude": 13.8442,
     "longitude": 75.5159,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/sakrebyle-elephant-camp/",
     "address": "Thirthahalli Road, Sakrebyle, Shivamogga, Karnataka",
     "osmId": "jlr/sakrebyle-elephant-camp-jlr",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/sakrebyle-elephant-camp-jlr",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/sakrebyle-elephant-camp/",
     "startingPricePerNight": 2800,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting per-person tariff",
@@ -83336,7 +83640,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/04/other-bhagavathi.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/04/other-bhagavathi.jpg",
+        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/04/1-9.jpg",
+        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/04/sakkrebailu-elephant-camp-blog.jpg",
+        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/12/12_303x211_acf_cropped.jpg",
+        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Bandipur Safari Lodge (JLR)",
@@ -83344,14 +83667,14 @@
     "latitude": 11.6712,
     "longitude": 76.6274,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/bandipur-safari-lodge-bandipur/",
     "address": "Melkamanahalli, Bandipur, Gundlupet Taluk, Chamarajanagar, Karnataka",
     "osmId": "jlr/bandipur-safari-lodge",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/bandipur-safari-lodge",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/bandipur-safari-lodge-bandipur/",
     "startingPricePerNight": 8700,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting safari package tariff",
@@ -83363,7 +83686,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/03/safari.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/03/safari.jpg",
+        "alt": "Bandipur Safari Lodge (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/03/slider-5.jpg",
+        "alt": "Bandipur Safari Lodge (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/03/bandipur-slider.jpg",
+        "alt": "Bandipur Safari Lodge (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/03/1-83.jpg",
+        "alt": "Bandipur Safari Lodge (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Kabini River Lodge (JLR)",
@@ -83371,14 +83713,14 @@
     "latitude": 11.9336,
     "longitude": 76.2468,
     "phone": null,
-    "website": "https://www.junglelodges.com/",
+    "website": "https://www.junglelodges.com/resort/kabini-river-lodge/",
     "address": "Karapur, Nissana Belthur, H.D. Kote Taluk, Mysuru, Karnataka",
     "osmId": "jlr/kabini-river-lodge",
     "osmType": "verified",
     "source": "Jungle Lodges & Resorts",
     "sourceId": "jlr/kabini-river-lodge",
     "lastVerified": "2026-12-14",
-    "verifiedUrl": "https://www.junglelodges.com/",
+    "verifiedUrl": "https://www.junglelodges.com/resort/kabini-river-lodge/",
     "startingPricePerNight": 9500,
     "priceSourceUrl": "https://www.junglelodges.com/",
     "priceSourceNote": "Jungle Lodges & Resorts published starting safari package tariff",
@@ -83390,7 +83732,26 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    }
+    },
+    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/07/bugalow_935x518_acf_cropped.jpg",
+    "images": [
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/07/bugalow_935x518_acf_cropped.jpg",
+        "alt": "Kabini River Lodge (JLR) property view 1"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2020/07/tiger-sighting_935x518_acf_cropped.jpg",
+        "alt": "Kabini River Lodge (JLR) property view 2"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2021/02/Kabini_935x518_acf_cropped.jpg",
+        "alt": "Kabini River Lodge (JLR) property view 3"
+      },
+      {
+        "url": "https://cdn.junglelodges.com/uploads/2023/06/Sp-C-2_249x96_acf_cropped.jpg",
+        "alt": "Kabini River Lodge (JLR) property view 4"
+      }
+    ]
   },
   {
     "name": "Zostel Mysuru",

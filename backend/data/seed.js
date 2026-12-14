@@ -310,14 +310,25 @@ const seedRealStays = async () => {
         ? 'mid-range'
         : 'luxury'
       : null;
-    const stayImages = item.imageUrl
-      ? [
-          {
-            url: item.imageUrl,
-            alt: `${item.name} (${typeInfo.propertyType}) in ${districtName}, Karnataka`,
-          },
-        ]
-      : [];
+    const stayImages =
+      Array.isArray(item.images) && item.images.length > 0
+        ? item.images
+            .filter((img) => img && typeof img.url === 'string' && img.url.trim())
+            .slice(0, 6)
+            .map((img, idx) => ({
+              url: img.url.trim(),
+              alt:
+                img.alt ||
+                `${item.name} (${typeInfo.propertyType}) in ${districtName}, Karnataka — view ${idx + 1}`,
+            }))
+        : item.imageUrl
+        ? [
+            {
+              url: item.imageUrl,
+              alt: `${item.name} (${typeInfo.propertyType}) in ${districtName}, Karnataka`,
+            },
+          ]
+        : [];
 
     const doc = {
       name: item.name,

@@ -67,8 +67,39 @@ export default function DestinationDetailPage() {
   // Where-to-stay filters & sort state
   const [stayTypeFilter, setStayTypeFilter] = useState('All');
   const [stayBudget, setStayBudget] = useState('');
+  const [budgetStays, setBudgetStays] = useState(null);
+  const [budgetWidenedMeta, setBudgetWidenedMeta] = useState({ widened: false, radiusKm: 25 });
   const [stayRatingFilter, setStayRatingFilter] = useState(0);
   const [staySort, setStaySort] = useState('distance');
+
+  // Query backend directly when user applies a budget on a destination page
+  // so nearby-town widening (25 km -> 60 km) and affordable-first DB recommendations work
+  useEffect(() => {
+    const budgetNum = stayBudget !== '' ? Number(stayBudget) : null;
+    if (!slug || !Number.isFinite(budgetNum) || budgetNum <= 0) {
+      setBudgetStays(null);
+      setBudgetWidenedMeta({ widened: false, radiusKm: 25 });
+      return undefined;
+    }
+    let active = true;
+    api
+      .get(`/resorts?destinationSlug=${encodeURIComponent(slug)}&budgetPerNight=${budgetNum}&limit=36`)
+      .then((res) => {
+        if (!active) return;
+        setBudgetStays(res.data.resorts || []);
+        setBudgetWidenedMeta({
+          widened: Boolean(res.data.widenedToNearbyTowns),
+          radiusKm: res.data.effectiveRadiusKm || 25,
+        });
+      })
+      .catch(() => {
+        if (!active) return;
+        setBudgetStays(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug, stayBudget]);
 
   const loadDetail = async () => {
     setLoading(true);
@@ -940,8 +971,9 @@ export default function DestinationDetailPage() {
         {(() => {
           const budgetNum = stayBudget !== '' ? Number(stayBudget) : null;
           const hasBudgetLimit = Number.isFinite(budgetNum) && budgetNum > 0;
+          const stayPool = hasBudgetLimit && Array.isArray(budgetStays) ? budgetStays : nearbyResorts;
 
-          const filteredStays = nearbyResorts
+          const filteredStays = stayPool
             .filter((r) => {
               const group = r.stayGroup || 'Hotels';
               if (stayTypeFilter !== 'All' && group !== stayTypeFilter) return false;

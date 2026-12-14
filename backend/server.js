@@ -26,7 +26,10 @@ const syncCuratedDestinationsIfNeeded = async () => {
       Resort.countDocuments({
         source: { $in: ['KSTDC (Public Tariff)', 'Jungle Lodges & Resorts'] },
       }),
-      Resort.countDocuments({ sourceId: 'zostel:mysuru' }),
+      Resort.countDocuments({
+        name: 'Hotel Mayura Hoysala Mysuru (KSTDC)',
+        'images.0.url': { $exists: true, $ne: '' },
+      }),
     ]);
     if (totalCount < 224 || incompleteCount > 0) {
       console.log(
@@ -36,7 +39,7 @@ const syncCuratedDestinationsIfNeeded = async () => {
     }
     if (publishedTariffStays === 0 || budgetHostelSynced === 0) {
       console.log(
-        '[StartupSync] Syncing public-source stays with published tariffs and official property photos...'
+        '[StartupSync] Syncing public-source stays with published tariffs and official property photo galleries...'
       );
       await seedRealStays();
     }

@@ -218,14 +218,14 @@ const listResorts = async (req, res, next) => {
 
     const dbSort =
       sort === 'price_asc' || (!sort && hasMax)
-        ? { startingPricePerNight: 1, bookable: -1, averageRating: -1, name: 1 }
+        ? { startingPricePerNight: 1, 'images.0.url': -1, bookable: -1, averageRating: -1, name: 1 }
         : sort === 'price_desc'
-        ? { startingPricePerNight: -1, name: 1 }
+        ? { startingPricePerNight: -1, 'images.0.url': -1, name: 1 }
         : sort === 'rating'
-        ? { averageRating: -1, reviewCount: -1, name: 1 }
+        ? { averageRating: -1, reviewCount: -1, 'images.0.url': -1, name: 1 }
         : hasMax
-        ? { startingPricePerNight: 1, bookable: -1, averageRating: -1, name: 1 }
-        : { bookable: -1, startingPricePerNight: -1, isFeatured: -1, averageRating: -1, name: 1 };
+        ? { startingPricePerNight: 1, 'images.0.url': -1, bookable: -1, averageRating: -1, name: 1 }
+        : { startingPricePerNight: -1, 'images.0.url': -1, bookable: -1, isFeatured: -1, averageRating: -1, name: 1 };
 
     const [dbResorts, dbTotal] = await Promise.all([
       Resort.find(filter)

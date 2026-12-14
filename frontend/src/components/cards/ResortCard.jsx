@@ -156,7 +156,7 @@ export default function ResortCard({ resort }) {
                 <span className="text-xs text-hampi-700"> per night</span>
               </>
             ) : (
-              <span className="text-xs font-bold text-hampi-800">Contact for price</span>
+              <span className="text-xs font-bold text-hampi-800">Price on request</span>
             )}
           </div>
           <span className="rounded-xl bg-hampi-900 px-3.5 py-1.5 text-xs font-bold text-mysore-400 group-hover:bg-hampi-700">
