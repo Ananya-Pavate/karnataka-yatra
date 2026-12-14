@@ -121,7 +121,14 @@ export default function ResortDetailPage() {
         );
     } else {
       api
-        .get(`/resorts/${resort._id}/request-availability?checkIn=${checkInDate}&checkOut=${checkOutDate}`)
+        .get('/resorts/availability/request', {
+          params: {
+            stayId: resort._id || resort.sourceId,
+            slug: resort.slug,
+            checkIn: checkInDate,
+            checkOut: checkOutDate,
+          },
+        })
         .then((res) => setAvailabilityInfo(res.data))
         .catch((err) =>
           setAvailabilityInfo({
@@ -154,7 +161,26 @@ export default function ResortDetailPage() {
     try {
       if (!isPricedStay) {
         const { data } = await api.post('/bookings/request', {
-          resortId: resort._id,
+          resortId: resort._id || resort.sourceId,
+          resortSlug: resort.slug,
+          staySnapshot: {
+            name: resort.name,
+            slug: resort.slug,
+            district: resort.district,
+            region: resort.region,
+            address: resort.address,
+            latitude: resort.latitude,
+            longitude: resort.longitude,
+            propertyType: resort.propertyType,
+            stayGroup: resort.stayGroup,
+            contactPhone: resort.contactPhone,
+            website: resort.website,
+            verifiedUrl: resort.verifiedUrl,
+            source: resort.source,
+            sourceId: resort.sourceId,
+            osmId: resort.osmId,
+            osmType: resort.osmType,
+          },
           checkInDate,
           checkOutDate,
           roomsBooked,
@@ -808,12 +834,38 @@ export default function ResortDetailPage() {
                     )}
                   </>
                 ) : (
-                  <div className="rounded-xl bg-hampi-50 p-3 text-xs space-y-1">
-                    <div className="flex justify-between items-center gap-2 text-sm font-bold text-hampi-900">
-                      <span>Booking Total</span>
-                      <span className="text-xs font-bold text-amber-900">Price confirmed after approval</span>
+                  <>
+                    <div className="rounded-xl bg-hampi-50 p-3 text-xs space-y-1">
+                      <div className="flex justify-between items-center gap-2 text-sm font-bold text-hampi-900">
+                        <span>Booking Total</span>
+                        <span className="text-xs font-bold text-amber-900">Price confirmed after approval</span>
+                      </div>
+                      <p className="text-[11px] text-hampi-600">
+                        Public-source property: sample request calendar; rates & payment verification are handled by admin on approval.
+                      </p>
                     </div>
-                  </div>
+
+                    {paymentConfig.manualPayments && (
+                      <div className="rounded-2xl border border-hampi-200 bg-hampi-50/70 p-4 text-center space-y-2.5">
+                        <p className="text-sm font-bold text-hampi-900">Scan to pay</p>
+                        {qrMissing ? (
+                          <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-xl border-2 border-dashed border-hampi-300 bg-white px-4 text-xs font-semibold text-hampi-700">
+                            QR not added yet
+                          </div>
+                        ) : (
+                          <img
+                            src="/payment-qr.png"
+                            alt="UPI payment QR code"
+                            onError={() => setQrMissing(true)}
+                            className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
+                          />
+                        )}
+                        <p className="text-[11px] text-hampi-700">
+                          Total payable & QR verification are confirmed separately upon admin review.
+                        </p>
+                      </div>
+                    )}
+                  </>
                 )}
 
                 {bookingError && <p className="text-xs font-semibold text-red-600">{bookingError}</p>}
@@ -826,12 +878,12 @@ export default function ResortDetailPage() {
                   {bookingBusy
                     ? 'Submitting...'
                     : !hasPricedStay
-                    ? 'Submit Booking Request'
+                    ? 'Confirm Booking'
                     : user
                     ? paymentMethod === 'pay_at_property'
                       ? 'Confirm Pay-at-Property Booking'
                       : paymentMethod === 'manual_upi'
-                      ? 'Submit Booking'
+                      ? 'Confirm Booking'
                       : 'Pay Now'
                     : 'Sign In to Book'}
                 </button>

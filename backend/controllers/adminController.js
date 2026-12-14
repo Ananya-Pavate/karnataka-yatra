@@ -18,6 +18,7 @@ const PlatformSettings = require('../models/PlatformSettings');
 const {
   ROLES,
   BOOKING_STATUS,
+  PENDING_BOOKING_STATUSES,
   PAYMENT_STATUS,
   OWNER_APPROVAL_STATUS,
   RESORT_APPROVAL_STATUS,
@@ -82,7 +83,7 @@ const getAnalytics = async (_req, res, next) => {
       }),
       Resort.countDocuments({ isActive: true }),
       Resort.countDocuments({ approvalStatus: RESORT_APPROVAL_STATUS.PENDING, isActive: true }),
-      Booking.countDocuments({ status: BOOKING_STATUS.PENDING }),
+      Booking.countDocuments({ status: { $in: PENDING_BOOKING_STATUSES } }),
       Destination.countDocuments(),
       Booking.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
       Booking.aggregate([
@@ -297,13 +298,13 @@ const listAllBookings = async (_req, res, next) => {
     await releaseExpiredPendingBookings();
 
     const [pendingBookings, recentOtherBookings] = await Promise.all([
-      Booking.find({ status: BOOKING_STATUS.PENDING })
+      Booking.find({ status: { $in: PENDING_BOOKING_STATUSES } })
         .populate('customer', 'name email phone')
         .populate('resort', 'name district region')
         .populate('room', 'name roomType')
         .sort({ createdAt: -1 })
         .lean(),
-      Booking.find({ status: { $ne: BOOKING_STATUS.PENDING } })
+      Booking.find({ status: { $nin: PENDING_BOOKING_STATUSES } })
         .populate('customer', 'name email phone')
         .populate('resort', 'name district region')
         .populate('room', 'name roomType')
@@ -384,7 +385,7 @@ const approvePendingBooking = async (req, res, next) => {
       });
     }
 
-    if (existing.status !== BOOKING_STATUS.PENDING) {
+    if (!PENDING_BOOKING_STATUSES.includes(existing.status)) {
       return next(
         new AppError(`Booking cannot be approved in "${existing.status}" status.`, 400)
       );
@@ -440,7 +441,7 @@ const approvePendingBooking = async (req, res, next) => {
     }
 
     const updatedBooking = await Booking.findOneAndUpdate(
-      { _id: req.params.id, status: BOOKING_STATUS.PENDING },
+      { _id: req.params.id, status: { $in: PENDING_BOOKING_STATUSES } },
       {
         $set: updateSet,
         $unset: { paymentExpiresAt: 1 },
@@ -537,7 +538,7 @@ const rejectPendingBooking = async (req, res, next) => {
     const reason = String(req.body?.reason || '').trim() || 'Rejected by admin';
 
     const updatedBooking = await Booking.findOneAndUpdate(
-      { _id: req.params.id, status: BOOKING_STATUS.PENDING },
+      { _id: req.params.id, status: { $in: PENDING_BOOKING_STATUSES } },
       {
         $set: {
           status: BOOKING_STATUS.CANCELLED,
@@ -906,6 +907,33 @@ const updateEnquiryStatus = async (req, res, next) => {
   }
 };
 
+/**
+ * POST /api/admin/payments/:id/verify
+ * Admin-only separate payment verification action for manual QR/UPI payments.
+ */
+const verifyAdminPayment = async (req, res, next) => {
+  try {
+    const payment = await Payment.findById(req.params.id);
+    if (!payment) return next(new AppError('Payment not found.', 404));
+
+    payment.verified = true;
+    payment.verifiedBy = req.user._id;
+    payment.paidAt = payment.paidAt || new Date();
+    if (payment.status === PAYMENT_STATUS.AWAITING_VERIFICATION) {
+      payment.status = PAYMENT_STATUS.SUCCESS;
+    }
+    await payment.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Payment marked as verified by admin.',
+      payment,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getAnalytics,
   listAllUsers,
@@ -916,6 +944,7 @@ module.exports = {
   listAllBookings,
   approvePendingBooking,
   rejectPendingBooking,
+  verifyAdminPayment,
   listAllPayments,
   getPlatformSettings,
   updatePlatformSettings,

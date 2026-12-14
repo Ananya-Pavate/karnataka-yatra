@@ -34,7 +34,7 @@ router.post(
   '/request',
   protect,
   [
-    body('resortId').isMongoId().withMessage('Valid resortId is required'),
+    body('resortId').trim().notEmpty().withMessage('resortId is required'),
     body('checkInDate').isISO8601().withMessage('Valid checkInDate is required'),
     body('checkOutDate').isISO8601().withMessage('Valid checkOutDate is required'),
     body('roomsBooked').optional().isInt({ min: 1, max: 10 }),

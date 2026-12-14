@@ -47,12 +47,18 @@ const SEASONS = Object.freeze(['Winter', 'Summer', 'Monsoon', 'All Year']);
 // Booking lifecycle statuses (includes "confirmed - payment pending" for Pay at Property)
 const BOOKING_STATUS = Object.freeze({
   PENDING: 'pending',
+  PENDING_ADMIN_APPROVAL: 'PENDING_ADMIN_APPROVAL',
   CONFIRMED: 'confirmed',
   CONFIRMED_PAY_AT_PROPERTY: 'confirmed - payment pending',
   CANCELLED: 'cancelled',
   COMPLETED: 'completed',
   REFUNDED: 'refunded',
 });
+
+const PENDING_BOOKING_STATUSES = Object.freeze([
+  BOOKING_STATUS.PENDING,
+  BOOKING_STATUS.PENDING_ADMIN_APPROVAL,
+]);
 
 const PAYMENT_METHODS = Object.freeze([
   'upi',
@@ -146,6 +152,7 @@ module.exports = {
   BUDGET_LEVELS,
   SEASONS,
   BOOKING_STATUS,
+  PENDING_BOOKING_STATUSES,
   PAYMENT_METHODS,
   PAYMENT_STATUS,
   KARNATAKA_DISTRICTS,

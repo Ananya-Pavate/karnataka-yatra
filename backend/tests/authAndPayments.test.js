@@ -2902,7 +2902,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     });
     assert.equal(reqRes.status, 201);
     const booking1 = reqRes.body.booking;
-    assert.equal(booking1.status, 'pending');
+    assert.equal(booking1.status, 'PENDING_ADMIN_APPROVAL');
     assert.equal(booking1.amount, null);
     assert.equal(booking1.priceBreakdown.totalAmount, null);
     assert.equal(booking1.paymentStatus, 'not_applicable');
@@ -3046,5 +3046,133 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       analyticsAfter.body.kpis.totalCommission,
       commissionBefore + approvedB.priceBreakdown.platformCommission
     );
+  });
+
+  it('21. Handles osm:node/... public-source IDs without routing errors across availability, booking request, admin rejection/expiry date release, & separate payment verification', async () => {
+    const adminUser = await User.findOne({ email: 'reqflow.admin@example.com' });
+    const custUser = await User.findOne({ email: 'reqflow.cust1@example.com' });
+    const loginAdmin = await request('/api/auth/login', {
+      method: 'POST',
+      body: { email: adminUser.email, password: 'AdminReq#2026!' },
+    });
+    const loginCust = await request('/api/auth/login', {
+      method: 'POST',
+      body: { email: custUser.email, password: 'CustReq1#2026!' },
+    });
+    const adminToken = loginAdmin.body.token;
+    const custToken = loginCust.body.token;
+
+    // Persist an OSM stay matching sourceId node/1446853912 AND test snapshot/composite resolution cleanly
+    const osmNodeStay = await Resort.create({
+      name: 'OSM Heritage Guest House 1446853912',
+      slug: 'osm-heritage-guest-house-1446853912',
+      district: 'Vijayanagara',
+      region: 'North Karnataka',
+      latitude: 15.3358,
+      longitude: 76.461,
+      propertyType: 'Guest House',
+      stayGroup: 'Homestays',
+      listingStatus: 'listed',
+      bookable: false,
+      isSampleListing: false,
+      startingPricePerNight: null,
+      source: 'OpenStreetMap',
+      sourceId: 'node/1446853912',
+      osmId: '1446853912',
+      osmType: 'node',
+      approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
+      isActive: true,
+    });
+
+    const d1 = new Date(Date.now() + 80 * 86400000).toISOString().split('T')[0];
+    const d2 = new Date(Date.now() + 82 * 86400000).toISOString().split('T')[0];
+
+    // 1. Both exact legacy colon+slash path AND query-param endpoint work without Route not found
+    const [pathAvail, queryAvail] = await Promise.all([
+      request(`/api/resorts/osm:node/1446853912/request-availability?checkIn=${d1}&checkOut=${d2}`),
+      request(
+        `/api/resorts/availability/request?stayId=${encodeURIComponent('osm:node/1446853912')}&checkIn=${d1}&checkOut=${d2}`
+      ),
+    ]);
+    assert.equal(pathAvail.status, 200);
+    assert.equal(pathAvail.body.available, true);
+    assert.equal(pathAvail.body.isPublicSourceAvailability, true);
+    assert.equal(queryAvail.status, 200);
+    assert.equal(queryAvail.body.available, true);
+
+    // Meaningful error when missing dates or invalid past date on composite ID
+    const missingDatesRes = await request('/api/resorts/osm:node/1446853912/request-availability');
+    assert.equal(missingDatesRes.status, 400);
+
+    // Detail endpoint with osm:node/... works cleanly
+    const osmDetailRes = await request('/api/resorts/osm:node/1446853912');
+    assert.equal(osmDetailRes.status, 200);
+    assert.equal(osmDetailRes.body.resort.name, osmNodeStay.name);
+
+    // 2. Submit booking request directly with "osm:node/1446853912" composite ID
+    const reqCreate = await request('/api/bookings/request', {
+      method: 'POST',
+      token: custToken,
+      body: {
+        resortId: 'osm:node/1446853912',
+        checkInDate: d1,
+        checkOutDate: d2,
+        roomsBooked: 1,
+        guestsCount: 2,
+      },
+    });
+    assert.equal(reqCreate.status, 201);
+    const reqBooking = reqCreate.body.booking;
+    assert.equal(reqBooking.status, 'PENDING_ADMIN_APPROVAL');
+    assert.ok(reqBooking.bookingCode, 'Reference booking code returned');
+
+    // Dates are held immediately even when queried by osm:node/1446853912
+    const heldCheck = await request(`/api/resorts/osm:node/1446853912/request-availability?checkIn=${d1}&checkOut=${d2}`);
+    assert.equal(heldCheck.status, 200);
+    assert.equal(heldCheck.body.available, false);
+
+    // 3. Admin rejects the request -> dates are released and customer notified
+    const rejectRes = await request(`/api/admin/bookings/${reqBooking._id}/reject`, {
+      method: 'POST',
+      token: adminToken,
+      body: { reason: 'Dates unavailable per property owner' },
+    });
+    assert.equal(rejectRes.status, 200);
+    assert.equal(rejectRes.body.booking.status, 'cancelled');
+
+    const releasedCheck = await request(`/api/resorts/osm:node/1446853912/request-availability?checkIn=${d1}&checkOut=${d2}`);
+    assert.equal(releasedCheck.status, 200);
+    assert.equal(releasedCheck.body.available, true);
+
+    // 4. Separate payment verification check: unverified QR payment -> admin verifies explicitly
+    const unverifiedPayment = await Payment.create({
+      booking: reqBooking._id,
+      customer: custUser._id,
+      resort: osmNodeStay._id,
+      amount: 2400,
+      bookingAmount: 2400,
+      amountCharged: 0,
+      currency: 'INR',
+      method: 'UPI',
+      status: 'awaiting_verification',
+      verified: false,
+      razorpayPaymentId: `UPI-${reqBooking.bookingCode}-MANUAL`,
+    });
+    assert.equal(unverifiedPayment.verified, false);
+
+    // Customer cannot verify payment (403)
+    const custVerifyTry = await request(`/api/admin/payments/${unverifiedPayment._id}/verify`, {
+      method: 'POST',
+      token: custToken,
+    });
+    assert.equal(custVerifyTry.status, 403);
+
+    const adminVerify = await request(`/api/admin/payments/${unverifiedPayment._id}/verify`, {
+      method: 'POST',
+      token: adminToken,
+    });
+    assert.equal(adminVerify.status, 200);
+    assert.equal(adminVerify.body.payment.verified, true);
+    assert.equal(adminVerify.body.payment.status, 'SUCCESS');
   });
 });

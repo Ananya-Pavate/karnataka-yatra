@@ -22,11 +22,16 @@ router.get('/owner/my-resorts',
 );
 
 router.get(
-  '/:id/request-availability',
-  [param('id').isMongoId().withMessage('Invalid resort ID')],
-  validateRequest,
+  '/availability/request',
   resortController.getStayRequestAvailability
 );
+
+router.get(
+  /^\/(.+)\/request-availability$/,
+  resortController.getStayRequestAvailability
+);
+
+router.get(/^\/(osm:.+)$/, optionalAuth, resortController.getResortDetail);
 
 router.get('/:slugOrId', optionalAuth, resortController.getResortDetail);
 

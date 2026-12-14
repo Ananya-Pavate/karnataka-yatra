@@ -9,7 +9,7 @@ const Payment = require('../models/Payment');
 const Resort = require('../models/Resort');
 const Room = require('../models/Room');
 const env = require('../config/env');
-const { BOOKING_STATUS, PAYMENT_STATUS } = require('../config/constants');
+const { BOOKING_STATUS, PENDING_BOOKING_STATUSES, PAYMENT_STATUS } = require('../config/constants');
 const { getStayNightKeys } = require('../utils/priceCalculator');
 const { releaseRoomNights, releaseStayRequestNights } = require('./availabilityService');
 const notificationService = require('./notificationService');
@@ -17,7 +17,7 @@ const notificationService = require('./notificationService');
 const releaseExpiredPendingBookings = async () => {
   const now = new Date();
   const expiredBookings = await Booking.find({
-    status: BOOKING_STATUS.PENDING,
+    status: { $in: PENDING_BOOKING_STATUSES },
     paymentExpiresAt: { $lte: now },
   });
 
@@ -39,7 +39,7 @@ const releaseExpiredPendingBookings = async () => {
 
     // Atomically transition from pending -> cancelled so concurrent sweeps never double-release
     const updated = await Booking.findOneAndUpdate(
-      { _id: booking._id, status: BOOKING_STATUS.PENDING },
+      { _id: booking._id, status: { $in: PENDING_BOOKING_STATUSES } },
       {
         $set: {
           status: BOOKING_STATUS.CANCELLED,

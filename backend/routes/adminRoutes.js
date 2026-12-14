@@ -23,6 +23,7 @@ router.patch('/resorts/:id/verify', [param('id').isMongoId()], validateRequest, 
 router.get('/bookings', adminController.listAllBookings);
 router.post('/bookings/:id/approve', [param('id').isMongoId()], validateRequest, adminController.approvePendingBooking);
 router.post('/bookings/:id/reject', [param('id').isMongoId()], validateRequest, adminController.rejectPendingBooking);
+router.post('/payments/:id/verify', [param('id').isMongoId()], validateRequest, adminController.verifyAdminPayment);
 router.get('/payments', adminController.listAllPayments);
 router.get('/enquiries', adminController.listEnquiries);
 router.patch(

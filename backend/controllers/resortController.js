@@ -12,6 +12,8 @@ const { AppError } = require('../middleware/errorHandler');
 const notificationService = require('../services/notificationService');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
 const { checkStayRequestAvailability } = require('../services/availabilityService');
+const { getStayNightKeys, toUtcMidnight } = require('../utils/priceCalculator');
+const { resolveStayReadOnly, extractSourceId, isValidObjectId } = require('../services/resortResolver');
 const { releaseExpiredPendingBookings } = require('../services/bookingCleanupJob');
 
 const slugify = (text) =>
@@ -126,9 +128,14 @@ const listResorts = async (req, res, next) => {
  */
 const getResortDetail = async (req, res, next) => {
   try {
-    const { slugOrId } = req.params;
-    const isObjectId = /^[0-9a-fA-F]{24}$/.test(slugOrId);
-    const query = isObjectId ? { _id: slugOrId } : { slug: slugOrId };
+    const rawKey = decodeURIComponent(String(req.params.slugOrId || req.params[0] || '')).trim();
+    const isObjectId = isValidObjectId(rawKey);
+    const extractedSource = extractSourceId(rawKey);
+    const query = isObjectId
+      ? { _id: rawKey }
+      : extractedSource
+      ? { $or: [{ sourceId: extractedSource }, { slug: rawKey }] }
+      : { slug: rawKey };
 
     const resort = await Resort.findOne(query)
       .populate('destination', 'name name_kn slug district region')
@@ -136,7 +143,7 @@ const getResortDetail = async (req, res, next) => {
       .lean();
 
     if (!resort) {
-      const osmFallback = osmDiscoveryService.findBySlugOrId(slugOrId);
+      const osmFallback = osmDiscoveryService.findBySlugOrId(rawKey);
       if (osmFallback) {
         return res.status(200).json({
           success: true,
@@ -554,15 +561,22 @@ const verifyAndEnableListing = async (req, res, next) => {
 };
 
 /**
- * GET /api/resorts/:id/request-availability?checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD
+ * GET /api/resorts/availability/request?stayId=...&slug=...&checkIn=...&checkOut=...
+ * OR GET /api/resorts/:id/request-availability (supports Mongo IDs, slugs, and "osm:node/..." IDs)
  * Public endpoint to check whether dates are open for an unpriced booking request stay.
  */
 const getStayRequestAvailability = async (req, res, next) => {
   try {
     await releaseExpiredPendingBookings();
 
-    const resort = await Resort.findById(req.params.id).select('_id isActive approvalStatus').lean();
-    if (!resort || !resort.isActive) {
+    const stayIdentifier = req.query.stayId || req.params[0] || req.params.id || req.query.slug || '';
+    const slugHint = req.query.slug || '';
+    if (!String(stayIdentifier).trim() && !String(slugHint).trim()) {
+      return next(new AppError('Stay identifier is required to check availability.', 400));
+    }
+
+    const { resort, isPersisted } = await resolveStayReadOnly(stayIdentifier, slugHint);
+    if (!resort || resort.isActive === false) {
       return next(new AppError('Stay not found or inactive.', 404));
     }
 
@@ -571,8 +585,36 @@ const getStayRequestAvailability = async (req, res, next) => {
       return next(new AppError('Please provide both checkIn and checkOut dates.', 400));
     }
 
-    const availability = await checkStayRequestAvailability(resort._id, checkIn, checkOut);
-    res.status(200).json({ success: true, ...availability });
+    const todayMidnight = toUtcMidnight(new Date());
+    const checkInMidnight = toUtcMidnight(checkIn);
+    if (checkInMidnight < todayMidnight) {
+      return next(new AppError('Check-in date cannot be in the past.', 400));
+    }
+
+    if (isPersisted && isValidObjectId(resort._id)) {
+      const availability = await checkStayRequestAvailability(resort._id, checkIn, checkOut);
+      return res.status(200).json({
+        success: true,
+        ...availability,
+        isPublicSourceAvailability: resort.listingStatus === 'listed' || resort.bookable === false,
+        note:
+          resort.listingStatus === 'listed' || resort.bookable === false
+            ? 'Sample request availability for public-source stay; final room & rate confirmed on admin approval.'
+            : '',
+      });
+    }
+
+    const nightKeys = getStayNightKeys(checkIn, checkOut);
+    return res.status(200).json({
+      success: true,
+      available: true,
+      minAvailableUnits: 1,
+      nights: nightKeys.length,
+      nightKeys,
+      conflictDates: [],
+      isPublicSourceAvailability: true,
+      note: 'Sample request availability for public-source stay; final room & rate confirmed on admin approval.',
+    });
   } catch (error) {
     next(new AppError(error.message || 'Invalid dates provided.', 400));
   }

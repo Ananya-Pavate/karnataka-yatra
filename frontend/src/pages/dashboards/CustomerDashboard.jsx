@@ -14,6 +14,7 @@ import ResortCard from '../../components/cards/ResortCard';
 
 const STATUS_BADGE = {
   pending: 'bg-amber-100 text-amber-900 border border-amber-300',
+  PENDING_ADMIN_APPROVAL: 'bg-amber-100 text-amber-900 border border-amber-300',
   confirmed: 'bg-ghats-100 text-ghats-900',
   'confirmed - payment pending': 'bg-blue-100 text-blue-800',
   cancelled: 'bg-red-100 text-red-700',
@@ -22,12 +23,8 @@ const STATUS_BADGE = {
 };
 
 const formatBookingStatus = (booking) => {
-  const isRequest =
-    Boolean(booking.isBookingRequest) ||
-    (booking.amount == null && booking.priceBreakdown?.totalAmount == null);
-  if (booking.status === 'pending') return isRequest ? 'Pending (request)' : 'Pending';
-  if (booking.status === 'confirmed') return 'Booked';
-  if (booking.status === 'confirmed - payment pending') return 'Booked';
+  if (['pending', 'PENDING_ADMIN_APPROVAL'].includes(booking.status)) return 'Pending';
+  if (['confirmed', 'confirmed - payment pending'].includes(booking.status)) return 'Approved';
   if (
     booking.status === 'cancelled' &&
     (booking.paymentStatus === 'rejected' || booking.payment?.status === 'rejected' || booking.rejectionReason)
@@ -65,7 +62,7 @@ export default function CustomerDashboard() {
 
   const handleCancel = async (booking) => {
     const isUnapprovedRequest =
-      booking.status === 'pending' &&
+      ['pending', 'PENDING_ADMIN_APPROVAL'].includes(booking.status) &&
       (booking.isBookingRequest || (booking.amount == null && booking.priceBreakdown?.totalAmount == null));
     const confirmCopy = isUnapprovedRequest
       ? 'Cancel this booking request? Cancelling before approval is free at no cost.'
@@ -204,7 +201,7 @@ export default function CustomerDashboard() {
                         <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase ${STATUS_BADGE[b.status] || 'bg-gray-100'}`}>
                           {formatBookingStatus(b)}
                         </span>
-                        {b.status === 'pending' && (
+                        {['pending', 'PENDING_ADMIN_APPROVAL'].includes(b.status) && (
                           <span className="text-xs font-semibold text-amber-800">
                             {isRequest
                               ? 'Waiting for admin approval & price confirmation'
@@ -275,7 +272,7 @@ export default function CustomerDashboard() {
                       </button>
                     )}
 
-                  {['pending', 'confirmed', 'confirmed - payment pending'].includes(b.status) && (
+                  {['pending', 'PENDING_ADMIN_APPROVAL', 'confirmed', 'confirmed - payment pending'].includes(b.status) && (
                     <button
                       type="button"
                       onClick={() => handleCancel(b)}

@@ -394,10 +394,20 @@ export default function AdminDashboard() {
     }
   };
 
+  const verifyQrPayment = async (paymentId) => {
+    try {
+      const { data } = await api.post(`/admin/payments/${paymentId}/verify`);
+      setMsg(data.message);
+      await loadAll();
+    } catch (err) {
+      setMsg(err.response?.data?.message || 'Payment verification failed.');
+    }
+  };
+
   const owners = users.filter((u) => u.role === 'resort_owner');
   const kpis = analytics?.kpis || {};
   const pendingBookingCount =
-    kpis.pendingBookings ?? bookings.filter((b) => b.status === 'pending').length;
+    kpis.pendingBookings ?? bookings.filter((b) => ['pending', 'PENDING_ADMIN_APPROVAL'].includes(b.status)).length;
   const visibleEnquiries = enquiries.filter((e) => e.type !== 'newsletter');
   const newEnquiryCount = visibleEnquiries.filter((e) => e.status === 'new').length;
   const repliedEnquiryCount = visibleEnquiries.filter((e) => e.status === 'replied').length;
@@ -415,7 +425,7 @@ export default function AdminDashboard() {
   });
 
   const filteredBookings = bookings.filter((b) => {
-    if (bookingFilter === 'pending') return b.status === 'pending';
+    if (bookingFilter === 'pending') return ['pending', 'PENDING_ADMIN_APPROVAL'].includes(b.status);
     if (bookingFilter === 'confirmed') {
       return ['confirmed', 'confirmed - payment pending', 'completed'].includes(b.status);
     }
@@ -1014,7 +1024,7 @@ export default function AdminDashboard() {
               </thead>
               <tbody>
                 {filteredBookings.map((b) => {
-                  const isPending = b.status === 'pending';
+                  const isPending = ['pending', 'PENDING_ADMIN_APPROVAL'].includes(b.status);
                   const hasConfirmedAmount = (b.priceBreakdown?.totalAmount ?? b.amount) != null;
                   const isRequest = Boolean(b.isBookingRequest) || !hasConfirmedAmount;
                   const isRejected = b.status === 'cancelled' && (b.paymentStatus === 'rejected' || b.rejectionReason);
@@ -1170,8 +1180,28 @@ export default function AdminDashboard() {
                       <td className="py-2 pr-3">{p.customer?.name || 'Deleted user'}</td>
                       <td className="py-2 pr-3 uppercase">{displayMethod}</td>
                       <td className="py-2 pr-3 font-bold">₹{Number(displayAmount).toLocaleString('en-IN')}</td>
-                      <td className="py-2 pr-3 uppercase font-semibold">{displayStatus}</td>
-                      <td className="py-2">
+                      <td className="py-2 pr-3 uppercase font-semibold">
+                        {displayStatus}
+                        {p.verified ? (
+                          <span className="ml-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+                            Verified
+                          </span>
+                        ) : (
+                          <span className="ml-1.5 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                            Unverified
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-2 flex flex-wrap gap-1.5">
+                        {!p.verified && ['awaiting_verification', 'SUCCESS'].includes(p.status) && (
+                          <button
+                            type="button"
+                            onClick={() => verifyQrPayment(p._id)}
+                            className="rounded-lg bg-ghats-700 px-2.5 py-1 font-bold text-white"
+                          >
+                            Verify Payment
+                          </button>
+                        )}
                         {p.status === 'captured' && (
                           <button
                             type="button"

@@ -392,7 +392,7 @@ export default function OwnerDashboard() {
             </div>
           ) : (
             bookings.map((b) => {
-              const isPending = b.status === 'pending';
+              const isPending = ['pending', 'PENDING_ADMIN_APPROVAL'].includes(b.status);
               const hasConfirmedAmount = (b.priceBreakdown?.totalAmount ?? b.amount) != null;
               const isRequest = Boolean(b.isBookingRequest) || !hasConfirmedAmount;
               const isRejected =

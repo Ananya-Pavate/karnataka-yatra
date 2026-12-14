@@ -4,7 +4,12 @@
 // owner payout, 15-minute payment expiry, and cancellation/refund state.
 // ==============================================================================
 const mongoose = require('mongoose');
-const { BOOKING_STATUS, PAYMENT_METHODS, PAYMENT_STATUS } = require('../config/constants');
+const {
+  BOOKING_STATUS,
+  PENDING_BOOKING_STATUSES,
+  PAYMENT_METHODS,
+  PAYMENT_STATUS,
+} = require('../config/constants');
 
 const bookingSchema = new mongoose.Schema(
   {
@@ -163,7 +168,7 @@ bookingSchema.index(
     partialFilterExpression: {
       status: {
         $in: [
-          BOOKING_STATUS.PENDING,
+          ...PENDING_BOOKING_STATUSES,
           BOOKING_STATUS.CONFIRMED,
           BOOKING_STATUS.CONFIRMED_PAY_AT_PROPERTY,
         ],

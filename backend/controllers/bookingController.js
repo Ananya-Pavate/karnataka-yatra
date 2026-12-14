@@ -12,11 +12,13 @@ const PlatformSettings = require('../models/PlatformSettings');
 const env = require('../config/env');
 const {
   BOOKING_STATUS,
+  PENDING_BOOKING_STATUSES,
   PAYMENT_STATUS,
   OWNER_APPROVAL_STATUS,
   ROLES,
   RESORT_APPROVAL_STATUS,
 } = require('../config/constants');
+const { ensureResortPersistedForRequest } = require('../services/resortResolver');
 const { AppError } = require('../middleware/errorHandler');
 const { generateBookingCode } = require('../utils/bookingCode');
 const {
@@ -247,6 +249,8 @@ const inFlightRequestLocks = new Set();
 const createBookingRequest = async (req, res, next) => {
   const {
     resortId,
+    resortSlug,
+    staySnapshot,
     checkInDate,
     checkOutDate,
     roomsBooked = 1,
@@ -263,7 +267,10 @@ const createBookingRequest = async (req, res, next) => {
   try {
     await releaseExpiredPendingBookings();
 
-    const resort = await Resort.findById(resortId).populate('owner', 'name email phone');
+    const resort = await ensureResortPersistedForRequest(resortId, {
+      slugHint: resortSlug,
+      snapshot: staySnapshot,
+    });
     if (!resort || !resort.isActive || resort.approvalStatus !== RESORT_APPROVAL_STATUS.APPROVED) {
       return next(new AppError('Selected stay is unavailable for booking.', 404));
     }
@@ -302,7 +309,7 @@ const createBookingRequest = async (req, res, next) => {
       resort: resort._id,
       status: {
         $in: [
-          BOOKING_STATUS.PENDING,
+          ...PENDING_BOOKING_STATUSES,
           BOOKING_STATUS.CONFIRMED,
           BOOKING_STATUS.CONFIRMED_PAY_AT_PROPERTY,
         ],
@@ -380,7 +387,7 @@ const createBookingRequest = async (req, res, next) => {
           ownerPayout: null,
         },
         isDemoBooking: false,
-        status: BOOKING_STATUS.PENDING,
+        status: BOOKING_STATUS.PENDING_ADMIN_APPROVAL,
         paymentExpiresAt: new Date(Date.now() + approvalTimeoutMs),
       });
     } catch (err) {
@@ -599,7 +606,8 @@ const cancelBooking = async (req, res, next) => {
       refundEligiblePercent: 0,
       refundAmount: 0,
       policyApplied:
-        booking.status === BOOKING_STATUS.PENDING && (booking.isBookingRequest || booking.amount == null)
+        PENDING_BOOKING_STATUSES.includes(booking.status) &&
+        (booking.isBookingRequest || booking.amount == null)
           ? 'Cancelled before approval at no cost'
           : 'No payment captured',
     };
@@ -694,7 +702,7 @@ const updateBookingStatus = async (req, res, next) => {
       return next(new AppError('Allowed owner/admin transitions: confirmed or completed.', 400));
     }
 
-    if (booking.status === BOOKING_STATUS.PENDING) {
+    if (PENDING_BOOKING_STATUSES.includes(booking.status)) {
       if (req.user.role !== ROLES.ADMIN) {
         return next(new AppError('Only an admin can approve or reject pending bookings.', 403));
       }
