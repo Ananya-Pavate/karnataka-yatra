@@ -24,6 +24,7 @@ export default function DestinationsPage() {
   const [sortByDistance, setSortByDistance] = useState(false);
   const [destinations, setDestinations] = useState([]);
   const [total, setTotal] = useState(0);
+  const [categoryCounts, setCategoryCounts] = useState({});
   const [loading, setLoading] = useState(true);
 
   // Sync state if URL query params change via Footer / Navbar / RegionalExplorer links
@@ -53,6 +54,7 @@ export default function DestinationsPage() {
         const { data } = await api.get(`/destinations?${params.toString()}`);
         setDestinations(data.destinations || []);
         setTotal(data.total || 0);
+        setCategoryCounts(data.categoryCounts || {});
       } catch {
         setDestinations([]);
         setTotal(0);
@@ -136,20 +138,24 @@ export default function DestinationsPage() {
           >
             All Categories
           </button>
-          {REGIONAL_CATEGORIES.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => updateFilter('category', category === c ? '' : c, setCategory)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold border transition ${
-                category === c
-                  ? 'bg-ghats-700 text-white border-ghats-700'
-                  : 'bg-white text-hampi-800 border-hampi-200 hover:bg-hampi-100'
-              }`}
-            >
-              {c}
-            </button>
-          ))}
+          {REGIONAL_CATEGORIES.map((c) => {
+            const cnt = categoryCounts[c];
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={() => updateFilter('category', category === c ? '' : c, setCategory)}
+                className={`rounded-full px-3 py-1 text-xs font-semibold border transition ${
+                  category === c
+                    ? 'bg-ghats-700 text-white border-ghats-700'
+                    : 'bg-white text-hampi-800 border-hampi-200 hover:bg-hampi-100'
+                }`}
+              >
+                {c}
+                {typeof cnt === 'number' ? ` (${cnt})` : ''}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-hampi-100">

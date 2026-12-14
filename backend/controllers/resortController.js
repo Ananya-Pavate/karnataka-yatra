@@ -4,10 +4,12 @@
 // owner property creation/editing, and admin approval/rejection.
 // ==============================================================================
 const Resort = require('../models/Resort');
+const Destination = require('../models/Destination');
 const Room = require('../models/Room');
 const Review = require('../models/Review');
 const User = require('../models/User');
 const { RESORT_APPROVAL_STATUS, ROLES, normalizeRegionForFilter } = require('../config/constants');
+const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { AppError } = require('../middleware/errorHandler');
 const notificationService = require('../services/notificationService');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
@@ -32,6 +34,8 @@ const listResorts = async (req, res, next) => {
     const {
       region,
       district,
+      destinationSlug,
+      destination,
       budget,
       propertyType,
       stayGroup,
@@ -84,6 +88,76 @@ const listResorts = async (req, res, next) => {
 
     const pageNum = Math.max(parseInt(page, 10) || 1, 1);
     const limitNum = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 60);
+
+    const destKey = String(destinationSlug || destination || '').trim();
+    if (destKey) {
+      const destDoc = await Destination.findOne({ slug: destKey }).lean();
+      if (!destDoc || !hasValidCoordinates(destDoc.latitude, destDoc.longitude)) {
+        return res.status(200).json({
+          success: true,
+          count: 0,
+          total: 0,
+          page: pageNum,
+          totalPages: 0,
+          resorts: [],
+        });
+      }
+      if (regionValues && !regionValues.includes(destDoc.region)) {
+        return res.status(200).json({
+          success: true,
+          count: 0,
+          total: 0,
+          page: pageNum,
+          totalPages: 0,
+          resorts: [],
+        });
+      }
+
+      const matchingDb = await Resort.find(filter)
+        .populate('destination', 'name name_kn slug')
+        .lean();
+
+      const nearDest = matchingDb
+        .filter((r) => hasValidCoordinates(r.latitude, r.longitude))
+        .map((r) => {
+          const distanceKm = haversineDistanceKm(
+            destDoc.latitude,
+            destDoc.longitude,
+            r.latitude,
+            r.longitude
+          );
+          return {
+            ...r,
+            distanceKm,
+            distancePlaceName: destDoc.name,
+            nearestDestinationName: r.destination?.name || destDoc.name,
+          };
+        })
+        .filter((r) => Number.isFinite(r.distanceKm) && r.distanceKm <= 25)
+        .sort(
+          (a, b) =>
+            a.distanceKm - b.distanceKm ||
+            Number(Boolean(b.bookable)) - Number(Boolean(a.bookable))
+        );
+
+      const totalNear = nearDest.length;
+      const paged = nearDest.slice((pageNum - 1) * limitNum, pageNum * limitNum);
+
+      return res.status(200).json({
+        success: true,
+        count: paged.length,
+        total: totalNear,
+        page: pageNum,
+        totalPages: Math.ceil(totalNear / limitNum),
+        selectedDestination: {
+          name: destDoc.name,
+          slug: destDoc.slug,
+          region: destDoc.region,
+          district: destDoc.district,
+        },
+        resorts: paged,
+      });
+    }
 
     const [dbResorts, dbTotal] = await Promise.all([
       Resort.find(filter)

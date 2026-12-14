@@ -35,6 +35,7 @@ const NORTH_KARNATAKA_DISTRICTS = Object.freeze([
   'Kalaburagi',
   'Koppal',
   'Raichur',
+  'Uttara Kannada',
   'Vijayanagara',
   'Vijayapura',
   'Yadgir',
@@ -46,21 +47,27 @@ const KARNATAKA_REGIONS = Object.freeze([
   ...LEGACY_SUBREGIONS,
 ]);
 
-// Destination categories across Regional Exploration, Filters & Seeds
+// Destination categories across Regional Exploration, Filters & Seeds (11 categories)
 const DESTINATION_CATEGORIES = Object.freeze([
   'Heritage',
   'Temples and Pilgrimage',
-  'Nature and Wildlife',
+  'Beaches',
   'Hill Stations',
   'Waterfalls',
-  'Beaches',
+  'Nature and Wildlife',
+  'Historical Places and Forts',
   'Adventure',
-  'Historical Places',
   'Culture and Festivals',
+  'Lakes and Backwaters',
   'Offbeat Destinations',
 ]);
 
-const LEGACY_DESTINATION_CATEGORIES = Object.freeze(['Temples', 'Wildlife', 'Offbeat']);
+const LEGACY_DESTINATION_CATEGORIES = Object.freeze([
+  'Temples',
+  'Wildlife',
+  'Offbeat',
+  'Historical Places',
+]);
 const ALL_DESTINATION_CATEGORIES = Object.freeze([
   ...DESTINATION_CATEGORIES,
   ...LEGACY_DESTINATION_CATEGORIES,
@@ -94,8 +101,10 @@ const CATEGORY_ALIAS_MAP = Object.freeze({
   waterfalls: ['Waterfalls'],
   beaches: ['Beaches'],
   adventure: ['Adventure'],
-  'historical places': ['Historical Places'],
+  'historical places and forts': ['Historical Places and Forts', 'Historical Places'],
+  'historical places': ['Historical Places and Forts', 'Historical Places'],
   'culture and festivals': ['Culture and Festivals'],
+  'lakes and backwaters': ['Lakes and Backwaters'],
   'offbeat destinations': ['Offbeat Destinations', 'Offbeat'],
   offbeat: ['Offbeat Destinations', 'Offbeat'],
 });

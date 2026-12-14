@@ -21,27 +21,28 @@ export const REGION_CARDS = [
   {
     id: 'North Karnataka',
     title: 'North Karnataka',
-    subtitle: 'Hampi, Badami, Aihole, Vijayapura, Bidar, Belagavi & Gokak Falls',
-    badge: '14 Districts',
+    subtitle: 'Hampi, Badami, Gokarna, Karwar, Dandeli, Vijayapura, Bidar & Belagavi',
+    badge: '15 Districts',
   },
   {
     id: 'South Karnataka',
     title: 'South Karnataka',
-    subtitle: 'Mysuru, Coorg, Chikkamagaluru, Gokarna, Udupi, Bandipur & Bengaluru',
-    badge: '17 Districts',
+    subtitle: 'Mysuru, Coorg, Chikkamagaluru, Malpe, Udupi, Bandipur & Bengaluru',
+    badge: '16 Districts',
   },
 ];
 
 export const REGIONAL_CATEGORIES = [
   'Heritage',
   'Temples and Pilgrimage',
-  'Nature and Wildlife',
+  'Beaches',
   'Hill Stations',
   'Waterfalls',
-  'Beaches',
+  'Nature and Wildlife',
+  'Historical Places and Forts',
   'Adventure',
-  'Historical Places',
   'Culture and Festivals',
+  'Lakes and Backwaters',
   'Offbeat Destinations',
 ];
 
@@ -52,6 +53,7 @@ export default function RegionalExplorer({ useThemeVars = false }) {
   const [sortByDistance, setSortByDistance] = useState(false);
   const [destinations, setDestinations] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [categoryCounts, setCategoryCounts] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -76,6 +78,7 @@ export default function RegionalExplorer({ useThemeVars = false }) {
         if (!active) return;
         setDestinations(data.destinations || []);
         setTotalCount(data.total || 0);
+        setCategoryCounts(data.categoryCounts || {});
       } catch {
         if (active) {
           setDestinations([]);
@@ -211,6 +214,7 @@ export default function RegionalExplorer({ useThemeVars = false }) {
             </button>
             {REGIONAL_CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
+              const cnt = categoryCounts[cat];
               return (
                 <button
                   key={cat}
@@ -223,6 +227,7 @@ export default function RegionalExplorer({ useThemeVars = false }) {
                   }`}
                 >
                   {cat}
+                  {typeof cnt === 'number' ? ` (${cnt})` : ''}
                 </button>
               );
             })}

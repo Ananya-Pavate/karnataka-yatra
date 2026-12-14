@@ -218,7 +218,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Kumta",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.5479,
     "longitude": 74.3188,
     "category": "Beaches",
@@ -324,7 +324,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Bhatkal",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.0942,
     "longitude": 74.4845,
     "category": "Temples and Pilgrimage",
@@ -524,7 +524,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Karwar",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.8136,
     "longitude": 74.1297,
     "category": "Beaches",
@@ -1123,7 +1123,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Honnavar",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.2797,
     "longitude": 74.4446,
     "category": "Beaches",
@@ -1326,7 +1326,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Kumta",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.5194,
     "longitude": 74.3228,
     "category": "Beaches",
@@ -1425,10 +1425,10 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Kumta",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.4876,
     "longitude": 74.4214,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1600,
@@ -1525,7 +1525,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Honnavar",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.2342,
     "longitude": 74.4525,
     "category": "Beaches",
@@ -1625,7 +1625,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Bhatkal",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.0176,
     "longitude": 74.3282,
     "category": "Adventure",
@@ -2112,7 +2112,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.5349,
     "longitude": 74.3164,
     "category": "Beaches",
@@ -2205,7 +2205,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.5137,
     "longitude": 74.3315,
     "category": "Beaches",
@@ -2298,7 +2298,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.5091,
     "longitude": 74.3372,
     "category": "Beaches",
@@ -2392,10 +2392,10 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.8415,
     "longitude": 74.1294,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Coastal hilltop fort overlooking the confluence of the Kali river and Arabian Sea just north of Karwar.",
@@ -2480,7 +2480,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.9963,
     "longitude": 74.5973,
     "category": "Waterfalls",
@@ -2574,7 +2574,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.6196,
     "longitude": 74.8354,
     "category": "Temples and Pilgrimage",
@@ -2667,7 +2667,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.2319,
     "longitude": 74.5142,
     "category": "Temples and Pilgrimage",
@@ -2760,7 +2760,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.9628,
     "longitude": 74.7128,
     "category": "Offbeat Destinations",
@@ -2853,7 +2853,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "",
-    "region": "South Karnataka",
+    "region": "North Karnataka",
     "latitude": 14.9061,
     "longitude": 74.7897,
     "category": "Offbeat Destinations",
@@ -3659,6 +3659,566 @@
       ],
       "sourceUrl": "https://en.wikipedia.org/wiki/Udupi",
       "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Devbagh Beach",
+    "name_kn": "ದೇವಬಾಗ್ ಬೀಚ್",
+    "slug": "devbagh-beach",
+    "alternateNames": [
+      "Devbagh",
+      "Devbag Beach Karwar"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Karwar",
+    "region": "North Karnataka",
+    "subRegion": "Coastal",
+    "latitude": 14.8419,
+    "longitude": 74.1135,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2800,
+    "short_description": "Tranquil casuarina-fringed peninsula beach near Karwar where the Kali River meets the Arabian Sea.",
+    "detailed_description": "Devbagh Beach sits along a narrow sandy peninsula north of Karwar in Uttara Kannada, framed by casuarina groves and gentle Arabian Sea waters near the Kali River estuary.",
+    "how_to_reach": {
+      "air": "Dabolim Airport, Goa (GOI, 90 km) or Hubballi Airport (HBX, 165 km).",
+      "rail": "Karwar Railway Station (KAWR, 8 km) on the Konkan Railway.",
+      "road": "Connected via NH-66 near Karwar; short road/boat transfer from Karwar town."
+    },
+    "local_food": [
+      "Karwar Fish Curry",
+      "Tisryo Clams",
+      "Solkadhi",
+      "Neer Dosa"
+    ],
+    "best_time_notes": "October to March offers calm sea conditions and pleasant coastal evenings.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/WV_banner_Uttara_Kannada_Om_beach.jpg/1280px-WV_banner_Uttara_Kannada_Om_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Devbagh Beach (ದೇವಬಾಗ್ ಬೀಚ್) in Uttara Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/WV_banner_Uttara_Kannada_Om_beach.jpg/1280px-WV_banner_Uttara_Kannada_Om_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Karawar_beach%2C%E0%B3%A8_Uttara_kannada_District%2C_Karnataka_India.jpg/1280px-Karawar_beach%2C%E0%B3%A8_Uttara_kannada_District%2C_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Karawar_beach%2C_Uttara_kannada_District%2C_Karnataka_India.jpg/1280px-Karawar_beach%2C_Uttara_kannada_District%2C_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/WV_banner_Uttara_Kannada_Om_beach.jpg/1280px-WV_banner_Uttara_Kannada_Om_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Tommaisey",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:WV_banner_Uttara_Kannada_Om_beach.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Karawar_beach%2C%E0%B3%A8_Uttara_kannada_District%2C_Karnataka_India.jpg/1280px-Karawar_beach%2C%E0%B3%A8_Uttara_kannada_District%2C_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "ರವಿಮುಂ",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karawar_beach,%E0%B3%A8_Uttara_kannada_District,_Karnataka_India.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Karawar_beach%2C_Uttara_kannada_District%2C_Karnataka_India.jpg/1280px-Karawar_beach%2C_Uttara_kannada_District%2C_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "ರವಿಮುಂ",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karawar_beach,_Uttara_kannada_District,_Karnataka_India.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Devbagh Beach sits along a narrow sandy peninsula north of Karwar in Uttara Kannada, framed by casuarina groves and gentle Arabian Sea waters near the Kali River estuary.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Devbagh Beach lies along the Arabian Sea coastline of Uttara Kannada district in North Karnataka, framed by sandy stretches, coastal palms, and seasonal tides.",
+      "thingsToDo": [
+        "Stroll along the shoreline at Devbagh Beach and watch sunset views over the Arabian Sea.",
+        "Explore nearby coastal viewpoints and beaches across Uttara Kannada.",
+        "Sample regional specialties such as Karwar Fish Curry, Tisryo Clams, Solkadhi."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Check local tide and sea-condition advisories before entering the water and avoid isolated rocks after dark.",
+        "Carry drinking water and sun protection when visiting Uttara Kannada beaches.",
+        "Keep the coastline clean and follow local coastal safety signage."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Murudeshwar Beach",
+    "name_kn": "ಮುರುಡೇಶ್ವರ ಬೀಚ್",
+    "slug": "murudeshwar-beach",
+    "alternateNames": [
+      "Murudeshwara Beach"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Bhatkal",
+    "region": "North Karnataka",
+    "subRegion": "Coastal",
+    "latitude": 14.0949,
+    "longitude": 74.4862,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2500,
+    "short_description": "Crescent-shaped Arabian Sea shoreline stretching beside Kanduka Hill and the iconic Murudeshwar coastal headland.",
+    "detailed_description": "Murudeshwar Beach curves gently along the Arabian Sea below Kanduka Hill in Uttara Kannada, offering wide sandy stretches, fishing-boat views, and sunset vistas toward Netrani Island.",
+    "how_to_reach": {
+      "air": "Mangaluru International Airport (IXE, 155 km).",
+      "rail": "Murdeshwar Railway Station (MRDW, 3 km) on the Konkan Railway.",
+      "road": "Directly off NH-66 between Bhatkal and Honnavar."
+    },
+    "local_food": [
+      "Coastal Fish Thali",
+      "Prawn Ghee Roast",
+      "Neer Dosa",
+      "Kokum Juice"
+    ],
+    "best_time_notes": "October to February is ideal for shoreline walks and clear coastal skies.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Karwar_Pictures_-_Yogesa_10.JPG/1280px-Karwar_Pictures_-_Yogesa_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Murudeshwar Beach (ಮುರುಡೇಶ್ವರ ಬೀಚ್) in Uttara Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Karwar_Pictures_-_Yogesa_10.JPG/1280px-Karwar_Pictures_-_Yogesa_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Murudeshwara_shiva.jpg/1280px-Murudeshwara_shiva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8a/Adi_Shankaracharya_Statue_at_Gokarna_beach_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Karwar_Pictures_-_Yogesa_10.JPG/1280px-Karwar_Pictures_-_Yogesa_10.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Yogesa",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karwar_Pictures_-_Yogesa_10.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Murudeshwara_shiva.jpg/1280px-Murudeshwara_shiva.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Thamarai Krishnamoorthi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murudeshwara_shiva.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Adi_Shankaracharya_Statue_at_Gokarna_beach_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Deepak Patil",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adi_Shankaracharya_Statue_at_Gokarna_beach_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "details": {
+      "overview": "Murudeshwar Beach curves gently along the Arabian Sea below Kanduka Hill in Uttara Kannada, offering wide sandy stretches, fishing-boat views, and sunset vistas toward Netrani Island.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Murudeshwar Beach lies along the Arabian Sea coastline of Uttara Kannada district in North Karnataka, framed by sandy stretches, coastal palms, and seasonal tides.",
+      "thingsToDo": [
+        "Stroll along the shoreline at Murudeshwar Beach and watch sunset views over the Arabian Sea.",
+        "Explore nearby coastal viewpoints and beaches across Uttara Kannada.",
+        "Sample regional specialties such as Coastal Fish Thali, Prawn Ghee Roast, Neer Dosa."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Check local tide and sea-condition advisories before entering the water and avoid isolated rocks after dark.",
+        "Carry drinking water and sun protection when visiting Uttara Kannada beaches.",
+        "Keep the coastline clean and follow local coastal safety signage."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Kasarkod Beach",
+    "name_kn": "ಕಾಸರಕೋಡ್ ಬೀಚ್",
+    "slug": "kasarkod-beach",
+    "alternateNames": [
+      "Kasarkod Eco Beach",
+      "Kasarkod Blue Flag Beach"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Honnavar",
+    "region": "North Karnataka",
+    "subRegion": "Coastal",
+    "latitude": 14.2735,
+    "longitude": 74.4321,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Blue Flag–certified eco-beach near Honnavar lined with casuarina trees, clean walkways, and calm coastal sands.",
+    "detailed_description": "Kasarkod Beach near Honnavar in Uttara Kannada is one of Karnataka’s Blue Flag–certified eco-beaches, recognized for clean sands, environmentally managed coastal pathways, and peaceful sunset views.",
+    "how_to_reach": {
+      "air": "Mangaluru International Airport (IXE, 180 km) or Hubballi Airport (HBX, 175 km).",
+      "rail": "Honnavar Railway Station (HNA, 5 km) on the Konkan Railway.",
+      "road": "Accessible off NH-66 just south of Honnavar town."
+    },
+    "local_food": [
+      "Honnavar Fish Curry",
+      "Pathrode",
+      "Neer Dosa",
+      "Tender Coconut"
+    ],
+    "best_time_notes": "October to March offers clean sea breezes and calm shoreline conditions.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Kasrkod-beach-park-Honnavar.jpg/1280px-Kasrkod-beach-park-Honnavar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Kasarkod Beach (ಕಾಸರಕೋಡ್ ಬೀಚ್) in Uttara Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Kasrkod-beach-park-Honnavar.jpg/1280px-Kasrkod-beach-park-Honnavar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Kasrkod-beach-park-Honnavar.jpg/1280px-Kasrkod-beach-park-Honnavar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "sarangib",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasrkod-beach-park-Honnavar.jpg",
+        "license": "CC0"
+      }
+    ],
+    "details": {
+      "overview": "Kasarkod Beach near Honnavar in Uttara Kannada is one of Karnataka’s Blue Flag–certified eco-beaches, recognized for clean sands, environmentally managed coastal pathways, and peaceful sunset views.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Kasarkod Beach lies along the Arabian Sea coastline of Uttara Kannada district in North Karnataka, framed by sandy stretches, coastal palms, and seasonal tides.",
+      "thingsToDo": [
+        "Stroll along the shoreline at Kasarkod Beach and watch sunset views over the Arabian Sea.",
+        "Explore nearby coastal viewpoints and beaches across Uttara Kannada.",
+        "Sample regional specialties such as Honnavar Fish Curry, Pathrode, Neer Dosa."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Check local tide and sea-condition advisories before entering the water and avoid isolated rocks after dark.",
+        "Carry drinking water and sun protection when visiting Uttara Kannada beaches.",
+        "Keep the coastline clean and follow local coastal safety signage."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Kumta Beaches",
+    "name_kn": "ಕುಮಟಾ ಕಡಲತೀರಗಳು",
+    "slug": "kumta-beaches",
+    "alternateNames": [
+      "Baada Beach",
+      "Vannalli Beach",
+      "Kumta Beach"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Kumta",
+    "region": "North Karnataka",
+    "subRegion": "Coastal",
+    "latitude": 14.4281,
+    "longitude": 74.3982,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Quiet unspoilt shoreline coves around Kumta including Baada and Vannalli beaches along the Aghanashini coast.",
+    "detailed_description": "Kumta’s coastline in Uttara Kannada features serene, less-crowded stretches such as Baada Beach, Vannalli Beach, and Holangadde, nestled between coconut groves and rocky headlands south of Gokarna.",
+    "how_to_reach": {
+      "air": "Dabolim Airport, Goa (GOI, 145 km) or Hubballi Airport (HBX, 160 km).",
+      "rail": "Kumta Railway Station (KT, 4 km) on the Konkan Railway.",
+      "road": "Located right along NH-66 between Honnavar and Gokarna."
+    },
+    "local_food": [
+      "Karavali Fish Fry",
+      "Kotte Kadubu",
+      "Appam",
+      "Kokum Solkadhi"
+    ],
+    "best_time_notes": "November to February brings calm waters and pleasant coastal weather.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Kumta-sunset.JPG/1280px-Kumta-sunset.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Kumta Beaches (ಕುಮಟಾ ಕಡಲತೀರಗಳು) in Uttara Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Kumta-sunset.JPG/1280px-Kumta-sunset.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Sunset_at_Kumta_beach.jpg/1280px-Sunset_at_Kumta_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/51/Too_ALIEN_for_Earth-_Yana_Caves.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Kumta-sunset.JPG/1280px-Kumta-sunset.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Wikimedia Commons contributor",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumta-sunset.JPG",
+        "license": "Copyrighted free use"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Sunset_at_Kumta_beach.jpg/1280px-Sunset_at_Kumta_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Imsnap11",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_at_Kumta_beach.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Too_ALIEN_for_Earth-_Yana_Caves.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Tejass123",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Too_ALIEN_for_Earth-_Yana_Caves.png",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Kumta’s coastline in Uttara Kannada features serene, less-crowded stretches such as Baada Beach, Vannalli Beach, and Holangadde, nestled between coconut groves and rocky headlands south of Gokarna.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Kumta Beaches lies along the Arabian Sea coastline of Uttara Kannada district in North Karnataka, framed by sandy stretches, coastal palms, and seasonal tides.",
+      "thingsToDo": [
+        "Stroll along the shoreline at Kumta Beaches and watch sunset views over the Arabian Sea.",
+        "Explore nearby coastal viewpoints and beaches across Uttara Kannada.",
+        "Sample regional specialties such as Karavali Fish Fry, Kotte Kadubu, Appam."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Check local tide and sea-condition advisories before entering the water and avoid isolated rocks after dark.",
+        "Carry drinking water and sun protection when visiting Uttara Kannada beaches.",
+        "Keep the coastline clean and follow local coastal safety signage."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Ankola Beaches",
+    "name_kn": "ಅಂಕೋಲಾ ಕಡಲತೀರಗಳು",
+    "slug": "ankola-beaches",
+    "alternateNames": [
+      "Belekeri Beach",
+      "Honey Beach Ankola",
+      "Shedikuli Beach"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Ankola",
+    "region": "North Karnataka",
+    "subRegion": "Coastal",
+    "latitude": 14.6612,
+    "longitude": 74.2879,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Secluded Uttara Kannada beaches around Ankola such as Belekeri, Shedikuli, and Honey Beach backed by coastal hills.",
+    "detailed_description": "Ankola in Uttara Kannada opens onto peaceful Arabian Sea coves including Belekeri, Shedikuli, and Honey Beach, offering quiet coastal walks between Karwar and Gokarna.",
+    "how_to_reach": {
+      "air": "Dabolim Airport, Goa (GOI, 120 km) or Hubballi Airport (HBX, 140 km).",
+      "rail": "Ankola Railway Station (ANKL, 7 km) on the Konkan Railway.",
+      "road": "Connected via NH-66 and NH-63 from Hubballi and Karwar."
+    },
+    "local_food": [
+      "Ankola Kari Ishad Mango (seasonal)",
+      "Fish Curry Rice",
+      "Neer Dosa"
+    ],
+    "best_time_notes": "October to March is comfortable for beach walks and coastal drives.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Honnebail_Beach_-_Ankola.jpg/1280px-Honnebail_Beach_-_Ankola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Ankola Beaches (ಅಂಕೋಲಾ ಕಡಲತೀರಗಳು) in Uttara Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Honnebail_Beach_-_Ankola.jpg/1280px-Honnebail_Beach_-_Ankola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/87/A_Gokarna_Street_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2a/Villagers%27_Shopping_at_Gokarna_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Honnebail_Beach_-_Ankola.jpg/1280px-Honnebail_Beach_-_Ankola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rohan Dhule",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honnebail_Beach_-_Ankola.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/A_Gokarna_Street_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Deepak Patil",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Gokarna_Street_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Villagers%27_Shopping_at_Gokarna_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Deepak Patil",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Villagers%27_Shopping_at_Gokarna_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "details": {
+      "overview": "Ankola in Uttara Kannada opens onto peaceful Arabian Sea coves including Belekeri, Shedikuli, and Honey Beach, offering quiet coastal walks between Karwar and Gokarna.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Ankola Beaches lies along the Arabian Sea coastline of Uttara Kannada district in North Karnataka, framed by sandy stretches, coastal palms, and seasonal tides.",
+      "thingsToDo": [
+        "Stroll along the shoreline at Ankola Beaches and watch sunset views over the Arabian Sea.",
+        "Explore nearby coastal viewpoints and beaches across Uttara Kannada.",
+        "Sample regional specialties such as Ankola Kari Ishad Mango (seasonal), Fish Curry Rice, Neer Dosa."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Check local tide and sea-condition advisories before entering the water and avoid isolated rocks after dark.",
+        "Carry drinking water and sun protection when visiting Uttara Kannada beaches.",
+        "Keep the coastline clean and follow local coastal safety signage."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Padubidri Beach",
+    "name_kn": "ಪಡುಬಿದ್ರಿ ಬೀಚ್",
+    "slug": "padubidri-beach",
+    "alternateNames": [
+      "Padubidri End Point Beach",
+      "Padubidri Blue Flag Beach"
+    ],
+    "district": "Udupi",
+    "taluk": "Kaup",
+    "region": "South Karnataka",
+    "subRegion": "Coastal",
+    "latitude": 13.1336,
+    "longitude": 74.7642,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Blue Flag–certified beach in Udupi district featuring a scenic estuary end-point, clean sands, and sunset views.",
+    "detailed_description": "Padubidri Beach in Udupi district is one of India’s Blue Flag–certified beaches, celebrated for clean coastal infrastructure, golden shoreline stretches, and the tranquil Padubidri End Point estuary.",
+    "how_to_reach": {
+      "air": "Mangaluru International Airport (IXE, 35 km).",
+      "rail": "Padubidri Railway Station (PDD, 3 km) on the Konkan Railway.",
+      "road": "Located right off NH-66 between Mangaluru and Udupi."
+    },
+    "local_food": [
+      "Udupi Masala Dosa",
+      "Neer Dosa",
+      "Mangalore Buns",
+      "Gadbad Ice Cream"
+    ],
+    "best_time_notes": "October to March provides gentle sea breezes and clear coastal sunsets.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Kaup_beach%2C_Udupi%2C_Karnataka_02.jpg/1280px-Kaup_beach%2C_Udupi%2C_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Padubidri Beach (ಪಡುಬಿದ್ರಿ ಬೀಚ್) in Udupi, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Kaup_beach%2C_Udupi%2C_Karnataka_02.jpg/1280px-Kaup_beach%2C_Udupi%2C_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Kaup_beach%2C_Udupi%2C_Karnataka_07.jpg/1280px-Kaup_beach%2C_Udupi%2C_Karnataka_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Kaup_beach%2C_Udupi%2C_Karnataka_09.jpg/1280px-Kaup_beach%2C_Udupi%2C_Karnataka_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Kaup_beach%2C_Udupi%2C_Karnataka_02.jpg/1280px-Kaup_beach%2C_Udupi%2C_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Subhashish Panigrahi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaup_beach,_Udupi,_Karnataka_02.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Kaup_beach%2C_Udupi%2C_Karnataka_07.jpg/1280px-Kaup_beach%2C_Udupi%2C_Karnataka_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Subhashish Panigrahi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaup_beach,_Udupi,_Karnataka_07.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Kaup_beach%2C_Udupi%2C_Karnataka_09.jpg/1280px-Kaup_beach%2C_Udupi%2C_Karnataka_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Subhashish Panigrahi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaup_beach,_Udupi,_Karnataka_09.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "details": {
+      "overview": "Padubidri Beach in Udupi district is one of India’s Blue Flag–certified beaches, celebrated for clean coastal infrastructure, golden shoreline stretches, and the tranquil Padubidri End Point estuary.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Padubidri Beach lies along the Arabian Sea coastline of Udupi district in South Karnataka, framed by sandy stretches, coastal palms, and seasonal tides.",
+      "thingsToDo": [
+        "Stroll along the shoreline at Padubidri Beach and watch sunset views over the Arabian Sea.",
+        "Explore nearby coastal viewpoints and beaches across Udupi.",
+        "Sample regional specialties such as Udupi Masala Dosa, Neer Dosa, Mangalore Buns."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Check local tide and sea-condition advisories before entering the water and avoid isolated rocks after dark.",
+        "Carry drinking water and sun protection when visiting Udupi beaches.",
+        "Keep the coastline clean and follow local coastal safety signage."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Sasihithlu Beach",
+    "name_kn": "ಸಸಿಹಿತ್ಲು ಬೀಚ್",
+    "slug": "sasihithlu-beach",
+    "alternateNames": [
+      "Sasihitlu Beach",
+      "Munda Beach"
+    ],
+    "district": "Dakshina Kannada",
+    "taluk": "Mangaluru",
+    "region": "South Karnataka",
+    "subRegion": "Coastal",
+    "latitude": 13.0695,
+    "longitude": 74.7779,
+    "category": "Beaches",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Scenic peninsula beach north of Mangaluru where the Nandini and Shambhavi rivers converge into the Arabian Sea.",
+    "detailed_description": "Sasihithlu Beach in Dakshina Kannada sits at the confluence of the Nandini and Shambhavi rivers with the Arabian Sea, known for its wide sandy peninsula, backwater views, and surfing culture.",
+    "how_to_reach": {
+      "air": "Mangaluru International Airport (IXE, 24 km).",
+      "rail": "Mulki Railway Station (MULK, 6 km) or Mangaluru Central (26 km).",
+      "road": "Accessible off NH-66 near Haleyangadi and Mulki."
+    },
+    "local_food": [
+      "Mangalorean Fish Curry",
+      "Kori Rotti",
+      "Neer Dosa",
+      "Goli Baje"
+    ],
+    "best_time_notes": "October to May offers bright coastal skies and pleasant evening breezes.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Two_men_in_a_boat2.jpg/1280px-Two_men_in_a_boat2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Sasihithlu Beach (ಸಸಿಹಿತ್ಲು ಬೀಚ್) in Dakshina Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Two_men_in_a_boat2.jpg/1280px-Two_men_in_a_boat2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/CLEAR_WATERSOFMANGLORE.jpg/1280px-CLEAR_WATERSOFMANGLORE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Dredger_Ship_Bagvati_Prem_at_Surathkal_beach.jpg/1280px-Dredger_Ship_Bagvati_Prem_at_Surathkal_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Two_men_in_a_boat2.jpg/1280px-Two_men_in_a_boat2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ashwin06k",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_men_in_a_boat2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/CLEAR_WATERSOFMANGLORE.jpg/1280px-CLEAR_WATERSOFMANGLORE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dr.himshree",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CLEAR_WATERSOFMANGLORE.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Dredger_Ship_Bagvati_Prem_at_Surathkal_beach.jpg/1280px-Dredger_Ship_Bagvati_Prem_at_Surathkal_beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Lpp3535",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dredger_Ship_Bagvati_Prem_at_Surathkal_beach.jpg",
+        "license": "CC0"
+      }
+    ],
+    "details": {
+      "overview": "Sasihithlu Beach in Dakshina Kannada sits at the confluence of the Nandini and Shambhavi rivers with the Arabian Sea, known for its wide sandy peninsula, backwater views, and surfing culture.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Sasihithlu Beach lies along the Arabian Sea coastline of Dakshina Kannada district in South Karnataka, framed by sandy stretches, coastal palms, and seasonal tides.",
+      "thingsToDo": [
+        "Stroll along the shoreline at Sasihithlu Beach and watch sunset views over the Arabian Sea.",
+        "Explore nearby coastal viewpoints and beaches across Dakshina Kannada.",
+        "Sample regional specialties such as Mangalorean Fish Curry, Kori Rotti, Neer Dosa."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Check local tide and sea-condition advisories before entering the water and avoid isolated rocks after dark.",
+        "Carry drinking water and sun protection when visiting Dakshina Kannada beaches.",
+        "Keep the coastline clean and follow local coastal safety signage."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
     }
   }
 ]

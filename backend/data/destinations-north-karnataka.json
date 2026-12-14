@@ -628,7 +628,7 @@
     "region": "North Karnataka",
     "latitude": 17.9104,
     "longitude": 77.5199,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2300,
@@ -728,7 +728,7 @@
     "region": "North Karnataka",
     "latitude": 15.8497,
     "longitude": 74.4977,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 3000,
@@ -1327,7 +1327,7 @@
     "region": "North Karnataka",
     "latitude": 15.3474,
     "longitude": 76.1548,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1900,
@@ -1426,7 +1426,7 @@
     "region": "North Karnataka",
     "latitude": 16.2076,
     "longitude": 77.3463,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2000,
@@ -1817,7 +1817,7 @@
     "region": "North Karnataka",
     "latitude": 15.6012,
     "longitude": 74.7897,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
@@ -1916,7 +1916,7 @@
     "region": "North Karnataka",
     "latitude": 17.8744,
     "longitude": 76.9502,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
@@ -2015,7 +2015,7 @@
     "region": "North Karnataka",
     "latitude": 16.3316,
     "longitude": 75.8878,
-    "category": "Adventure",
+    "category": "Lakes and Backwaters",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
@@ -2401,7 +2401,7 @@
     "region": "North Karnataka",
     "latitude": 15.3792,
     "longitude": 75.1103,
-    "category": "Offbeat Destinations",
+    "category": "Lakes and Backwaters",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Peaceful lake and garden promenade in Hubballi with a Swami Vivekananda island monument.",
@@ -3137,7 +3137,7 @@
     "region": "North Karnataka",
     "latitude": 16.7745,
     "longitude": 77.1376,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Granite monolith hill fort rising above Yadgir town with Yadavas, Bahmani, and Adil Shahi ramparts.",
@@ -3412,7 +3412,7 @@
     "region": "North Karnataka",
     "latitude": 15.1489,
     "longitude": 76.9125,
-    "category": "Historical Places",
+    "category": "Historical Places and Forts",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Two-tiered fort atop granite Bellary Gudda originally built by Hanumappa Nayaka and reinforced by Hyder Ali.",
@@ -3502,7 +3502,7 @@
     "region": "North Karnataka",
     "latitude": 15.2634,
     "longitude": 76.3324,
-    "category": "Offbeat Destinations",
+    "category": "Lakes and Backwaters",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Massive stone dam built across the Tungabhadra river near Hosapete with landscaped gardens.",
@@ -3745,6 +3745,77 @@
       ],
       "sourceUrl": "https://en.wikipedia.org/wiki/Santhebennur_Pushkarini",
       "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Sanapur Lake",
+    "name_kn": "ಸಾಣಾಪುರ ಕೆರೆ",
+    "slug": "sanapur-lake",
+    "alternateNames": [
+      "Sanapur Reservoir"
+    ],
+    "district": "Koppal",
+    "taluk": "Gangavathi",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 15.3596,
+    "longitude": 76.4534,
+    "category": "Lakes and Backwaters",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Boulder-ringed freshwater reservoir near Anegundi and Hampi known for tranquil sunset reflections and coracle views.",
+    "detailed_description": "Sanapur Lake lies in Koppal district just across the Tungabhadra River from Hampi, surrounded by granite boulders and irrigated paddy fields with calm waters and scenic evening light.",
+    "how_to_reach": {
+      "air": "Jindal Vijayanagar Airport (VDY, 45 km) or Hubballi Airport (HBX, 165 km).",
+      "rail": "Hosapete Junction (HPT, 18 km) or Gangavathi Railway Station (22 km).",
+      "road": "Connected via Gangavathi–Anegundi road across the Tungabhadra bridge."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Mirchi Bajji",
+      "South Indian Thali"
+    ],
+    "best_time_notes": "October to February offers pleasant mornings and golden sunset views over the boulders.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sanapur_Lake.jpg/1280px-Sanapur_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Sanapur Lake (ಸಾಣಾಪುರ ಕೆರೆ) in Koppal, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sanapur_Lake.jpg/1280px-Sanapur_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg/1280px-HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sanapur_Lake.jpg/1280px-Sanapur_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Japleenpasricha",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanapur_Lake.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg/1280px-HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "VasuVR",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Sanapur Lake lies in Koppal district just across the Tungabhadra River from Hampi, surrounded by granite boulders and irrigated paddy fields with calm waters and scenic evening light.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Sanapur Lake is a scenic freshwater landscape in Koppal district (North Karnataka), popular for sunset reflections and calm surroundings.",
+      "thingsToDo": [
+        "Enjoy calm shoreline views and golden-hour photography around Sanapur Lake.",
+        "Combine the visit with nearby heritage and offbeat sights in Koppal."
+      ],
+      "recommendedDuration": "Half day (suggested)",
+      "visitorTips": [
+        "Visit early in the morning or before sunset for comfortable temperatures and clear reflections.",
+        "Follow local water-safety guidelines and avoid swimming in unguarded zones."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
     }
   }
 ]

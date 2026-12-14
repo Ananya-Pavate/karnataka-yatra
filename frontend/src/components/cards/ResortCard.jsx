@@ -105,8 +105,22 @@ export default function ResortCard({ resort }) {
           <MapPin className="h-3.5 w-3.5 text-hampi-500 shrink-0" />
           {resort.nearestDestinationName
             ? `Near ${formatDisplayName(resort.nearestDestinationName)} • ${resort.district}`
+            : resort.destination?.name
+            ? `Near ${formatDisplayName(resort.destination.name)} • ${resort.district}`
             : `${resort.district} • ${resort.region}`}
         </p>
+
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          {isBookable ? (
+            <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+              Available to Book
+            </span>
+          ) : (
+            <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+              Booking Request / Enquire
+            </span>
+          )}
+        </div>
 
         {resort.amenities?.length > 0 && (
           <div className="mt-2.5 flex flex-wrap gap-1">

@@ -127,12 +127,24 @@ const listDestinations = async (req, res, next) => {
         : docs;
     }
 
+    const countMatch = {};
+    if (regionFilterValues) countMatch.region = { $in: regionFilterValues };
+    const rawCatCounts = await Destination.aggregate([
+      { $match: countMatch },
+      { $group: { _id: '$category', count: { $sum: 1 } } },
+    ]);
+    const categoryCounts = {};
+    for (const row of rawCatCounts) {
+      if (row._id) categoryCounts[row._id] = row.count;
+    }
+
     res.status(200).json({
       success: true,
       count: destinations.length,
       total,
       page: pageNum,
       totalPages: Math.ceil(total / limitNum),
+      categoryCounts,
       destinations,
     });
   } catch (error) {

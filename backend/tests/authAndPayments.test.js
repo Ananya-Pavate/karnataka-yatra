@@ -3454,4 +3454,161 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       assert.ok(nearby[i - 1].distanceKm <= nearby[i].distanceKm, 'Nearby must be sorted ascending by distance');
     }
   });
+
+  it('24. Tests all 8 region, category, destination & custom INR budget filter combinations across North and South Karnataka', async () => {
+    const gokarnaDest = await Destination.create({
+      name: 'Gokarna Beach',
+      name_kn: 'ಗೋಕರ್ಣ',
+      slug: 'test-gokarna-nk',
+      district: 'Uttara Kannada',
+      region: 'North Karnataka',
+      subRegion: 'Coastal',
+      latitude: 14.5479,
+      longitude: 74.3188,
+      category: 'Beaches',
+      best_season: 'Winter',
+      budget_level: 'budget',
+      short_description: 'North Karnataka coastal beach town.',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/gokarna-test.jpg',
+    });
+
+    const malpeDest = await Destination.create({
+      name: 'Malpe Beach',
+      name_kn: 'ಮಲ್ಪೆ ಬೀಚ್',
+      slug: 'test-malpe-sk',
+      district: 'Udupi',
+      region: 'South Karnataka',
+      subRegion: 'Coastal',
+      latitude: 13.3525,
+      longitude: 74.7037,
+      category: 'Beaches',
+      best_season: 'Winter',
+      budget_level: 'budget',
+      short_description: 'South Karnataka coastal beach.',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/malpe-test.jpg',
+    });
+
+    await Destination.create({
+      name: 'Jog Falls Cascade',
+      name_kn: 'ಜೋಗ ಜಲಪಾತ',
+      slug: 'test-jog-sk',
+      district: 'Shivamogga',
+      region: 'South Karnataka',
+      subRegion: 'Malnad',
+      latitude: 14.2294,
+      longitude: 74.8124,
+      category: 'Waterfalls',
+      best_season: 'Monsoon',
+      budget_level: 'budget',
+      short_description: 'South Karnataka waterfall.',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/jog-test.jpg',
+    });
+
+    const owner = await User.findOne({ role: ROLES.RESORT_OWNER });
+    await Resort.create([
+      {
+        name: 'Gokarna Cliff Stay',
+        slug: 'test-gokarna-cliff-2500',
+        owner: owner._id,
+        destination: gokarnaDest._id,
+        district: 'Uttara Kannada',
+        region: 'North Karnataka',
+        latitude: 14.535,
+        longitude: 74.317,
+        propertyType: 'Beach Resort',
+        stayGroup: 'Resorts',
+        startingPricePerNight: 2500,
+        bookable: true,
+        listingStatus: 'partnered',
+        approvalStatus: 'approved',
+        isActive: true,
+      },
+      {
+        name: 'Malpe Shores Villa',
+        slug: 'test-malpe-villa-4500',
+        owner: owner._id,
+        destination: malpeDest._id,
+        district: 'Udupi',
+        region: 'South Karnataka',
+        latitude: 13.348,
+        longitude: 74.706,
+        propertyType: 'Beach Resort',
+        stayGroup: 'Resorts',
+        startingPricePerNight: 4500,
+        bookable: true,
+        listingStatus: 'partnered',
+        approvalStatus: 'approved',
+        isActive: true,
+      },
+    ]);
+
+    // 1. North Karnataka + Beaches
+    const nkBeaches = await request(
+      `/api/destinations?region=${encodeURIComponent('North Karnataka')}&category=Beaches`
+    );
+    assert.equal(nkBeaches.status, 200);
+    assert.ok(nkBeaches.body.destinations.some((d) => d.slug === 'test-gokarna-nk'));
+    assert.ok(nkBeaches.body.destinations.every((d) => d.region === 'North Karnataka' && d.category === 'Beaches'));
+
+    // 2. North Karnataka + Heritage
+    const nkHeritage = await request(
+      `/api/destinations?region=${encodeURIComponent('North Karnataka')}&category=Heritage`
+    );
+    assert.equal(nkHeritage.status, 200);
+    assert.ok(nkHeritage.body.destinations.length >= 1);
+    assert.ok(nkHeritage.body.destinations.every((d) => d.region === 'North Karnataka' && d.category === 'Heritage'));
+
+    // 3. South Karnataka + Beaches
+    const skBeaches = await request(
+      `/api/destinations?region=${encodeURIComponent('South Karnataka')}&category=Beaches`
+    );
+    assert.equal(skBeaches.status, 200);
+    assert.ok(skBeaches.body.destinations.some((d) => d.slug === 'test-malpe-sk'));
+    assert.ok(!skBeaches.body.destinations.some((d) => d.slug === 'test-gokarna-nk'));
+
+    // 4. South Karnataka + Waterfalls
+    const skWaterfalls = await request(
+      `/api/destinations?region=${encodeURIComponent('South Karnataka')}&category=Waterfalls`
+    );
+    assert.equal(skWaterfalls.status, 200);
+    assert.ok(skWaterfalls.body.destinations.some((d) => d.slug === 'test-jog-sk'));
+    assert.ok(skWaterfalls.body.destinations.every((d) => d.region === 'South Karnataka' && d.category === 'Waterfalls'));
+
+    // 5. North Karnataka + customised resort budget (1000-3000)
+    const nkBudget = await request(
+      `/api/resorts?region=${encodeURIComponent('North Karnataka')}&minPrice=1000&maxPrice=3000`
+    );
+    assert.equal(nkBudget.status, 200);
+    assert.ok(nkBudget.body.resorts.some((r) => r.slug === 'test-gokarna-cliff-2500'));
+    assert.ok(!nkBudget.body.resorts.some((r) => r.slug === 'test-malpe-villa-4500'));
+
+    // 6. South Karnataka + customised resort budget (4000-6000)
+    const skBudget = await request(
+      `/api/resorts?region=${encodeURIComponent('South Karnataka')}&minPrice=4000&maxPrice=6000`
+    );
+    assert.equal(skBudget.status, 200);
+    assert.ok(skBudget.body.resorts.some((r) => r.slug === 'test-malpe-villa-4500'));
+    assert.ok(!skBudget.body.resorts.some((r) => r.slug === 'test-gokarna-cliff-2500'));
+
+    // 7. Specific destination (Gokarna) + customised budget (matching & non-matching)
+    const gokarnaMatch = await request(
+      `/api/resorts?region=${encodeURIComponent('North Karnataka')}&destinationSlug=test-gokarna-nk&minPrice=1000&maxPrice=3000`
+    );
+    assert.equal(gokarnaMatch.status, 200);
+    assert.ok(gokarnaMatch.body.resorts.some((r) => r.slug === 'test-gokarna-cliff-2500'));
+    assert.ok(gokarnaMatch.body.resorts.every((r) => r.distanceKm <= 25));
+
+    const gokarnaEmpty = await request(
+      `/api/resorts?region=${encodeURIComponent('North Karnataka')}&destinationSlug=test-gokarna-nk&minPrice=5000&maxPrice=8000`
+    );
+    assert.equal(gokarnaEmpty.status, 200);
+    assert.equal(gokarnaEmpty.body.resorts.length, 0);
+
+    // 8. Repeatedly switching region & budget never leaks cross-region stays
+    const switchBack = await request(
+      `/api/resorts?region=${encodeURIComponent('North Karnataka')}&minPrice=1000&maxPrice=3000`
+    );
+    assert.equal(switchBack.status, 200);
+    assert.ok(switchBack.body.resorts.every((r) => r.region === 'North Karnataka' && r.startingPricePerNight >= 1000 && r.startingPricePerNight <= 3000));
+  });
 });

@@ -942,7 +942,9 @@ export default function DestinationDetailPage() {
             return (
               <div className="rounded-2xl border border-hampi-200 bg-white p-8 text-center">
                 <p className="font-serif text-xl font-bold text-hampi-900">
-                  No accommodations found near {displayName}
+                  {hasBudgetRange
+                    ? 'No stays found within your selected budget'
+                    : `No accommodations found near ${displayName}`}
                 </p>
                 <p className="mt-1 text-xs text-hampi-700">
                   No genuine OpenStreetMap or owner-managed stays match these filters near {displayName}.
