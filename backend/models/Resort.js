@@ -45,6 +45,11 @@ const resortSchema = new mongoose.Schema(
       required: [true, 'Region is required'],
       enum: KARNATAKA_REGIONS,
     },
+    subRegion: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     address: {
       type: String,
       trim: true,

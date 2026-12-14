@@ -386,7 +386,15 @@ const TALUKS_TOWNS = [
   { name: 'Mulbagal', name_kn: 'ಮುಳಬಾಗಿಲು', district: 'Kolar', region: 'Bengaluru region', latitude: 13.1642, longitude: 78.3956, aliases: [] },
 ];
 
+const { getMainRegionForDistrict } = require('../config/constants');
+
+const normalizeDistrictOrTownRegion = (item) => {
+  const subRegion = item.subRegion || item.region;
+  const region = getMainRegionForDistrict(item.district, item.region);
+  return { ...item, region, subRegion };
+};
+
 module.exports = {
-  DISTRICTS_MASTER,
-  TALUKS_TOWNS,
+  DISTRICTS_MASTER: DISTRICTS_MASTER.map(normalizeDistrictOrTownRegion),
+  TALUKS_TOWNS: TALUKS_TOWNS.map(normalizeDistrictOrTownRegion),
 };

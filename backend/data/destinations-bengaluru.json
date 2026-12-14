@@ -10,17 +10,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Bengaluru South",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9507,
     "longitude": 77.5848,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2500,
     "short_description": "240-acre historic botanical garden commissioned by Hyder Ali, featuring the Glass House and 3,000-million-year-old rock.",
     "detailed_description": "Completed by Tipu Sultan and expanded in the Victorian era, Lalbagh hosts bi-annual Republic Day and Independence Day flower shows amidst century-old trees.",
-    "image": "/images/destinations/lalbagh.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Glasshouse_and_fountain_at_lalbagh.jpg/1280px-Glasshouse_and_fountain_at_lalbagh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Glasshouse_and_fountain_at_lalbagh.jpg/1280px-Glasshouse_and_fountain_at_lalbagh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Lalbagh_metro_station%2C_Bangalore_%282025%29_01.jpg/1280px-Lalbagh_metro_station%2C_Bangalore_%282025%29_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bangalore_Lalbagh_IMG_1684.JPG/1280px-Bangalore_Lalbagh_IMG_1684.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Directorate_of_Horticulture%2C_Lalbagh%2C_Bangalore%2C_Karnataka%2C_India_%282017%29.jpg/1280px-Directorate_of_Horticulture%2C_Lalbagh%2C_Bangalore%2C_Karnataka%2C_India_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kempegowda International Airport Bengaluru (BLR, 38 km).",
       "rail": "KSR Bengaluru City Junction (5 km) or Lalbagh Metro Station (Green Line).",
@@ -46,7 +51,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Lalbagh (ಲಾಲ್‌ಬಾಗ್ ಸಸ್ಯೋದ್ಯಾನ) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Glasshouse_and_fountain_at_lalbagh.jpg/1280px-Glasshouse_and_fountain_at_lalbagh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lal%20Bagh",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Lalbagh_metro_station%2C_Bangalore_%282025%29_01.jpg/1280px-Lalbagh_metro_station%2C_Bangalore_%282025%29_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lalbagh%20metro%20station",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bangalore_Lalbagh_IMG_1684.JPG/1280px-Bangalore_Lalbagh_IMG_1684.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manojk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangalore_Lalbagh_IMG_1684.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Directorate_of_Horticulture%2C_Lalbagh%2C_Bangalore%2C_Karnataka%2C_India_%282017%29.jpg/1280px-Directorate_of_Horticulture%2C_Lalbagh%2C_Bangalore%2C_Karnataka%2C_India_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vengolis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Directorate_of_Horticulture,_Lalbagh,_Bangalore,_Karnataka,_India_(2017).jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Cubbon Park",
@@ -59,17 +92,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Bengaluru North",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9764,
     "longitude": 77.5929,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 3000,
     "short_description": "300-acre emerald lung space in central Bengaluru framed by Attara Kacheri, State Library, and bamboo groves.",
     "detailed_description": "Laid out in 1870, Cubbon Park invites morning walkers, cyclists, and heritage lovers amid pink tabebuia blossoms, museums, and neoclassical red facades.",
-    "image": "/images/destinations/cubbon-park.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cubbon_Park_Metro_station_interior.jpg/1280px-Cubbon_Park_Metro_station_interior.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cubbon_Park_Metro_station_interior.jpg/1280px-Cubbon_Park_Metro_station_interior.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/T_Siddalingayya_Circle_Cubbon_Park_Bangalore.jpg/1280px-T_Siddalingayya_Circle_Cubbon_Park_Bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Statue_inside_Cubbon_park.jpg/1280px-Statue_inside_Cubbon_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cubbon_Park_Bengaluru_Karnataka_India_1.jpg/1280px-Cubbon_Park_Bengaluru_Karnataka_India_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kempegowda International Airport (35 km).",
       "rail": "KSR Bengaluru (4 km) and Cubbon Park Metro Station (Purple Line).",
@@ -94,7 +132,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Cubbon Park (ಕಬ್ಬನ್ ಪಾರ್ಕ್) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cubbon_Park_Metro_station_interior.jpg/1280px-Cubbon_Park_Metro_station_interior.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Cubbon%20Park%20metro%20station",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/T_Siddalingayya_Circle_Cubbon_Park_Bangalore.jpg/1280px-T_Siddalingayya_Circle_Cubbon_Park_Bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Veena.manikprabhu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T_Siddalingayya_Circle_Cubbon_Park_Bangalore.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Statue_inside_Cubbon_park.jpg/1280px-Statue_inside_Cubbon_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_inside_Cubbon_park.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cubbon_Park_Bengaluru_Karnataka_India_1.jpg/1280px-Cubbon_Park_Bengaluru_Karnataka_India_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "N. Vivekananthamoorthy",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cubbon_Park_Bengaluru_Karnataka_India_1.jpg",
+        "license": "CC BY 4.0"
+      }
+    ]
   },
   {
     "name": "Nandi Hills",
@@ -106,7 +172,7 @@
     ],
     "district": "Chikkaballapur",
     "taluk": "Chikkaballapur",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.3702,
     "longitude": 77.6835,
     "category": "Hill Stations",
@@ -115,8 +181,13 @@
     "estimatedDailyCostInr": 2000,
     "short_description": "Beloved sunrise hill fortress above the clouds with Tipu's Drop, Bhoga Nandeeshwara, and cycling climbs.",
     "detailed_description": "At 1,478 meters just 60 km from Bengaluru, Nandi Hills rewards early risers with seas of mist, ancient Chola temples, and brisk mountain air.",
-    "image": "/images/destinations/nandi-hills.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sunrise_at_Nandi_Hills.jpg/1280px-Sunrise_at_Nandi_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sunrise_at_Nandi_Hills.jpg/1280px-Sunrise_at_Nandi_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Nandi_Hills_20181111_091305.jpg/1280px-Nandi_Hills_20181111_091305.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Nandi_Hills_20181111_112133.jpg/1280px-Nandi_Hills_20181111_112133.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sunrise_at_Nandi_Hills.jpg/1280px-Sunrise_at_Nandi_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kempegowda International Airport (36 km).",
       "rail": "Chikkaballapur Railway Station (19 km).",
@@ -141,7 +212,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Nandi Hills (ನಂದಿ ಬೆಟ್ಟ) in Chikkaballapur, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sunrise_at_Nandi_Hills.jpg/1280px-Sunrise_at_Nandi_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nandi%20Hills%2C%20India",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Nandi_Hills_20181111_091305.jpg/1280px-Nandi_Hills_20181111_091305.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Amol.Gaitonde",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nandi_Hills_20181111_091305.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Nandi_Hills_20181111_112133.jpg/1280px-Nandi_Hills_20181111_112133.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Amol.Gaitonde",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nandi_Hills_20181111_112133.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sunrise_at_Nandi_Hills.jpg/1280px-Sunrise_at_Nandi_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "JzG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Nandi_Hills.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Savandurga",
@@ -154,7 +253,7 @@
     ],
     "district": "Ramanagara",
     "taluk": "Magadi",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9206,
     "longitude": 77.2929,
     "category": "Adventure",
@@ -163,8 +262,13 @@
     "estimatedDailyCostInr": 1600,
     "short_description": "One of Asia's largest granite monoliths offering thrilling hill treks beside Manchanabele Dam and Arkavathi forests.",
     "detailed_description": "Comprising Karigudda (black hill) and Biligudda (white hill) at 1,226m, Savandurga showcases Kempegowda fort ruins and Veerabhadreshwara temple at the base.",
-    "image": "/images/destinations/savandurga.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flora_and_Fauna_Savandurga_Karnataka_%285%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flora_and_Fauna_Savandurga_Karnataka_%285%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flora_and_Fauna_Savandurga_Karnataka_%2811%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flora_and_Fauna_Savandurga_Karnataka_%2818%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Flora_and_Fauna_Savandurga_Karnataka_%2821%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%2821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (75 km).",
       "rail": "Ramanagara (26 km) or Kengeri (34 km).",
@@ -189,7 +293,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Savandurga (ಸಾವನದುರ್ಗ) in Ramanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flora_and_Fauna_Savandurga_Karnataka_%285%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Firos AK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flora_and_Fauna_Savandurga_Karnataka_(5).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flora_and_Fauna_Savandurga_Karnataka_%2811%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Firos AK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flora_and_Fauna_Savandurga_Karnataka_(11).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Flora_and_Fauna_Savandurga_Karnataka_%2818%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Firos AK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flora_and_Fauna_Savandurga_Karnataka_(18).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Flora_and_Fauna_Savandurga_Karnataka_%2821%29.jpg/1280px-Flora_and_Fauna_Savandurga_Karnataka_%2821%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Firos AK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flora_and_Fauna_Savandurga_Karnataka_(21).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Ramanagara",
@@ -202,7 +334,7 @@
     ],
     "district": "Ramanagara",
     "taluk": "Ramanagara",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.715,
     "longitude": 77.2812,
     "category": "Adventure",
@@ -211,8 +343,13 @@
     "estimatedDailyCostInr": 1900,
     "short_description": "Silk City of Karnataka famed for dramatic granite outcrops, rock climbing, and India's only vulture sanctuary.",
     "detailed_description": "Immortalized as 'Ramgarh' in Sholay, Ramadevara Betta protects endangered long-billed vultures alongside scenic bouldering routes and silk markets.",
-    "image": "/images/destinations/ramanagara.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Chunchifalls.jpg/1280px-Chunchifalls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Chunchifalls.jpg/1280px-Chunchifalls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ramanagara_India_banner.jpg/1280px-Ramanagara_India_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8b/Ramanagara-silk-cocoon-market-jalamangala-ramanagara-business-centres-3zm6wda0ra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ramnagaram_1834.jpg/1280px-Ramnagaram_1834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (85 km).",
       "rail": "Ramanagara Railway Station (RMGM) on the Bengaluru-Mysuru line.",
@@ -237,7 +374,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Ramanagara (ರಾಮನಗರ) in Ramanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Chunchifalls.jpg/1280px-Chunchifalls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bengaluru%20South%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ramanagara_India_banner.jpg/1280px-Ramanagara_India_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramanagara_India_banner.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Ramanagara-silk-cocoon-market-jalamangala-ramanagara-business-centres-3zm6wda0ra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "ಜಾಹ್ನವಿ ಎಂ ಎಸ್",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramanagara-silk-cocoon-market-jalamangala-ramanagara-business-centres-3zm6wda0ra.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ramnagaram_1834.jpg/1280px-Ramnagaram_1834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "William Miller / After Humphrey Jervis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramnagaram_1834.jpg",
+        "license": "Public domain"
+      }
+    ]
   },
   {
     "name": "Channapatna",
@@ -249,17 +414,22 @@
     ],
     "district": "Ramanagara",
     "taluk": "Channapatna",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.6518,
     "longitude": 77.2067,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1700,
     "short_description": "GI-tagged Toy Town of Karnataka where artisans turn ivory-wood and vegetable dyes into lacquerware treasures.",
     "detailed_description": "Set along the Bengaluru-Mysuru highway, Channapatna lets travelers tour wooden toy craft workshops and visit the tranquil Kanva Reservoir nearby.",
-    "image": "/images/destinations/channapatna.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Channapatna_intersection.jpg/1280px-Channapatna_intersection.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Channapatna_intersection.jpg/1280px-Channapatna_intersection.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Wooden_toys.JPG/1280px-Wooden_toys.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Toy_flute_from_Channapatna%2C_Karnataka%2C_India.jpg/1280px-Toy_flute_from_Channapatna%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Channapatna_intersection.jpg/1280px-Channapatna_intersection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (95 km).",
       "rail": "Channapatna Railway Station (CPT).",
@@ -284,7 +454,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Channapatna (ಚನ್ನಪಟ್ಟಣ) in Ramanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Channapatna_intersection.jpg/1280px-Channapatna_intersection.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Channapatna",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Wooden_toys.JPG/1280px-Wooden_toys.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Channapatna%20toys",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Toy_flute_from_Channapatna%2C_Karnataka%2C_India.jpg/1280px-Toy_flute_from_Channapatna%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Subhashish Panigrahi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toy_flute_from_Channapatna,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Channapatna_intersection.jpg/1280px-Channapatna_intersection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "LittleT889",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Channapatna_intersection.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Bannerghatta",
@@ -296,17 +494,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Anekal",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.8006,
     "longitude": 77.5777,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 2500,
     "short_description": "Urban wildlife reserve and India's first Butterfly Park featuring lion, tiger, and sloth bear safaris.",
     "detailed_description": "On the southern edge of Bengaluru, Bannerghatta protects dry deciduous hills forming a vital elephant corridor while hosting guided wildlife safaris.",
-    "image": "/images/destinations/bannerghatta.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Lurking_tiger.jpg/1280px-Lurking_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Lurking_tiger.jpg/1280px-Lurking_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Brigade_Road_Bangalore.jpg/1280px-Brigade_Road_Bangalore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Bengal_Tiger_In_Bannerghatta_Bengaluru.jpg/1280px-Bengal_Tiger_In_Bannerghatta_Bengaluru.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Gharial_at_Bannerghatta_National_Park.jpg/1280px-Gharial_at_Bannerghatta_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (55 km).",
       "rail": "KSR Bengaluru (24 km).",
@@ -331,7 +534,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Bannerghatta (ಬನ್ನೇರುಘಟ್ಟ ರಾಷ್ಟ್ರೀಯ ಉದ್ಯಾನವನ) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Lurking_tiger.jpg/1280px-Lurking_tiger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bannerghatta%20National%20Park",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Brigade_Road_Bangalore.jpg/1280px-Brigade_Road_Bangalore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bengaluru%20Urban%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Bengal_Tiger_In_Bannerghatta_Bengaluru.jpg/1280px-Bengal_Tiger_In_Bannerghatta_Bengaluru.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bannerghatta%20Biological%20Park",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Gharial_at_Bannerghatta_National_Park.jpg/1280px-Gharial_at_Bannerghatta_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rupak.bhattacharya",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gharial_at_Bannerghatta_National_Park.jpg",
+        "license": "CC BY 3.0"
+      }
+    ]
   },
   {
     "name": "Bangalore Palace",
@@ -342,17 +573,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Bengaluru North",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9988,
     "longitude": 77.5921,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 3200,
     "short_description": "1887 Tudor-style royal residence of the Wadiyars featuring fortified towers, stained glass, and carved wood.",
     "detailed_description": "Inspired by Windsor Castle, Bangalore Palace showcases royal Durbar Hall galleries, vintage Raja Ravi Varma paintings, and sprawling palace grounds.",
-    "image": "/images/destinations/bangalore-palace.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Bangalore_Mysore_Maharaja_Palace.jpg/1280px-Bangalore_Mysore_Maharaja_Palace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Bangalore_Mysore_Maharaja_Palace.jpg/1280px-Bangalore_Mysore_Maharaja_Palace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mantapa_%28hall%29_in_Panchakuta_Basadi_at_Kambadahalli.jpg/1280px-Mantapa_%28hall%29_in_Panchakuta_Basadi_at_Kambadahalli.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Bangalore_Palace_-_Jayamahal.jpg/1280px-Bangalore_Palace_-_Jayamahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bangalore_Palace%2C_Bengaluru%2C_Karnataka%2C_India_%282016%29.jpg/1280px-Bangalore_Palace%2C_Bengaluru%2C_Karnataka%2C_India_%282016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (31 km).",
       "rail": "Bengaluru Cantonment (2 km).",
@@ -377,7 +613,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Bangalore Palace (ಬೆಂಗಳೂರು ಅರಮನೆ) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Bangalore_Mysore_Maharaja_Palace.jpg/1280px-Bangalore_Mysore_Maharaja_Palace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bengaluru%20Palace",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Mantapa_%28hall%29_in_Panchakuta_Basadi_at_Kambadahalli.jpg/1280px-Mantapa_%28hall%29_in_Panchakuta_Basadi_at_Kambadahalli.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Architecture%20of%20Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Bangalore_Palace_-_Jayamahal.jpg/1280px-Bangalore_Palace_-_Jayamahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Bikashrd",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangalore_Palace_-_Jayamahal.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bangalore_Palace%2C_Bengaluru%2C_Karnataka%2C_India_%282016%29.jpg/1280px-Bangalore_Palace%2C_Bengaluru%2C_Karnataka%2C_India_%282016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anish1321",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangalore_Palace,_Bengaluru,_Karnataka,_India_(2016).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Tipu Sultan's Summer Palace",
@@ -389,17 +653,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Bengaluru South",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9593,
     "longitude": 77.5736,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "18th-century Indo-Islamic teakwood palace in Old Bengaluru beside Bangalore Fort and KR Market.",
     "detailed_description": "Built entirely of teakwood with fluted pillars and floral frescoes, Tipu's Rashk-e-Jannat houses an ASI museum chronicling Mysore's resistance era.",
-    "image": "/images/destinations/tipu-sultan-summer-palace.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tippu_Sultan%27s_Summer_palace.jpg/1280px-Tippu_Sultan%27s_Summer_palace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tippu_Sultan%27s_Summer_palace.jpg/1280px-Tippu_Sultan%27s_Summer_palace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/TipuSultan1790.jpg/1280px-TipuSultan1790.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Tipu_Sultan%27s_palace_in_Bangalore._01.jpg/1280px-Tipu_Sultan%27s_palace_in_Bangalore._01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tipu_Sultan%27s_palace_in_Bangalore._12.jpg/1280px-Tipu_Sultan%27s_palace_in_Bangalore._12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (37 km).",
       "rail": "KSR Bengaluru (3 km) or KR Market Metro Station (Green Line).",
@@ -424,7 +693,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Tipu Sultan's Summer Palace (ಟಿಪ್ಪು ಸುಲ್ತಾನ್ ಬೇಸಿಗೆ ಅರಮನೆ) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tippu_Sultan%27s_Summer_palace.jpg/1280px-Tippu_Sultan%27s_Summer_palace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tipu%20Sultan's%20Summer%20Palace",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/TipuSultan1790.jpg/1280px-TipuSultan1790.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tipu%20Sultan",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Tipu_Sultan%27s_palace_in_Bangalore._01.jpg/1280px-Tipu_Sultan%27s_palace_in_Bangalore._01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tipu_Sultan%27s_palace_in_Bangalore._01.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tipu_Sultan%27s_palace_in_Bangalore._12.jpg/1280px-Tipu_Sultan%27s_palace_in_Bangalore._12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tipu_Sultan%27s_palace_in_Bangalore._12.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Vidhana Soudha",
@@ -435,17 +732,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Bengaluru North",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9796,
     "longitude": 77.5909,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 2500,
     "short_description": "Monumental Neo-Dravidian granite legislative seat of Karnataka illuminated majestically on Sunday evenings.",
     "detailed_description": "Completed in 1956 using Magadi granite and adorned with four-headed Ashokan lions, Vidhana Soudha stands opposite Attara Kacheri across Cubbon Park.",
-    "image": "/images/destinations/vidhana-soudha.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Lighting_of_Vidhana_Soudha.jpg/1280px-Lighting_of_Vidhana_Soudha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Lighting_of_Vidhana_Soudha.jpg/1280px-Lighting_of_Vidhana_Soudha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Suvarna_Vidhana_Soudha.jpg/1280px-Suvarna_Vidhana_Soudha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Vidhan_Soudha_Bangalore_Front_view.JPG/1280px-Vidhan_Soudha_Bangalore_Front_view.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Vidhana_Soudha_LE.jpg/1280px-Vidhana_Soudha_LE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (34 km).",
       "rail": "Dr. B.R. Ambedkar Station Vidhana Soudha Metro (Purple Line).",
@@ -470,7 +772,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Vidhana Soudha (ವಿಧಾನ ಸೌಧ) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Lighting_of_Vidhana_Soudha.jpg/1280px-Lighting_of_Vidhana_Soudha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Vidhana%20Soudha",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Suvarna_Vidhana_Soudha.jpg/1280px-Suvarna_Vidhana_Soudha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Suvarna%20Vidhana%20Soudha",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Vidhan_Soudha_Bangalore_Front_view.JPG/1280px-Vidhan_Soudha_Bangalore_Front_view.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rameshng at Malayalam Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vidhan_Soudha_Bangalore_Front_view.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Vidhana_Soudha_LE.jpg/1280px-Vidhana_Soudha_LE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "DeepanjanGhosh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vidhana_Soudha_LE.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "ISKCON Temple Bengaluru",
@@ -481,17 +811,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Bengaluru North",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.0098,
     "longitude": 77.5511,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Grand neo-classical hilltop Krishna temple in Rajajinagar blending glass canopies with Dravidian gopurams.",
     "detailed_description": "Perched on Hare Krishna Hill, ISKCON Bengaluru offers tranquil evening aarti, Vedic cultural exhibitions, and famous Khichdi prasadam.",
-    "image": "/images/destinations/iskcon-temple-bengaluru.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/ISKCON_Bangalore_Temple.jpg/1280px-ISKCON_Bangalore_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/ISKCON_Bangalore_Temple.jpg/1280px-ISKCON_Bangalore_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mantri_Central%2C_Bangalore.jpg/1280px-Mantri_Central%2C_Bangalore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_President%2C_Shri_Pranab_Mukherjee_visiting_the_ISKCON-Temple_and_serving_of_meals_to_the_children%2C_at_Bangalore%2C_in_Karnataka.jpg/1280px-The_President%2C_Shri_Pranab_Mukherjee_visiting_the_ISKCON-Temple_and_serving_of_meals_to_the_children%2C_at_Bangalore%2C_in_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Indian_pan_cake_sabji-Bengaluru-Karnataka-2.jpg/1280px-Indian_pan_cake_sabji-Bengaluru-Karnataka-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (34 km).",
       "rail": "Mahalakshmi Metro Station (Green Line, 600 m).",
@@ -516,7 +851,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "ISKCON Temple Bengaluru (ಇಸ್ಕಾನ್ ದೇವಾಲಯ ಬೆಂಗಳೂರು) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/ISKCON_Bangalore_Temple.jpg/1280px-ISKCON_Bangalore_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/ISKCON%20Temple%2C%20Bengaluru",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Mantri_Central%2C_Bangalore.jpg/1280px-Mantri_Central%2C_Bangalore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Malleshwaram",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_President%2C_Shri_Pranab_Mukherjee_visiting_the_ISKCON-Temple_and_serving_of_meals_to_the_children%2C_at_Bangalore%2C_in_Karnataka.jpg/1280px-The_President%2C_Shri_Pranab_Mukherjee_visiting_the_ISKCON-Temple_and_serving_of_meals_to_the_children%2C_at_Bangalore%2C_in_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "President's Secretariat",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_President,_Shri_Pranab_Mukherjee_visiting_the_ISKCON-Temple_and_serving_of_meals_to_the_children,_at_Bangalore,_in_Karnataka.jpg",
+        "license": "GODL-India"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Indian_pan_cake_sabji-Bengaluru-Karnataka-2.jpg/1280px-Indian_pan_cake_sabji-Bengaluru-Karnataka-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dr Suryakanta Acharya",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_pan_cake_sabji-Bengaluru-Karnataka-2.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Skandagiri",
@@ -528,7 +891,7 @@
     ],
     "district": "Chikkaballapur",
     "taluk": "Chikkaballapur",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.4184,
     "longitude": 77.6818,
     "category": "Adventure",
@@ -537,8 +900,13 @@
     "estimatedDailyCostInr": 1800,
     "short_description": "Iconic cloud-sea sunrise trek near Nandi Hills ascending ruined 18th-century Tipu fort ramparts.",
     "detailed_description": "At 1,450 meters, Skandagiri delivers one of South India's most rewarding dawn treks when cotton-like clouds carpet the valley beneath the summit.",
-    "image": "/images/destinations/skandagiri.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Skandagiri.jpg/1280px-Skandagiri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Skandagiri.jpg/1280px-Skandagiri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4d/Visweswaraih_Statue_in_Chikballapur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Skandagiri.jpg/1280px-Skandagiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/61/Skandagiri_Trek_Forest_Reception_Counter_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (40 km).",
       "rail": "Chikkaballapur (6 km).",
@@ -562,7 +930,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Skandagiri (ಸ್ಕಂದಗಿರಿ (ಕಳವಾರ ದುರ್ಗ)) in Chikkaballapur, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Skandagiri.jpg/1280px-Skandagiri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Skandagiri",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Visweswaraih_Statue_in_Chikballapur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Prakashchandrasekaran",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Visweswaraih_Statue_in_Chikballapur.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Skandagiri.jpg/1280px-Skandagiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vijets at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skandagiri.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Skandagiri_Trek_Forest_Reception_Counter_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "mmindia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skandagiri_Trek_Forest_Reception_Counter_3.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Anthargange",
@@ -574,7 +970,7 @@
     ],
     "district": "Kolar",
     "taluk": "Kolar",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.1404,
     "longitude": 78.0977,
     "category": "Adventure",
@@ -583,8 +979,13 @@
     "estimatedDailyCostInr": 1700,
     "short_description": "Volcanic granite boulder hills featuring a perennial spring temple and thrilling natural cave exploration.",
     "detailed_description": "Rising to 1,712m in the Shathashrunga range near Kolar, Anthargange lets adventurers squeeze through boulder caverns and visit Kashi Vishweshwara temple.",
-    "image": "/images/destinations/anthargange.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Antharagange.JPG/1280px-Antharagange.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Antharagange.JPG/1280px-Antharagange.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a6/Flower_%2823980901266%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flower_%2823898749452%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/c/ce/Pink_legume_flowers_%282015%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (65 km).",
       "rail": "Kolar Railway Station (4 km).",
@@ -604,7 +1005,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Anthargange (ಅಂತರಗಂಗೆ) in Kolar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Antharagange.JPG/1280px-Antharagange.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Antara%20Gange",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Flower_%2823980901266%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flower_(23980901266).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flower_%2823898749452%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flower_(23898749452).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Pink_legume_flowers_%282015%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pink_legume_flowers_(2015).jpg",
+        "license": "CC BY-SA 2.0"
+      }
+    ]
   },
   {
     "name": "Shivagange",
@@ -615,17 +1044,22 @@
     ],
     "district": "Bengaluru Rural",
     "taluk": "Nelamangala",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.1683,
     "longitude": 77.2248,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1500,
     "short_description": "Shivalinga-shaped steep granite peak housing Gangadhareshwara cave temple and Olakal Teertha.",
     "detailed_description": "Known as Dakshina Kashi, Shivagange combines rock-cut iron-railing climbs, the miraculous Patala Gange spring, and a precipitous Nandi statue at the summit.",
-    "image": "/images/destinations/shivagange.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Shivagange_Basavanna.JPG/1280px-Shivagange_Basavanna.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Shivagange_Basavanna.JPG/1280px-Shivagange_Basavanna.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Shivagange_Olakal_Theertha_1.JPG/1280px-Shivagange_Olakal_Theertha_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Shivagange_Basavanna.JPG/1280px-Shivagange_Basavanna.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Shivagange_Shiva_Parvathi.JPG/1280px-Shivagange_Shiva_Parvathi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (65 km).",
       "rail": "Dobbaspet / Nidavanda (8 km).",
@@ -650,7 +1084,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Shivagange (ಶಿವಗಂಗೆ) in Bengaluru Rural, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Shivagange_Basavanna.JPG/1280px-Shivagange_Basavanna.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shivagange",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Shivagange_Olakal_Theertha_1.JPG/1280px-Shivagange_Olakal_Theertha_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shivagange_Olakal_Theertha_1.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Shivagange_Basavanna.JPG/1280px-Shivagange_Basavanna.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shivagange_Basavanna.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Shivagange_Shiva_Parvathi.JPG/1280px-Shivagange_Shiva_Parvathi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shivagange_Shiva_Parvathi.JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Makalidurga",
@@ -661,7 +1123,7 @@
     ],
     "district": "Bengaluru Rural",
     "taluk": "Doddaballapur",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.4316,
     "longitude": 77.5042,
     "category": "Adventure",
@@ -670,8 +1132,13 @@
     "estimatedDailyCostInr": 1600,
     "short_description": "Scenic railway-track base hill fort overlooking the curving Gundaletti Lake shaped like South America.",
     "detailed_description": "A favorite weekend trek north of Bengaluru, Makalidurga weaves through granite boulders, lemongrass slopes, and an ancient hilltop Shiva shrine.",
-    "image": "/images/destinations/makalidurga.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/43/Railway_trek.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/43/Railway_trek.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6b/Makalidurga_trek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/Makalidurga_Railway_Station.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/View_of_Makalidurga_ghats_from_Prasanti_Nilayam_Express.jpg/1280px-View_of_Makalidurga_ghats_from_Prasanti_Nilayam_Express.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (45 km).",
       "rail": "Makalidurga Railway Halt (1 km).",
@@ -696,7 +1163,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Makalidurga (ಮಾಕಳಿದುರ್ಗ) in Bengaluru Rural, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Railway_trek.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Makalidurga",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Makalidurga_trek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Souravmohanty2005",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Makalidurga_trek.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Makalidurga_Railway_Station.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Karthik Prabhu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Makalidurga_Railway_Station.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/View_of_Makalidurga_ghats_from_Prasanti_Nilayam_Express.jpg/1280px-View_of_Makalidurga_ghats_from_Prasanti_Nilayam_Express.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Adityamadhav83",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Makalidurga_ghats_from_Prasanti_Nilayam_Express.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Mekedatu",
@@ -709,7 +1204,7 @@
     ],
     "district": "Ramanagara",
     "taluk": "Kanakapura",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.2611,
     "longitude": 77.4489,
     "category": "Adventure",
@@ -718,8 +1213,13 @@
     "estimatedDailyCostInr": 1900,
     "short_description": "Deep sculpted granite gorge where the Arkavathi merges into the Kaveri, narrowing to a 'goat's leap'.",
     "detailed_description": "Located amid Cauvery Wildlife Sanctuary, Sangama's broad sandbanks lead across the river to the churning rocky canyon of Mekedatu.",
-    "image": "/images/destinations/mekedatu-sangama.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mekedat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/84/Mekedat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Sangam-Mekedatu_bangalore.jpg/1280px-Sangam-Mekedatu_bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sangam-Mekedatu_bangalore_monkey.jpg/1280px-Sangam-Mekedatu_bangalore_monkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Sangam-Mekedatu_bangalore_river.jpg/1280px-Sangam-Mekedatu_bangalore_river.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (130 km).",
       "rail": "Bengaluru / Ramanagara (65 km).",
@@ -744,7 +1244,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": true
+    "isOffbeat": true,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Mekedatu (ಮೇಕೆದಾಟು ಮತ್ತು ಸಂಗಮ) in Ramanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mekedat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mekedatu",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Sangam-Mekedatu_bangalore.jpg/1280px-Sangam-Mekedatu_bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Badalpradhan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sangam-Mekedatu_bangalore.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sangam-Mekedatu_bangalore_monkey.jpg/1280px-Sangam-Mekedatu_bangalore_monkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Badalpradhan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sangam-Mekedatu_bangalore_monkey.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Sangam-Mekedatu_bangalore_river.jpg/1280px-Sangam-Mekedatu_bangalore_river.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Badalpradhan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sangam-Mekedatu_bangalore_river.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Dodda Alada Mara",
@@ -756,17 +1284,22 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "Bengaluru South",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9096,
     "longitude": 77.3958,
-    "category": "Heritage",
+    "category": "Nature and Wildlife",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1400,
     "short_description": "400-year-old giant banyan tree spreading its tranquil aerial-root canopy across 3 acres in Ramohalli.",
     "detailed_description": "Surrounded by coconut groves on the way to Manchanabele Dam, Dodda Alada Mara shelters a small Muneshwara shrine beneath intertwined boughs.",
-    "image": "/images/destinations/dodda-alada-mara.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dodda_Alada_Mara_banyan_8.jpg/1280px-Dodda_Alada_Mara_banyan_8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dodda_Alada_Mara_banyan_8.jpg/1280px-Dodda_Alada_Mara_banyan_8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dodda_Alada_Mara_banyan_1.jpg/1280px-Dodda_Alada_Mara_banyan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dodda_Alada_Mara_banyan_2.jpg/1280px-Dodda_Alada_Mara_banyan_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Dodda_Alada_Mara_banyan_3.jpg/1280px-Dodda_Alada_Mara_banyan_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (60 km).",
       "rail": "Kengeri Metro & Railway Station (13 km).",
@@ -791,7 +1324,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Dodda Alada Mara (ದೊಡ್ಡ ಆಲದ ಮರ) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Dodda_Alada_Mara_banyan_8.jpg/1280px-Dodda_Alada_Mara_banyan_8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dodda%20Alada%20Mara",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dodda_Alada_Mara_banyan_1.jpg/1280px-Dodda_Alada_Mara_banyan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "T. R. Shankar Raman",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dodda_Alada_Mara_banyan_1.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dodda_Alada_Mara_banyan_2.jpg/1280px-Dodda_Alada_Mara_banyan_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "T. R. Shankar Raman",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dodda_Alada_Mara_banyan_2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Dodda_Alada_Mara_banyan_3.jpg/1280px-Dodda_Alada_Mara_banyan_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "T. R. Shankar Raman",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dodda_Alada_Mara_banyan_3.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Bhoga Nandeeshwara Temple",
@@ -803,17 +1364,22 @@
     ],
     "district": "Chikkaballapur",
     "taluk": "Chikkaballapur",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.3827,
     "longitude": 77.7001,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1600,
     "short_description": "9th-century temple complex at the foot of Nandi Hills blending Bana, Chola, Hoysala, and Vijayanagara dynasties.",
     "detailed_description": "One of Karnataka's oldest surviving stone complexes, Bhoga Nandeeshwara enchants with twin Shiva sanctums, ornate black-stone Kalyani tank, and tranquil courtyards.",
-    "image": "/images/destinations/bhoga-nandeeshwara-temple.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg/1280px-Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg/1280px-Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/1280px-Rani_ki_vav_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b3/Bhoga_Nandeeshwara_Temple%2C_Karnataka_%28photo_-_Jim_Ankan_Deka%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Open_mantapa_facing_a_minor_shrine_in_the_Bhoga_Nandeeshwara_temple_complex.JPG/1280px-Open_mantapa_facing_a_minor_shrine_in_the_Bhoga_Nandeeshwara_temple_complex.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (32 km).",
       "rail": "Chikkaballapur (12 km).",
@@ -837,7 +1403,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Bhoga Nandeeshwara Temple (ಭೋಗ ನಂದೀಶ್ವರ ದೇವಸ್ಥಾನ) in Chikkaballapur, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg/1280px-Bhoga_Nandeeshwara_Temple_-_North_Side_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bhoganandishwara%20Temple",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/1280px-Rani_ki_vav_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Stepwell",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Bhoga_Nandeeshwara_Temple%2C_Karnataka_%28photo_-_Jim_Ankan_Deka%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Jim Ankan Deka",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhoga_Nandeeshwara_Temple,_Karnataka_(photo_-_Jim_Ankan_Deka).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Open_mantapa_facing_a_minor_shrine_in_the_Bhoga_Nandeeshwara_temple_complex.JPG/1280px-Open_mantapa_facing_a_minor_shrine_in_the_Bhoga_Nandeeshwara_temple_complex.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Open_mantapa_facing_a_minor_shrine_in_the_Bhoga_Nandeeshwara_temple_complex.JPG",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Devanahalli Fort",
@@ -848,17 +1442,22 @@
     ],
     "district": "Bengaluru Rural",
     "taluk": "Devanahalli",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.2478,
     "longitude": 77.7105,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1600,
     "short_description": "1501 oval stone fort housing Venugopalaswamy Temple and the historic birthplace monument of Tipu Sultan.",
     "detailed_description": "Originally mud-built by Mallabairegowda and later fortified in stone by Hyder Ali, Devanahalli Fort preserves 12 circular bastions and ancient shrines.",
-    "image": "/images/destinations/devanahalli-fort.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Devanahalli_fort_entrance_2007.jpg/1280px-Devanahalli_fort_entrance_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Devanahalli_fort_entrance_2007.jpg/1280px-Devanahalli_fort_entrance_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Devanahalli_Montage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Devanahalli_Fort_entrance%2C_Devanahalli%2C_Bengaluru%2C_Karnataka%2C_India_%282006%29.jpg/1280px-Devanahalli_Fort_entrance%2C_Devanahalli%2C_Bengaluru%2C_Karnataka%2C_India_%282006%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Devanahalli_fort%2C_near_Bangalore.JPG/1280px-Devanahalli_fort%2C_near_Bangalore.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kempegowda International Airport (12 km).",
       "rail": "Devanahalli Railway Station (2 km).",
@@ -883,7 +1482,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Devanahalli Fort (ದೇವನಹಳ್ಳಿ ಕೋಟೆ) in Bengaluru Rural, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Devanahalli_fort_entrance_2007.jpg/1280px-Devanahalli_fort_entrance_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Devanahalli%20Fort",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Devanahalli_Montage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Devanahalli",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Devanahalli_Fort_entrance%2C_Devanahalli%2C_Bengaluru%2C_Karnataka%2C_India_%282006%29.jpg/1280px-Devanahalli_Fort_entrance%2C_Devanahalli%2C_Bengaluru%2C_Karnataka%2C_India_%282006%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Hitha Nanjappa",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanahalli_Fort_entrance,_Devanahalli,_Bengaluru,_Karnataka,_India_(2006).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Devanahalli_fort%2C_near_Bangalore.JPG/1280px-Devanahalli_fort%2C_near_Bangalore.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devanahalli_fort,_near_Bangalore.JPG",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Kotilingeshwara Temple",
@@ -895,17 +1522,22 @@
     ],
     "district": "Kolar",
     "taluk": "Kolar Gold Fields",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9923,
     "longitude": 78.3016,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1700,
     "short_description": "Unique spiritual complex in Kamasandra boasting a 108-foot Shivalinga surrounded by nearly a crore smaller lingas.",
     "detailed_description": "Spanning 15 acres near Kolar Gold Fields, Kotilingeshwara Temple features a monumental 35-foot Nandi and eleven surrounding shrines.",
-    "image": "/images/destinations/kotilingeshwara-temple.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Kotilingeshwara.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/42/Kotilingeshwara.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fc/Narsimha_Jharna_Bidar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b9/Kotilinga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/2/25/Shiva_Linga_Kotilingeshwara_Bangaru_Tirupati_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (85 km).",
       "rail": "Bangarpet Junction (12 km).",
@@ -925,7 +1557,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Kotilingeshwara Temple (ಕೋಟಿಲಿಂಗೇಶ್ವರ ದೇವಸ್ಥಾನ) in Kolar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Kotilingeshwara.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kotilingeshwara",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Narsimha_Jharna_Bidar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Narasimha%20Jharni",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Kotilinga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "SGKiron",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kotilinga.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Shiva_Linga_Kotilingeshwara_Bangaru_Tirupati_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Gopal Venkatesan from Cupertino, United States",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shiva_Linga_Kotilingeshwara_Bangaru_Tirupati_India.jpg",
+        "license": "CC BY 2.0"
+      }
+    ]
   },
   {
     "name": "Bull Temple",
@@ -937,16 +1597,21 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.9419,
     "longitude": 77.5681,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "16th-century Kempe Gowda temple in Basavanagudi enshrining a monumental monolithic Nandi statue.",
     "detailed_description": "Anchored within Bugle Rock Park in South Bengaluru and the historic venue of the annual Kadalekai Parishe groundnut fair.",
-    "image": "/images/destinations/bull-temple.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/Dodda_Ganeshana_Gudi_Hindu_temple%2C_Basavanagudi%2C_Karnataka%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/86/Dodda_Ganeshana_Gudi_Hindu_temple%2C_Basavanagudi%2C_Karnataka%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Bull_sideview_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282012%29.jpg/1280px-Bull_sideview_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Bull_statue_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg/1280px-Bull_statue_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Colossal_Bull_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg/1280px-Colossal_Bull_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -967,6 +1632,34 @@
         "distanceKm": 3,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Bull Temple (ದೊಡ್ಡ ಬಸವನ ಗುಡಿ (ಬುಲ್ ಟೆಂಪಲ್)) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Dodda_Ganeshana_Gudi_Hindu_temple%2C_Basavanagudi%2C_Karnataka%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dodda%20Basavana%20Gudi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Bull_sideview_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282012%29.jpg/1280px-Bull_sideview_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gurucharan L N",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bull_sideview_at_the_Chamundeswari_Temple,_Mysuru,_Karnataka,_India_(2012).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Bull_statue_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg/1280px-Bull_statue_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Amarthya k",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bull_statue_at_the_Chamundeswari_Temple,_Mysuru,_Karnataka,_India_(2017).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Colossal_Bull_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg/1280px-Colossal_Bull_at_the_Chamundeswari_Temple%2C_Mysuru%2C_Karnataka%2C_India_%282017%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Maulik.adhia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colossal_Bull_at_the_Chamundeswari_Temple,_Mysuru,_Karnataka,_India_(2017).jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -978,16 +1671,21 @@
     ],
     "district": "Ramanagara",
     "taluk": "",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.8742,
     "longitude": 77.3338,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Quiet Arkavathi river backwater framed by Savandurga monolith cliffs southwest of Bengaluru.",
     "detailed_description": "Scenic lakeside expanse bordered by scrub forest and boulders near Magadi Road.",
-    "image": "/images/destinations/manchanabele-dam.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/TGHallidam.JPG/1280px-TGHallidam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/TGHallidam.JPG/1280px-TGHallidam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Manchanabele_Dam_and_Savanadurga.jpg/1280px-Manchanabele_Dam_and_Savanadurga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Hill_Station_Of_%22_Savanadurga_%22_the_largest_monolith_hills_in_Asia.jpg/1280px-Hill_Station_Of_%22_Savanadurga_%22_the_largest_monolith_hills_in_Asia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/T_madiah_gowda_with_S_Nijalingapa.jpg/1280px-T_madiah_gowda_with_S_Nijalingapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1008,6 +1706,34 @@
         "distanceKm": 10,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Manchanabele Dam (ಮಂಚನಬೆಲೆ ಅಣೆಕಟ್ಟು) in Ramanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/TGHallidam.JPG/1280px-TGHallidam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sanjaykattimani at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:TGHallidam.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Manchanabele_Dam_and_Savanadurga.jpg/1280px-Manchanabele_Dam_and_Savanadurga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manoj M Shenoy",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manchanabele_Dam_and_Savanadurga.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Hill_Station_Of_%22_Savanadurga_%22_the_largest_monolith_hills_in_Asia.jpg/1280px-Hill_Station_Of_%22_Savanadurga_%22_the_largest_monolith_hills_in_Asia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "S S Kalaakaar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hill_Station_Of_%22_Savanadurga_%22_the_largest_monolith_hills_in_Asia.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/T_madiah_gowda_with_S_Nijalingapa.jpg/1280px-T_madiah_gowda_with_S_Nijalingapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Abhilashtgowda",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:T_madiah_gowda_with_S_Nijalingapa.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1020,16 +1746,20 @@
     ],
     "district": "Bengaluru Urban",
     "taluk": "",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.6908,
     "longitude": 77.665,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Lush wooded valley waterfall near Anekal known for pearlescent water droplets cascading down rocks.",
     "detailed_description": "Nestled near Bannerghatta’s southern edge, Pearl Valley hosts a small forest Shiva shrine and serene greenery.",
-    "image": "/images/destinations/muthyala-maduvu.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Muthyalamaduvu2.jpg/1280px-Muthyalamaduvu2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Muthyalamaduvu2.jpg/1280px-Muthyalamaduvu2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Muthyalamaduvu2.jpg/1280px-Muthyalamaduvu2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Muthyalamaduvu1.jpg/1280px-Muthyalamaduvu1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1045,6 +1775,28 @@
         "distanceKm": 22,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Muthyala Maduvu (Pearl Valley) (ಮುತ್ಯಾಲ ಮಡುವು (ಪರ್ಲ್ ವ್ಯಾಲಿ)) in Bengaluru Urban, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Muthyalamaduvu2.jpg/1280px-Muthyalamaduvu2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Muthyala%20Maduvu",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Muthyalamaduvu2.jpg/1280px-Muthyalamaduvu2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mishrasasmita",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muthyalamaduvu2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Muthyalamaduvu1.jpg/1280px-Muthyalamaduvu1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mishrasasmita",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muthyalamaduvu1.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1057,16 +1809,21 @@
     ],
     "district": "Chikkaballapur",
     "taluk": "",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.3474,
     "longitude": 77.9912,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Mythological temple village at the foot of Kailasagiri hill famed for Yogi Narayana Ashram and Amara Narayana Temple.",
     "detailed_description": "Associated with the Pandava legends of Ekachakrapura and Kaiwara Thathaiah, surrounded by boulders and cave shrines.",
-    "image": "/images/destinations/kaiwara.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Kaivara_mutt.jpg/1280px-Kaivara_mutt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Kaivara_mutt.jpg/1280px-Kaivara_mutt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Kaivara_mutt.jpg/1280px-Kaivara_mutt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/FORT_near_KAIWARA_-_panoramio.jpg/1280px-FORT_near_KAIWARA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Heaven_on_earth-_a_view_atop_hill.jpg/1280px-Heaven_on_earth-_a_view_atop_hill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1087,6 +1844,34 @@
         "distanceKm": 39,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Kaiwara (ಕೈವಾರ) in Chikkaballapur, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Kaivara_mutt.jpg/1280px-Kaivara_mutt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kaivara",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Kaivara_mutt.jpg/1280px-Kaivara_mutt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nagesh Kamat",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaivara_mutt.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/FORT_near_KAIWARA_-_panoramio.jpg/1280px-FORT_near_KAIWARA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dr Raghavendra",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FORT_near_KAIWARA_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Heaven_on_earth-_a_view_atop_hill.jpg/1280px-Heaven_on_earth-_a_view_atop_hill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Praveen Kumar Chavan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heaven_on_earth-_a_view_atop_hill.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1098,16 +1883,21 @@
     ],
     "district": "Ramanagara",
     "taluk": "",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.3536,
     "longitude": 77.4508,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Rocky cascade formed by the Arkavathi river en route to Mekedatu and Sangama in Kanakapura taluk.",
     "detailed_description": "Drops over terraced stone ledges framed by red hills before flowing onward toward the Kaveri confluence.",
-    "image": "/images/destinations/chunchi-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Tippagondanahalli-dam.jpg/1280px-Tippagondanahalli-dam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Tippagondanahalli-dam.jpg/1280px-Tippagondanahalli-dam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d6/Chunchi_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Chunchi_Waterfalls%2C_Karnataka%2C_India.jpg/1280px-Chunchi_Waterfalls%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Dragon_fly_at_chunchi_falls%2CKarnataka.jpg/1280px-Dragon_fly_at_chunchi_falls%2CKarnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1123,6 +1913,34 @@
         "distanceKm": 14,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Chunchi Falls (ಚುಂಚಿ ಜಲಪಾತ) in Ramanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Tippagondanahalli-dam.jpg/1280px-Tippagondanahalli-dam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Arkavathi%20River",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Chunchi_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Pushkarv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chunchi_Falls.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Chunchi_Waterfalls%2C_Karnataka%2C_India.jpg/1280px-Chunchi_Waterfalls%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Jainbasil",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chunchi_Waterfalls,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Dragon_fly_at_chunchi_falls%2CKarnataka.jpg/1280px-Dragon_fly_at_chunchi_falls%2CKarnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Kuberappapujar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dragon_fly_at_chunchi_falls,Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1134,16 +1952,21 @@
     ],
     "district": "Chikkaballapur",
     "taluk": "",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.6716,
     "longitude": 77.7037,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Seven-tiered 17th-century hill fort engineered with rainwater harvesting reservoirs by Byre Gowda.",
     "detailed_description": "Overlooks Byrasagara Lake northwest of Chikkaballapur and culminates at an ancient Rameshwaram Shiva shrine.",
-    "image": "/images/destinations/gudibande-fort.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Gudibande_-_Loaps.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/9f/Gudibande_-_Loaps.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9f/Gudibande_-_Loaps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gudibande_fort.jpg/1280px-Gudibande_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2d/Gudibande_%2826069965140%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1164,6 +1987,34 @@
         "distanceKm": 35,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Gudibande Fort (ಗುಡಿಬಂಡೆ ಕೋಟೆ) in Chikkaballapur, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Gudibande_-_Loaps.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gudibande",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Gudibande_-_Loaps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Karthik Prabhu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gudibande_-_Loaps.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gudibande_fort.jpg/1280px-Gudibande_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Clicker009",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gudibande_fort.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Gudibande_%2826069965140%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gudibande_(26069965140).jpg",
+        "license": "CC BY-SA 2.0"
+      }
     ]
   },
   {
@@ -1176,16 +2027,20 @@
     ],
     "district": "Kolar",
     "taluk": "",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 13.2089,
     "longitude": 78.3741,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Ancient Vijayanagara-period temple near Mulbagal housing a massive monolithic Ganesha idol.",
     "detailed_description": "Historic pilgrimage site also showcasing the Chola-era Someshwara Temple sculpted with dry-stone pillars.",
-    "image": "/images/destinations/kurudumale-ganesha-temple.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Kurudumale_temple_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/69/Kurudumale_temple_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Somesvara_temple%2C_Kurudumale%2C_Karnataka.jpg/1280px-Somesvara_temple%2C_Kurudumale%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/KAKV372_Kurudumale_-_Someshwara_temple_Ganesha_near_Mukhamandapa.jpg/1280px-KAKV372_Kurudumale_-_Someshwara_temple_Ganesha_near_Mukhamandapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1200,6 +2055,28 @@
         "name": "Anthargange",
         "distanceKm": 33,
         "category": "Adventure"
+      }
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Kurudumale Ganesha Temple (ಕುರುಡುಮಲೆ ಗಣೇಶ ದೇವಸ್ಥಾನ) in Kolar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Kurudumale_temple_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kurudumale",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Somesvara_temple%2C_Kurudumale%2C_Karnataka.jpg/1280px-Somesvara_temple%2C_Kurudumale%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Somesvara_temple,_Kurudumale,_Karnataka.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/KAKV372_Kurudumale_-_Someshwara_temple_Ganesha_near_Mukhamandapa.jpg/1280px-KAKV372_Kurudumale_-_Someshwara_temple_Ganesha_near_Mukhamandapa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "VasuVR",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KAKV372_Kurudumale_-_Someshwara_temple_Ganesha_near_Mukhamandapa.jpg",
+        "license": "CC BY 4.0"
       }
     ]
   }

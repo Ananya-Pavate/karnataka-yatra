@@ -17,7 +17,7 @@ const DISTRICTS = [
   'Koppal', 'Mandya', 'Mysuru', 'Raichur', 'Ramanagara', 'Shivamogga', 'Tumakuru', 'Udupi',
   'Uttara Kannada', 'Vijayanagara', 'Vijayapura', 'Yadgir',
 ];
-const REGIONS = ['Coastal', 'Malnad', 'North Karnataka', 'Old Mysore', 'Bengaluru region'];
+const REGIONS = ['North Karnataka', 'South Karnataka'];
 
 export default function OwnerDashboard() {
   const { user } = useAuth();
@@ -34,7 +34,7 @@ export default function OwnerDashboard() {
   const [newResort, setNewResort] = useState({
     name: '',
     district: 'Kodagu',
-    region: 'Malnad',
+    region: 'South Karnataka',
     address: '',
     latitude: '12.4244',
     longitude: '75.7382',

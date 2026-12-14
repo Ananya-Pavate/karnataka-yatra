@@ -30,16 +30,18 @@ const signupValidation = [
     .trim()
     .escape()
     .isLength({ min: 2, max: 80 })
-    .withMessage('Full name must be 2–80 characters'),
+    .withMessage('Full name must be 2–80 characters')
+    .matches(/[A-Za-z\u0C80-\u0CFF]/)
+    .withMessage('Full name must contain letters'),
   emailChain(true),
   body('phone')
     .trim()
     .matches(/^[6-9]\d{9}$/)
-    .withMessage('Valid 10-digit Indian mobile number is required'),
+    .withMessage('Enter a valid 10-digit Indian mobile number starting with 6–9'),
   body('password')
     .isLength({ min: 8, max: 64 })
     .withMessage('Password must be 8–64 characters'),
-  body('confirmPassword').notEmpty().withMessage('Confirm password is required'),
+  body('confirmPassword').notEmpty().withMessage('Please confirm your password'),
   body('acceptTerms')
     .custom((v) => v === true || v === 'true')
     .withMessage('You must accept the Terms and Privacy Policy'),

@@ -4,6 +4,15 @@
 // and must be replaced with real owners' verified listings before launch.
 // ==============================================================================
 
+const { getMainRegionForDistrict } = require('../config/constants');
+
+const formatSlugWords = (slug = '') =>
+  String(slug)
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+
 const CORE_FLAGSHIP_STAYS = [
   {
     name: 'Vijayanagara Heritage Stone Resort',
@@ -337,7 +346,7 @@ const expandedRegionalStays = REGIONAL_STAYS_COMPACT.map(
     propertyType,
     stayGroup,
     budgetLevel,
-    shortDescription: `${propertyType} in ${district} offering convenient access to ${destinationSlug.replace(/-/g, ' ')} and nearby Karnataka attractions.`,
+    shortDescription: `${propertyType} in ${district} offering convenient access to ${formatSlugWords(destinationSlug)} and nearby Karnataka attractions.`,
     description: `Sample ${propertyType.toLowerCase()} stay located in ${district} (${region}) with comfortable rooms, verified amenities, and easy check-in.`,
     amenities,
     contactPhone: '9845090000',
@@ -375,6 +384,8 @@ const expandedRegionalStays = REGIONAL_STAYS_COMPACT.map(
 
 const RESORTS_SEED = [...CORE_FLAGSHIP_STAYS, ...expandedRegionalStays].map((stay) => ({
   ...stay,
+  subRegion: stay.subRegion || stay.region,
+  region: getMainRegionForDistrict(stay.district),
   isSampleListing: true,
   sampleLabel: 'Sample listing',
   images: [

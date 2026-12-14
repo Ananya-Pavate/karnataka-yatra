@@ -6,7 +6,22 @@
 // ==============================================================================
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Plane, Train, Car, Utensils, Calendar, MapPin, Star, Heart } from 'lucide-react';
+import {
+  Plane,
+  Train,
+  Car,
+  Utensils,
+  Calendar,
+  MapPin,
+  Star,
+  Heart,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  PlayCircle,
+  ExternalLink,
+} from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
@@ -15,6 +30,8 @@ import BudgetEstimator from '../../components/common/BudgetEstimator';
 import SearchMap from '../../components/search/SearchMap';
 import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
+import CustomBudgetFilter from '../../components/filters/CustomBudgetFilter';
+import { formatDisplayName } from '../../utils/formatters';
 
 const STAY_GROUPS = ['All', 'Resorts', 'Hotels', 'Homestays', 'Budget stays'];
 
@@ -28,10 +45,12 @@ export default function DestinationDetailPage() {
   const [reviewBookingId, setReviewBookingId] = useState('');
   const [completedBookings, setCompletedBookings] = useState([]);
   const [reviewMsg, setReviewMsg] = useState('');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   // Where-to-stay filters & sort state
   const [stayTypeFilter, setStayTypeFilter] = useState('All');
-  const [stayBudgetFilter, setStayBudgetFilter] = useState('All');
+  const [minStayBudget, setMinStayBudget] = useState('');
+  const [maxStayBudget, setMaxStayBudget] = useState('');
   const [stayRatingFilter, setStayRatingFilter] = useState(0);
   const [staySort, setStaySort] = useState('distance');
 
@@ -50,6 +69,19 @@ export default function DestinationDetailPage() {
   useEffect(() => {
     loadDetail();
   }, [slug]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+    const totalPhotos =
+      (payload?.destination?.photoCredits?.length || payload?.destination?.gallery?.length || 1);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') setLightboxIndex((i) => (i + 1) % totalPhotos);
+      if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i - 1 + totalPhotos) % totalPhotos);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex, payload]);
 
   useEffect(() => {
     if (user?.role !== 'customer') {
@@ -106,17 +138,135 @@ export default function DestinationDetailPage() {
 
   const { destination, weather, nearbyDestinations = [], nearbyResorts = [], reviews = [] } = payload;
   const saved = isWishlisted('destination', destination._id);
+  const displayName = formatDisplayName(destination.name);
+
+  // Build deduplicated photo gallery combining photoCredits + gallery + main image
+  const galleryPhotos = (() => {
+    const map = new Map();
+    if (Array.isArray(destination.photoCredits)) {
+      destination.photoCredits.forEach((pc) => {
+        if (pc?.url && !map.has(pc.url)) {
+          map.set(pc.url, {
+            url: pc.url,
+            photographer: pc.photographer || 'Wikimedia Commons',
+            sourceUrl: pc.sourceUrl || '',
+            license: pc.license || 'Open Licence',
+          });
+        }
+      });
+    }
+    if (Array.isArray(destination.gallery)) {
+      destination.gallery.forEach((url) => {
+        if (url && !map.has(url)) {
+          map.set(url, { url, photographer: '', sourceUrl: '', license: '' });
+        }
+      });
+    }
+    if (destination.image && !map.has(destination.image)) {
+      map.set(destination.image, {
+        url: destination.image,
+        photographer: '',
+        sourceUrl: '',
+        license: '',
+      });
+    }
+    return [...map.values()];
+  })();
+
+  const activePhoto =
+    lightboxIndex !== null && galleryPhotos[lightboxIndex] ? galleryPhotos[lightboxIndex] : null;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      {/* Lightbox Modal for Photo Gallery */}
+      {activePhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${displayName} photo gallery viewer`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl rounded-2xl bg-stone-950 p-3 sm:p-4 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-mysore-400">
+                {displayName} • Photo {lightboxIndex + 1} of {galleryPhotos.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Close gallery"
+                className="rounded-full bg-white/15 p-1.5 hover:bg-white/25"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-black">
+              <ImageWithFallback
+                src={activePhoto.url}
+                title={displayName}
+                subtitle={destination.name_kn}
+                region={destination.region}
+                alt={`${displayName} gallery image ${lightboxIndex + 1}`}
+                className="max-h-[72vh] w-full object-contain"
+              />
+              {galleryPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() =>
+                      setLightboxIndex((i) => (i - 1 + galleryPhotos.length) % galleryPhotos.length)
+                    }
+                    className="absolute left-2 rounded-full bg-black/60 p-2 text-white hover:bg-black/85"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={() => setLightboxIndex((i) => (i + 1) % galleryPhotos.length)}
+                    className="absolute right-2 rounded-full bg-black/60 p-2 text-white hover:bg-black/85"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/75">
+              <span>
+                {activePhoto.photographer
+                  ? `Photo: ${activePhoto.photographer} (${activePhoto.license || 'Open Licence'})`
+                  : `${displayName}, ${destination.district}`}
+              </span>
+              {activePhoto.sourceUrl && activePhoto.sourceUrl.startsWith('http') && (
+                <a
+                  href={activePhoto.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-mysore-400 underline"
+                >
+                  Source <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Hero Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-hampi-900 text-white shadow-xl">
         <ImageWithFallback
           src={destination.image}
-          title={destination.name}
+          title={displayName}
           subtitle={destination.name_kn}
           region={destination.region}
-          alt={destination.imageAlt || `${destination.name} in ${destination.district}, Karnataka`}
+          alt={destination.imageAlt || `${displayName} in ${destination.district}, Karnataka`}
           className="h-72 sm:h-96 w-full object-cover opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-hampi-900 via-hampi-900/30 to-transparent" />
@@ -131,7 +281,7 @@ export default function DestinationDetailPage() {
               </span>
             </div>
             <h1 className="font-serif text-3xl sm:text-5xl font-bold">
-              {destination.name}{' '}
+              {displayName}{' '}
               <span className="text-xl sm:text-2xl font-normal text-mysore-400">
                 ({destination.name_kn})
               </span>
@@ -156,24 +306,101 @@ export default function DestinationDetailPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-8">
           <section className="rounded-2xl border border-hampi-200 bg-white p-6 shadow-sm">
-            <h2 className="font-serif text-2xl font-bold text-hampi-900">About {destination.name}</h2>
+            <h2 className="font-serif text-2xl font-bold text-hampi-900">About {displayName}</h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-hampi-700">
               {destination.detailed_description || destination.short_description}
             </p>
+          </section>
 
-            {destination.gallery?.length > 1 && (
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                {destination.gallery.map((imgUrl, i) => (
+          {/* Interactive Photo Gallery Section */}
+          <section id="photo-gallery" className="rounded-2xl border border-hampi-200 bg-white p-6 shadow-sm">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-hampi-900">
+                <Camera className="h-5 w-5 text-ghats-700" /> Photo Gallery
+              </h2>
+              <span className="text-xs font-semibold text-hampi-600">
+                {galleryPhotos.length} photo{galleryPhotos.length === 1 ? '' : 's'} — click any image to enlarge
+              </span>
+            </div>
+
+            {galleryPhotos.length > 0 && (
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(0)}
+                  className="group relative block w-full overflow-hidden rounded-2xl bg-hampi-100 text-left"
+                >
                   <ImageWithFallback
-                    key={i}
-                    src={imgUrl}
-                    alt={`${destination.name} gallery view ${i + 1}`}
-                    className="h-44 w-full rounded-xl object-cover"
+                    src={galleryPhotos[0].url}
+                    title={displayName}
+                    subtitle={`${destination.district}, Karnataka`}
+                    region={destination.region}
+                    alt={`${displayName} featured photograph`}
+                    className="h-64 sm:h-80 w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
-                ))}
+                  <span className="absolute bottom-3 right-3 rounded-full bg-black/65 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                    View Full Gallery ({galleryPhotos.length})
+                  </span>
+                </button>
+
+                {galleryPhotos.length > 1 && (
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                    {galleryPhotos.map((photo, idx) => (
+                      <button
+                        key={photo.url + idx}
+                        type="button"
+                        onClick={() => setLightboxIndex(idx)}
+                        className="group relative overflow-hidden rounded-xl border border-hampi-200 bg-hampi-50 focus:outline-none focus:ring-2 focus:ring-ghats-700"
+                      >
+                        <ImageWithFallback
+                          src={photo.url}
+                          title={displayName}
+                          subtitle={`View ${idx + 1}`}
+                          region={destination.region}
+                          alt={`${displayName} thumbnail ${idx + 1}`}
+                          className="h-28 w-full object-cover transition duration-300 group-hover:scale-105"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </section>
+
+          {/* Optional Destination Videos Section (Only when suitable verified videos exist) */}
+          {Array.isArray(destination.videos) && destination.videos.length > 0 && (
+            <section id="destination-videos" className="rounded-2xl border border-hampi-200 bg-white p-6 shadow-sm">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-hampi-900">
+                  <PlayCircle className="h-5 w-5 text-ghats-700" /> Videos
+                </h2>
+                <span className="text-xs font-semibold text-hampi-600">
+                  Official destination showcase
+                </span>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2">
+                {destination.videos.map((vid, idx) => (
+                  <div key={vid.youtubeId || idx} className="overflow-hidden rounded-2xl border border-hampi-200 bg-hampi-50/40">
+                    <div className="aspect-video w-full bg-black">
+                      <iframe
+                        title={vid.title || `${displayName} video ${idx + 1}`}
+                        src={`https://www.youtube.com/embed/${encodeURIComponent(vid.youtubeId)}?rel=0`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
+                    <div className="p-3">
+                      <p className="text-xs font-bold text-hampi-900">{vid.title}</p>
+                      {vid.source && <p className="mt-0.5 text-[11px] text-hampi-600">{vid.source}</p>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Best Time & How to Reach */}
           <section className="grid gap-4 sm:grid-cols-2">
@@ -389,52 +616,64 @@ export default function DestinationDetailPage() {
           </select>
         </div>
 
-        {/* Stay Filter Chips */}
-        <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-hampi-200 bg-white p-3.5 text-xs">
-          <span className="font-bold text-hampi-700 mr-1">Type:</span>
-          {STAY_GROUPS.map((grp) => (
-            <button
-              key={grp}
-              type="button"
-              onClick={() => setStayTypeFilter(grp)}
-              className={`rounded-full px-3 py-1 font-semibold border transition ${
-                stayTypeFilter === grp
-                  ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
-                  : 'bg-hampi-50 text-hampi-700 border-hampi-200 hover:bg-hampi-100'
-              }`}
+        {/* Stay Filter Chips + Custom Budget */}
+        <div className="mb-6 space-y-3 rounded-2xl border border-hampi-200 bg-white p-4 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-hampi-700 mr-1">Type:</span>
+            {STAY_GROUPS.map((grp) => (
+              <button
+                key={grp}
+                type="button"
+                onClick={() => setStayTypeFilter(grp)}
+                className={`rounded-full px-3 py-1 font-semibold border transition ${
+                  stayTypeFilter === grp
+                    ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
+                    : 'bg-hampi-50 text-hampi-700 border-hampi-200 hover:bg-hampi-100'
+                }`}
+              >
+                {grp}
+              </button>
+            ))}
+
+            <select
+              value={stayRatingFilter}
+              onChange={(e) => setStayRatingFilter(Number(e.target.value))}
+              className="ml-auto rounded-full border border-hampi-200 bg-hampi-50 px-3 py-1 font-semibold"
             >
-              {grp}
-            </button>
-          ))}
+              <option value={0}>Rating: Any</option>
+              <option value={4}>4.0+ Stars</option>
+              <option value={4.5}>4.5+ Stars</option>
+            </select>
+          </div>
 
-          <select
-            value={stayBudgetFilter}
-            onChange={(e) => setStayBudgetFilter(e.target.value)}
-            className="ml-auto rounded-full border border-hampi-200 bg-hampi-50 px-3 py-1 font-semibold capitalize"
-          >
-            <option value="All">Budget: All</option>
-            <option value="budget">Budget</option>
-            <option value="mid-range">Mid-Range</option>
-            <option value="luxury">Luxury</option>
-          </select>
-
-          <select
-            value={stayRatingFilter}
-            onChange={(e) => setStayRatingFilter(Number(e.target.value))}
-            className="rounded-full border border-hampi-200 bg-hampi-50 px-3 py-1 font-semibold"
-          >
-            <option value={0}>Rating: Any</option>
-            <option value={4}>4.0+ Stars</option>
-            <option value={4.5}>4.5+ Stars</option>
-          </select>
+          <CustomBudgetFilter
+            minBudget={minStayBudget}
+            maxBudget={maxStayBudget}
+            onChange={({ minBudget: nextMin, maxBudget: nextMax }) => {
+              setMinStayBudget(nextMin);
+              setMaxStayBudget(nextMax);
+            }}
+            compact
+          />
         </div>
 
         {(() => {
+          const minPriceNum = minStayBudget !== '' ? Number(minStayBudget) : null;
+          const maxPriceNum = maxStayBudget !== '' ? Number(maxStayBudget) : null;
+          const hasBudgetRange =
+            (Number.isFinite(minPriceNum) && minPriceNum > 0) ||
+            (Number.isFinite(maxPriceNum) && maxPriceNum >= 0);
+
           const filteredStays = nearbyResorts
             .filter((r) => {
               const group = r.stayGroup || 'Hotels';
               if (stayTypeFilter !== 'All' && group !== stayTypeFilter) return false;
-              if (stayBudgetFilter !== 'All' && r.budgetLevel !== stayBudgetFilter) return false;
+              if (hasBudgetRange) {
+                const p = Number(r.startingPricePerNight);
+                if (!Number.isFinite(p) || p <= 0) return false;
+                if (Number.isFinite(minPriceNum) && minPriceNum > 0 && p < minPriceNum) return false;
+                if (Number.isFinite(maxPriceNum) && maxPriceNum >= 0 && p > maxPriceNum) return false;
+              }
               if ((r.averageRating || 0) < stayRatingFilter) return false;
               if (typeof r.distanceKm !== 'number' || !Number.isFinite(r.distanceKm)) return false;
               return true;
@@ -452,12 +691,27 @@ export default function DestinationDetailPage() {
             return (
               <div className="rounded-2xl border border-hampi-200 bg-white p-8 text-center">
                 <p className="font-serif text-xl font-bold text-hampi-900">
-                  No accommodations found near {destination.name}
+                  No accommodations found near {displayName}
                 </p>
                 <p className="mt-1 text-xs text-hampi-700">
-                  No genuine OpenStreetMap or owner-managed stays match these filters near {destination.name}. Try adjusting the filters above or send us an enquiry.
+                  No genuine OpenStreetMap or owner-managed stays match these filters near {displayName}.
+                  {hasBudgetRange
+                    ? ' Filtering by a custom INR price only includes stays with a published per-night tariff — try clearing the budget range.'
+                    : ' Try adjusting the filters above or send us an enquiry.'}
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                  {hasBudgetRange && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMinStayBudget('');
+                        setMaxStayBudget('');
+                      }}
+                      className="rounded-xl border border-hampi-300 px-4 py-2 text-xs font-semibold text-hampi-900 hover:bg-hampi-100"
+                    >
+                      Clear Budget Filter
+                    </button>
+                  )}
                   <Link
                     to="/contact"
                     className="inline-block rounded-xl bg-hampi-900 px-5 py-2 text-xs font-bold text-mysore-400"

@@ -7,7 +7,12 @@ const Destination = require('../models/Destination');
 const Resort = require('../models/Resort');
 const Review = require('../models/Review');
 const { DISTRICTS_MASTER } = require('../data/districts');
-const { RESORT_APPROVAL_STATUS, inferStayGroup } = require('../config/constants');
+const {
+  RESORT_APPROVAL_STATUS,
+  inferStayGroup,
+  normalizeRegionForFilter,
+  normalizeCategoryForFilter,
+} = require('../config/constants');
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { getWeatherByCoords } = require('../services/weatherService');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
@@ -23,7 +28,8 @@ const listDestinations = async (req, res, next) => {
       req.query;
 
     const filter = {};
-    if (region) filter.region = region;
+    const regionFilterValues = normalizeRegionForFilter(region);
+    if (regionFilterValues) filter.region = { $in: regionFilterValues };
     if (budget) filter.budget_level = budget;
     if (district) filter.district = district;
     if (featured === 'true') filter.isFeatured = true;
@@ -32,10 +38,17 @@ const listDestinations = async (req, res, next) => {
     }
 
     const andConditions = [];
-    if (offbeat === 'true' || (category && category.toLowerCase() === 'offbeat')) {
-      andConditions.push({ $or: [{ isOffbeat: true }, { category: 'Offbeat' }] });
-    } else if (category) {
-      filter.category = category;
+    const categoryFilterValues = normalizeCategoryForFilter(category);
+    if (
+      offbeat === 'true' ||
+      (categoryFilterValues &&
+        (categoryFilterValues.includes('Offbeat Destinations') || categoryFilterValues.includes('Offbeat')))
+    ) {
+      andConditions.push({
+        $or: [{ isOffbeat: true }, { category: { $in: ['Offbeat Destinations', 'Offbeat'] } }],
+      });
+    } else if (categoryFilterValues) {
+      filter.category = { $in: categoryFilterValues };
     }
 
     if (q) {
@@ -101,6 +114,12 @@ const getDestinationBySlug = async (req, res, next) => {
     const budgetFilter =
       req.query.budget && req.query.budget !== 'All' ? String(req.query.budget).trim().toLowerCase() : '';
     const minRatingFilter = Number(req.query.minRating) || 0;
+    const minPriceRaw = req.query.minPrice;
+    const maxPriceRaw = req.query.maxPrice;
+    const minPriceFilter =
+      minPriceRaw !== undefined && String(minPriceRaw).trim() !== '' ? Number(minPriceRaw) : null;
+    const maxPriceFilter =
+      maxPriceRaw !== undefined && String(maxPriceRaw).trim() !== '' ? Number(maxPriceRaw) : null;
 
     const destination = await Destination.findOne({ slug: req.params.slug }).lean();
     if (!destination) {
@@ -202,6 +221,15 @@ const getDestinationBySlug = async (req, res, next) => {
       }
       if (budgetFilter && r.budgetLevel !== budgetFilter) return false;
       if (minRatingFilter > 0 && (r.averageRating || 0) < minRatingFilter) return false;
+
+      const hasMinPrice = Number.isFinite(minPriceFilter) && minPriceFilter > 0;
+      const hasMaxPrice = Number.isFinite(maxPriceFilter) && maxPriceFilter >= 0;
+      if (hasMinPrice || hasMaxPrice) {
+        const price = Number(r.startingPricePerNight);
+        if (!Number.isFinite(price) || price <= 0) return false;
+        if (hasMinPrice && price < minPriceFilter) return false;
+        if (hasMaxPrice && price > maxPriceFilter) return false;
+      }
       return true;
     };
 

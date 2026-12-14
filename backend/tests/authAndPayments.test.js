@@ -141,7 +141,7 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
 
     const dup = await request('/api/auth/signup', { method: 'POST', body: payload });
     assert.equal(dup.status, 409);
-    assert.match(dup.body.message, /already exists/i);
+    assert.match(dup.body.message, /You are already registered\. Please log in\./i);
   });
 
   it('4. Wrong password and unknown email both return identical generic error', async () => {
@@ -3174,5 +3174,203 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.equal(adminVerify.status, 200);
     assert.equal(adminVerify.body.payment.verified, true);
     assert.equal(adminVerify.body.payment.status, 'SUCCESS');
+  });
+
+  it('22. Signup field validation, North/South Karnataka region+category filters, custom INR budget, and destination gallery/videos', async () => {
+    // 1. Signup validation rejects invalid name/phone/password cleanly with field errors
+    const invalidSignup = await request('/api/auth/signup', {
+      method: 'POST',
+      body: {
+        name: '123',
+        email: 'bad-email',
+        phone: '12345',
+        password: 'weak',
+        confirmPassword: 'different',
+        acceptTerms: true,
+      },
+    });
+    assert.equal(invalidSignup.status, 400);
+    assert.ok(Array.isArray(invalidSignup.body.errors) && invalidSignup.body.errors.length >= 3);
+
+    // 2. Seed North & South Karnataka destinations across categories with gallery + optional videos
+    const northDest = await Destination.create({
+      name: 'Pattadakal Monuments',
+      name_kn: 'ಪಟ್ಟದಕಲ್ಲು',
+      slug: 'test-pattadakal-north',
+      district: 'Bagalkot',
+      region: 'North Karnataka',
+      subRegion: 'North Karnataka',
+      latitude: 15.948,
+      longitude: 75.816,
+      category: 'Heritage',
+      best_season: 'Winter',
+      budget_level: 'budget',
+      short_description: 'UNESCO Chalukya temple complex on the Malaprabha river.',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/pattadakal-1.jpg',
+      gallery: [
+        'https://upload.wikimedia.org/wikipedia/commons/pattadakal-1.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/pattadakal-2.jpg',
+      ],
+      photoCredits: [
+        {
+          url: 'https://upload.wikimedia.org/wikipedia/commons/pattadakal-1.jpg',
+          photographer: 'Test Contributor',
+          sourceUrl: 'https://commons.wikimedia.org',
+          license: 'CC BY-SA 4.0',
+        },
+      ],
+      videos: [
+        {
+          title: 'Pattadakal Architectural Film',
+          youtubeId: 'DQ2RGDRTuzU',
+          embedUrl: 'https://www.youtube.com/embed/DQ2RGDRTuzU',
+          source: 'Karnataka Tourism (Official YouTube)',
+        },
+      ],
+    });
+
+    await Destination.create({
+      name: 'Gokak Waterfalls',
+      name_kn: 'ಗೋಕಾಕ್ ಜಲಪಾತ',
+      slug: 'test-gokak-north',
+      district: 'Belagavi',
+      region: 'North Karnataka',
+      subRegion: 'North Karnataka',
+      latitude: 16.191,
+      longitude: 74.782,
+      category: 'Waterfalls',
+      best_season: 'Monsoon',
+      budget_level: 'budget',
+      short_description: 'Horseshoe waterfall along Ghataprabha river.',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/gokak.jpg',
+      gallery: ['https://upload.wikimedia.org/wikipedia/commons/gokak.jpg'],
+    });
+
+    await Destination.create({
+      name: 'Mysore Amba Vilas',
+      name_kn: 'ಮೈಸೂರು ಅರಮನೆ',
+      slug: 'test-mysore-south',
+      district: 'Mysuru',
+      region: 'South Karnataka',
+      subRegion: 'Old Mysore',
+      latitude: 12.305,
+      longitude: 76.655,
+      category: 'Heritage',
+      best_season: 'Winter',
+      budget_level: 'mid-range',
+      short_description: 'Royal heritage palace of Mysuru.',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/mysore.jpg',
+    });
+
+    // Region-only filtering isolates North vs South Karnataka strictly
+    const northOnlyRes = await request(
+      `/api/destinations?region=${encodeURIComponent('North Karnataka')}&limit=100`
+    );
+    assert.equal(northOnlyRes.status, 200);
+    assert.ok(northOnlyRes.body.destinations.every((d) => d.region === 'North Karnataka'));
+    assert.ok(northOnlyRes.body.destinations.some((d) => d.slug === 'test-pattadakal-north'));
+    assert.ok(!northOnlyRes.body.destinations.some((d) => d.slug === 'test-mysore-south'));
+
+    // Combined Region + Category filtering returns only matching intersection
+    const northHeritageRes = await request(
+      `/api/destinations?region=${encodeURIComponent('North Karnataka')}&category=${encodeURIComponent('Heritage')}`
+    );
+    assert.equal(northHeritageRes.status, 200);
+    assert.ok(northHeritageRes.body.destinations.some((d) => d.slug === 'test-pattadakal-north'));
+    assert.ok(!northHeritageRes.body.destinations.some((d) => d.slug === 'test-gokak-north'));
+    assert.ok(!northHeritageRes.body.destinations.some((d) => d.slug === 'test-mysore-south'));
+
+    // Destination detail includes multi-photo gallery, credits, and optional videos
+    const detailWithVid = await request(`/api/destinations/${northDest.slug}`);
+    assert.equal(detailWithVid.status, 200);
+    assert.equal(detailWithVid.body.destination.gallery.length, 2);
+    assert.equal(detailWithVid.body.destination.videos.length, 1);
+
+    const detailNoVid = await request('/api/destinations/test-gokak-north');
+    assert.equal(detailNoVid.status, 200);
+    assert.equal((detailNoVid.body.destination.videos || []).length, 0);
+
+    // 3. Custom INR minPrice/maxPrice stay filtering
+    const owner = await User.create({
+      name: 'Budget Stay Owner',
+      email: 'budget-owner@example.com',
+      phone: '9845099887',
+      password: 'GhatsOwner#2026!',
+      role: ROLES.RESORT_OWNER,
+      ownerProfile: {
+        businessName: 'Test Stay Group',
+        approvalStatus: OWNER_APPROVAL_STATUS.APPROVED,
+      },
+    });
+
+    await Resort.create([
+      {
+        name: 'Economy Stay Bagalkot',
+        slug: 'economy-stay-bagalkot',
+        owner: owner._id,
+        destination: northDest._id,
+        district: 'Bagalkot',
+        region: 'North Karnataka',
+        latitude: 15.95,
+        longitude: 75.81,
+        propertyType: 'Homestay',
+        stayGroup: 'Homestays',
+        startingPricePerNight: 1800,
+        bookable: true,
+        listingStatus: 'partnered',
+        approvalStatus: 'approved',
+        isActive: true,
+      },
+      {
+        name: 'Mid Stay Bagalkot',
+        slug: 'mid-stay-bagalkot',
+        owner: owner._id,
+        destination: northDest._id,
+        district: 'Bagalkot',
+        region: 'North Karnataka',
+        latitude: 15.951,
+        longitude: 75.812,
+        propertyType: 'Resort',
+        stayGroup: 'Resorts',
+        startingPricePerNight: 4200,
+        bookable: true,
+        listingStatus: 'partnered',
+        approvalStatus: 'approved',
+        isActive: true,
+      },
+      {
+        name: 'Luxury Stay Bagalkot',
+        slug: 'luxury-stay-bagalkot',
+        owner: owner._id,
+        destination: northDest._id,
+        district: 'Bagalkot',
+        region: 'North Karnataka',
+        latitude: 15.952,
+        longitude: 75.814,
+        propertyType: 'Resort',
+        stayGroup: 'Resorts',
+        startingPricePerNight: 9500,
+        bookable: true,
+        listingStatus: 'partnered',
+        approvalStatus: 'approved',
+        isActive: true,
+      },
+    ]);
+
+    const budgetRangeRes = await request('/api/resorts?minPrice=2000&maxPrice=5000');
+    assert.equal(budgetRangeRes.status, 200);
+    const names = budgetRangeRes.body.resorts.map((r) => r.slug);
+    assert.ok(names.includes('mid-stay-bagalkot'));
+    assert.ok(!names.includes('economy-stay-bagalkot'));
+    assert.ok(!names.includes('luxury-stay-bagalkot'));
+
+    const destBudgetRes = await request(
+      `/api/destinations/${northDest.slug}?minPrice=1500&maxPrice=3000`
+    );
+    assert.equal(destBudgetRes.status, 200);
+    const destStaySlugs = destBudgetRes.body.nearbyResorts.map((r) => r.slug);
+    assert.ok(destStaySlugs.includes('economy-stay-bagalkot'));
+    assert.ok(!destStaySlugs.includes('mid-stay-bagalkot'));
+    assert.ok(!destStaySlugs.includes('luxury-stay-bagalkot'));
   });
 });

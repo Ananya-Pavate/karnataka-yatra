@@ -21,7 +21,12 @@ const PlatformSettings = require('../models/PlatformSettings');
 const Package = require('../models/Package');
 const Blog = require('../models/Blog');
 const Festival = require('../models/Festival');
-const { ROLES, OWNER_APPROVAL_STATUS, RESORT_APPROVAL_STATUS } = require('../config/constants');
+const {
+  ROLES,
+  OWNER_APPROVAL_STATUS,
+  RESORT_APPROVAL_STATUS,
+  getMainRegionForDistrict,
+} = require('../config/constants');
 const { DEMO_RESTORE_SLUGS, restoreDemoSampleStays } = require('./restoreDemoStays');
 const { PACKAGES_SEED, BLOGS_SEED, FESTIVALS_SEED } = require('./content.seed');
 const env = require('../config/env');
@@ -247,7 +252,7 @@ const seedRealStays = async () => {
 
   const rawStays = JSON.parse(fs.readFileSync(realStaysPath, 'utf8'));
   const [destinations, existingResorts] = await Promise.all([
-    Destination.find().select('_id slug district region').lean(),
+    Destination.find().select('_id slug district region subRegion').lean(),
     Resort.find().select('_id slug sourceId listingStatus').lean(),
   ]);
 
@@ -272,6 +277,9 @@ const seedRealStays = async () => {
 
     const dest = destBySlug.get(item.nearestDestination?.slug);
     const typeInfo = OSM_TYPE_MAP[item.type] || { propertyType: 'Hotel', stayGroup: 'Hotels' };
+    const districtName = dest?.district || item.nearestDestination?.district || 'Bengaluru Urban';
+    const subRegionName =
+      dest?.subRegion || item.subRegion || item.nearestDestination?.subRegion || item.nearestDestination?.region || '';
 
     let slug = existing?.slug;
     if (!slug) {
@@ -295,8 +303,9 @@ const seedRealStays = async () => {
       name: item.name,
       slug,
       destination: dest?._id || undefined,
-      district: dest?.district || item.nearestDestination?.district || 'Bengaluru Urban',
-      region: dest?.region || item.nearestDestination?.region || 'Bengaluru region',
+      district: districtName,
+      region: getMainRegionForDistrict(districtName),
+      subRegion: subRegionName,
       address: item.address || '',
       latitude: item.latitude,
       longitude: item.longitude,

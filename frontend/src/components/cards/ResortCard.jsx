@@ -8,6 +8,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Star, Heart, ShieldCheck, Navigation } from 'lucide-react';
 import ImageWithFallback from '../common/ImageWithFallback';
 import { useAuth } from '../../context/AuthContext';
+import { formatDisplayName } from '../../utils/formatters';
 
 export default function ResortCard({ resort }) {
   const { isWishlisted, toggleWishlist } = useAuth();
@@ -81,7 +82,7 @@ export default function ResortCard({ resort }) {
             {resort.distanceKm > 15
               ? `Stays nearby (${resort.distanceKm} km away)`
               : resort.distancePlaceName
-              ? `${resort.distanceKm} km from ${resort.distancePlaceName}`
+              ? `${resort.distanceKm} km from ${formatDisplayName(resort.distancePlaceName)}`
               : `${resort.distanceKm} km away`}
           </span>
         )}
@@ -103,7 +104,7 @@ export default function ResortCard({ resort }) {
         <p className="mt-1 flex items-center gap-1 text-xs text-hampi-700">
           <MapPin className="h-3.5 w-3.5 text-hampi-500 shrink-0" />
           {resort.nearestDestinationName
-            ? `Near ${resort.nearestDestinationName} • ${resort.district}`
+            ? `Near ${formatDisplayName(resort.nearestDestinationName)} • ${resort.district}`
             : `${resort.district} • ${resort.region}`}
         </p>
 
@@ -134,11 +135,11 @@ export default function ResortCard({ resort }) {
           <div>
             {hasPrice ? (
               <>
-                <span className="text-[11px] text-hampi-500 block">From</span>
+                <span className="text-[11px] text-hampi-500 block">Starting rate</span>
                 <span className="text-base font-bold text-hampi-900">
                   ₹{resort.startingPricePerNight.toLocaleString('en-IN')}
                 </span>
-                <span className="text-xs text-hampi-700"> / night</span>
+                <span className="text-xs text-hampi-700"> per night</span>
               </>
             ) : (
               <span className="text-xs font-bold text-hampi-800">Contact for price</span>

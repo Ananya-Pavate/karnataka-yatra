@@ -15,6 +15,7 @@ import { useAuth } from '../../context/AuthContext';
 import DestinationCard from '../../components/cards/DestinationCard';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
 import SmartSearchBar from '../../components/search/SmartSearchBar';
+import RegionalExplorer from '../../components/home/RegionalExplorer';
 
 const HERO_SLIDES = [
   {
@@ -311,45 +312,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Top Regions */}
-      <section className="py-14" style={{ backgroundColor: '#F2EEE6' }}>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-7">
-            <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--ky-primary)' }}>
-              Five Distinct Worlds
-            </p>
-            <h2 className="font-serif text-3xl font-bold" style={{ color: 'var(--ky-text-dark)' }}>
-              Top Regions to Explore
-            </h2>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {TOP_REGIONS.map((reg) => (
-              <Link
-                key={reg.name}
-                to={`/destinations?region=${encodeURIComponent(reg.name)}`}
-                className="group relative h-64 overflow-hidden rounded-3xl text-white shadow-md"
-                style={{ backgroundColor: 'var(--ky-primary)' }}
-              >
-                <ImageWithFallback
-                  src={reg.image}
-                  title={reg.name}
-                  region={reg.name}
-                  alt={`${reg.name} region in Karnataka`}
-                  className="h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-                <div className="absolute bottom-0 p-5">
-                  <h3 className="font-serif text-xl font-bold" style={{ color: 'var(--ky-gold)' }}>
-                    {reg.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-white/90">{reg.tagline}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Regional Explorer: North Karnataka, South Karnataka, All Karnataka + Integrated Categories */}
+      <RegionalExplorer useThemeVars />
 
       {/* Why Book With Us */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">

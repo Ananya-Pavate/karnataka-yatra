@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
+const { getMainRegionForDistrict, normalizeRegionForFilter } = require('../config/constants');
 
 const OVERPASS_ENDPOINTS = [
   'https://overpass-api.de/api/interpreter',
@@ -119,8 +120,12 @@ const normalizeRawStayRecord = (item, fallbackContext = {}) => {
 
   const district =
     item.district || item.nearestDestination?.district || fallbackContext.district || 'Karnataka';
-  const region =
-    item.region || item.nearestDestination?.region || fallbackContext.region || 'Bengaluru region';
+  const subRegion =
+    item.subRegion || item.nearestDestination?.subRegion || item.nearestDestination?.region || fallbackContext.subRegion || '';
+  const region = getMainRegionForDistrict(
+    district,
+    item.region || item.nearestDestination?.region || fallbackContext.region
+  );
   const slug = item.slug || buildOsmSlug(item.name, district, osmId || sourceId);
 
   const normalized = {
@@ -130,6 +135,7 @@ const normalizeRawStayRecord = (item, fallbackContext = {}) => {
     slug,
     district,
     region,
+    subRegion,
     address: item.address || '',
     latitude: lat,
     longitude: lon,
@@ -460,8 +466,9 @@ const listSnapshotStays = ({ region, district, stayGroup, listingStatus, bookabl
   if (listingStatus === 'partnered' || bookable === 'true') return [];
   const all = loadSnapshotStays();
   const qLower = q ? String(q).trim().toLowerCase() : '';
+  const regionAllowed = normalizeRegionForFilter(region);
   return all.filter((r) => {
-    if (region && r.region !== region) return false;
+    if (regionAllowed && !regionAllowed.includes(r.region)) return false;
     if (district && r.district !== district) return false;
     if (stayGroup && r.stayGroup !== stayGroup) return false;
     if (qLower) {

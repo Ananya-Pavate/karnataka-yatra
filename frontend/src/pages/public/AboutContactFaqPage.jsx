@@ -3,7 +3,7 @@
 // ==============================================================================
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Mail, HelpCircle, Compass, Send, Camera } from 'lucide-react';
+import { Mail, HelpCircle, Compass, Send, Camera, Shield, FileText } from 'lucide-react';
 import api from '../../api/client';
 
 const PHOTO_CREDITS = [
@@ -91,10 +91,25 @@ export default function AboutContactFaqPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (location.pathname === '/credits' || location.hash === '#photo-credits') {
-      const el = document.getElementById('photo-credits');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    const pathToSection = {
+      '/about': 'about-section',
+      '/contact': 'contact-section',
+      '/faqs': 'help-section',
+      '/help': 'help-section',
+      '/privacy': 'privacy-policy',
+      '/terms': 'terms-and-conditions',
+      '/credits': 'photo-credits',
+    };
+    const hashId = location.hash ? location.hash.slice(1) : '';
+    const targetId = hashId || pathToSection[location.pathname];
+    if (targetId) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60);
+        return;
+      }
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname, location.hash]);
 
   const handleSubmit = async (e) => {
@@ -115,7 +130,7 @@ export default function AboutContactFaqPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-12">
       {/* About Banner */}
-      <section className="rounded-3xl bg-hampi-900 p-8 text-white">
+      <section id="about-section" className="rounded-3xl bg-hampi-900 p-8 text-white">
         <span className="text-xs font-bold uppercase tracking-widest text-mysore-400">About One State Many Worlds</span>
         <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-bold">
           Built Exclusively for Exploring Karnataka
@@ -127,7 +142,7 @@ export default function AboutContactFaqPage() {
 
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Contact & Email */}
-        <section className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-sm">
+        <section id="contact-section" className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-sm">
           <h2 className="font-serif text-2xl font-bold text-hampi-900">Contact & Trip Enquiry</h2>
           <p className="mt-1 text-xs text-hampi-700">
             Need a custom itinerary or resort assistance? Send us an enquiry below or email{' '}
@@ -197,7 +212,7 @@ export default function AboutContactFaqPage() {
         </section>
 
         {/* Travel Tips & FAQs */}
-        <section className="space-y-6">
+        <section id="help-section" className="space-y-6">
           <div className="rounded-3xl border border-hampi-200 bg-white p-6 shadow-sm">
             <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
               <Compass className="h-5 w-5 text-ghats-700" /> Karnataka Travel Tips
@@ -219,6 +234,60 @@ export default function AboutContactFaqPage() {
                 <p className="mt-2 text-hampi-700">{item.a}</p>
               </details>
             ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Legal Sections: Privacy Policy & Terms and Conditions */}
+      <div className="grid gap-8 lg:grid-cols-2">
+        <section id="privacy-policy" className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-sm">
+          <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-hampi-900">
+            <Shield className="h-5 w-5 text-ghats-700" /> Privacy Policy
+          </h2>
+          <div className="mt-3 space-y-2.5 text-xs sm:text-sm text-hampi-700 leading-relaxed">
+            <p>
+              <strong>Information We Collect:</strong> We store only the name, email address, phone
+              number, and trip booking records needed to manage your reservations, wishlists, and
+              support enquiries on One State Many Worlds.
+            </p>
+            <p>
+              <strong>Account & Password Security:</strong> Passwords are never exposed in API
+              responses or emails and are protected using salted cryptographic hashing. Authentication
+              uses secure httpOnly cookies and role-based access control.
+            </p>
+            <p>
+              <strong>Public Accommodation Listings:</strong> Unclaimed stay details come from
+              OpenStreetMap public data and link directly to their source. For privacy questions or
+              data removal, contact{' '}
+              <a href="mailto:pavate.ananya@gmail.com" className="font-semibold text-ghats-700 underline">
+                pavate.ananya@gmail.com
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section id="terms-and-conditions" className="rounded-3xl border border-hampi-200 bg-white p-6 sm:p-8 shadow-sm">
+          <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-hampi-900">
+            <FileText className="h-5 w-5 text-mysore-700" /> Terms &amp; Conditions
+          </h2>
+          <div className="mt-3 space-y-2.5 text-xs sm:text-sm text-hampi-700 leading-relaxed">
+            <p>
+              <strong>Booking Approval & Holds:</strong> Submitted UPI / booking requests stay in
+              Pending status with dates held for up to 48 hours pending admin verification. Unverified
+              or rejected bookings automatically release held inventory.
+            </p>
+            <p>
+              <strong>Cancellation Policy:</strong> Cancelling at least 48 hours prior to check-in
+              qualifies for a 100% refund on verified paid bookings; cancellations within 48 hours
+              qualify for a 50% partial refund. Pending booking requests may be cancelled by the
+              traveler prior to approval at zero fee.
+            </p>
+            <p>
+              <strong>Public-Source Stays:</strong> Public OpenStreetMap stay details carry their source
+              credit; final room tariffs for unpriced public listings are confirmed by admin/property
+              approval before confirmation.
+            </p>
           </div>
         </section>
       </div>

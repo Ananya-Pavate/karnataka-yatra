@@ -6,11 +6,11 @@ import { Link } from 'react-router-dom';
 import { MapPin, Building2, Compass } from 'lucide-react';
 import api from '../../api/client';
 
-const REGIONS = ['All', 'Coastal', 'Malnad', 'North Karnataka', 'Old Mysore', 'Bengaluru region'];
+const REGIONS = ['All Karnataka', 'North Karnataka', 'South Karnataka'];
 
 export default function DistrictsPage() {
   const [districts, setDistricts] = useState([]);
-  const [regionFilter, setRegionFilter] = useState('All');
+  const [regionFilter, setRegionFilter] = useState('All Karnataka');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function DistrictsPage() {
   }, []);
 
   const filtered =
-    regionFilter === 'All'
+    regionFilter === 'All Karnataka'
       ? districts
       : districts.filter((d) => d.region === regionFilter);
 

@@ -60,9 +60,15 @@ export function LoginPage() {
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4 text-sm">
           <div>
+            <label htmlFor="login-email" className="mb-1 block text-xs font-semibold text-hampi-800">
+              Email address
+            </label>
             <input
-              type="text"
+              id="login-email"
+              name="email"
+              type="email"
               inputMode="email"
+              autoComplete="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -76,23 +82,31 @@ export function LoginPage() {
             )}
           </div>
 
-          <div className="relative">
-            <input
-              type={showPwd ? 'text' : 'password'}
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              className="w-full rounded-xl border border-hampi-200 px-3.5 py-2.5 pr-10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPwd((v) => !v)}
-              aria-label={showPwd ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-2.5 text-hampi-500 hover:text-hampi-900"
-            >
-              {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            </button>
+          <div>
+            <label htmlFor="login-password" className="mb-1 block text-xs font-semibold text-hampi-800">
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="login-password"
+                name="password"
+                type={showPwd ? 'text' : 'password'}
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                className="w-full rounded-xl border border-hampi-200 px-3.5 py-2.5 pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPwd((v) => !v)}
+                aria-label={showPwd ? 'Hide password' : 'Show password'}
+                className="absolute right-3 top-2.5 text-hampi-500 hover:text-hampi-900"
+              >
+                {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
 
           <div className="flex justify-end">
@@ -141,7 +155,11 @@ export function SignupPage({ defaultRole = 'customer' }) {
     gstNumber: '',
     address: '',
   });
+  const [touched, setTouched] = useState({});
+  const [submitAttempted, setSubmitAttempted] = useState(false);
   const [error, setError] = useState('');
+  const [duplicateEmailError, setDuplicateEmailError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -150,41 +168,91 @@ export function SignupPage({ defaultRole = 'customer' }) {
     }
   }, [queryRole]);
 
-  const pwdEval = evaluatePasswordPolicy(form.password, { name: form.name, email: form.email });
-  const phoneValid = /^[6-9]\d{9}$/.test(form.phone.trim());
-  const emailCheck = validateEmailAddress(form.email, { rejectDisposable: true });
-  const showEmailError = form.email.length > 0 && !emailCheck.valid;
-  const emailValid = emailCheck.valid;
-  const nameValid = form.name.trim().length >= 2;
-  const passwordsMatch = form.password && form.password === form.confirmPassword;
+  const trimmedName = form.name.trim();
+  const trimmedPhone = form.phone.trim();
+  const trimmedBusiness = form.businessName.trim();
 
-  const canSubmit =
-    nameValid &&
-    emailValid &&
-    phoneValid &&
-    pwdEval.valid &&
-    passwordsMatch &&
-    form.acceptTerms &&
-    (form.role !== 'resort_owner' || form.businessName.trim().length >= 2);
+  const pwdEval = evaluatePasswordPolicy(form.password, { name: form.name, email: form.email });
+  const emailCheck = validateEmailAddress(form.email, { rejectDisposable: true });
+
+  const nameError = !trimmedName
+    ? 'Full name is required.'
+    : trimmedName.length < 2
+    ? 'Name must be at least 2 characters.'
+    : !/[A-Za-z]/.test(trimmedName)
+    ? 'Name must contain letters.'
+    : '';
+
+  const emailError = !form.email.trim()
+    ? 'Email address is required.'
+    : !emailCheck.valid
+    ? emailCheck.message
+    : '';
+
+  const phoneError = !trimmedPhone
+    ? 'Phone number is required.'
+    : !/^[6-9]\d{9}$/.test(trimmedPhone)
+    ? 'Enter a valid 10-digit Indian mobile number starting with 6-9.'
+    : '';
+
+  const businessError =
+    form.role === 'resort_owner' && trimmedBusiness.length < 2
+      ? 'Resort or hospitality business name is required.'
+      : '';
+
+  const passwordError = !form.password
+    ? 'Password is required.'
+    : !pwdEval.valid
+    ? pwdEval.errors[0] || 'Password does not meet security requirements.'
+    : '';
+
+  const confirmError = !form.confirmPassword
+    ? 'Please confirm your password.'
+    : form.password !== form.confirmPassword
+    ? 'Passwords do not match.'
+    : '';
+
+  const termsError = !form.acceptTerms
+    ? 'Please accept the Terms & Conditions and Privacy Policy to continue.'
+    : '';
+
+  const showFieldError = (field) => Boolean(submitAttempted || touched[field]);
+  const hasAnyError = Boolean(
+    nameError || emailError || phoneError || businessError || passwordError || confirmError || termsError
+  );
+
+  const markTouched = (field) => setTouched((prev) => ({ ...prev, [field]: true }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!canSubmit) return;
-    setBusy(true);
+    setSubmitAttempted(true);
     setError('');
+    setDuplicateEmailError('');
+
+    if (hasAnyError) return;
+
+    setBusy(true);
     try {
       const data = await signup({
         ...form,
-        name: form.name.trim(),
+        name: trimmedName,
         email: emailCheck.email,
-        phone: form.phone.trim(),
+        phone: trimmedPhone,
       });
+      setSuccessMsg('Account created successfully! Redirecting you to your portal...');
       const signedRole = data?.user?.role || form.role;
-      if (signedRole === 'admin') navigate('/dashboard/admin');
-      else if (signedRole === 'resort_owner') navigate('/dashboard/owner');
-      else navigate('/destinations');
+      setTimeout(() => {
+        if (signedRole === 'admin') navigate('/dashboard/admin');
+        else if (signedRole === 'resort_owner') navigate('/dashboard/owner');
+        else navigate('/destinations');
+      }, 900);
     } catch (err) {
-      setError(err.response?.data?.message || 'Sign up failed.');
+      const msg = err.response?.data?.message || 'Sign up failed.';
+      if (err.response?.status === 409 || /already registered/i.test(msg)) {
+        setDuplicateEmailError('You are already registered. Please log in.');
+      } else {
+        setError(msg);
+      }
     } finally {
       setBusy(false);
     }
@@ -223,40 +291,90 @@ export function SignupPage({ defaultRole = 'customer' }) {
             ))}
           </div>
 
-          <input
-            required
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="Full Name"
-            className="w-full rounded-xl border border-hampi-200 px-3.5 py-2.5"
-          />
+          <div>
+            <label htmlFor="signup-name" className="mb-1 block text-xs font-semibold text-hampi-800">
+              Full Name
+            </label>
+            <input
+              id="signup-name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              value={form.name}
+              onBlur={() => markTouched('name')}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              placeholder="Full Name"
+              className={`w-full rounded-xl border px-3.5 py-2.5 ${
+                showFieldError('name') && nameError ? 'border-red-400 bg-red-50/30' : 'border-hampi-200'
+              }`}
+            />
+            {showFieldError('name') && nameError && (
+              <p className="mt-1 text-[11px] font-semibold text-red-600">{nameError}</p>
+            )}
+          </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
+              <label htmlFor="signup-email" className="mb-1 block text-xs font-semibold text-hampi-800">
+                Email Address
+              </label>
               <input
-                type="text"
+                id="signup-email"
+                name="email"
+                type="email"
                 inputMode="email"
+                autoComplete="email"
                 required
                 value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                onBlur={() => markTouched('email')}
+                onChange={(e) => {
+                  setForm({ ...form, email: e.target.value });
+                  if (duplicateEmailError) setDuplicateEmailError('');
+                }}
                 placeholder="Email Address"
                 className={`w-full rounded-xl border px-3.5 py-2.5 ${
-                  showEmailError ? 'border-red-400 bg-red-50/30' : 'border-hampi-200'
+                  (showFieldError('email') && emailError) || duplicateEmailError
+                    ? 'border-red-400 bg-red-50/30'
+                    : 'border-hampi-200'
                 }`}
               />
-              {showEmailError && (
-                <p className="mt-1 text-[11px] font-semibold text-red-600">{emailCheck.message}</p>
+              {showFieldError('email') && emailError && (
+                <p className="mt-1 text-[11px] font-semibold text-red-600">{emailError}</p>
+              )}
+              {duplicateEmailError && (
+                <p className="mt-1 text-[11px] font-semibold text-red-700">
+                  {duplicateEmailError}{' '}
+                  <Link to="/login" className="underline font-bold text-hampi-900">
+                    Sign In →
+                  </Link>
+                </p>
               )}
             </div>
-            <input
-              type="tel"
-              required
-              pattern="[6-9][0-9]{9}"
-              value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              placeholder="10-digit Indian Mobile"
-              className="rounded-xl border border-hampi-200 px-3.5 py-2.5 h-fit"
-            />
+            <div>
+              <label htmlFor="signup-phone" className="mb-1 block text-xs font-semibold text-hampi-800">
+                Mobile Number
+              </label>
+              <input
+                id="signup-phone"
+                name="tel"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel-national"
+                required
+                pattern="[6-9][0-9]{9}"
+                value={form.phone}
+                onBlur={() => markTouched('phone')}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                placeholder="10-digit Indian Mobile"
+                className={`w-full rounded-xl border px-3.5 py-2.5 ${
+                  showFieldError('phone') && phoneError ? 'border-red-400 bg-red-50/30' : 'border-hampi-200'
+                }`}
+              />
+              {showFieldError('phone') && phoneError && (
+                <p className="mt-1 text-[11px] font-semibold text-red-600">{phoneError}</p>
+              )}
+            </div>
           </div>
 
           {form.role === 'resort_owner' && (
@@ -264,13 +382,24 @@ export function SignupPage({ defaultRole = 'customer' }) {
               <p className="text-xs font-bold text-ghats-900">
                 Resort Partner Details (Pending Admin Approval)
               </p>
-              <input
-                required
-                value={form.businessName}
-                onChange={(e) => setForm({ ...form, businessName: e.target.value })}
-                placeholder="Resort / Hospitality Business Name"
-                className="w-full rounded-xl border border-hampi-200 bg-white px-3.5 py-2 text-sm"
-              />
+              <div>
+                <input
+                  id="signup-business"
+                  name="organization"
+                  autoComplete="organization"
+                  required
+                  value={form.businessName}
+                  onBlur={() => markTouched('businessName')}
+                  onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+                  placeholder="Resort / Hospitality Business Name"
+                  className={`w-full rounded-xl border bg-white px-3.5 py-2 text-sm ${
+                    showFieldError('businessName') && businessError ? 'border-red-400' : 'border-hampi-200'
+                  }`}
+                />
+                {showFieldError('businessName') && businessError && (
+                  <p className="mt-1 text-[11px] font-semibold text-red-600">{businessError}</p>
+                )}
+              </div>
               <div className="grid gap-2 sm:grid-cols-2">
                 <select
                   value={form.district}
@@ -296,31 +425,63 @@ export function SignupPage({ defaultRole = 'customer' }) {
             confirmPassword={form.confirmPassword}
             onPasswordChange={(val) => setForm({ ...form, password: val })}
             onConfirmChange={(val) => setForm({ ...form, confirmPassword: val })}
+            onPasswordBlur={() => markTouched('password')}
+            onConfirmBlur={() => markTouched('confirmPassword')}
+            passwordError={showFieldError('password') ? passwordError : ''}
+            confirmError={showFieldError('confirmPassword') ? confirmError : ''}
             name={form.name}
             email={form.email}
           />
 
-          <label className="flex items-start gap-2.5 text-xs text-hampi-700 cursor-pointer pt-1">
-            <input
-              type="checkbox"
-              checked={form.acceptTerms}
-              onChange={(e) => setForm({ ...form, acceptTerms: e.target.checked })}
-              className="mt-0.5 accent-ghats-700"
-            />
-            <span>
-              I accept the{' '}
-              <Link to="/contact" className="font-bold underline text-hampi-900">
-                Terms of Service & Privacy Policy
+          <div>
+            <label className="flex items-start gap-2.5 text-xs text-hampi-700 cursor-pointer pt-1">
+              <input
+                type="checkbox"
+                checked={form.acceptTerms}
+                onBlur={() => markTouched('acceptTerms')}
+                onChange={(e) => setForm({ ...form, acceptTerms: e.target.checked })}
+                className="mt-0.5 accent-ghats-700"
+              />
+              <span>
+                I accept the{' '}
+                <Link to="/terms" className="font-bold underline text-hampi-900">
+                  Terms & Conditions
+                </Link>{' '}
+                and{' '}
+                <Link to="/privacy" className="font-bold underline text-hampi-900">
+                  Privacy Policy
+                </Link>
+                .
+              </span>
+            </label>
+            {showFieldError('acceptTerms') && termsError && (
+              <p className="mt-1 text-[11px] font-semibold text-red-600">{termsError}</p>
+            )}
+          </div>
+
+          {duplicateEmailError && (
+            <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-950">
+              <p>{duplicateEmailError}</p>
+              <Link
+                to="/login"
+                className="mt-1 inline-block font-bold text-ghats-800 underline hover:text-ghats-900"
+              >
+                Log in to your existing account →
               </Link>
-              .
-            </span>
-          </label>
+            </div>
+          )}
 
           {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">{error}</p>}
 
+          {successMsg && (
+            <p className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">
+              {successMsg}
+            </p>
+          )}
+
           <button
             type="submit"
-            disabled={!canSubmit || busy}
+            disabled={busy || Boolean(successMsg)}
             className="w-full rounded-xl bg-hampi-900 py-3 font-bold text-mysore-400 hover:bg-hampi-700 disabled:opacity-45 disabled:cursor-not-allowed transition"
           >
             {busy ? 'Creating Account...' : 'Sign Up'}

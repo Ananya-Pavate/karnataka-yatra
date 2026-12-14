@@ -11,7 +11,12 @@ const Destination = require('../models/Destination');
 const User = require('../models/User');
 const Resort = require('../models/Resort');
 const Room = require('../models/Room');
-const { ROLES, OWNER_APPROVAL_STATUS, RESORT_APPROVAL_STATUS } = require('../config/constants');
+const {
+  ROLES,
+  OWNER_APPROVAL_STATUS,
+  RESORT_APPROVAL_STATUS,
+  getMainRegionForDistrict,
+} = require('../config/constants');
 const RESORTS_SEED = require('./resorts.seed');
 
 const DEMO_RESTORE_CONFIG = [
@@ -68,7 +73,7 @@ const restoreDemoSampleStays = async ({ ownerUser } = {}) => {
   );
 
   const [destinations, existingSampleResorts] = await Promise.all([
-    Destination.find().select('_id slug district region').lean(),
+    Destination.find().select('_id slug district region subRegion').lean(),
     Resort.find({ slug: { $in: DEMO_RESTORE_SLUGS } }),
   ]);
 
@@ -86,6 +91,8 @@ const restoreDemoSampleStays = async ({ ownerUser } = {}) => {
 
     if (existing) {
       existing.name = name;
+      existing.region = getMainRegionForDistrict(existing.district || dest?.district);
+      existing.subRegion = existing.subRegion || dest?.subRegion || seedItem?.subRegion || '';
       existing.isActive = true;
       existing.bookable = true;
       existing.listingStatus = 'partnered';
@@ -127,7 +134,8 @@ const restoreDemoSampleStays = async ({ ownerUser } = {}) => {
         owner: owner._id,
         destination: dest?._id || undefined,
         district: dest?.district || resortFields.district,
-        region: dest?.region || resortFields.region,
+        region: getMainRegionForDistrict(dest?.district || resortFields.district),
+        subRegion: dest?.subRegion || resortFields.subRegion || '',
         listingStatus: 'partnered',
         bookable: true,
         isSampleListing: true,

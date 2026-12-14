@@ -20,25 +20,91 @@ const RESORT_APPROVAL_STATUS = Object.freeze({
   REJECTED: 'rejected',
 });
 
-// Karnataka's 5 tourism macro-regions used across search, filtering, and analytics
-const KARNATAKA_REGIONS = Object.freeze([
-  'Coastal',
-  'Malnad',
-  'North Karnataka',
-  'Old Mysore',
-  'Bengaluru region',
+const MAIN_REGIONS = Object.freeze(['North Karnataka', 'South Karnataka']);
+const LEGACY_SUBREGIONS = Object.freeze(['Coastal', 'Malnad', 'Old Mysore', 'Bengaluru region']);
+
+const NORTH_KARNATAKA_DISTRICTS = Object.freeze([
+  'Bagalkot',
+  'Ballari',
+  'Belagavi',
+  'Bidar',
+  'Davanagere',
+  'Dharwad',
+  'Gadag',
+  'Haveri',
+  'Kalaburagi',
+  'Koppal',
+  'Raichur',
+  'Vijayanagara',
+  'Vijayapura',
+  'Yadgir',
 ]);
 
-// Destination categories required across Home & Filter UI
+// All accepted region enum values (two main regions + legacy sub-regions for backwards compatibility)
+const KARNATAKA_REGIONS = Object.freeze([
+  ...MAIN_REGIONS,
+  ...LEGACY_SUBREGIONS,
+]);
+
+// Destination categories across Regional Exploration, Filters & Seeds
 const DESTINATION_CATEGORIES = Object.freeze([
   'Heritage',
-  'Wildlife',
-  'Beaches',
+  'Temples and Pilgrimage',
+  'Nature and Wildlife',
   'Hill Stations',
-  'Temples',
+  'Waterfalls',
+  'Beaches',
   'Adventure',
-  'Offbeat',
+  'Historical Places',
+  'Culture and Festivals',
+  'Offbeat Destinations',
 ]);
+
+const LEGACY_DESTINATION_CATEGORIES = Object.freeze(['Temples', 'Wildlife', 'Offbeat']);
+const ALL_DESTINATION_CATEGORIES = Object.freeze([
+  ...DESTINATION_CATEGORIES,
+  ...LEGACY_DESTINATION_CATEGORIES,
+]);
+
+const normalizeRegionForFilter = (region) => {
+  const val = String(region || '').trim();
+  if (!val || val === 'All Karnataka' || val === 'All') return null;
+  if (val === 'South Karnataka') {
+    return ['South Karnataka', 'Old Mysore', 'Malnad', 'Coastal', 'Bengaluru region'];
+  }
+  if (val === 'North Karnataka') {
+    return ['North Karnataka'];
+  }
+  return [val];
+};
+
+const getMainRegionForDistrict = (district, fallbackRegion = '') => {
+  if (NORTH_KARNATAKA_DISTRICTS.includes(district)) return 'North Karnataka';
+  if (String(fallbackRegion).trim() === 'North Karnataka') return 'North Karnataka';
+  return 'South Karnataka';
+};
+
+const CATEGORY_ALIAS_MAP = Object.freeze({
+  heritage: ['Heritage'],
+  'temples and pilgrimage': ['Temples and Pilgrimage', 'Temples'],
+  temples: ['Temples and Pilgrimage', 'Temples'],
+  'nature and wildlife': ['Nature and Wildlife', 'Wildlife'],
+  wildlife: ['Nature and Wildlife', 'Wildlife'],
+  'hill stations': ['Hill Stations'],
+  waterfalls: ['Waterfalls'],
+  beaches: ['Beaches'],
+  adventure: ['Adventure'],
+  'historical places': ['Historical Places'],
+  'culture and festivals': ['Culture and Festivals'],
+  'offbeat destinations': ['Offbeat Destinations', 'Offbeat'],
+  offbeat: ['Offbeat Destinations', 'Offbeat'],
+});
+
+const normalizeCategoryForFilter = (category) => {
+  const key = String(category || '').trim().toLowerCase();
+  if (!key || key === 'all' || key === 'all categories') return null;
+  return CATEGORY_ALIAS_MAP[key] || [String(category).trim()];
+};
 
 const BUDGET_LEVELS = Object.freeze(['budget', 'mid-range', 'luxury']);
 
@@ -147,8 +213,15 @@ module.exports = {
   ROLES,
   OWNER_APPROVAL_STATUS,
   RESORT_APPROVAL_STATUS,
+  MAIN_REGIONS,
+  LEGACY_SUBREGIONS,
+  NORTH_KARNATAKA_DISTRICTS,
   KARNATAKA_REGIONS,
   DESTINATION_CATEGORIES,
+  ALL_DESTINATION_CATEGORIES,
+  normalizeRegionForFilter,
+  getMainRegionForDistrict,
+  normalizeCategoryForFilter,
   BUDGET_LEVELS,
   SEASONS,
   BOOKING_STATUS,

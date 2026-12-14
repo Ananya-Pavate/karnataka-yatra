@@ -6,7 +6,13 @@
 const Destination = require('../models/Destination');
 const Resort = require('../models/Resort');
 const { DISTRICTS_MASTER, TALUKS_TOWNS } = require('../data/districts');
-const { RESORT_APPROVAL_STATUS, KARNATAKA_REGIONS, inferStayGroup } = require('../config/constants');
+const {
+  RESORT_APPROVAL_STATUS,
+  KARNATAKA_REGIONS,
+  inferStayGroup,
+  normalizeRegionForFilter,
+  normalizeCategoryForFilter,
+} = require('../config/constants');
 const { haversineDistanceKm, hasValidCoordinates } = require('../utils/haversine');
 const { scoreCandidateMatch, normalizeText } = require('../utils/fuzzySearch');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
@@ -15,18 +21,41 @@ const osmDiscoveryService = require('../services/osmDiscoveryService');
  * Apply optional filter chips (category, budget, season, region) to a destination list.
  */
 const applyDestinationFilters = (list, { category, budget, season, region, offbeat }) => {
+  const regionAllowed = normalizeRegionForFilter(region);
+  const categoryAllowed = normalizeCategoryForFilter(category);
+
   return list.filter((d) => {
-    if (region && d.region !== region) return false;
-    if (offbeat && !d.isOffbeat && d.category !== 'Offbeat') return false;
-    if (category) {
-      if (category.toLowerCase() === 'offbeat') {
-        if (!d.isOffbeat && d.category !== 'Offbeat') return false;
-      } else if (d.category.toLowerCase() !== category.toLowerCase()) {
+    if (regionAllowed && !regionAllowed.includes(d.region)) return false;
+    if (
+      offbeat &&
+      !d.isOffbeat &&
+      d.category !== 'Offbeat' &&
+      d.category !== 'Offbeat Destinations'
+    ) {
+      return false;
+    }
+    if (categoryAllowed) {
+      if (
+        categoryAllowed.includes('Offbeat Destinations') ||
+        categoryAllowed.includes('Offbeat')
+      ) {
+        if (
+          !d.isOffbeat &&
+          d.category !== 'Offbeat' &&
+          d.category !== 'Offbeat Destinations'
+        ) {
+          return false;
+        }
+      } else if (!categoryAllowed.some((c) => c.toLowerCase() === String(d.category || '').toLowerCase())) {
         return false;
       }
     }
-    if (budget && d.budget_level.toLowerCase() !== budget.toLowerCase()) return false;
-    if (season && d.best_season.toLowerCase() !== season.toLowerCase() && d.best_season !== 'All Year') {
+    if (budget && String(d.budget_level || '').toLowerCase() !== budget.toLowerCase()) return false;
+    if (
+      season &&
+      String(d.best_season || '').toLowerCase() !== season.toLowerCase() &&
+      d.best_season !== 'All Year'
+    ) {
       return false;
     }
     return true;
@@ -34,10 +63,10 @@ const applyDestinationFilters = (list, { category, budget, season, region, offbe
 };
 
 /**
- * Find best-matching region name if a query fails to match any specific place.
+ * Find best-matching macro-region name ("North Karnataka" or "South Karnataka").
  */
 const guessNearestRegion = (query) => {
-  let bestRegion = 'Old Mysore';
+  let bestRegion = 'South Karnataka';
   let bestScore = 0;
 
   for (const reg of KARNATAKA_REGIONS) {
@@ -47,7 +76,8 @@ const guessNearestRegion = (query) => {
       bestRegion = reg;
     }
   }
-  return bestRegion;
+  if (bestRegion === 'North Karnataka') return 'North Karnataka';
+  return 'South Karnataka';
 };
 
 /**
@@ -198,6 +228,26 @@ const smartSearch = async (req, res, next) => {
     const season = (req.query.season || '').trim();
     const regionFilter = (req.query.region || '').trim();
     const offbeatOnly = req.query.offbeat === 'true';
+    const minPriceRaw = req.query.minPrice;
+    const maxPriceRaw = req.query.maxPrice;
+    const minPriceNum =
+      minPriceRaw !== undefined && String(minPriceRaw).trim() !== '' ? Number(minPriceRaw) : null;
+    const maxPriceNum =
+      maxPriceRaw !== undefined && String(maxPriceRaw).trim() !== '' ? Number(maxPriceRaw) : null;
+    const hasCustomPrice =
+      (Number.isFinite(minPriceNum) && minPriceNum > 0) ||
+      (Number.isFinite(maxPriceNum) && maxPriceNum >= 0);
+    const stayMatchesBudget = (r) => {
+      if (budget && r.budgetLevel !== budget.toLowerCase()) return false;
+      if (hasCustomPrice) {
+        const p = Number(r.startingPricePerNight);
+        if (!Number.isFinite(p) || p <= 0) return false;
+        if (Number.isFinite(minPriceNum) && minPriceNum > 0 && p < minPriceNum) return false;
+        if (Number.isFinite(maxPriceNum) && maxPriceNum >= 0 && p > maxPriceNum) return false;
+      }
+      return true;
+    };
+    const regionAllowed = normalizeRegionForFilter(regionFilter);
     const hasExplicitDistance = req.query.distance !== undefined && req.query.distance !== '';
     const maxDistanceKm = Math.min(Math.max(parseInt(req.query.distance, 10) || 100, 5), 250);
 
@@ -220,11 +270,11 @@ const smartSearch = async (req, res, next) => {
         offbeat: offbeatOnly,
       });
       let filteredResorts = allApprovedResorts.filter((r) => {
-        if (regionFilter && r.region !== regionFilter) return false;
-        if (budget && r.budgetLevel !== budget.toLowerCase()) return false;
+        if (regionAllowed && !regionAllowed.includes(r.region)) return false;
+        if (!stayMatchesBudget(r)) return false;
         return true;
       });
-      if (filteredResorts.length === 0 && process.env.NODE_ENV !== 'test' && !budget) {
+      if (filteredResorts.length === 0 && process.env.NODE_ENV !== 'test' && !budget && !hasCustomPrice) {
         filteredResorts = osmDiscoveryService
           .listSnapshotStays({ region: regionFilter })
           .slice(0, 60);
@@ -409,8 +459,8 @@ const smartSearch = async (req, res, next) => {
             })
             .filter((r) => {
               if (!Number.isFinite(r.distanceKm) || r.distanceKm > maxDistanceKm) return false;
-              if (budget && r.budgetLevel !== budget.toLowerCase()) return false;
-              if (regionFilter && r.region !== regionFilter) return false;
+              if (!stayMatchesBudget(r)) return false;
+              if (regionAllowed && !regionAllowed.includes(r.region)) return false;
               return true;
             })
             .sort((a, b) => a.distanceKm - b.distanceKm || Number(Boolean(b.bookable)) - Number(Boolean(a.bookable)))

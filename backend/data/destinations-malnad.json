@@ -11,7 +11,7 @@
     ],
     "district": "Kodagu",
     "taluk": "Madikeri",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.4244,
     "longitude": 75.7382,
     "category": "Hill Stations",
@@ -20,8 +20,13 @@
     "estimatedDailyCostInr": 4200,
     "short_description": "Misty coffee-scented hill town of Kodagu famed for Raja's Seat, Madikeri Fort, and spice estates.",
     "detailed_description": "Known as the Scotland of India, Madikeri blends rolling Arabica coffee plantations, Omkareshwara Temple, orange orchards, and warm Kodava hospitality.",
-    "image": "/images/destinations/madikeri-coorg.jpg",
-    "gallery": [],
+    "image": "/images/hero/coorg.jpg",
+    "gallery": [
+      "/images/hero/coorg.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bf/Madikeri_Town.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ornamental_brass_bells_in_Madikeri%2C_Karnataka.jpg/1280px-Ornamental_brass_bells_in_Madikeri%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/37/Madikeri%2C_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Kannur Airport (90 km), Mysuru Airport (120 km), or Mangaluru Airport (140 km).",
       "rail": "Mysuru Junction (118 km) or Hassan (105 km).",
@@ -53,7 +58,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Madikeri (Coorg) (ಮಡಿಕೇರಿ (ಕೊಡಗು)) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "/images/hero/coorg.jpg",
+        "photographer": "Verified Local Hero Photo (Wikimedia Commons)",
+        "sourceUrl": "/credits#photo-credits",
+        "license": "Open Licence"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Madikeri_Town.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Prof tpms",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madikeri_Town.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ornamental_brass_bells_in_Madikeri%2C_Karnataka.jpg/1280px-Ornamental_brass_bells_in_Madikeri%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Srinivasan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ornamental_brass_bells_in_Madikeri,_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Madikeri%2C_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "வெங்கட்ராமன். தி",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madikeri,_Karnataka_India.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Chikmagaluru",
@@ -66,7 +99,7 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Chikkamagaluru",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.3161,
     "longitude": 75.772,
     "category": "Hill Stations",
@@ -75,8 +108,13 @@
     "estimatedDailyCostInr": 4000,
     "short_description": "Birthplace of Indian coffee cradled in Western Ghats peaks, estate homestays, and cascading streams.",
     "detailed_description": "Surrounded by Mullayanagiri and Baba Budangiri ranges, Chikmagaluru offers aromatic coffee plantation trails, Coffee Museum, and serene Malnad resorts.",
-    "image": "/images/destinations/chikmagaluru.jpg",
-    "gallery": [],
+    "image": "/images/hero/chikmagaluru.jpg",
+    "gallery": [
+      "/images/hero/chikmagaluru.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ayyana_kere%2C_chikmagaluru._Karnataka.jpg/1280px-Ayyana_kere%2C_chikmagaluru._Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Chennakesava_Temple%2C_Halebidu%2C_Karnataka%2C_India.jpg/1280px-Chennakesava_Temple%2C_Halebidu%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Optical_refraction_in_nightsky.jpg/1280px-Optical_refraction_in_nightsky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (150 km) or Shivamogga Airport (95 km).",
       "rail": "Chikkamagaluru Railway Station (CMGR) or Kadur Junction (40 km).",
@@ -107,7 +145,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Chikmagaluru (ಚಿಕ್ಕಮಗಳೂರು) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "/images/hero/chikmagaluru.jpg",
+        "photographer": "Verified Local Hero Photo (Wikimedia Commons)",
+        "sourceUrl": "/credits#photo-credits",
+        "license": "Open Licence"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ayyana_kere%2C_chikmagaluru._Karnataka.jpg/1280px-Ayyana_kere%2C_chikmagaluru._Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ambica adiga",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayyana_kere,_chikmagaluru._Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Chennakesava_Temple%2C_Halebidu%2C_Karnataka%2C_India.jpg/1280px-Chennakesava_Temple%2C_Halebidu%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Partha Majumdar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chennakesava_Temple,_Halebidu,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Optical_refraction_in_nightsky.jpg/1280px-Optical_refraction_in_nightsky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pavan kumar and Hithesh kumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Optical_refraction_in_nightsky.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Mullayanagiri",
@@ -118,7 +184,7 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Chikkamagaluru",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.3909,
     "longitude": 75.7212,
     "category": "Adventure",
@@ -127,8 +193,13 @@
     "estimatedDailyCostInr": 2400,
     "short_description": "Karnataka's highest peak at 1,930 meters, offering cloud-piercing ridges and a sacred summit shrine.",
     "detailed_description": "Part of the Baba Budangiri Chandra Drona hill range, Mullayanagiri rewards trekkers and drivers with dramatic wind-swept grasslands above the clouds.",
-    "image": "/images/destinations/mullayanagiri.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Mullayanagiri_Peak1.jpg/1280px-Mullayanagiri_Peak1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Mullayanagiri_Peak1.jpg/1280px-Mullayanagiri_Peak1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Peaks_of_Mullayanagiri.jpg/1280px-Peaks_of_Mullayanagiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mullayanagiri_peak.jpg/1280px-Mullayanagiri_peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Landscapes_of_Western_Ghats_from_Mullayyanagiri_Betta.jpg/1280px-Landscapes_of_Western_Ghats_from_Mullayyanagiri_Betta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (170 km).",
       "rail": "Chikkamagaluru (22 km) or Kadur (60 km).",
@@ -153,7 +224,35 @@
         "category": "Hill Stations"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Mullayanagiri (ಮುಳ್ಳಯ್ಯನಗಿರಿ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Mullayanagiri_Peak1.jpg/1280px-Mullayanagiri_Peak1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "రవిచంద్ర",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mullayanagiri_Peak1.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Peaks_of_Mullayanagiri.jpg/1280px-Peaks_of_Mullayanagiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nagmys12",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peaks_of_Mullayanagiri.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mullayanagiri_peak.jpg/1280px-Mullayanagiri_peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anvesh1103",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mullayanagiri_peak.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Landscapes_of_Western_Ghats_from_Mullayyanagiri_Betta.jpg/1280px-Landscapes_of_Western_Ghats_from_Mullayyanagiri_Betta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "iMahesh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscapes_of_Western_Ghats_from_Mullayyanagiri_Betta.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Kemmangundi",
@@ -165,7 +264,7 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Tarikere",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.5476,
     "longitude": 75.7544,
     "category": "Hill Stations",
@@ -174,8 +273,13 @@
     "estimatedDailyCostInr": 3200,
     "short_description": "Former summer retreat of Maharaja Krishnaraja Wadiyar IV surrounded by Z-Point ridges and Hebbe Falls.",
     "detailed_description": "Set at 1,434m inside the Baba Budan range, Kemmangundi features manicured rose gardens, Raj Bhavan sunset viewpoints, and Shola forest treks.",
-    "image": "/images/destinations/kemmangundi.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/64/Kemmangundi_fog.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Kemmangundi_fog.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kemmangundi_Landscape.jpg/1280px-Kemmangundi_Landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Picture_shot_during_sunset_%40_Kemmangundi_which_depicts_amazing_beauty_of_nature.jpg/1280px-Picture_shot_during_sunset_%40_Kemmangundi_which_depicts_amazing_beauty_of_nature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (65 km).",
       "rail": "Tarikere (35 km) or Birur (42 km).",
@@ -200,7 +304,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Kemmangundi (ಕೆಮ್ಮಣ್ಣುಗುಂಡಿ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Kemmangundi_fog.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Amarrg at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kemmangundi_fog.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kemmangundi_Landscape.jpg/1280px-Kemmangundi_Landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Srinivasa83",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kemmangundi_Landscape.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Vijay Sawant from Bangalore, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_clouds_mountains_and_rural_life_Kemmangundi_Karnataka_India_2014.jpg",
+        "license": "CC BY 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Picture_shot_during_sunset_%40_Kemmangundi_which_depicts_amazing_beauty_of_nature.jpg/1280px-Picture_shot_during_sunset_%40_Kemmangundi_which_depicts_amazing_beauty_of_nature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "RakeshRaju M",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Picture_shot_during_sunset_@_Kemmangundi_which_depicts_amazing_beauty_of_nature.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Sakleshpur",
@@ -212,7 +344,7 @@
     ],
     "district": "Hassan",
     "taluk": "Sakleshpur",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.9442,
     "longitude": 75.7866,
     "category": "Hill Stations",
@@ -221,8 +353,13 @@
     "estimatedDailyCostInr": 3600,
     "short_description": "Cardamom and pepper hills featuring star-shaped Manjarabad Fort and misty Bisle Ghat treks.",
     "detailed_description": "Perched along the Shiradi Ghat corridor, Sakleshpur charms visitors with Tipu Sultan's 1792 Manjarabad Fort, misty railway bridges, and plantation homestays.",
-    "image": "/images/destinations/sakleshpur.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sakleshpur_P1010246.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sakleshpur_P1010246.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4f/Sakleshpur_P1010263.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Sakleshpur_%2C_Karnataka_%2C_India.jpg/1280px-Sakleshpur_%2C_Karnataka_%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sakleshpur_scenario.jpg/1280px-Sakleshpur_scenario.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (130 km).",
       "rail": "Sakleshpur Railway Station (SKLR) on the scenic Hassan-Mangaluru Ghat line.",
@@ -248,7 +385,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Sakleshpur (ಸಕಲೇಶಪುರ) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sakleshpur_P1010246.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "WestCoastMusketeer",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakleshpur_P1010246.JPG",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Sakleshpur_P1010263.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "WestCoastMusketeer",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakleshpur_P1010263.JPG",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Sakleshpur_%2C_Karnataka_%2C_India.jpg/1280px-Sakleshpur_%2C_Karnataka_%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shameersh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakleshpur_,_Karnataka_,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sakleshpur_scenario.jpg/1280px-Sakleshpur_scenario.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Harshithh42",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sakleshpur_scenario.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Agumbe",
@@ -260,7 +425,7 @@
     ],
     "district": "Shivamogga",
     "taluk": "Tirthahalli",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.5086,
     "longitude": 75.0956,
     "category": "Hill Stations",
@@ -269,8 +434,13 @@
     "estimatedDailyCostInr": 2500,
     "short_description": "Rainforest village famous for Arabian Sea sunset viewpoints, King Cobra research, and Malgudi Days heritage.",
     "detailed_description": "Receiving some of India's heaviest rainfall, Agumbe protects pristine lowland rainforests, Someshwara Wildlife Sanctuary, and Dodda Mane homestay.",
-    "image": "/images/destinations/agumbe.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Monkey_at_Agumbe_Ghat%2C_Karnataka%2C_India_%28464057656%29.jpg/1280px-Monkey_at_Agumbe_Ghat%2C_Karnataka%2C_India_%28464057656%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Monkey_at_Agumbe_Ghat%2C_Karnataka%2C_India_%28464057656%29.jpg/1280px-Monkey_at_Agumbe_Ghat%2C_Karnataka%2C_India_%28464057656%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Agumbe_Village_%281%29.jpg/1280px-Agumbe_Village_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Agumbe_Village_%2811%29.jpg/1280px-Agumbe_Village_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Agumbe_Village_%283%29.jpg/1280px-Agumbe_Village_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (100 km) or Shivamogga Airport (95 km).",
       "rail": "Udupi (52 km) or Shivamogga (90 km).",
@@ -296,7 +466,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Agumbe (ಆಗುಂಬೆ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Monkey_at_Agumbe_Ghat%2C_Karnataka%2C_India_%28464057656%29.jpg/1280px-Monkey_at_Agumbe_Ghat%2C_Karnataka%2C_India_%28464057656%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Paul Mannix",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monkey_at_Agumbe_Ghat,_Karnataka,_India_(464057656).jpg",
+        "license": "CC BY 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Agumbe_Village_%281%29.jpg/1280px-Agumbe_Village_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agumbe_Village_(1).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Agumbe_Village_%2811%29.jpg/1280px-Agumbe_Village_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agumbe_Village_(11).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Agumbe_Village_%283%29.jpg/1280px-Agumbe_Village_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agumbe_Village_(3).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Jog Falls",
@@ -308,17 +506,22 @@
     ],
     "district": "Shivamogga",
     "taluk": "Sagara",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.2294,
     "longitude": 74.8124,
-    "category": "Adventure",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 2900,
     "short_description": "India's second-highest plunge waterfall where the Sharavathi River drops 253 meters in four roaring cascades.",
     "detailed_description": "Raja, Roarer, Rocket, and Rani plunge straight down a sheer rock gorge into the Sharavathi valley, offering viewing decks and base-gorge treks.",
-    "image": "/images/destinations/jog-falls.jpg",
-    "gallery": [],
+    "image": "/images/hero/jog-falls.jpg",
+    "gallery": [
+      "/images/hero/jog-falls.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1e/Mighty_Jog.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jog_Falls%2C_Sep%2C_2016.jpg/1280px-Jog_Falls%2C_Sep%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Jog_Falls_05092016.jpg/1280px-Jog_Falls_05092016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (105 km) or Hubballi Airport (130 km).",
       "rail": "Talguppa (16 km) or Sagara Jambagaru (30 km).",
@@ -343,7 +546,43 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Jog Falls (ಜೋಗ ಜಲಪಾತ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "/images/hero/jog-falls.jpg",
+        "photographer": "Verified Local Hero Photo (Wikimedia Commons)",
+        "sourceUrl": "/credits#photo-credits",
+        "license": "Open Licence"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Mighty_Jog.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sharavati",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jog_Falls%2C_Sep%2C_2016.jpg/1280px-Jog_Falls%2C_Sep%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nikhilb239",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jog_Falls,_Sep,_2016.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Jog_Falls_05092016.jpg/1280px-Jog_Falls_05092016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nikhilb239",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jog_Falls_05092016.jpg",
+        "license": "CC BY 3.0"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Sharavathi Adventure & Falls — Karnataka Tourism Official",
+        "youtubeId": "30_lu3QS-SA",
+        "embedUrl": "https://www.youtube.com/embed/30_lu3QS-SA",
+        "source": "Karnataka Tourism (Official YouTube)"
+      }
+    ]
   },
   {
     "name": "Sringeri",
@@ -355,17 +594,22 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Sringeri",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.4167,
     "longitude": 75.2528,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2000,
     "short_description": "Serene Tunga riverbank spiritual seat founded by Adi Shankaracharya in the 8th century.",
     "detailed_description": "Home to the Hoysala-era Vidyashankara Temple with twelve zodiac pillars and Sri Sharadamba Temple nestled amid Western Ghats hills.",
-    "image": "/images/destinations/sringeri.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_08.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_08.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_11.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Dakshinamnaya_Sri_Sharada_Peetham_6%2C_Sringeri%2C_Karnataka_09.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_6%2C_Sringeri%2C_Karnataka_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Dakshinamnaya_Sri_Sharada_Peetham_8%2C_Sringeri%2C_Karnataka_01.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_8%2C_Sringeri%2C_Karnataka_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (105 km).",
       "rail": "Udupi (80 km) or Shivamogga (105 km).",
@@ -390,7 +634,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Sringeri (ಶೃಂಗೇರಿ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_08.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dakshinamnaya_Sri_Sharada_Peetham_4,_Sringeri,_Karnataka_08.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_11.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_4%2C_Sringeri%2C_Karnataka_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dakshinamnaya_Sri_Sharada_Peetham_4,_Sringeri,_Karnataka_11.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Dakshinamnaya_Sri_Sharada_Peetham_6%2C_Sringeri%2C_Karnataka_09.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_6%2C_Sringeri%2C_Karnataka_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dakshinamnaya_Sri_Sharada_Peetham_6,_Sringeri,_Karnataka_09.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Dakshinamnaya_Sri_Sharada_Peetham_8%2C_Sringeri%2C_Karnataka_01.jpg/1280px-Dakshinamnaya_Sri_Sharada_Peetham_8%2C_Sringeri%2C_Karnataka_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dakshinamnaya_Sri_Sharada_Peetham_8,_Sringeri,_Karnataka_01.jpg",
+        "license": "CC0"
+      }
+    ]
   },
   {
     "name": "Shivamogga",
@@ -401,17 +673,22 @@
     ],
     "district": "Shivamogga",
     "taluk": "Shivamogga",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.9299,
     "longitude": 75.5681,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2400,
     "short_description": "Gateway to Malnad on the Tunga River with Shivappa Nayaka Palace, lion safari, and waterfalls.",
     "detailed_description": "Once ruled by the Keladi Nayakas, Shivamogga offers easy access to Sakrebyle Elephant Camp, Tyavarekoppa Lion & Tiger Safari, and Mandagadde Bird Sanctuary.",
-    "image": "/images/destinations/shivamogga.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/JNNCE%2C_Shivamogga%2C_Karnataka_%282026%29_29.jpg/1280px-JNNCE%2C_Shivamogga%2C_Karnataka_%282026%29_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/JNNCE%2C_Shivamogga%2C_Karnataka_%282026%29_29.jpg/1280px-JNNCE%2C_Shivamogga%2C_Karnataka_%282026%29_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29.jpg/1280px-Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_02.jpg/1280px-Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_01.jpg/1280px-Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (RQY, 15 km) with flights to Bengaluru and Hyderabad.",
       "rail": "Shivamogga Town (SMET) connected to Bengaluru and Mysuru.",
@@ -436,7 +713,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Shivamogga (ಶಿವಮೊಗ್ಗ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/JNNCE%2C_Shivamogga%2C_Karnataka_%282026%29_29.jpg/1280px-JNNCE%2C_Shivamogga%2C_Karnataka_%282026%29_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:JNNCE,_Shivamogga,_Karnataka_(2026)_29.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29.jpg/1280px-Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Savalanga_road,_Shivamogga,_Karnataka_(2026).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_02.jpg/1280px-Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Savalanga_road,_Shivamogga,_Karnataka_(2026)_02.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_01.jpg/1280px-Savalanga_road%2C_Shivamogga%2C_Karnataka_%282026%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Savalanga_road,_Shivamogga,_Karnataka_(2026)_01.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Kudremukh",
@@ -448,7 +753,7 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Kalasa",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.2189,
     "longitude": 75.2528,
     "category": "Adventure",
@@ -457,8 +762,13 @@
     "estimatedDailyCostInr": 3100,
     "short_description": "Iconic horse-face shaped Western Ghats summit surrounded by rolling shola meadows and forest streams.",
     "detailed_description": "Kudremukh National Park protects one of the richest tropical evergreen forests in the Western Ghats, offering Karnataka's favorite ridge trek.",
-    "image": "/images/destinations/kudremukh.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Kudremukh_National_Park.jpg/1280px-Kudremukh_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Kudremukh_National_Park.jpg/1280px-Kudremukh_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kudremukh_National_Park_2.jpg/1280px-Kudremukh_National_Park_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Kudremukh_National_Park_banner.jpg/1280px-Kudremukh_National_Park_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Kudremukh_National_Park_%2850935143782%29.jpg/1280px-Kudremukh_National_Park_%2850935143782%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (105 km).",
       "rail": "Mangaluru Junction (110 km).",
@@ -483,7 +793,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Kudremukh (ಕುದುರೆಮುಖ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Kudremukh_National_Park.jpg/1280px-Kudremukh_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Satya swami kiran bandi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kudremukh_National_Park_2.jpg/1280px-Kudremukh_National_Park_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park_2.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Kudremukh_National_Park_banner.jpg/1280px-Kudremukh_National_Park_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vikas.rumale",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park_banner.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Kudremukh_National_Park_%2850935143782%29.jpg/1280px-Kudremukh_National_Park_%2850935143782%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mike Prince from Bangalore, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kudremukh_National_Park_(50935143782).jpg",
+        "license": "CC BY 2.0"
+      }
+    ]
   },
   {
     "name": "Dandeli",
@@ -495,7 +833,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Dandeli",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 15.2361,
     "longitude": 74.6173,
     "category": "Adventure",
@@ -504,8 +842,13 @@
     "estimatedDailyCostInr": 3800,
     "short_description": "Adventure capital on the Kali River famous for white-water rafting, hornbill spotting, and jungle camps.",
     "detailed_description": "Enveloped by Kali Tiger Reserve, Dandeli pairs thrilling Grade II-III river rapids, kayaking, and coracle rides with Syntheri Rocks and Kavala Caves.",
-    "image": "/images/destinations/dandeli.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Dandeli_resort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/25/Dandeli_resort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dandeli_resorts_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Common_Hawk-cuckoo_Dandeli%2C_Karnataka.jpg/1280px-Common_Hawk-cuckoo_Dandeli%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Malabar_Pied_Hornbill_at_Dandeli%2C_Karnataka_04.jpg/1280px-Malabar_Pied_Hornbill_at_Dandeli%2C_Karnataka_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (72 km) or Belagavi Airport (95 km).",
       "rail": "Alnavar Junction (35 km) or Hubballi Junction (72 km).",
@@ -530,7 +873,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Dandeli (ದಾಂಡೇಲಿ) in Uttara Kannada, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Dandeli_resort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Dandeli resorts inn",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dandeli_resort_2.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dandeli_resorts_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Dandeli resorts inn",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dandeli_resorts_3.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Common_Hawk-cuckoo_Dandeli%2C_Karnataka.jpg/1280px-Common_Hawk-cuckoo_Dandeli%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Drashokk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Hawk-cuckoo_Dandeli,_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Malabar_Pied_Hornbill_at_Dandeli%2C_Karnataka_04.jpg/1280px-Malabar_Pied_Hornbill_at_Dandeli%2C_Karnataka_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Drashokk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malabar_Pied_Hornbill_at_Dandeli,_Karnataka_04.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Yana",
@@ -542,7 +913,7 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Kumta",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.5889,
     "longitude": 74.5606,
     "category": "Adventure",
@@ -551,8 +922,13 @@
     "estimatedDailyCostInr": 2100,
     "short_description": "Towering black karst limestone monoliths hidden deep inside Sahyadri evergreen forests.",
     "detailed_description": "Bhairaveshwara Shikhara (120m) and Mohini Shikhara (90m) rise dramatically from jungle trails, housing a sacred cave shrine beneath jagged rock spires.",
-    "image": "/images/destinations/yana.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Yana_Rocks_-_7.jpg/1280px-Yana_Rocks_-_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Yana_Rocks_-_7.jpg/1280px-Yana_Rocks_-_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Yana_Rocks_-_9.jpg/1280px-Yana_Rocks_-_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Chandika_River_at_Yana.jpg/1280px-Chandika_River_at_Yana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Yana_Rocks_Karnataka_India.jpg/1280px-Yana_Rocks_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (130 km) or Goa Dabolim Airport (165 km).",
       "rail": "Kumta Railway Station (42 km).",
@@ -577,7 +953,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Yana (ಯಾಣ) in Uttara Kannada, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Yana_Rocks_-_7.jpg/1280px-Yana_Rocks_-_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinodtiwari2608",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yana_Rocks_-_7.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Yana_Rocks_-_9.jpg/1280px-Yana_Rocks_-_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinodtiwari2608",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yana_Rocks_-_9.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Chandika_River_at_Yana.jpg/1280px-Chandika_River_at_Yana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dgbhat99",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chandika_River_at_Yana.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Yana_Rocks_Karnataka_India.jpg/1280px-Yana_Rocks_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Photos Worldwide",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yana_Rocks_Karnataka_India.jpg",
+        "license": "CC0"
+      }
+    ]
   },
   {
     "name": "Bhadra",
@@ -590,17 +994,22 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Chikkamagaluru",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.6869,
     "longitude": 75.6368,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "luxury",
     "estimatedDailyCostInr": 7200,
     "short_description": "Scenic tiger reserve cradling the Bhadra Reservoir islands, famous for river terns, gaurs, and bamboo groves.",
     "detailed_description": "Offering both jeep safaris at Muthodi and serene boat safaris on Bhadra Backwaters (River Tern Lodge), Bhadra is a haven for birders and wildlife lovers.",
-    "image": "/images/destinations/bhadra.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Mature_Gaur_%28bison%29_at_Bhadra_wildlife_sanctuary.jpg/1280px-Mature_Gaur_%28bison%29_at_Bhadra_wildlife_sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Mature_Gaur_%28bison%29_at_Bhadra_wildlife_sanctuary.jpg/1280px-Mature_Gaur_%28bison%29_at_Bhadra_wildlife_sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Baron_butterfly_at_Bhadra_wildlife_sanctuary.jpg/1280px-Baron_butterfly_at_Bhadra_wildlife_sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/17/Bhadra_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Bhadra_at_Magundi.jpg/1280px-Bhadra_at_Magundi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (35 km).",
       "rail": "Tarikere (22 km) or Shivamogga (34 km).",
@@ -625,7 +1034,43 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Bhadra (ಭದ್ರಾ ವನ್ಯಜೀವಿ ಅಭಯಾರಣ್ಯ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Mature_Gaur_%28bison%29_at_Bhadra_wildlife_sanctuary.jpg/1280px-Mature_Gaur_%28bison%29_at_Bhadra_wildlife_sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mature_Gaur_(bison)_at_Bhadra_wildlife_sanctuary.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Baron_butterfly_at_Bhadra_wildlife_sanctuary.jpg/1280px-Baron_butterfly_at_Bhadra_wildlife_sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baron_butterfly_at_Bhadra_wildlife_sanctuary.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Bhadra_River.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Vaibhavipakhare",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhadra_River.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Bhadra_at_Magundi.jpg/1280px-Bhadra_at_Magundi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chidambara",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhadra_at_Magundi.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Bhadra Wildlife Sanctuary — Karnataka Tourism Official",
+        "youtubeId": "gywq-vbY2Os",
+        "embedUrl": "https://www.youtube.com/embed/gywq-vbY2Os",
+        "source": "Karnataka Tourism (Official YouTube)"
+      }
+    ]
   },
   {
     "name": "Abbey Falls",
@@ -636,17 +1081,22 @@
     ],
     "district": "Kodagu",
     "taluk": "Madikeri",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.4567,
     "longitude": 75.7168,
-    "category": "Adventure",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2200,
     "short_description": "Picturesque 70-foot waterfall cascading amidst private coffee and cardamom plantations near Madikeri.",
     "detailed_description": "A short scenic walk through spice estates leads to a hanging bridge directly facing the roaring white plunge of Abbey Falls.",
-    "image": "/images/destinations/abbey-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Abbey_Falls_%2C_Karnataka_%2C_India.jpg/1280px-Abbey_Falls_%2C_Karnataka_%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Abbey_Falls_%2C_Karnataka_%2C_India.jpg/1280px-Abbey_Falls_%2C_Karnataka_%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Abbey_Falls_2022.jpg/1280px-Abbey_Falls_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Abbey_Falls_2022_2.jpg/1280px-Abbey_Falls_2022_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Abbey_Falls_2022_3.jpg/1280px-Abbey_Falls_2022_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kannur Airport (95 km).",
       "rail": "Mysuru Junction (125 km).",
@@ -671,7 +1121,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Abbey Falls (ಅಬ್ಬೆ ಜಲಪಾತ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Abbey_Falls_%2C_Karnataka_%2C_India.jpg/1280px-Abbey_Falls_%2C_Karnataka_%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Harvinder Chandigarh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbey_Falls_,_Karnataka_,_India.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Abbey_Falls_2022.jpg/1280px-Abbey_Falls_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ajeeshkumar4u",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbey_Falls_2022.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Abbey_Falls_2022_2.jpg/1280px-Abbey_Falls_2022_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ajeeshkumar4u",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbey_Falls_2022_2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Abbey_Falls_2022_3.jpg/1280px-Abbey_Falls_2022_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ajeeshkumar4u",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbey_Falls_2022_3.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Dubare Elephant Camp",
@@ -683,17 +1161,22 @@
     ],
     "district": "Kodagu",
     "taluk": "Kushalnagar",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.3694,
     "longitude": 75.9022,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 3500,
     "short_description": "Riverside forest camp on the banks of the Kaveri where visitors observe trained Asiatic elephants and raft.",
     "detailed_description": "Managed along the Kaveri riverbank near Kushalnagar, Dubare blends morning elephant interaction sessions with still-water rafting and riverfront cottages.",
-    "image": "/images/destinations/dubare-elephant-camp.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Baby_elephant_playing_with_the_mother%2C_Dubare_Elephant_Camp%2C_Coorg%2C_Karnataka.JPG/1280px-Baby_elephant_playing_with_the_mother%2C_Dubare_Elephant_Camp%2C_Coorg%2C_Karnataka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Baby_elephant_playing_with_the_mother%2C_Dubare_Elephant_Camp%2C_Coorg%2C_Karnataka.JPG/1280px-Baby_elephant_playing_with_the_mother%2C_Dubare_Elephant_Camp%2C_Coorg%2C_Karnataka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Elephant_bath_colour.jpg/1280px-Elephant_bath_colour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Dubare_elephant_camp_kodagu.jpg/1280px-Dubare_elephant_camp_kodagu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Dubare_elephant_camp_-_panoramio.jpg/1280px-Dubare_elephant_camp_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (95 km).",
       "rail": "Mysuru Junction (95 km).",
@@ -718,7 +1201,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Dubare Elephant Camp (ದುಬಾರೆ ಆನೆ ಶಿಬಿರ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Baby_elephant_playing_with_the_mother%2C_Dubare_Elephant_Camp%2C_Coorg%2C_Karnataka.JPG/1280px-Baby_elephant_playing_with_the_mother%2C_Dubare_Elephant_Camp%2C_Coorg%2C_Karnataka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Subhashish Panigrahi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baby_elephant_playing_with_the_mother,_Dubare_Elephant_Camp,_Coorg,_Karnataka.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Elephant_bath_colour.jpg/1280px-Elephant_bath_colour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sakthivel E",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_bath_colour.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Dubare_elephant_camp_kodagu.jpg/1280px-Dubare_elephant_camp_kodagu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Neharana.nsa",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubare_elephant_camp_kodagu.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Dubare_elephant_camp_-_panoramio.jpg/1280px-Dubare_elephant_camp_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "JayakanthanG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubare_elephant_camp_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Talacauvery",
@@ -730,17 +1241,22 @@
     ],
     "district": "Kodagu",
     "taluk": "Madikeri",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.3853,
     "longitude": 75.4926,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2100,
     "short_description": "Sacred origin of the Kaveri River perched in the misty Brahmagiri Hills of Kodagu.",
     "detailed_description": "At 1,276m elevation, a small kundike spring marks the birthplace of the Kaveri, with a stairway ascending Brahmagiri peak for panoramic Western Ghats views.",
-    "image": "/images/destinations/talacauvery.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hedychium_coronarium_Talacauvery_AJTJ_P1120463.JPG/1280px-Hedychium_coronarium_Talacauvery_AJTJ_P1120463.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hedychium_coronarium_Talacauvery_AJTJ_P1120463.JPG/1280px-Hedychium_coronarium_Talacauvery_AJTJ_P1120463.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kaveri_Valley_1.jpg/1280px-Kaveri_Valley_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kaveri_Valley_2.jpg/1280px-Kaveri_Valley_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Kaveri_Valley_4.jpg/1280px-Kaveri_Valley_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kannur Airport (115 km).",
       "rail": "Mysuru Junction (160 km).",
@@ -765,7 +1281,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Talacauvery (ತಲಕಾವೇರಿ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Hedychium_coronarium_Talacauvery_AJTJ_P1120463.JPG/1280px-Hedychium_coronarium_Talacauvery_AJTJ_P1120463.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A. J. T. Johnsingh, WWF-India and NCF",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hedychium_coronarium_Talacauvery_AJTJ_P1120463.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kaveri_Valley_1.jpg/1280px-Kaveri_Valley_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "M. A. Kaleem",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaveri_Valley_1.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kaveri_Valley_2.jpg/1280px-Kaveri_Valley_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "M. A. Kaleem",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaveri_Valley_2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Kaveri_Valley_4.jpg/1280px-Kaveri_Valley_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "M. A. Kaleem",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaveri_Valley_4.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Horanadu",
@@ -776,17 +1320,22 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Kalasa",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.2711,
     "longitude": 75.3442,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Lush valley shrine of Goddess Annapoorneshwari along the Bhadra River, renowned for endless hospitality.",
     "detailed_description": "Surrounded by emerald tea and coffee hills near Kalasa, Horanadu welcomes every visitor with traditional sanctified meals throughout the day.",
-    "image": "/images/destinations/horanadu.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Nature123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/Nature123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Horanadu%2C_India._%287829087470%29.jpg/1280px-Horanadu%2C_India._%287829087470%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Horanadu_Temple_Entrance_%2832965363862%29.jpg/1280px-Horanadu_Temple_Entrance_%2832965363862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Horanadu.jpg/1280px-Horanadu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (125 km).",
       "rail": "Hassan (135 km) or Mangaluru (130 km).",
@@ -811,7 +1360,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Horanadu (ಹೊರನಾಡು) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Nature123.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Knadka00",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nature123.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Horanadu%2C_India._%287829087470%29.jpg/1280px-Horanadu%2C_India._%287829087470%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Prof. Mohamed Shareef from Mysore",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horanadu,_India._(7829087470).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Horanadu_Temple_Entrance_%2832965363862%29.jpg/1280px-Horanadu_Temple_Entrance_%2832965363862%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Hari K  Patibanda",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horanadu_Temple_Entrance_(32965363862).jpg",
+        "license": "CC BY 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Horanadu.jpg/1280px-Horanadu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "SWE-Yaatrik",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horanadu.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Baba Budangiri",
@@ -823,7 +1400,7 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Chikkamagaluru",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.4342,
     "longitude": 75.7745,
     "category": "Hill Stations",
@@ -832,8 +1409,13 @@
     "estimatedDailyCostInr": 2200,
     "short_description": "Crescent-shaped mountain ridge where India's first coffee beans were planted, sacred to Hindus and Muslims.",
     "detailed_description": "Rising to 1,895 meters, Baba Budangiri offers dramatic cliffside drives, Manikyadhara Falls, and historic cave shrines amidst swirling clouds.",
-    "image": "/images/destinations/baba-budangiri.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hills_of_chikkamagaluru.jpg/1280px-Hills_of_chikkamagaluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hills_of_chikkamagaluru.jpg/1280px-Hills_of_chikkamagaluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Chikkamagaluru_hills_datta_peeta.jpg/1280px-Chikkamagaluru_hills_datta_peeta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Sun_set_as_seen_from_Datta_peeta_-_panoramio.jpg/1280px-Sun_set_as_seen_from_Datta_peeta_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/A_hil_in_Chandradrona_mountain_range_-_panoramio.jpg/1280px-A_hil_in_Chandradrona_mountain_range_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (180 km).",
       "rail": "Chikkamagaluru (33 km).",
@@ -858,7 +1440,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Baba Budangiri (ಬಾಬಾ ಬುಡನ್ ಗಿರಿ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hills_of_chikkamagaluru.jpg/1280px-Hills_of_chikkamagaluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "MADHAN S BHARADWAJ",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hills_of_chikkamagaluru.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Chikkamagaluru_hills_datta_peeta.jpg/1280px-Chikkamagaluru_hills_datta_peeta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "MADHAN S BHARADWAJ",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chikkamagaluru_hills_datta_peeta.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Sun_set_as_seen_from_Datta_peeta_-_panoramio.jpg/1280px-Sun_set_as_seen_from_Datta_peeta_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Likhith N.P",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_set_as_seen_from_Datta_peeta_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/A_hil_in_Chandradrona_mountain_range_-_panoramio.jpg/1280px-A_hil_in_Chandradrona_mountain_range_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Likhith N.P",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_hil_in_Chandradrona_mountain_range_-_panoramio.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Hebbe Falls",
@@ -870,17 +1480,22 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Tarikere",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.5419,
     "longitude": 75.7242,
-    "category": "Adventure",
+    "category": "Waterfalls",
     "best_season": "Winter",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 2900,
     "short_description": "168-meter two-tiered forest waterfall inside Bhadra reserve reached by exhilarating 4x4 jeep trails.",
     "detailed_description": "Surrounded by dense coffee estates and herbal mountain streams, Hebbe Falls splits into Dodda Hebbe and Chikka Hebbe cascades.",
-    "image": "/images/destinations/hebbe-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg/1280px-Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg/1280px-Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cascade_and_pond_of_Hebbe_falls_Karnataka_India.jpg/1280px-Cascade_and_pond_of_Hebbe_falls_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Hebbe_Falls_%288321061857%29.jpg/1280px-Hebbe_Falls_%288321061857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Hebbe_Falls_%288322309846%29.jpg/1280px-Hebbe_Falls_%288322309846%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (70 km).",
       "rail": "Tarikere (42 km).",
@@ -904,7 +1519,35 @@
         "category": "Hill Stations"
       }
     ],
-    "isOffbeat": true
+    "isOffbeat": true,
+    "subRegion": "Malnad",
+    "imageAlt": "Hebbe Falls (ಹೆಬ್ಬೆ ಜಲಪಾತ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg/1280px-Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Photos Worldwide",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hebbe_falls_in_Kemmangundi_Karnataka_India.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cascade_and_pond_of_Hebbe_falls_Karnataka_India.jpg/1280px-Cascade_and_pond_of_Hebbe_falls_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Photos Worldwide",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cascade_and_pond_of_Hebbe_falls_Karnataka_India.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Hebbe_Falls_%288321061857%29.jpg/1280px-Hebbe_Falls_%288321061857%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ashwin Kumar from Bangalore, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hebbe_Falls_(8321061857).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Hebbe_Falls_%288322309846%29.jpg/1280px-Hebbe_Falls_%288322309846%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ashwin Kumar from Bangalore, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hebbe_Falls_(8322309846).jpg",
+        "license": "CC BY-SA 2.0"
+      }
+    ]
   },
   {
     "name": "Kodachadri",
@@ -916,7 +1559,7 @@
     ],
     "district": "Shivamogga",
     "taluk": "Hosanagara",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.8569,
     "longitude": 74.8722,
     "category": "Adventure",
@@ -925,8 +1568,13 @@
     "estimatedDailyCostInr": 2500,
     "short_description": "Dramatic 1,343m Western Ghats summit overlooking the Arabian Sea with Hidlumane Falls and Sarvajna Peetha.",
     "detailed_description": "Declared a Natural Heritage Site, Kodachadri anchors Karnataka's classic backpacker trek past Hidlumane waterfalls to Adi Shankaracharya's meditation shrine.",
-    "image": "/images/destinations/kodachadri.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7408_%2814186499020%29.jpg/1280px-Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7408_%2814186499020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7408_%2814186499020%29.jpg/1280px-Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7408_%2814186499020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7431_%2814373048275%29.jpg/1280px-Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7431_%2814373048275%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Kodachadri%2C_Karnataka_IMAG0573.jpg/1280px-Kodachadri%2C_Karnataka_IMAG0573.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Kodachadri%2C_Karnataka_IMAG058.jpg/1280px-Kodachadri%2C_Karnataka_IMAG058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (145 km) or Shivamogga Airport (115 km).",
       "rail": "Kundapura (60 km) or Shivamogga (115 km).",
@@ -951,7 +1599,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": true
+    "isOffbeat": true,
+    "subRegion": "Malnad",
+    "imageAlt": "Kodachadri (ಕೊಡಚಾದ್ರಿ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7408_%2814186499020%29.jpg/1280px-Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7408_%2814186499020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "alexrudd",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kodachadri,_Shivamogga,_Karnataka,_India_7408_(14186499020).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7431_%2814373048275%29.jpg/1280px-Kodachadri%2C_Shivamogga%2C_Karnataka%2C_India_7431_%2814373048275%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "alexrudd",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kodachadri,_Shivamogga,_Karnataka,_India_7431_(14373048275).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Kodachadri%2C_Karnataka_IMAG0573.jpg/1280px-Kodachadri%2C_Karnataka_IMAG0573.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anand Arunkumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kodachadri,_Karnataka_IMAG0573.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Kodachadri%2C_Karnataka_IMAG058.jpg/1280px-Kodachadri%2C_Karnataka_IMAG058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anand Arunkumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kodachadri,_Karnataka_IMAG058.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Sakrebyle Elephant Camp",
@@ -962,17 +1638,20 @@
     ],
     "district": "Shivamogga",
     "taluk": "Shivamogga",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.8342,
     "longitude": 75.5126,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Eco-tourism elephant training camp on the Tunga River backwaters where visitors watch morning elephant baths.",
     "detailed_description": "Located 14 km from Shivamogga along the Tirthahalli road, Sakrebyle cares for rescued and captive camp elephants in natural riverside forests.",
-    "image": "/images/destinations/sakrebyle-elephant-camp.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Scenic_1.jpg/1280px-Scenic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Scenic_1.jpg/1280px-Scenic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Scenic_2.jpg/1280px-Scenic_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (24 km).",
       "rail": "Shivamogga Town (14 km).",
@@ -997,7 +1676,23 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Sakrebyle Elephant Camp (ಸಕ್ರೆಬೈಲು ಆನೆ ಶಿಬಿರ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Scenic_1.jpg/1280px-Scenic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "KathyayiniPrabhu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scenic_1.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Scenic_2.jpg/1280px-Scenic_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "KathyayiniPrabhu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scenic_2.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Unchalli Falls",
@@ -1009,17 +1704,22 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Siddapur",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.4079,
     "longitude": 74.7429,
-    "category": "Adventure",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1900,
     "short_description": "Thundering 116-meter plunge waterfall of the Aghanashini River hidden inside dense Sirsi rainforests.",
     "detailed_description": "Discovered in 1845 by District Collector J.D. Lushington, Unchalli Falls earns the local name Keppa Joga for its deafening monsoon roar.",
-    "image": "/images/destinations/unchalli-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gymnostachyum_warrieranum_%288287235202%29.jpg/1280px-Gymnostachyum_warrieranum_%288287235202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gymnostachyum_warrieranum_%288287235202%29.jpg/1280px-Gymnostachyum_warrieranum_%288287235202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/..._towards_Unchalli_Falls_%288286225877%29.jpg/1280px-..._towards_Unchalli_Falls_%288286225877%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/ce/Unchalli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/LUSHINGTON_FALLS-UNCHALLI.JPG/1280px-LUSHINGTON_FALLS-UNCHALLI.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (135 km).",
       "rail": "Kumta (55 km) or Talguppa (48 km).",
@@ -1044,7 +1744,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Malnad",
+    "imageAlt": "Unchalli Falls (ಉಂಚಳ್ಳಿ ಜಲಪಾತ) in Uttara Kannada, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gymnostachyum_warrieranum_%288287235202%29.jpg/1280px-Gymnostachyum_warrieranum_%288287235202%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dinesh Valke from Thane, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gymnostachyum_warrieranum_(8287235202).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/..._towards_Unchalli_Falls_%288286225877%29.jpg/1280px-..._towards_Unchalli_Falls_%288286225877%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dinesh Valke from Thane, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:..._towards_Unchalli_Falls_(8286225877).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Unchalli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Sachin Bv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unchalli.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/LUSHINGTON_FALLS-UNCHALLI.JPG/1280px-LUSHINGTON_FALLS-UNCHALLI.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "User:Plhegde",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:LUSHINGTON_FALLS-UNCHALLI.JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Raja's Seat",
@@ -1056,7 +1784,7 @@
     ],
     "district": "Kodagu",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.4143,
     "longitude": 75.7366,
     "category": "Hill Stations",
@@ -1064,8 +1792,13 @@
     "budget_level": "budget",
     "short_description": "Landscaped hilltop garden pavilion in Madikeri overlooking misty valleys and Western Ghats ridges.",
     "detailed_description": "Historic viewpoint traditionally associated with Kodagu rulers, offering panoramic vistas of forested hills and valleys from Madikeri town.",
-    "image": "/images/destinations/rajas-seat.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/View_from_Raja%27s_Seat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/95/View_from_Raja%27s_Seat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Raja_Seat_Morning.JPG/1280px-Raja_Seat_Morning.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/View_from_Raja_Seat%2C_Coorg.JPG/1280px-View_from_Raja_Seat%2C_Coorg.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Raja_seat.jpg/1280px-Raja_seat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1086,6 +1819,34 @@
         "distanceKm": 8,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Raja's Seat (ರಾಜಾಸ್ ಸೀಟ್) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/View_from_Raja%27s_Seat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Devaiahpa",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Raja%27s_Seat.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Raja_Seat_Morning.JPG/1280px-Raja_Seat_Morning.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dhimant chovatia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raja_Seat_Morning.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/View_from_Raja_Seat%2C_Coorg.JPG/1280px-View_from_Raja_Seat%2C_Coorg.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anupam Manur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Raja_Seat,_Coorg.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Raja_seat.jpg/1280px-Raja_seat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Jesjose",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raja_seat.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1098,16 +1859,21 @@
     ],
     "district": "Kodagu",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 11.969,
     "longitude": 75.9838,
-    "category": "Adventure",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Cascading waterfall along the Lakshmana Tirtha river in the Brahmagiri hills of southern Kodagu.",
     "detailed_description": "Surrounded by evergreen forests near the Nagarhole border and Rameshwara Temple, Iruppu Falls surges dramatically during the southwest monsoon.",
-    "image": "/images/destinations/iruppu-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Iruppu_falls_9.JPG/1280px-Iruppu_falls_9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Iruppu_falls_9.JPG/1280px-Iruppu_falls_9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Iruppu_Waterfalls.jpg/1280px-Iruppu_Waterfalls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Iruppu_Waterfalls_Coorg_Karanataka.jpg/1280px-Iruppu_Waterfalls_Coorg_Karanataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Beauty_of_IRUPPU_FALLS.jpg/1280px-Beauty_of_IRUPPU_FALLS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1123,6 +1889,34 @@
         "distanceKm": 25,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Iruppu Falls (ಇರುಪ್ಪು ಜಲಪಾತ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Iruppu_falls_9.JPG/1280px-Iruppu_falls_9.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rameshng",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iruppu_falls_9.JPG",
+        "license": "CC BY-SA 2.5"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Iruppu_Waterfalls.jpg/1280px-Iruppu_Waterfalls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Csheik",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iruppu_Waterfalls.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Iruppu_Waterfalls_Coorg_Karanataka.jpg/1280px-Iruppu_Waterfalls_Coorg_Karanataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Csheik",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iruppu_Waterfalls_Coorg_Karanataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Beauty_of_IRUPPU_FALLS.jpg/1280px-Beauty_of_IRUPPU_FALLS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sushmitha Ariga",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beauty_of_IRUPPU_FALLS.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1134,16 +1928,21 @@
     ],
     "district": "Kodagu",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.2266,
     "longitude": 75.6673,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Hidden tortoise-rock waterfall nestled among coffee estates near Cheyyandane in Kodagu.",
     "detailed_description": "Fed by a tributary of the Kaveri, Chelavara Falls plunges over a distinctive tortoise-shaped rock formation amid dense Malnad foliage.",
-    "image": "/images/destinations/chelavara-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Chelavara_Water_Falls_and_surroundings_%282%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Chelavara_Water_Falls_and_surroundings_%282%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Chelavara_Water_Falls_and_surroundings_%283%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Chelavara_Water_Falls_and_surroundings_%284%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chelavara_Water_Falls_and_surroundings_%285%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1164,6 +1963,34 @@
         "distanceKm": 33,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Chelavara Falls (ಚೆಲವಾರ ಜಲಪಾತ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Chelavara_Water_Falls_and_surroundings_%282%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chelavara_Water_Falls_and_surroundings_(2).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Chelavara_Water_Falls_and_surroundings_%283%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chelavara_Water_Falls_and_surroundings_(3).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Chelavara_Water_Falls_and_surroundings_%284%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chelavara_Water_Falls_and_surroundings_(4).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chelavara_Water_Falls_and_surroundings_%285%29.jpg/1280px-Chelavara_Water_Falls_and_surroundings_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chelavara_Water_Falls_and_surroundings_(5).jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1175,16 +2002,21 @@
     ],
     "district": "Kodagu",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.6626,
     "longitude": 75.7347,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Two-tiered Kumaradhara river waterfall located at the foothills of Pushpagiri near Somwarpet.",
     "detailed_description": "Set within lush northern Kodagu valleys, Mallalli Falls drops into a misty gorge framed by the Pushpagiri range.",
-    "image": "/images/destinations/mallalli-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Coral_Tree_Monsoon_Mallalli_Falls_Hassan_Jun24_A7CR_01575.jpg/1280px-Coral_Tree_Monsoon_Mallalli_Falls_Hassan_Jun24_A7CR_01575.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Coral_Tree_Monsoon_Mallalli_Falls_Hassan_Jun24_A7CR_01575.jpg/1280px-Coral_Tree_Monsoon_Mallalli_Falls_Hassan_Jun24_A7CR_01575.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Mist_Downstream_Mallalli_Falls_Hassan_Jun24_A7CR_01572.jpg/1280px-Mist_Downstream_Mallalli_Falls_Hassan_Jun24_A7CR_01572.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Upper_Close_Mallalli_Falls_Hassan_Jun24_A7CR_01570.jpg/1280px-Upper_Close_Mallalli_Falls_Hassan_Jun24_A7CR_01570.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Full_Mallalli_Falls_Hassan_Jun24_A7CR_01559.jpg/1280px-Full_Mallalli_Falls_Hassan_Jun24_A7CR_01559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1205,6 +2037,34 @@
         "distanceKm": 32,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Mallalli Falls (ಮಲ್ಲಳ್ಳಿ ಜಲಪಾತ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Coral_Tree_Monsoon_Mallalli_Falls_Hassan_Jun24_A7CR_01575.jpg/1280px-Coral_Tree_Monsoon_Mallalli_Falls_Hassan_Jun24_A7CR_01575.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coral_Tree_Monsoon_Mallalli_Falls_Hassan_Jun24_A7CR_01575.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Mist_Downstream_Mallalli_Falls_Hassan_Jun24_A7CR_01572.jpg/1280px-Mist_Downstream_Mallalli_Falls_Hassan_Jun24_A7CR_01572.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mist_Downstream_Mallalli_Falls_Hassan_Jun24_A7CR_01572.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Upper_Close_Mallalli_Falls_Hassan_Jun24_A7CR_01570.jpg/1280px-Upper_Close_Mallalli_Falls_Hassan_Jun24_A7CR_01570.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Upper_Close_Mallalli_Falls_Hassan_Jun24_A7CR_01570.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Full_Mallalli_Falls_Hassan_Jun24_A7CR_01559.jpg/1280px-Full_Mallalli_Falls_Hassan_Jun24_A7CR_01559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Full_Mallalli_Falls_Hassan_Jun24_A7CR_01559.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1217,16 +2077,21 @@
     ],
     "district": "Kodagu",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.448,
     "longitude": 75.9317,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Forested river island formed by the Kaveri river near Kushalnagar, lined with bamboo groves.",
     "detailed_description": "Accessed via a hanging footbridge across the Kaveri, Cauvery Nisargadhama features teak, sandalwood, and dense bamboo thickets.",
-    "image": "/images/destinations/nisargadhama.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_07.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_07.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_11.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_14.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_21.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1247,6 +2112,34 @@
         "distanceKm": 14,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Nisargadhama (ನಿಸರ್ಗಧಾಮ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_07.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Athulvis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_07.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_11.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Athulvis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_11.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_14.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Athulvis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_14.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_21.jpg/1280px-Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Athulvis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilikula_Nisargadhama_-_Heritage_Village_or_Guthu_Mane_21.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1258,16 +2151,21 @@
     ],
     "district": "Kodagu",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.4922,
     "longitude": 75.9044,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Calm masonry reservoir across the Harangi river near Kushalnagar surrounded by Kodagu hills.",
     "detailed_description": "Built across a tributary of the Kaveri river near Hudgur village, Harangi Reservoir offers serene backwater scenery.",
-    "image": "/images/destinations/harangi-dam.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Harangi_Elephant_Camp_Entrance.jpg/1280px-Harangi_Elephant_Camp_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Harangi_Elephant_Camp_Entrance.jpg/1280px-Harangi_Elephant_Camp_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Harangi_backwaters.jpg/1280px-Harangi_backwaters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Harangi_backwaters_activities_from_harangi_elephant_camp.jpg/1280px-Harangi_backwaters_activities_from_harangi_elephant_camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tusker_with_one_tooth_at_Harangi_elephant_camp.jpg/1280px-Tusker_with_one_tooth_at_Harangi_elephant_camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1288,6 +2186,34 @@
         "distanceKm": 19,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Harangi Dam (ಹಾರಂಗಿ ಅಣೆಕಟ್ಟು) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Harangi_Elephant_Camp_Entrance.jpg/1280px-Harangi_Elephant_Camp_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Iamvivekkj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harangi_Elephant_Camp_Entrance.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Harangi_backwaters.jpg/1280px-Harangi_backwaters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Iamvivekkj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harangi_backwaters.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Harangi_backwaters_activities_from_harangi_elephant_camp.jpg/1280px-Harangi_backwaters_activities_from_harangi_elephant_camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Iamvivekkj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harangi_backwaters_activities_from_harangi_elephant_camp.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tusker_with_one_tooth_at_Harangi_elephant_camp.jpg/1280px-Tusker_with_one_tooth_at_Harangi_elephant_camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Iamvivekkj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tusker_with_one_tooth_at_Harangi_elephant_camp.jpg",
+        "license": "CC BY 4.0"
+      }
     ]
   },
   {
@@ -1299,7 +2225,7 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.5335,
     "longitude": 75.764,
     "category": "Adventure",
@@ -1307,8 +2233,13 @@
     "budget_level": "budget",
     "short_description": "Dramatic grassy ridge above Kemmangundi offering sweeping shola valley and Western Ghats sunrise views.",
     "detailed_description": "Positioned along the Baba Budangiri range near Kemmangundi, Z Point looks out over layered green ridges and deep gorges.",
-    "image": "/images/destinations/z-point.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Sun_rays_at_Hopi_Point_Grand_Canyon_2013.jpg/1280px-Sun_rays_at_Hopi_Point_Grand_Canyon_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Sun_rays_at_Hopi_Point_Grand_Canyon_2013.jpg/1280px-Sun_rays_at_Hopi_Point_Grand_Canyon_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg/1280px-Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bryce_Amphitheater_from_Sunrise_Point_Highres_2013.jpg/1280px-Bryce_Amphitheater_from_Sunrise_Point_Highres_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Panoramic_Overview_from_Glacier_Point_over_Yosemite_Valley_2013_Alternative.jpg/1280px-Panoramic_Overview_from_Glacier_Point_over_Yosemite_Valley_2013_Alternative.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1329,6 +2260,34 @@
         "distanceKm": 10,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Z Point (ಝಡ್ ಪಾಯಿಂಟ್ (ಕೆಮ್ಮಣ್ಣುಗುಂಡಿ)) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Sun_rays_at_Hopi_Point_Grand_Canyon_2013.jpg/1280px-Sun_rays_at_Hopi_Point_Grand_Canyon_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Tuxyso",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_rays_at_Hopi_Point_Grand_Canyon_2013.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg/1280px-Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Tuxyso",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_Powell_Point_Evening_Light_02_2013.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Bryce_Amphitheater_from_Sunrise_Point_Highres_2013.jpg/1280px-Bryce_Amphitheater_from_Sunrise_Point_Highres_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Tuxyso",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryce_Amphitheater_from_Sunrise_Point_Highres_2013.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Panoramic_Overview_from_Glacier_Point_over_Yosemite_Valley_2013_Alternative.jpg/1280px-Panoramic_Overview_from_Glacier_Point_over_Yosemite_Valley_2013_Alternative.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Tuxyso",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_Overview_from_Glacier_Point_over_Yosemite_Valley_2013_Alternative.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1340,16 +2299,21 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.431,
     "longitude": 75.7475,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Pearl-like hill cascade descending the misty slopes near Baba Budangiri in the Chandra Drona hills.",
     "detailed_description": "Named for water droplets shimmering like pearls against the dark cliffside, Manikyadhara sits amid high-altitude shola grasslands.",
-    "image": "/images/destinations/manikyadhara-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Baba_Budangiri%2C_Chikmagalur_%282024%29_44.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_44.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Baba_Budangiri%2C_Chikmagalur_%282024%29_44.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_44.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Baba_Budangiri%2C_Chikmagalur_%282024%29_48.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Baba_Budangiri%2C_Chikmagalur_%282024%29_67.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_67.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Baba_Budangiri%2C_Chikmagalur_%282024%29_74.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_74.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1370,6 +2334,34 @@
         "distanceKm": 18,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Manikyadhara Falls (ಮಾಣಿಕ್ಯಧಾರಾ ಜಲಪಾತ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Baba_Budangiri%2C_Chikmagalur_%282024%29_44.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_44.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baba_Budangiri,_Chikmagalur_(2024)_44.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Baba_Budangiri%2C_Chikmagalur_%282024%29_48.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baba_Budangiri,_Chikmagalur_(2024)_48.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Baba_Budangiri%2C_Chikmagalur_%282024%29_67.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_67.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baba_Budangiri,_Chikmagalur_(2024)_67.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Baba_Budangiri%2C_Chikmagalur_%282024%29_74.jpg/1280px-Baba_Budangiri%2C_Chikmagalur_%282024%29_74.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baba_Budangiri,_Chikmagalur_(2024)_74.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1382,16 +2374,21 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.5446,
     "longitude": 75.7924,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Waterfall cascading beside the ancient Veerabhadreshwara Temple at Kalahasti near Kemmangundi.",
     "detailed_description": "Dropping down stepped rock ledges from the Chandra Drona hills right behind a historic stone temple entrance.",
-    "image": "/images/destinations/kalhatti-falls.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Kallatagiri_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/94/Kallatagiri_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/94/Kallatagiri_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Rangasamy_Peak_seen_from_Kodanad.jpg/1280px-Rangasamy_Peak_seen_from_Kodanad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/70/Kalhatti_Falls_%28Ooty%29%2C_Tamil_Nadu%2C_India_-_panoramio_2007-12-25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1407,6 +2404,34 @@
         "distanceKm": 10,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Kalhatti Falls (ಕಲ್ಹತ್ತಿ ಜಲಪಾತ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Kallatagiri_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kalhattigiri%20Falls",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Kallatagiri_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Vinayak Kulkarni",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kallatagiri_1.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Rangasamy_Peak_seen_from_Kodanad.jpg/1280px-Rangasamy_Peak_seen_from_Kodanad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ramana from Coimbatore, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rangasamy_Peak_seen_from_Kodanad.jpg",
+        "license": "CC BY 2.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Kalhatti_Falls_%28Ooty%29%2C_Tamil_Nadu%2C_India_-_panoramio_2007-12-25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Robert Helvie",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kalhatti_Falls_(Ooty),_Tamil_Nadu,_India_-_panoramio_2007-12-25.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1418,16 +2443,21 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.2377,
     "longitude": 75.3679,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Scenic Malnad temple town on the Bhadra river, celebrated for the hilltop Kalaseshwara Temple.",
     "detailed_description": "Surrounded by areca palms and coffee hills near Horanadu and Kudremukh, Kalasa is a revered Shaiva centre.",
-    "image": "/images/destinations/kalasa.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Kalaseshwara_Temple%2C_Kalasa.jpg/1280px-Kalaseshwara_Temple%2C_Kalasa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Kalaseshwara_Temple%2C_Kalasa.jpg/1280px-Kalaseshwara_Temple%2C_Kalasa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Santara%27s_of_Karnataka_20250815_033110982.MP.jpg/1280px-Santara%27s_of_Karnataka_20250815_033110982.MP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Kalasa%2C_India._%287793310968%29.jpg/1280px-Kalasa%2C_India._%287793310968%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Maidadi%2C_Kalasa.jpg/1280px-Maidadi%2C_Kalasa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1448,6 +2478,34 @@
         "distanceKm": 22,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Kalasa (ಕಳಸ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Kalaseshwara_Temple%2C_Kalasa.jpg/1280px-Kalaseshwara_Temple%2C_Kalasa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kalasa",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Santara%27s_of_Karnataka_20250815_033110982.MP.jpg/1280px-Santara%27s_of_Karnataka_20250815_033110982.MP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Santara%20dynasty",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Kalasa%2C_India._%287793310968%29.jpg/1280px-Kalasa%2C_India._%287793310968%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Prof. Mohamed Shareef from Mysore",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kalasa,_India._(7793310968).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Maidadi%2C_Kalasa.jpg/1280px-Maidadi%2C_Kalasa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vikramkkl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maidadi,_Kalasa.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1459,16 +2517,19 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.4437,
     "longitude": 75.9227,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Ancient scenic lake near Sakarayapatna framed by pyramid-like Baba Budangiri hills at sunrise.",
     "detailed_description": "Built centuries ago in Chikkamagaluru district, Ayyanakere reflects surrounding peaks including Shakunagiri.",
-    "image": "/images/destinations/ayyanakere.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sunset_Ayyankere.jpg/1280px-Sunset_Ayyankere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sunset_Ayyankere.jpg/1280px-Sunset_Ayyankere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayyanakere.jpg/1280px-Ayyanakere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1489,6 +2550,22 @@
         "distanceKm": 28,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Ayyanakere (ಅಯ್ಯನಕೆರೆ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sunset_Ayyankere.jpg/1280px-Sunset_Ayyankere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_Ayyankere.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayyanakere.jpg/1280px-Ayyanakere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayyanakere.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1500,7 +2577,7 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.1795,
     "longitude": 74.8825,
     "category": "Adventure",
@@ -1508,8 +2585,13 @@
     "budget_level": "budget",
     "short_description": "Quiet village overlooking the Linganamakki backwaters near Sagara, known for islands and kayaking camps.",
     "detailed_description": "Perched above the expansive Sharavathi backwaters near Jog Falls, Honnemaradu combines tranquil lake views with forested hills.",
-    "image": "/images/destinations/honnemaradu.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Honnemaradu_1.JPG/1280px-Honnemaradu_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Honnemaradu_1.JPG/1280px-Honnemaradu_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Honnemaradu_2.JPG/1280px-Honnemaradu_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Honnemaradu_3.JPG/1280px-Honnemaradu_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Honnemaradu_4.JPG/1280px-Honnemaradu_4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1530,6 +2612,34 @@
         "distanceKm": 12,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Honnemaradu (ಹೊನ್ನೆಮರಡು) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Honnemaradu_1.JPG/1280px-Honnemaradu_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Srinath.holla",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honnemaradu_1.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Honnemaradu_2.JPG/1280px-Honnemaradu_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Srinath.holla",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honnemaradu_2.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Honnemaradu_3.JPG/1280px-Honnemaradu_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Srinath.holla",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honnemaradu_3.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Honnemaradu_4.JPG/1280px-Honnemaradu_4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Srinath.holla",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honnemaradu_4.JPG",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1541,16 +2651,19 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.1742,
     "longitude": 74.8442,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Vast reservoir built across the Sharavathi river upstream of Jog Falls in Shivamogga’s Malnad forest belt.",
     "detailed_description": "Feeding Karnataka’s major hydroelectric station, Linganamakki sits surrounded by dense rainforest islets.",
-    "image": "/images/destinations/linganamakki-dam.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ferry_carrying_people_and_vehicles.jpg/1280px-Ferry_carrying_people_and_vehicles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ferry_carrying_people_and_vehicles.jpg/1280px-Ferry_carrying_people_and_vehicles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg/1280px-61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1571,6 +2684,22 @@
         "distanceKm": 12,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Linganamakki Dam (ಲಿಂಗನಮಕ್ಕಿ ಅಣೆಕಟ್ಟು) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ferry_carrying_people_and_vehicles.jpg/1280px-Ferry_carrying_people_and_vehicles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chidambara",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ferry_carrying_people_and_vehicles.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg/1280px-61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg",
+        "license": "Public domain"
+      }
     ]
   },
   {
@@ -1582,16 +2711,18 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.2055,
     "longitude": 74.7625,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Biodiverse Western Ghats evergreen forest sanctuary sheltering lion-tailed macaques along the Sharavathi gorge.",
     "detailed_description": "Stretching across thick Malnad canopy near Jog Falls, Sharavathi Valley preserves rare rainforest flora and endemic wildlife.",
-    "image": "/images/destinations/sharavathi-valley.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Raccoon_Mountain_Pumped-Storage_Plant.svg/1280px-Raccoon_Mountain_Pumped-Storage_Plant.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Raccoon_Mountain_Pumped-Storage_Plant.svg/1280px-Raccoon_Mountain_Pumped-Storage_Plant.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1607,6 +2738,24 @@
         "distanceKm": 12,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Sharavathi Valley (ಶರಾವತಿ ಕಣಿವೆ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Raccoon_Mountain_Pumped-Storage_Plant.svg/1280px-Raccoon_Mountain_Pumped-Storage_Plant.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sharavathi%20Pumped%20Storage%20Hydropower%20Project",
+        "license": "Wikimedia Commons"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Sharavathi Valley Wilderness — Karnataka Tourism Official",
+        "youtubeId": "30_lu3QS-SA",
+        "embedUrl": "https://www.youtube.com/embed/30_lu3QS-SA",
+        "source": "Karnataka Tourism (Official YouTube)"
+      }
     ]
   },
   {
@@ -1618,7 +2767,7 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.2211,
     "longitude": 75.0191,
     "category": "Heritage",
@@ -1626,8 +2775,13 @@
     "budget_level": "budget",
     "short_description": "Early capital of the Keladi Nayakas featuring the intricately carved Rameshwara Temple and museum.",
     "detailed_description": "Located near Sagara, Keladi blends Hoysala and Dravidian stonework along with historical Nayaka dynasty relics.",
-    "image": "/images/destinations/keladi.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Yali_pillars_in_mantapa_of_Rameshwara_temple_at_Keladi.jpg/1280px-Yali_pillars_in_mantapa_of_Rameshwara_temple_at_Keladi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Yali_pillars_in_mantapa_of_Rameshwara_temple_at_Keladi.jpg/1280px-Yali_pillars_in_mantapa_of_Rameshwara_temple_at_Keladi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Yali_pillars_in_open_mantapa_of_Rameshwara_temple_at_Keladi.jpg/1280px-Yali_pillars_in_open_mantapa_of_Rameshwara_temple_at_Keladi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Rameshwara_Temple_in_Keladi.jpg/1280px-Rameshwara_Temple_in_Keladi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Keladi_Gunda_Jois.JPG/1280px-Keladi_Gunda_Jois.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1648,6 +2802,34 @@
         "distanceKm": 32,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Keladi (ಕೆಳದಿ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Yali_pillars_in_mantapa_of_Rameshwara_temple_at_Keladi.jpg/1280px-Yali_pillars_in_mantapa_of_Rameshwara_temple_at_Keladi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yali_pillars_in_mantapa_of_Rameshwara_temple_at_Keladi.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Yali_pillars_in_open_mantapa_of_Rameshwara_temple_at_Keladi.jpg/1280px-Yali_pillars_in_open_mantapa_of_Rameshwara_temple_at_Keladi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi\n\nLater version(s) were uploaded by Redtigerxyz at en.wikipedia.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yali_pillars_in_open_mantapa_of_Rameshwara_temple_at_Keladi.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Rameshwara_Temple_in_Keladi.jpg/1280px-Rameshwara_Temple_in_Keladi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi (talk) 16:39, 26 May 2008 (UTC)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rameshwara_Temple_in_Keladi.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Keladi_Gunda_Jois.JPG/1280px-Keladi_Gunda_Jois.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pavanaja",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keladi_Gunda_Jois.JPG",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1659,7 +2841,7 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.1292,
     "longitude": 75.0131,
     "category": "Heritage",
@@ -1667,8 +2849,13 @@
     "budget_level": "budget",
     "short_description": "Granite Aghoreshwara Temple built by the Keladi Nayaka rulers amid quiet green fields near Sagara.",
     "detailed_description": "Renowned for its spacious courtyard, carved Nandi pavilion, and Keladi-era architectural synthesis.",
-    "image": "/images/destinations/ikkeri.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Ikkeri_temple_Karnataka.jpg/1280px-Ikkeri_temple_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Ikkeri_temple_Karnataka.jpg/1280px-Ikkeri_temple_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ikkeri_board.jpg/1280px-Ikkeri_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ikkeri_temple_04092016.jpg/1280px-Ikkeri_temple_04092016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ikkeri%2C_Karnataka.jpg/1280px-Ikkeri%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1684,6 +2871,34 @@
         "distanceKm": 11,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Ikkeri (ಇಕ್ಕೇರಿ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Ikkeri_temple_Karnataka.jpg/1280px-Ikkeri_temple_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shashidhara halady",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikkeri_temple_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ikkeri_board.jpg/1280px-Ikkeri_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vikashegde",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikkeri_board.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ikkeri_temple_04092016.jpg/1280px-Ikkeri_temple_04092016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nikhilb239",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikkeri_temple_04092016.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Ikkeri%2C_Karnataka.jpg/1280px-Ikkeri%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Suryanarayana Gaonkar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ikkeri,_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1695,7 +2910,7 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.5539,
     "longitude": 75.167,
     "category": "Hill Stations",
@@ -1703,7 +2918,7 @@
     "budget_level": "budget",
     "short_description": "Monolithic stone hilltop near Agumbe crowned by a serene 17th-century Parshwanatha Jain temple.",
     "detailed_description": "Famous for sunrise mist rolling across emerald Western Ghats forests and twin natural rock-cut ponds beside the temple.",
-    "image": "/images/destinations/kundadri-hills.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kundadri_Jain_Temple.jpg/1280px-Kundadri_Jain_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "gallery": [],
     "how_to_reach": {
       "air": "",
@@ -1725,7 +2940,10 @@
         "distanceKm": 18,
         "category": "Offbeat"
       }
-    ]
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Kundadri Hills (ಕುಂದಾದ್ರಿ ಬೆಟ್ಟ) in Shivamogga, Karnataka",
+    "photoCredits": []
   },
   {
     "name": "Sigandur",
@@ -1736,15 +2954,15 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.0725,
     "longitude": 74.8558,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Revered Sri Chowdeshwari Temple reached across the scenic Linganamakki backwaters near Sagara.",
     "detailed_description": "Set amidst lush Malnad backwaters, Sigandur combines spiritual heritage with ferry crossings over calm waters.",
-    "image": "/images/destinations/sigandur.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statue_of_Unity.jpg/1280px-Statue_of_Unity.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "gallery": [],
     "how_to_reach": {
       "air": "",
@@ -1766,7 +2984,10 @@
         "distanceKm": 38,
         "category": "Temples"
       }
-    ]
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Sigandur (ಸಿಗಂದೂರು) in Shivamogga, Karnataka",
+    "photoCredits": []
   },
   {
     "name": "Kavaledurga",
@@ -1777,15 +2998,15 @@
     ],
     "district": "Shivamogga",
     "taluk": "",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.7192,
     "longitude": 75.1189,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "9th-century forested hill fort fortified by the Keladi Nayakas near Thirthahalli.",
     "detailed_description": "Multi-walled laterite and granite citadel climbing through Malnad woods to an ancient Shikhara-topped Shiva shrine.",
-    "image": "/images/destinations/kavaledurga.jpg",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg/1280px-Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "gallery": [],
     "how_to_reach": {
       "air": "",
@@ -1802,6 +3023,9 @@
         "distanceKm": 28,
         "category": "Hill Stations"
       }
-    ]
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Kavaledurga (ಕವಲೇದುರ್ಗ ಕೋಟೆ) in Shivamogga, Karnataka",
+    "photoCredits": []
   }
 ]

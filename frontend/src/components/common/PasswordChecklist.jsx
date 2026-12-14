@@ -10,10 +10,14 @@ export default function PasswordChecklist({
   confirmPassword,
   onPasswordChange,
   onConfirmChange,
+  onPasswordBlur,
+  onConfirmBlur,
   name = '',
   email = '',
   passwordPlaceholder = 'Password',
   confirmPlaceholder = 'Confirm Password',
+  passwordError = '',
+  confirmError = '',
 }) {
   const [showPwd, setShowPwd] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -48,11 +52,16 @@ export default function PasswordChecklist({
       <div className="relative">
         <input
           type={showPwd ? 'text' : 'password'}
+          name="password"
+          autoComplete="new-password"
           required
           value={password}
           onChange={(e) => onPasswordChange(e.target.value)}
+          onBlur={onPasswordBlur}
           placeholder={passwordPlaceholder}
-          className="w-full rounded-xl border border-hampi-200 px-3.5 py-2.5 pr-10 text-sm"
+          className={`w-full rounded-xl border px-3.5 py-2.5 pr-10 text-sm ${
+            passwordError ? 'border-red-400 bg-red-50/30' : 'border-hampi-200'
+          }`}
         />
         <button
           type="button"
@@ -63,6 +72,9 @@ export default function PasswordChecklist({
           {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       </div>
+      {passwordError && (
+        <p className="text-[11px] font-semibold text-red-600">{passwordError}</p>
+      )}
 
       {/* Strength Meter */}
       {password && (
@@ -106,11 +118,16 @@ export default function PasswordChecklist({
       <div className="relative">
         <input
           type={showConfirm ? 'text' : 'password'}
+          name="confirmPassword"
+          autoComplete="new-password"
           required
           value={confirmPassword}
           onChange={(e) => onConfirmChange(e.target.value)}
+          onBlur={onConfirmBlur}
           placeholder={confirmPlaceholder}
-          className="w-full rounded-xl border border-hampi-200 px-3.5 py-2.5 pr-10 text-sm"
+          className={`w-full rounded-xl border px-3.5 py-2.5 pr-10 text-sm ${
+            confirmError || (confirmPassword && !passwordsMatch) ? 'border-red-400 bg-red-50/30' : 'border-hampi-200'
+          }`}
         />
         <button
           type="button"
@@ -121,9 +138,9 @@ export default function PasswordChecklist({
           {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       </div>
-      {confirmPassword && (
-        <p className={`text-[11px] font-semibold ${passwordsMatch ? 'text-ghats-700' : 'text-red-600'}`}>
-          {passwordsMatch ? '✓ Passwords match' : '✗ Passwords do not match'}
+      {(confirmPassword || confirmError) && (
+        <p className={`text-[11px] font-semibold ${passwordsMatch && !confirmError ? 'text-ghats-700' : 'text-red-600'}`}>
+          {confirmError ? confirmError : passwordsMatch ? '✓ Passwords match' : '✗ Passwords do not match'}
         </p>
       )}
     </div>

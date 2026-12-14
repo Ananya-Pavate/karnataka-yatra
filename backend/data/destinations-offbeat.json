@@ -9,18 +9,22 @@
     ],
     "district": "Udupi",
     "taluk": "Hebri",
-    "region": "Coastal",
+    "region": "South Karnataka",
     "latitude": 13.4281,
     "longitude": 75.0494,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "isOffbeat": true,
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Secluded 126-foot forest cascade plunging into a sacred emerald pool along the Western Ghats foothills near Hebri.",
     "detailed_description": "Hidden deep inside lush Someshwara rainforests near Hebri, Kudlu Theertha requires a tranquil 3 km jungle walk over swaying bamboo bridges and mossy boulders.",
-    "image": "/images/destinations/kudlu-theertha-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Kudlu_theertha_falls.jpg/1280px-Kudlu_theertha_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Kudlu_theertha_falls.jpg/1280px-Kudlu_theertha_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Utricularia_praeterita_41933580.jpg/1280px-Utricularia_praeterita_41933580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Utricularia_praeterita_41933583.jpg/1280px-Utricularia_praeterita_41933583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru International Airport (75 km).",
       "rail": "Udupi Railway Station (42 km).",
@@ -44,6 +48,28 @@
         "distanceKm": 42,
         "category": "Temples"
       }
+    ],
+    "subRegion": "Coastal",
+    "imageAlt": "Kudlu Theertha Falls (ಕೂಡ್ಲು ತೀರ್ಥ ಜಲಪಾತ) in Udupi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Kudlu_theertha_falls.jpg/1280px-Kudlu_theertha_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sushmitha.S Poojari",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kudlu_theertha_falls.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Utricularia_praeterita_41933580.jpg/1280px-Utricularia_praeterita_41933580.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Siddarth Machado",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Utricularia_praeterita_41933580.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Utricularia_praeterita_41933583.jpg/1280px-Utricularia_praeterita_41933583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Siddarth Machado",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Utricularia_praeterita_41933583.jpg",
+        "license": "CC BY 4.0"
+      }
     ]
   },
   {
@@ -55,18 +81,23 @@
     ],
     "district": "Shivamogga",
     "taluk": "Tirthahalli",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.4958,
     "longitude": 75.0631,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "isOffbeat": true,
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Dramatic 850-foot rainforest waterfall of the Seetha River tucked inside Agumbe’s misty Western Ghats valley.",
     "detailed_description": "Named after the mouse deer ('barka'), Barkana Falls is one of India's tallest cascades, visible from a panoramic jungle watchpoint amid leech-rich evergreen canopy.",
-    "image": "/images/destinations/barkana-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Viewing_Barkana_Falls_%2816168205456%29.jpg/1280px-Viewing_Barkana_Falls_%2816168205456%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Viewing_Barkana_Falls_%2816168205456%29.jpg/1280px-Viewing_Barkana_Falls_%2816168205456%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Viewing_Barkana_Falls_%2816168205456%29.jpg/1280px-Viewing_Barkana_Falls_%2816168205456%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/At_the_top_%2851993730062%29.jpg/1280px-At_the_top_%2851993730062%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Barkana_Falls%2C_Agumbe_%2851995005709%29.jpg/1280px-Barkana_Falls%2C_Agumbe_%2851995005709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (105 km).",
       "rail": "Udupi (56 km) or Shivamogga (98 km).",
@@ -90,6 +121,34 @@
         "distanceKm": 8,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Barkana Falls (ಬರ್ಕಣ ಜಲಪಾತ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Viewing_Barkana_Falls_%2816168205456%29.jpg/1280px-Viewing_Barkana_Falls_%2816168205456%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Barkana%20Falls",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Viewing_Barkana_Falls_%2816168205456%29.jpg/1280px-Viewing_Barkana_Falls_%2816168205456%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dinesh Valke from Thane, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Viewing_Barkana_Falls_(16168205456).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/At_the_top_%2851993730062%29.jpg/1280px-At_the_top_%2851993730062%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:At_the_top_(51993730062).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Barkana_Falls%2C_Agumbe_%2851995005709%29.jpg/1280px-Barkana_Falls%2C_Agumbe_%2851995005709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barkana_Falls,_Agumbe_(51995005709).jpg",
+        "license": "CC BY-SA 2.0"
+      }
     ]
   },
   {
@@ -101,18 +160,21 @@
     ],
     "district": "Shivamogga",
     "taluk": "Tirthahalli",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.5236,
     "longitude": 75.0981,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "isOffbeat": true,
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1700,
     "short_description": "Slender 400-foot rainforest cascade shaped like a traditional wooden grain-pounding pestle ('onake') near Agumbe.",
     "detailed_description": "Reached via a thrilling 4 km hike through mossy rainforest trails, Onake Abbi drops vertically down a sheer cliff face with a thrilling top-of-falls viewpoint.",
-    "image": "/images/destinations/onake-abbi-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg/1280px-Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg/1280px-Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Onake_Abbi_Falls.JPG/1280px-Onake_Abbi_Falls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (102 km).",
       "rail": "Udupi (55 km).",
@@ -136,6 +198,22 @@
         "distanceKm": 8,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Onake Abbi Falls (ಒನಕೆ ಅಬ್ಬಿ ಜಲಪಾತ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg/1280px-Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Someshwara%20Wildlife%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Onake_Abbi_Falls.JPG/1280px-Onake_Abbi_Falls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mylittlefinger",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Onake_Abbi_Falls.JPG",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -148,18 +226,23 @@
     ],
     "district": "Hassan",
     "taluk": "Sakleshpur",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.7176,
     "longitude": 75.6873,
-    "category": "Offbeat",
+    "category": "Hill Stations",
     "isOffbeat": true,
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2100,
     "short_description": "Dramatic rainforest viewpoint overlooking Pushpagiri, Kumara Parvatha, and Dodda Betta mountain ranges.",
     "detailed_description": "Located along the quiet forest corridor linking Sakleshpur and Kukke Subramanya, Bisle Beauty Spot frames deep green valleys where clouds swirl past wild elephants.",
-    "image": "/images/destinations/bisle-ghat.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Bisile_ghat_from_view_point.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/Bisile_ghat_from_view_point.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bisle-ReserverForest.jpg/1280px-Bisle-ReserverForest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bisle-ReserverForest.jpg/1280px-Bisle-ReserverForest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Indrella_ampulla%28Mollusca%29.jpg/1280px-Indrella_ampulla%28Mollusca%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (120 km).",
       "rail": "Subrahmanya Road (35 km) or Sakleshpur (50 km).",
@@ -183,6 +266,34 @@
         "distanceKm": 42,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Bisle Ghat (ಬಿಸ್ಲೆ ಘಾಟ್) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Bisile_ghat_from_view_point.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bisle",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bisle-ReserverForest.jpg/1280px-Bisle-ReserverForest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bisle%20Reserve%20Forest",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bisle-ReserverForest.jpg/1280px-Bisle-ReserverForest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manu gangadhar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bisle-ReserverForest.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Indrella_ampulla%28Mollusca%29.jpg/1280px-Indrella_ampulla%28Mollusca%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinay bhat",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indrella_ampulla(Mollusca).jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -195,18 +306,23 @@
     ],
     "district": "Chikkamagaluru",
     "taluk": "Sringeri",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 13.4139,
     "longitude": 75.1828,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "isOffbeat": true,
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Tranquil Malnad hamlet famed for the ancient Rishyashringeshwara rain-god shrine and nearby Sirimane Falls.",
     "detailed_description": "Nestled amidst arecanut groves 9 km from Sringeri, Kigga features an ornate Shivalinga bearing the horn of Sage Rishyashringa and serves as a trailhead toward Narasimha Parvata.",
-    "image": "/images/destinations/kigga.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Peak_pole_Narasimha_Parvatha_Kigga.jpg/1280px-Peak_pole_Narasimha_Parvatha_Kigga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Peak_pole_Narasimha_Parvatha_Kigga.jpg/1280px-Peak_pole_Narasimha_Parvatha_Kigga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Srimane_Falls%2C_Sringeri.jpg/1280px-Srimane_Falls%2C_Sringeri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Narasimha_feet_Narasimha_Parvatha_Kigga.jpg/1280px-Narasimha_feet_Narasimha_Parvatha_Kigga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Peak_pole_Narasimha_Parvatha_Kigga.jpg/1280px-Peak_pole_Narasimha_Parvatha_Kigga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (110 km).",
       "rail": "Udupi (78 km).",
@@ -230,6 +346,34 @@
         "distanceKm": 20,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Kigga (ಕಿಗ್ಗ) in Chikkamagaluru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Peak_pole_Narasimha_Parvatha_Kigga.jpg/1280px-Peak_pole_Narasimha_Parvatha_Kigga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kigga",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Srimane_Falls%2C_Sringeri.jpg/1280px-Srimane_Falls%2C_Sringeri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sirimane%20Falls",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Narasimha_feet_Narasimha_Parvatha_Kigga.jpg/1280px-Narasimha_feet_Narasimha_Parvatha_Kigga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "NithishKWiki",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Narasimha_feet_Narasimha_Parvatha_Kigga.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Peak_pole_Narasimha_Parvatha_Kigga.jpg/1280px-Peak_pole_Narasimha_Parvatha_Kigga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "NithishKWiki",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peak_pole_Narasimha_Parvatha_Kigga.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -241,18 +385,23 @@
     ],
     "district": "Hassan",
     "taluk": "Sakleshpur",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.9182,
     "longitude": 75.7604,
-    "category": "Offbeat",
+    "category": "Historical Places",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Unique eight-pointed star-shaped hilltop stone fort built by Tipu Sultan in 1792 above misty Shiradi Ghat.",
     "detailed_description": "Designed along Vauban European military geometry, Manjarabad Fort's octagonal laterite-and-granite walls conceal rainwater cisterns, powder magazines, and sweeping Western Ghats views.",
-    "image": "/images/destinations/manjarabad-fort.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Manjarabad_Fort_2.jpg/1280px-Manjarabad_Fort_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Manjarabad_Fort_2.jpg/1280px-Manjarabad_Fort_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/In_Manjarabad_fort.jpg/1280px-In_Manjarabad_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Manjarabad_Fort_2.jpg/1280px-Manjarabad_Fort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Manzarabad_Fort_2.jpg/1280px-Manzarabad_Fort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (125 km).",
       "rail": "Sakleshpur Railway Station (6 km).",
@@ -276,6 +425,34 @@
         "distanceKm": 38,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Manjarabad Fort (ಮಂಜರಾಬಾದ್ ಕೋಟೆ) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Manjarabad_Fort_2.jpg/1280px-Manjarabad_Fort_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Manjarabad%20Fort",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/In_Manjarabad_fort.jpg/1280px-In_Manjarabad_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rvsssuman",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_Manjarabad_fort.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Manjarabad_Fort_2.jpg/1280px-Manjarabad_Fort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Aravind K G",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manjarabad_Fort_2.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Manzarabad_Fort_2.jpg/1280px-Manzarabad_Fort_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manzarabad_Fort_2.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -288,18 +465,23 @@
     ],
     "district": "Kodagu",
     "taluk": "Madikeri",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.5484,
     "longitude": 75.7014,
-    "category": "Offbeat",
+    "category": "Hill Stations",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 2600,
     "short_description": "Wind-swept Kodagu ridge above the clouds reached by rugged 4x4 jeep trails across Pushpagiri forests.",
     "detailed_description": "Known locally as Mugilu Pete (Market of Clouds), Mandalpatti offers 360-degree sunrise panoramas over rolling shola hills north of Madikeri.",
-    "image": "/images/destinations/mandalpatti.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mandalpatti_Hills.jpg/1280px-Mandalpatti_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mandalpatti_Hills.jpg/1280px-Mandalpatti_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Western_Ghats_touching_the_sky.jpg/1280px-Western_Ghats_touching_the_sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Two_friends_standing_on_the_edge_of_the_world.jpg/1280px-Two_friends_standing_on_the_edge_of_the_world.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/PA230324_And_suddenly_God_added_lots_of_blue_ps.jpg/1280px-PA230324_And_suddenly_God_added_lots_of_blue_ps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kannur Airport (105 km) or Mysuru Airport (135 km).",
       "rail": "Mysuru Junction (135 km).",
@@ -323,6 +505,34 @@
         "distanceKm": 20,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Mandalpatti (ಮಂಡಲಪಟ್ಟಿ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mandalpatti_Hills.jpg/1280px-Mandalpatti_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pushpagiri%20Wildlife%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Western_Ghats_touching_the_sky.jpg/1280px-Western_Ghats_touching_the_sky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ansuman1994",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Ghats_touching_the_sky.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Two_friends_standing_on_the_edge_of_the_world.jpg/1280px-Two_friends_standing_on_the_edge_of_the_world.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ansuman1994",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_friends_standing_on_the_edge_of_the_world.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/PA230324_And_suddenly_God_added_lots_of_blue_ps.jpg/1280px-PA230324_And_suddenly_God_added_lots_of_blue_ps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vistarphotos",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PA230324_And_suddenly_God_added_lots_of_blue_ps.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -335,18 +545,23 @@
     ],
     "district": "Kodagu",
     "taluk": "Virajpet",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 12.2167,
     "longitude": 75.6089,
-    "category": "Offbeat",
+    "category": "Adventure",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2400,
     "short_description": "Kodagu’s highest peak at 1,748 meters rising from Nalknad Palace through shola meadows and misty ridges.",
     "detailed_description": "A moderately challenging day trek starting near the 18th-century Nalknad Palace in Kakkabe, leading past Big Rock to panoramic ridge views.",
-    "image": "/images/destinations/tadiandamol.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg/1280px-Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg/1280px-Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Shola_tadiandamol.jpg/1280px-Shola_tadiandamol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28138%29.jpg/1280px-Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28138%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28194%29.jpg/1280px-Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kannur Airport (85 km).",
       "rail": "Mysuru Junction (140 km).",
@@ -370,6 +585,34 @@
         "distanceKm": 38,
         "category": "Temples"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Tadiandamol (ತಡಿಯಂಡಮೋಳ್) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg/1280px-Tadiandamol_Trek_25Aug_Pic_3_View_From_Top.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tadiandamol",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Shola_tadiandamol.jpg/1280px-Shola_tadiandamol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "L. Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shola_tadiandamol.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28138%29.jpg/1280px-Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28138%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tadiandamol,_Tadiyantamol_landscape_during_GRV2019_(138).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28194%29.jpg/1280px-Tadiandamol%2C_Tadiyantamol_landscape_during_GRV2019_%28194%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tadiandamol,_Tadiyantamol_landscape_during_GRV2019_(194).jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -382,18 +625,23 @@
     ],
     "district": "Dakshina Kannada",
     "taluk": "Kadaba",
-    "region": "Coastal",
+    "region": "South Karnataka",
     "latitude": 12.6625,
     "longitude": 75.6869,
-    "category": "Offbeat",
+    "category": "Adventure",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2300,
     "short_description": "Legendary 1,712-meter Western Ghats trek rising behind Kukke Subramanya through Bhattaramane and Shesha Parvata.",
     "detailed_description": "Revered as Karnataka’s ultimate endurance ridge climb, Kumara Parvatha transitions from dense rainforest canopy to dramatic exposed volcanic peaks.",
-    "image": "/images/destinations/kumara-parvatha.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Coorg_-_The_Scotland_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4d/Coorg_-_The_Scotland_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/KumaraParvata.jpg/1280px-KumaraParvata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/PushpagiriTop.jpg/1280px-PushpagiriTop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Skyline_of_Pushpagiri_as_seem_from_Indranatheswara_Swamy_temple.JPG/1280px-The_Skyline_of_Pushpagiri_as_seem_from_Indranatheswara_Swamy_temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (108 km).",
       "rail": "Subrahmanya Road (14 km).",
@@ -417,6 +665,34 @@
         "distanceKm": 12,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "Coastal",
+    "imageAlt": "Kumara Parvatha (ಕುಮಾರ ಪರ್ವತ) in Dakshina Kannada, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Coorg_-_The_Scotland_of_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pushpagiri%20(mountain)",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/KumaraParvata.jpg/1280px-KumaraParvata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sujay Kulkarni",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KumaraParvata.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/PushpagiriTop.jpg/1280px-PushpagiriTop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sujay Kulkarni",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PushpagiriTop.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Skyline_of_Pushpagiri_as_seem_from_Indranatheswara_Swamy_temple.JPG/1280px-The_Skyline_of_Pushpagiri_as_seem_from_Indranatheswara_Swamy_temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Archaeo2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Skyline_of_Pushpagiri_as_seem_from_Indranatheswara_Swamy_temple.JPG",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -429,18 +705,23 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Yellapur",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.8592,
     "longitude": 74.7568,
-    "category": "Offbeat",
+    "category": "Waterfalls",
     "isOffbeat": true,
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Two-tiered 200-meter waterfall of the Bedti River roaring down a deep Sahyadri forest canyon near Yellapur.",
     "detailed_description": "Pair Magod Falls with nearby Jenukallu Gudda sunset rock and Kavadikere Lake for a peaceful Uttara Kannada nature retreat.",
-    "image": "/images/destinations/magod-falls.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Magod_Falls_Karnataka.JPG/1280px-Magod_Falls_Karnataka.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Magod_Falls_Karnataka.JPG/1280px-Magod_Falls_Karnataka.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Magod_Falls_Karnataka.JPG/1280px-Magod_Falls_Karnataka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Magod_Falls.jpg/1280px-Magod_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Magod_Falls_Yellapur.JPG/1280px-Magod_Falls_Yellapur.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (85 km).",
       "rail": "Hubballi Junction (85 km).",
@@ -464,6 +745,34 @@
         "distanceKm": 46,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Magod Falls (ಮಾಗೋಡು ಜಲಪಾತ) in Uttara Kannada, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Magod_Falls_Karnataka.JPG/1280px-Magod_Falls_Karnataka.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Magod%20Falls",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Magod_Falls_Karnataka.JPG/1280px-Magod_Falls_Karnataka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Prad.gk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magod_Falls_Karnataka.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Magod_Falls.jpg/1280px-Magod_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Tiruka.yatrika",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magod_Falls.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Magod_Falls_Yellapur.JPG/1280px-Magod_Falls_Yellapur.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "ShrinivasN",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magod_Falls_Yellapur.JPG",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -475,18 +784,23 @@
     ],
     "district": "Shivamogga",
     "taluk": "Soraba",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.4368,
     "longitude": 75.0258,
-    "category": "Offbeat",
+    "category": "Nature and Wildlife",
     "isOffbeat": true,
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1700,
     "short_description": "Serene seasonal wetland sanctuary in Soraba hosting over 200 species of nesting herons, ibises, and storks.",
     "detailed_description": "Encircling Gudavi Lake amid Malnad deciduous groves, wooden viewing towers let birders spot black-headed ibis, white spoonbills, and whistling ducks.",
-    "image": "/images/destinations/gudavi-bird-sanctuary.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/GDV1.jpg/1280px-GDV1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/GDV1.jpg/1280px-GDV1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gudavi_Bird_Sanctuary.jpg/1280px-Gudavi_Bird_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9278.jpg/1280px-Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9278.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9279.jpg/1280px-Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (88 km) or Hubballi Airport (115 km).",
       "rail": "Sagara Jambagaru (42 km).",
@@ -510,6 +824,34 @@
         "distanceKm": 42,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Gudavi Bird Sanctuary (ಗುಡವಿ ಪಕ್ಷಿಧಾಮ) in Shivamogga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/GDV1.jpg/1280px-GDV1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gudavi%20Bird%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Gudavi_Bird_Sanctuary.jpg/1280px-Gudavi_Bird_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shrikanth Hegde",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gudavi_Bird_Sanctuary.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9278.jpg/1280px-Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9278.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "PJeganathan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9278.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9279.jpg/1280px-Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "PJeganathan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southern_plains_gray_langur_Semnopithecus_dussumieri_at_gudavi_birds_sanctuary_JEG9279.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -522,18 +864,23 @@
     ],
     "district": "Uttara Kannada",
     "taluk": "Sirsi",
-    "region": "Malnad",
+    "region": "South Karnataka",
     "latitude": 14.5364,
     "longitude": 75.0169,
-    "category": "Offbeat",
+    "category": "Culture and Festivals",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Karnataka’s oldest recorded temple town and 4th-century capital of the Kadamba dynasty on the Varada River.",
     "detailed_description": "Home to the 9th-century Madhukeshwara Temple, carved stone cot (Shilamantapa), and famous sweet Banavasi pineapples celebrated by poet Pampa.",
-    "image": "/images/destinations/banavasi.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Banavasi_Madhukeshwara_temple.JPG/1280px-Banavasi_Madhukeshwara_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Banavasi_Madhukeshwara_temple.JPG/1280px-Banavasi_Madhukeshwara_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Madhukeshwara_Temple%2C_Banavasi.jpg/1280px-Madhukeshwara_Temple%2C_Banavasi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Madhukeshwara_temple_at_Banavasi_sirsi.JPG/1280px-Madhukeshwara_temple_at_Banavasi_sirsi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Madhukeshwara_temple_at_Banavasi_sirsi_karnataka.JPG/1280px-Madhukeshwara_temple_at_Banavasi_sirsi_karnataka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (105 km).",
       "rail": "Haveri (55 km) or Sagara (48 km).",
@@ -557,6 +904,34 @@
         "distanceKm": 44,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Malnad",
+    "imageAlt": "Banavasi (ಬನವಾಸಿ) in Uttara Kannada, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Banavasi_Madhukeshwara_temple.JPG/1280px-Banavasi_Madhukeshwara_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Banavasi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Madhukeshwara_Temple%2C_Banavasi.jpg/1280px-Madhukeshwara_Temple%2C_Banavasi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Banavasi%20Madhukeshwara%20Temple",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Madhukeshwara_temple_at_Banavasi_sirsi.JPG/1280px-Madhukeshwara_temple_at_Banavasi_sirsi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ajaya.n.g",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madhukeshwara_temple_at_Banavasi_sirsi.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Madhukeshwara_temple_at_Banavasi_sirsi_karnataka.JPG/1280px-Madhukeshwara_temple_at_Banavasi_sirsi_karnataka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ajaya.n.g",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madhukeshwara_temple_at_Banavasi_sirsi_karnataka.JPG",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -572,15 +947,20 @@
     "region": "North Karnataka",
     "latitude": 17.1361,
     "longitude": 76.9056,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1600,
     "short_description": "Ancient Satavahana Buddhist Maha Stupa site and Ashokan rock edicts along the Bhima River.",
     "detailed_description": "At Kanaganahalli near Sannati, archaeologists uncovered the only surviving inscribed limestone portrait of Emperor Ashoka alongside Chandralamba Shakti shrine.",
-    "image": "/images/destinations/sannati.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Watch_towers_at_Gulbarga_Fort.JPG/1280px-Watch_towers_at_Gulbarga_Fort.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Watch_towers_at_Gulbarga_Fort.JPG/1280px-Watch_towers_at_Gulbarga_Fort.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_97.jpg/1280px-3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_97.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_75.jpg/1280px-3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_75.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_57.jpg/1280px-3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_57.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kalaburagi Airport (65 km).",
       "rail": "Nalwar (18 km) or Wadi Junction (30 km).",
@@ -599,6 +979,34 @@
         "distanceKm": 60,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Sannati (ಸನ್ನತಿ) in Kalaburagi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Watch_towers_at_Gulbarga_Fort.JPG/1280px-Watch_towers_at_Gulbarga_Fort.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kalaburagi%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_97.jpg/1280px-3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_97.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site,_Karnataka_India_-_97.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_75.jpg/1280px-3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_75.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site,_Karnataka_India_-_75.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_57.jpg/1280px-3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site%2C_Karnataka_India_-_57.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:3rd_century_BCE_to_7th_century_CE_Sannathi_Sannati_Sonti_ancient_city_archaeological_site,_Karnataka_India_-_57.jpg",
+        "license": "CC0"
+      }
     ]
   },
   {
@@ -614,15 +1022,20 @@
     "region": "North Karnataka",
     "latitude": 15.9369,
     "longitude": 75.7364,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1700,
     "short_description": "6th-century Chalukyan temple complex centered around a crystal-clear natural mountain spring tank.",
     "detailed_description": "Hidden in a shaded banyan valley between Badami and Pattadakal, Mahakuta shelters 15+ early Nagara and Dravida stone shrines fed by the Vishnu Pushkarni spring.",
-    "image": "/images/destinations/mahakuta.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mahakuta_group_of_temples1_at_Mahakuta.jpg/1280px-Mahakuta_group_of_temples1_at_Mahakuta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mahakuta_group_of_temples1_at_Mahakuta.jpg/1280px-Mahakuta_group_of_temples1_at_Mahakuta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/602_CE_Mahakuta_pillar_inscription%2C_Sanskrit%2C_old_Kannada_script%2C_1890_ink_impression_inverted.jpg/1280px-602_CE_Mahakuta_pillar_inscription%2C_Sanskrit%2C_old_Kannada_script%2C_1890_ink_impression_inverted.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Mahakuta_group_of_temples_at_Mahakuta.jpg/1280px-Mahakuta_group_of_temples_at_Mahakuta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mahakuta_group_of_temples1_at_Mahakuta.jpg/1280px-Mahakuta_group_of_temples1_at_Mahakuta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (115 km).",
       "rail": "Badami Railway Station (14 km).",
@@ -646,6 +1059,34 @@
         "distanceKm": 10,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Mahakuta (ಮಹಾಕೂಟ) in Bagalkot, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mahakuta_group_of_temples1_at_Mahakuta.jpg/1280px-Mahakuta_group_of_temples1_at_Mahakuta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mahakuta%20group%20of%20temples",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/602_CE_Mahakuta_pillar_inscription%2C_Sanskrit%2C_old_Kannada_script%2C_1890_ink_impression_inverted.jpg/1280px-602_CE_Mahakuta_pillar_inscription%2C_Sanskrit%2C_old_Kannada_script%2C_1890_ink_impression_inverted.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mahakuta%20Pillar",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Mahakuta_group_of_temples_at_Mahakuta.jpg/1280px-Mahakuta_group_of_temples_at_Mahakuta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi (talk) 03:14, 13 August 2008 (UTC)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahakuta_group_of_temples_at_Mahakuta.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mahakuta_group_of_temples1_at_Mahakuta.jpg/1280px-Mahakuta_group_of_temples1_at_Mahakuta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi (talk) 03:16, 13 August 2008 (UTC)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahakuta_group_of_temples1_at_Mahakuta.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -661,15 +1102,20 @@
     "region": "North Karnataka",
     "latitude": 15.7381,
     "longitude": 75.9711,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1700,
     "short_description": "Red-hilltop Maratha citadel and cliff-carved Kalakaleshwara cave shrine framed by wind turbines.",
     "detailed_description": "Overlooking the plains between Gadag and Badami, Gajendragad pairs a scenic hilltop fort walk with the sacred Dakshina Kashi rock shrine.",
-    "image": "/images/destinations/gajendragad.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Gajendragad_Kalkaleshwara_temple_3.jpg/1280px-Gajendragad_Kalkaleshwara_temple_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Gajendragad_Kalkaleshwara_temple_3.jpg/1280px-Gajendragad_Kalkaleshwara_temple_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gajendragad_Car_festival_Kalakaleshwara_01.jpg/1280px-Gajendragad_Car_festival_Kalakaleshwara_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gajendragad_Fort_photo_1.jpg/1280px-Gajendragad_Fort_photo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Gajendragad_Fort_side_view.JPG/1280px-Gajendragad_Fort_side_view.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (110 km).",
       "rail": "Gadag Junction (55 km).",
@@ -693,6 +1139,34 @@
         "distanceKm": 46,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Gajendragad (ಗಜೇಂದ್ರಗಡ) in Gadag, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Gajendragad_Kalkaleshwara_temple_3.jpg/1280px-Gajendragad_Kalkaleshwara_temple_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gajendragad",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gajendragad_Car_festival_Kalakaleshwara_01.jpg/1280px-Gajendragad_Car_festival_Kalakaleshwara_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gajendragad_Car_festival_Kalakaleshwara_01.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gajendragad_Fort_photo_1.jpg/1280px-Gajendragad_Fort_photo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gajendragad_Fort_photo_1.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Gajendragad_Fort_side_view.JPG/1280px-Gajendragad_Fort_side_view.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gajendragad_Fort_side_view.JPG",
+        "license": "Public domain"
+      }
     ]
   },
   {
@@ -708,15 +1182,20 @@
     "region": "North Karnataka",
     "latitude": 15.5889,
     "longitude": 74.2944,
-    "category": "Offbeat",
+    "category": "Nature and Wildlife",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 2900,
     "short_description": "Pristine Western Ghats sanctuary near Khanapur safeguarding limestone Barapede caves, Mahadayi headwaters, and Vajra Falls.",
     "detailed_description": "Protecting rare Wroughton's free-tailed bats and Bengal tigers along the Goa-Karnataka Sahyadri crest, Bhimgad offers secluded forest treks and ruined Maratha ramparts.",
-    "image": "/images/destinations/bhimgad.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/Otomops_wroughtoni.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/55/Otomops_wroughtoni.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/5/55/Otomops_wroughtoni.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e9/Wroughtons_Free_Tailed_Bat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d9/Wroughton%27s_Free-tailed_Bat_%28Otomops_wroughtoni%29-Pups.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Belagavi Airport (58 km) or Goa Airport (95 km).",
       "rail": "Khanapur (25 km) or Belagavi (48 km).",
@@ -740,6 +1219,34 @@
         "distanceKm": 55,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Bhimgad (ಭೀಮಗಡ ವನ್ಯಜೀವಿ ಅಭಯಾರಣ್ಯ) in Belagavi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Otomops_wroughtoni.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bhimgad%20Wildlife%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Otomops_wroughtoni.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Kalyanvarma",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otomops_wroughtoni.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Wroughtons_Free_Tailed_Bat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Rajesh Puttaswamaiah",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wroughtons_Free_Tailed_Bat.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Wroughton%27s_Free-tailed_Bat_%28Otomops_wroughtoni%29-Pups.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Rajesh Puttaswamaiah",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wroughton%27s_Free-tailed_Bat_(Otomops_wroughtoni)-Pups.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -751,10 +1258,10 @@
     ],
     "district": "Ramanagara",
     "taluk": "Kanakapura",
-    "region": "Bengaluru region",
+    "region": "South Karnataka",
     "latitude": 12.5019,
     "longitude": 77.2914,
-    "category": "Offbeat",
+    "category": "Adventure",
     "isOffbeat": true,
     "best_season": "Winter",
     "budget_level": "budget",
@@ -786,6 +1293,9 @@
         "distanceKm": 22,
         "category": "Heritage"
       }
-    ]
+    ],
+    "subRegion": "Bengaluru region",
+    "imageAlt": "Kabbaladurga (ಕಬ್ಬಾಳದುರ್ಗ) in Ramanagara, Karnataka",
+    "photoCredits": []
   }
 ]

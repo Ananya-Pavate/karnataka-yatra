@@ -1299,7 +1299,7 @@ export default function AdminDashboard() {
                 onChange={(e) => setNewDest({ ...newDest, region: e.target.value })}
                 className="rounded-xl border border-hampi-200 bg-hampi-50 px-3 py-2"
               >
-                {['Coastal', 'Malnad', 'North Karnataka', 'Old Mysore', 'Bengaluru region'].map((r) => (
+                {['North Karnataka', 'South Karnataka'].map((r) => (
                   <option key={r} value={r}>{r}</option>
                 ))}
               </select>

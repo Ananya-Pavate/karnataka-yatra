@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Heart, Star, Navigation } from 'lucide-react';
 import ImageWithFallback from '../common/ImageWithFallback';
 import { useAuth } from '../../context/AuthContext';
+import { formatDisplayName } from '../../utils/formatters';
 
 export default function DestinationCard({ destination }) {
   const { isWishlisted, toggleWishlist } = useAuth();
@@ -71,7 +72,7 @@ export default function DestinationCard({ destination }) {
         <div className="flex items-start justify-between gap-2">
           <div>
             <h3 className="font-serif text-lg font-bold text-hampi-900 group-hover:text-hampi-700">
-              {destination.name}
+              {formatDisplayName(destination.name)}
             </h3>
             <p className="text-xs font-medium text-ghats-700">{destination.name_kn}</p>
           </div>

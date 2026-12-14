@@ -9,17 +9,22 @@
     ],
     "district": "Mysuru",
     "taluk": "Mysuru",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.2958,
     "longitude": 76.6394,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 3500,
     "short_description": "Cultural capital of Karnataka renowned for Amba Vilas Palace, silk sarees, sandalwood, and grand Dasara festivities.",
     "detailed_description": "Mysuru dazzles with Indo-Saracenic palaces, Devaraja Market's vibrant spice alleys, Chamundi Hill panoramas, and illuminated Sunday palace facades.",
-    "image": "/images/destinations/mysuru.jpg",
-    "gallery": [],
+    "image": "/images/hero/mysore-palace.jpg",
+    "gallery": [
+      "/images/hero/mysore-palace.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/56/Mysuru_Montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Seal_of_Karnataka.svg/1280px-Seal_of_Karnataka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Mysuru_Rail_Museum_-_Rail_Bus_-_1.jpg/1280px-Mysuru_Rail_Museum_-_Rail_Bus_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (MYQ, 12 km) or Kempegowda International Airport Bengaluru (175 km).",
       "rail": "Mysuru Junction (MYS) served by Shatabdi, Vande Bharat, and express trains from Bengaluru.",
@@ -50,7 +55,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Mysuru (ಮೈಸೂರು) in Mysuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "/images/hero/mysore-palace.jpg",
+        "photographer": "Verified Local Hero Photo (Wikimedia Commons)",
+        "sourceUrl": "/credits#photo-credits",
+        "license": "Open Licence"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Mysuru_Montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mysore",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Seal_of_Karnataka.svg/1280px-Seal_of_Karnataka.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chief%20Minister%20of%20Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Mysuru_Rail_Museum_-_Rail_Bus_-_1.jpg/1280px-Mysuru_Rail_Museum_-_Rail_Bus_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ingo Mehling",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysuru_Rail_Museum_-_Rail_Bus_-_1.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Srirangapatna",
@@ -61,17 +94,22 @@
     ],
     "district": "Mandya",
     "taluk": "Srirangapatna",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.4216,
     "longitude": 76.6879,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2100,
     "short_description": "River-island fortress town of Tipu Sultan and the 9th-century Sri Ranganathaswamy Temple.",
     "detailed_description": "Encircled by the sacred Kaveri River, Srirangapatna preserves Daria Daulat Bagh summer palace, Gumbaz mausoleum, Colonel Bailey's Dungeon, and Sangama.",
-    "image": "/images/destinations/srirangapatna.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gopuram_of_the_Ranganathaswamy_Temple%2C_Srirangapatna_Karnataka_India.jpg/1280px-Gopuram_of_the_Ranganathaswamy_Temple%2C_Srirangapatna_Karnataka_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gopuram_of_the_Ranganathaswamy_Temple%2C_Srirangapatna_Karnataka_India.jpg/1280px-Gopuram_of_the_Ranganathaswamy_Temple%2C_Srirangapatna_Karnataka_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sri_Ranganathaswami_Temple%2C_Srirangaptna.jpg/1280px-Sri_Ranganathaswami_Temple%2C_Srirangaptna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Kaveri_Atmaveda_Upstream_Srirangapatna_Jul22_A7C_02116.jpg/1280px-Kaveri_Atmaveda_Upstream_Srirangapatna_Jul22_A7C_02116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Laughing_Dove_Srirangapatna_India_Jul22_D72_24583.jpg/1280px-Laughing_Dove_Srirangapatna_India_Jul22_D72_24583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (28 km).",
       "rail": "Srirangapatna Railway Station (S) on the Bengaluru-Mysuru rail line.",
@@ -96,7 +134,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Srirangapatna (ಶ್ರೀರಂಗಪಟ್ಟಣ) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Gopuram_of_the_Ranganathaswamy_Temple%2C_Srirangapatna_Karnataka_India.jpg/1280px-Gopuram_of_the_Ranganathaswamy_Temple%2C_Srirangapatna_Karnataka_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Srirangapatna",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sri_Ranganathaswami_Temple%2C_Srirangaptna.jpg/1280px-Sri_Ranganathaswami_Temple%2C_Srirangaptna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ranganathaswamy%20Temple%2C%20Srirangapatna",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Kaveri_Atmaveda_Upstream_Srirangapatna_Jul22_A7C_02116.jpg/1280px-Kaveri_Atmaveda_Upstream_Srirangapatna_Jul22_A7C_02116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaveri_Atmaveda_Upstream_Srirangapatna_Jul22_A7C_02116.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Laughing_Dove_Srirangapatna_India_Jul22_D72_24583.jpg/1280px-Laughing_Dove_Srirangapatna_India_Jul22_D72_24583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laughing_Dove_Srirangapatna_India_Jul22_D72_24583.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Somanathapura",
@@ -108,7 +174,7 @@
     ],
     "district": "Mysuru",
     "taluk": "Tirumakudal Narsipur",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.2756,
     "longitude": 76.8819,
     "category": "Heritage",
@@ -117,8 +183,13 @@
     "estimatedDailyCostInr": 1800,
     "short_description": "UNESCO World Heritage 13th-century Chennakeshava Temple carved in star-shaped Hoysala soapstone.",
     "detailed_description": "Built in 1258 CE on the banks of the Kaveri, Somanathapura's trikuta shrine exhibits delicate friezes of elephants, cavalry, and Hindu epics.",
-    "image": "/images/destinations/somanathapura.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/13th_century_Keshava_Hindu_temple_site.jpg/1280px-13th_century_Keshava_Hindu_temple_site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/13th_century_Keshava_Hindu_temple_site.jpg/1280px-13th_century_Keshava_Hindu_temple_site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Le_temple_de_Chennakesava_%28Somanathapura%2C_Inde%29_%2814465165685%29.jpg/1280px-Le_temple_de_Chennakesava_%28Somanathapura%2C_Inde%29_%2814465165685%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/View_of_Chennakesava_temple_at_Somanathpura%2C_from_the_porch_entrance.jpg/1280px-View_of_Chennakesava_temple_at_Somanathpura%2C_from_the_porch_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sculptures_at_the_Chennakesava_Temple%2C_Somanathapura%2C_Mysuru%2C_Karnataka%2C_India_%282009%29.jpg/1280px-Sculptures_at_the_Chennakesava_Temple%2C_Somanathapura%2C_Mysuru%2C_Karnataka%2C_India_%282009%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (38 km).",
       "rail": "Mysuru Junction (35 km).",
@@ -143,7 +214,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Somanathapura (ಸೋಮನಾಥಪುರ) in Mysuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/13th_century_Keshava_Hindu_temple_site.jpg/1280px-13th_century_Keshava_Hindu_temple_site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Somanathapura",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Le_temple_de_Chennakesava_%28Somanathapura%2C_Inde%29_%2814465165685%29.jpg/1280px-Le_temple_de_Chennakesava_%28Somanathapura%2C_Inde%29_%2814465165685%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chennakeshava%20Temple%2C%20Somanathapura",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/View_of_Chennakesava_temple_at_Somanathpura%2C_from_the_porch_entrance.jpg/1280px-View_of_Chennakesava_temple_at_Somanathpura%2C_from_the_porch_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vedamurthy J",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Chennakesava_temple_at_Somanathpura,_from_the_porch_entrance.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Sculptures_at_the_Chennakesava_Temple%2C_Somanathapura%2C_Mysuru%2C_Karnataka%2C_India_%282009%29.jpg/1280px-Sculptures_at_the_Chennakesava_Temple%2C_Somanathapura%2C_Mysuru%2C_Karnataka%2C_India_%282009%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Goutamkhandelwal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculptures_at_the_Chennakesava_Temple,_Somanathapura,_Mysuru,_Karnataka,_India_(2009).jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Mandya",
@@ -154,17 +253,22 @@
     ],
     "district": "Mandya",
     "taluk": "Mandya",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.5218,
     "longitude": 76.8951,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1900,
     "short_description": "Lush sugarcane heartland along the Kaveri basin, gateway to Brindavan Gardens and Melkote.",
     "detailed_description": "Known for emerald paddy fields, Kokkare Bellur painted stork sanctuary, and historic irrigation heritage around Krishnarajasagara.",
-    "image": "/images/destinations/mandya.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mandya_bus_stand.jpg/1280px-Mandya_bus_stand.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mandya_bus_stand.jpg/1280px-Mandya_bus_stand.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Yoga_Narasimha_Temple%2C_Melukote_-_during_PHMSTBGP-2020_%28141%29.jpg/1280px-Yoga_Narasimha_Temple%2C_Melukote_-_during_PHMSTBGP-2020_%28141%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mandya%2C_Karnataka_571401%2C_India_-_panoramio.jpg/960px-Mandya%2C_Karnataka_571401%2C_India_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Kaveri_Spate_Mandya_Karnataka_Jul24_A7CR_01964.jpg/1280px-Kaveri_Spate_Mandya_Karnataka_Jul24_A7CR_01964.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (55 km) or Bengaluru Airport (135 km).",
       "rail": "Mandya Railway Station (MYA) on the main Bengaluru-Mysuru corridor.",
@@ -189,7 +293,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Mandya (ಮಂಡ್ಯ) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mandya_bus_stand.jpg/1280px-Mandya_bus_stand.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mandya",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Yoga_Narasimha_Temple%2C_Melukote_-_during_PHMSTBGP-2020_%28141%29.jpg/1280px-Yoga_Narasimha_Temple%2C_Melukote_-_during_PHMSTBGP-2020_%28141%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mandya%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mandya%2C_Karnataka_571401%2C_India_-_panoramio.jpg/960px-Mandya%2C_Karnataka_571401%2C_India_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nattou",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mandya,_Karnataka_571401,_India_-_panoramio.jpg",
+        "license": "CC BY 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Kaveri_Spate_Mandya_Karnataka_Jul24_A7CR_01964.jpg/1280px-Kaveri_Spate_Mandya_Karnataka_Jul24_A7CR_01964.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaveri_Spate_Mandya_Karnataka_Jul24_A7CR_01964.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Shivanasamudra",
@@ -202,17 +334,22 @@
     ],
     "district": "Mandya",
     "taluk": "Malavalli",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.2997,
     "longitude": 77.1773,
-    "category": "Adventure",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2000,
     "short_description": "Twin segmented Kaveri waterfalls—Gaganachukki and Bharachukki—surrounded by misty forested gorges.",
     "detailed_description": "Site of Asia's first hydroelectric power station (1902), Shivanasamudra transforms into thunderous white cascades during the monsoon.",
-    "image": "/images/destinations/shivanasamudra.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gagana_Chukki_%281%29.jpg/1280px-Gagana_Chukki_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gagana_Chukki_%281%29.jpg/1280px-Gagana_Chukki_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Madyaranga_Ranganatha_temple.JPG/1280px-Madyaranga_Ranganatha_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Coracles%2C_Karnataka.jpg/1280px-Coracles%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Shivanasamudra_falls%2C_Karnataka.jpg/1280px-Shivanasamudra_falls%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (75 km) or Bengaluru Airport (165 km).",
       "rail": "Maddur (60 km) or Mysuru (80 km).",
@@ -237,7 +374,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Shivanasamudra (ಶಿವನಸಮುದ್ರ) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gagana_Chukki_%281%29.jpg/1280px-Gagana_Chukki_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shivanasamudra%20Falls",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Madyaranga_Ranganatha_temple.JPG/1280px-Madyaranga_Ranganatha_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ranganathaswamy%20Temple%2C%20Shivanasamudra",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Coracles%2C_Karnataka.jpg/1280px-Coracles%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nikhilb239",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coracles,_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Shivanasamudra_falls%2C_Karnataka.jpg/1280px-Shivanasamudra_falls%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nikhilb239",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shivanasamudra_falls,_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Melkote",
@@ -249,17 +414,22 @@
     ],
     "district": "Mandya",
     "taluk": "Pandavapura",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.6606,
     "longitude": 76.6476,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1700,
     "short_description": "Hilltop Srivaishnava temple town famed for Yoga Narasimha shrine, Raya Gopura, and stepwell kalyanis.",
     "detailed_description": "Perched on Yadugiri Hills, Melkote boasts ancient stone tanks (Akka-Thangi Kola), Cheluvanarayana Swamy Temple, and iconic temple-style Puliyogare.",
-    "image": "/images/destinations/melkote.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Melukotetemple.jpg/1280px-Melukotetemple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Melukotetemple.jpg/1280px-Melukotetemple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/82/Yali_pillars_in_a_dilapidated_mantapa_at_Melkote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ornate_pillared_mantapa_in_Cheluva_Narayanaswamy_temple_at_Melkote.jpg/1280px-Ornate_pillared_mantapa_in_Cheluva_Narayanaswamy_temple_at_Melkote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Melkote_kalyani.jpg/1280px-Melkote_kalyani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (65 km).",
       "rail": "Pandavapura (25 km) or Mandya (36 km).",
@@ -284,7 +454,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Melkote (ಮೇಲುಕೋಟೆ) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Melukotetemple.jpg/1280px-Melukotetemple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Melukote",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Yali_pillars_in_a_dilapidated_mantapa_at_Melkote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Dineshkannambadi at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yali_pillars_in_a_dilapidated_mantapa_at_Melkote.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ornate_pillared_mantapa_in_Cheluva_Narayanaswamy_temple_at_Melkote.jpg/1280px-Ornate_pillared_mantapa_in_Cheluva_Narayanaswamy_temple_at_Melkote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ornate_pillared_mantapa_in_Cheluva_Narayanaswamy_temple_at_Melkote.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Melkote_kalyani.jpg/1280px-Melkote_kalyani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Arun.cv17",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melkote_kalyani.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Tumakuru",
@@ -295,17 +493,22 @@
     ],
     "district": "Tumakuru",
     "taluk": "Tumakuru",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.3379,
     "longitude": 77.1173,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2100,
     "short_description": "Monolith-dotted district headquarters known for Siddaganga Math, Goravanahalli, and hill treks.",
     "detailed_description": "Surrounded by granite hillocks and sacred groves, Tumakuru serves as the base for trekking Siddara Betta, Devarayanadurga, and Madhugiri.",
-    "image": "/images/destinations/tumakuru.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/24/Tumkur_Montage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/24/Tumkur_Montage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Shivagange_near_bengaluru.jpg/1280px-Shivagange_near_bengaluru.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/24/Tumkur_Montage.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/City_Central_Library_Tumkur.jpg/1280px-City_Central_Library_Tumkur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kempegowda International Airport Bengaluru (85 km).",
       "rail": "Tumakuru Railway Station (TK) with frequent suburban & express trains from Bengaluru.",
@@ -330,7 +533,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Tumakuru (ತುಮಕೂರು) in Tumakuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Tumkur_Montage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tumkur",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Shivagange_near_bengaluru.jpg/1280px-Shivagange_near_bengaluru.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tumakuru%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Tumkur_Montage.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "AkshayAnand",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tumkur_Montage.png",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/City_Central_Library_Tumkur.jpg/1280px-City_Central_Library_Tumkur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ahmed Nisar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_Central_Library_Tumkur.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Siddara Betta",
@@ -342,7 +573,7 @@
     ],
     "district": "Tumakuru",
     "taluk": "Koratagere",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.5535,
     "longitude": 77.2725,
     "category": "Adventure",
@@ -351,8 +582,10 @@
     "estimatedDailyCostInr": 1600,
     "short_description": "Mystical rocky hill with natural caves, medicinal herbs, and a hilltop Shiva shrine popular with trekkers.",
     "detailed_description": "Historically frequented by Siddha sages, Siddara Betta combines steep stone steps, narrow cave passages, and panoramic views of Koratagere plains.",
-    "image": "/images/destinations/siddara-betta.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Arsikere_%285%29.jpg/1280px-Arsikere_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Arsikere_%285%29.jpg/1280px-Arsikere_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (90 km).",
       "rail": "Tumakuru Railway Station (34 km).",
@@ -377,7 +610,17 @@
         "category": "Hill Stations"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Siddara Betta (ಸಿದ್ಧರ ಬೆಟ್ಟ) in Tumakuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Arsikere_%285%29.jpg/1280px-Arsikere_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Arsikere",
+        "license": "Wikimedia Commons"
+      }
+    ]
   },
   {
     "name": "Hassan",
@@ -389,7 +632,7 @@
     ],
     "district": "Hassan",
     "taluk": "Hassan",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.0033,
     "longitude": 76.1004,
     "category": "Heritage",
@@ -398,8 +641,13 @@
     "estimatedDailyCostInr": 2700,
     "short_description": "Gateway to the Hoysala architectural triangle of Belur, Halebidu, and Shravanabelagola.",
     "detailed_description": "Named after Goddess Hasanamba whose temple opens once a year during Deepavali, Hassan sits comfortably between Malnad coffee hills and Hoysala plains.",
-    "image": "/images/destinations/hassan.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hassanaamba_park%2C_Hassan_%282026%29_04.jpg/1280px-Hassanaamba_park%2C_Hassan_%282026%29_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hassanaamba_park%2C_Hassan_%282026%29_04.jpg/1280px-Hassanaamba_park%2C_Hassan_%282026%29_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Bahubali_sravanabelagola_heritageplace.jpg/1280px-Bahubali_sravanabelagola_heritageplace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hassan_India.JPG/1280px-Hassan_India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hassan%2C_Karnataka%2C_India%3B_young_women_fetching_water_Wellcome_L0073328.jpg/1280px-Hassan%2C_Karnataka%2C_India%3B_young_women_fetching_water_Wellcome_L0073328.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (125 km) or Mangaluru Airport (170 km).",
       "rail": "Hassan Junction (HAS) connected to Bengaluru, Mysuru, and Mangaluru.",
@@ -430,7 +678,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Hassan (ಹಾಸನ) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hassanaamba_park%2C_Hassan_%282026%29_04.jpg/1280px-Hassanaamba_park%2C_Hassan_%282026%29_04.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hassan%2C%20Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Bahubali_sravanabelagola_heritageplace.jpg/1280px-Bahubali_sravanabelagola_heritageplace.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hassan%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hassan_India.JPG/1280px-Hassan_India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "BishkekRocks",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hassan_India.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hassan%2C_Karnataka%2C_India%3B_young_women_fetching_water_Wellcome_L0073328.jpg/1280px-Hassan%2C_Karnataka%2C_India%3B_young_women_fetching_water_Wellcome_L0073328.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Wikimedia Commons contributor",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hassan,_Karnataka,_India;_young_women_fetching_water_Wellcome_L0073328.jpg",
+        "license": "CC BY 4.0"
+      }
+    ]
   },
   {
     "name": "Belur",
@@ -442,7 +718,7 @@
     ],
     "district": "Hassan",
     "taluk": "Belur",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.1623,
     "longitude": 75.8606,
     "category": "Heritage",
@@ -451,8 +727,13 @@
     "estimatedDailyCostInr": 2800,
     "short_description": "UNESCO World Heritage Chennakeshava Temple built by Hoysala King Vishnuvardhana along the Yagachi River.",
     "detailed_description": "Commissioned in 1117 CE and taking 103 years to complete, Belur's Chennakeshava complex is celebrated for its Madanika bracket sculptures and gravity-defying pillar.",
-    "image": "/images/destinations/belur.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Belur_street_towards_Chennakesava_temple.JPG/1280px-Belur_street_towards_Chennakesava_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Belur_street_towards_Chennakesava_temple.JPG/1280px-Belur_street_towards_Chennakesava_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/195-Belur_constituency.svg/1280px-195-Belur_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5d/Sculptures_at_the_Chennakesava_Temple%2C_Belur%2C_Hassan%2C_Karnataka%2C_India_%282009%29_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e3/Sculptures_at_the_Chennakesava_Temple%2C_Belur%2C_Hassan%2C_Karnataka%2C_India_%282009%29_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Mangaluru Airport (155 km) or Mysuru Airport (155 km).",
       "rail": "Hassan Junction (38 km).",
@@ -477,7 +758,35 @@
         "category": "Hill Stations"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Belur (ಬೇಲೂರು) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Belur_street_towards_Chennakesava_temple.JPG/1280px-Belur_street_towards_Chennakesava_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Belur%2C%20Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/195-Belur_constituency.svg/1280px-195-Belur_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Belur%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Sculptures_at_the_Chennakesava_Temple%2C_Belur%2C_Hassan%2C_Karnataka%2C_India_%282009%29_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Gagan.G.C",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculptures_at_the_Chennakesava_Temple,_Belur,_Hassan,_Karnataka,_India_(2009)_5.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Sculptures_at_the_Chennakesava_Temple%2C_Belur%2C_Hassan%2C_Karnataka%2C_India_%282009%29_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Gagan.G.C",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculptures_at_the_Chennakesava_Temple,_Belur,_Hassan,_Karnataka,_India_(2009)_6.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Halebidu",
@@ -490,7 +799,7 @@
     ],
     "district": "Hassan",
     "taluk": "Belur",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.2131,
     "longitude": 75.9942,
     "category": "Heritage",
@@ -499,8 +808,13 @@
     "estimatedDailyCostInr": 2600,
     "short_description": "12th-century Hoysala capital famed for the twin-shrined UNESCO Hoysaleswara Temple and giant Nandi monoliths.",
     "detailed_description": "Dwarasamudra's Hoysaleswara and Kedareshwara temples feature unbroken stone bands of mythical makaras, dancers, and intricate lathe-carved pillars.",
-    "image": "/images/destinations/halebidu.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Profile_of_Kedareshwara_Temple_in_Halebidu1.jpg/1280px-Profile_of_Kedareshwara_Temple_in_Halebidu1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Profile_of_Kedareshwara_Temple_in_Halebidu1.jpg/1280px-Profile_of_Kedareshwara_Temple_in_Halebidu1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Profile_of_the_Parshvanatha_basadi_%281133_AD%29_at_Halebidu.JPG/1280px-Profile_of_the_Parshvanatha_basadi_%281133_AD%29_at_Halebidu.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hoysaleshwara_temple_in_Monsoon.JPG/1280px-Hoysaleshwara_temple_in_Monsoon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/An_entrance_into_the_Hoysaleshwara_temple_in_Halebidu.jpg/1280px-An_entrance_into_the_Hoysaleshwara_temple_in_Halebidu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (150 km).",
       "rail": "Hassan Junction (31 km) or Banavara (28 km).",
@@ -525,7 +839,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Halebidu (ಹಳೇಬೀಡು) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Profile_of_Kedareshwara_Temple_in_Halebidu1.jpg/1280px-Profile_of_Kedareshwara_Temple_in_Halebidu1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kedareshwara%20Temple%2C%20Halebidu",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Profile_of_the_Parshvanatha_basadi_%281133_AD%29_at_Halebidu.JPG/1280px-Profile_of_the_Parshvanatha_basadi_%281133_AD%29_at_Halebidu.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jain%20temples%2C%20Halebidu",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Hoysaleshwara_temple_in_Monsoon.JPG/1280px-Hoysaleshwara_temple_in_Monsoon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Karthikbs23",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoysaleshwara_temple_in_Monsoon.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/An_entrance_into_the_Hoysaleshwara_temple_in_Halebidu.jpg/1280px-An_entrance_into_the_Hoysaleshwara_temple_in_Halebidu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anks.manuja",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:An_entrance_into_the_Hoysaleshwara_temple_in_Halebidu.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Shravanabelagola",
@@ -538,17 +880,22 @@
     ],
     "district": "Hassan",
     "taluk": "Channarayapatna",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.8576,
     "longitude": 76.4879,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Sacred Jain pilgrimage site crowned by the 57-foot monolithic statue of Lord Bahubali atop Vindhyagiri Hill.",
     "detailed_description": "Carved in 981 CE under Ganga commander Chavundaraya, the towering Gommateshwara monolith stands 650 rock-cut steps above Chandragiri and Kalyani pond.",
-    "image": "/images/destinations/shravanabelagola.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Shravanabelagola_Hillview.jpg/1280px-Shravanabelagola_Hillview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Shravanabelagola_Hillview.jpg/1280px-Shravanabelagola_Hillview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/193-Shravanabelagola_constituency.svg/1280px-193-Shravanabelagola_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/cc/Tyagada_Brahmadeva_Pillar_at_Shravanabelagola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tyagada_Brahmadeva_Pillar_at_Shravanabelagola_2018_%281%29.jpg/1280px-Tyagada_Brahmadeva_Pillar_at_Shravanabelagola_2018_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (165 km) or Mysuru Airport (95 km).",
       "rail": "Shravanabelagola Railway Station (SBGZ, 2 km) on the Hassan-Bengaluru line.",
@@ -573,7 +920,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Shravanabelagola (ಶ್ರವಣಬೆಳಗೊಳ) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Shravanabelagola_Hillview.jpg/1280px-Shravanabelagola_Hillview.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shravanabelagola",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/193-Shravanabelagola_constituency.svg/1280px-193-Shravanabelagola_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shravanabelagola%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Tyagada_Brahmadeva_Pillar_at_Shravanabelagola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "B. Lewis Rice",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tyagada_Brahmadeva_Pillar_at_Shravanabelagola.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tyagada_Brahmadeva_Pillar_at_Shravanabelagola_2018_%281%29.jpg/1280px-Tyagada_Brahmadeva_Pillar_at_Shravanabelagola_2018_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tyagada_Brahmadeva_Pillar_at_Shravanabelagola_2018_(1).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Bandipur",
@@ -585,17 +960,22 @@
     ],
     "district": "Chamarajanagar",
     "taluk": "Gundlupet",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 11.6664,
     "longitude": 76.6292,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "luxury",
     "estimatedDailyCostInr": 7500,
     "short_description": "Premier Nilgiri Biosphere tiger reserve home to wild elephants, Bengal tigers, gaurs, and teak forests.",
     "detailed_description": "Once the royal hunting reserve of the Maharaja of Mysuru, Bandipur offers morning and evening jeep safaris through dry deciduous forests bordering Kabini and Mudumalai.",
-    "image": "/images/destinations/bandipur.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/81/NClark-2017-1-15.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/81/NClark-2017-1-15.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Prince_in_the_Jungle_crop.jpg/1280px-Prince_in_the_Jungle_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Bandipur_fires_2019.jpg/1280px-Bandipur_fires_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4b/Bandipur_-_Karnataka_%284860641860%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (70 km) or Coimbatore Airport (120 km).",
       "rail": "Mysuru Junction (80 km).",
@@ -620,7 +1000,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Bandipur (ಬಂಡೀಪುರ) in Chamarajanagar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/NClark-2017-1-15.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bandipur%20Rural%20Municipality",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Prince_in_the_Jungle_crop.jpg/1280px-Prince_in_the_Jungle_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bandipur%20National%20Park",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Bandipur_fires_2019.jpg/1280px-Bandipur_fires_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/2019%20Bandipur%20forest%20fires",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Bandipur_-_Karnataka_%284860641860%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Basheer Olakara",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bandipur_-_Karnataka_(4860641860).jpg",
+        "license": "CC BY 2.0"
+      }
+    ]
   },
   {
     "name": "Nagarhole",
@@ -632,17 +1040,22 @@
     ],
     "district": "Kodagu",
     "taluk": "Virajpet",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.0314,
     "longitude": 76.1208,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "luxury",
     "estimatedDailyCostInr": 8500,
     "short_description": "Dense rosewood and bamboo forests bordering Kabini Reservoir, famed for black panthers, tigers, and elephant herds.",
     "detailed_description": "Nagarhole National Park bridges Kodagu and Mysuru with pristine streams, boat safaris on the Kabini backwaters, and world-class eco-lodges.",
-    "image": "/images/destinations/nagarhole.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/27/Bengal_Tiger_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/27/Bengal_Tiger_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Axis_axis_%28Nagarhole%2C_2010%29.jpg/1280px-Axis_axis_%28Nagarhole%2C_2010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Brahminy_Kite_Perched_Prey_Kabini_Nagarhole_Dec21_D72_21603.jpg/1280px-Brahminy_Kite_Perched_Prey_Kabini_Nagarhole_Dec21_D72_21603.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Osprey_Perched_Fish_Nagarhole_Dec21_D72_21409.jpg/1280px-Osprey_Perched_Fish_Nagarhole_Dec21_D72_21409.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (95 km) or Kannur Airport (115 km).",
       "rail": "Mysuru Junction (95 km).",
@@ -668,7 +1081,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Nagarhole (ನಾಗರಹೊಳೆ) in Kodagu, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Bengal_Tiger_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nagarhole%20National%20Park",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Axis_axis_%28Nagarhole%2C_2010%29.jpg/1280px-Axis_axis_%28Nagarhole%2C_2010%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Yathin S Krishnappa",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Axis_axis_(Nagarhole,_2010).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Brahminy_Kite_Perched_Prey_Kabini_Nagarhole_Dec21_D72_21603.jpg/1280px-Brahminy_Kite_Perched_Prey_Kabini_Nagarhole_Dec21_D72_21603.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brahminy_Kite_Perched_Prey_Kabini_Nagarhole_Dec21_D72_21603.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Osprey_Perched_Fish_Nagarhole_Dec21_D72_21409.jpg/1280px-Osprey_Perched_Fish_Nagarhole_Dec21_D72_21409.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osprey_Perched_Fish_Nagarhole_Dec21_D72_21409.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "BR Hills",
@@ -681,17 +1122,22 @@
     ],
     "district": "Chamarajanagar",
     "taluk": "Yelandur",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 11.9936,
     "longitude": 77.1419,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 4200,
     "short_description": "Unique ecological bridge connecting the Eastern and Western Ghats with cliffside Biligiriranganatha Temple.",
     "detailed_description": "Home to the Soliga indigenous community, shola grasslands, Dodda Sampige (2000-year-old champak tree), and thriving tiger and leopard habitats.",
-    "image": "/images/destinations/br-hills.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Hokkubare_Honnebare_peaks_BR_Hills.jpeg/1280px-Hokkubare_Honnebare_peaks_BR_Hills.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Hokkubare_Honnebare_peaks_BR_Hills.jpeg/1280px-Hokkubare_Honnebare_peaks_BR_Hills.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Branch_PO_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00053.jpg/1280px-Branch_PO_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00053.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Delonix_regia_-_Gulmohars_Blooming_Entrance_K_Gudi_Camp_BR_Hills_May24_A7CR_00050.jpg/1280px-Delonix_regia_-_Gulmohars_Blooming_Entrance_K_Gudi_Camp_BR_Hills_May24_A7CR_00050.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Lake_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00054.jpg/1280px-Lake_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00054.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (85 km).",
       "rail": "Chamarajanagar (45 km) or Mysuru (90 km).",
@@ -716,7 +1162,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "BR Hills (ಬಿ.ಆರ್. ಹಿಲ್ಸ್ (ಬಿಳಿಗಿರಿರಂಗನ ಬೆಟ್ಟ)) in Chamarajanagar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Hokkubare_Honnebare_peaks_BR_Hills.jpeg/1280px-Hokkubare_Honnebare_peaks_BR_Hills.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Biligiriranga%20Hills",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Branch_PO_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00053.jpg/1280px-Branch_PO_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00053.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Branch_PO_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00053.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Delonix_regia_-_Gulmohars_Blooming_Entrance_K_Gudi_Camp_BR_Hills_May24_A7CR_00050.jpg/1280px-Delonix_regia_-_Gulmohars_Blooming_Entrance_K_Gudi_Camp_BR_Hills_May24_A7CR_00050.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Delonix_regia_-_Gulmohars_Blooming_Entrance_K_Gudi_Camp_BR_Hills_May24_A7CR_00050.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Lake_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00054.jpg/1280px-Lake_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00054.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_K_Gudi_BR_Hills_Karnataka_May24_A7CR_00054.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Ranganathittu",
@@ -727,17 +1201,22 @@
     ],
     "district": "Mandya",
     "taluk": "Srirangapatna",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.4244,
     "longitude": 76.6563,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Karnataka's largest bird sanctuary across six Kaveri river islets teeming with painted storks and mugger crocodiles.",
     "detailed_description": "Guided rowboat rides glide past rocky river islands where pelicans, spoonbills, river terns, and fruit bats nest alongside basking marsh crocodiles.",
-    "image": "/images/destinations/ranganathittu.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Spot-billed_Pelican_Rising_Flight_Ranganathittu_Feb24_D72_26266.jpg/1280px-Spot-billed_Pelican_Rising_Flight_Ranganathittu_Feb24_D72_26266.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Spot-billed_Pelican_Rising_Flight_Ranganathittu_Feb24_D72_26266.jpg/1280px-Spot-billed_Pelican_Rising_Flight_Ranganathittu_Feb24_D72_26266.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/81/Bar-headed_Geese_in_Magadi_lake_by_Samad_Kottur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Bill_Top_Eurasian_Spoonbill_Ranganathittu_Karnataka_Jan24_A7C_09155.jpg/1280px-Bill_Top_Eurasian_Spoonbill_Ranganathittu_Karnataka_Jan24_A7C_09155.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Eurasian_Spoonbill_Walking_Ranganathittu_Karnataka_Jan24_A7C_09151.jpg/1280px-Eurasian_Spoonbill_Walking_Ranganathittu_Karnataka_Jan24_A7C_09151.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (28 km).",
       "rail": "Srirangapatna (5 km) or Mysuru Junction (18 km).",
@@ -762,7 +1241,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Ranganathittu (ರಂಗನತಿಟ್ಟು ಪಕ್ಷಿಧಾಮ) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Spot-billed_Pelican_Rising_Flight_Ranganathittu_Feb24_D72_26266.jpg/1280px-Spot-billed_Pelican_Rising_Flight_Ranganathittu_Feb24_D72_26266.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ranganathittu%20Bird%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Bar-headed_Geese_in_Magadi_lake_by_Samad_Kottur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bird%20sanctuaries%20and%20conservation%20reserves%20in%20Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Bill_Top_Eurasian_Spoonbill_Ranganathittu_Karnataka_Jan24_A7C_09155.jpg/1280px-Bill_Top_Eurasian_Spoonbill_Ranganathittu_Karnataka_Jan24_A7C_09155.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bill_Top_Eurasian_Spoonbill_Ranganathittu_Karnataka_Jan24_A7C_09155.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Eurasian_Spoonbill_Walking_Ranganathittu_Karnataka_Jan24_A7C_09151.jpg/1280px-Eurasian_Spoonbill_Walking_Ranganathittu_Karnataka_Jan24_A7C_09151.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eurasian_Spoonbill_Walking_Ranganathittu_Karnataka_Jan24_A7C_09151.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Kabini Backwaters",
@@ -774,17 +1281,22 @@
     ],
     "district": "Mysuru",
     "taluk": "Heggadadevanakote",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 11.9415,
     "longitude": 76.3324,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Summer",
     "budget_level": "luxury",
     "estimatedDailyCostInr": 9500,
     "short_description": "World-renowned wildlife photography destination famous for Asiatic elephant congregations and melanistic leopards.",
     "detailed_description": "Along the southern edge of Nagarhole, Kabini Reservoir's receding summer shoreline attracts hundreds of elephants, dholes, and iconic big cats.",
-    "image": "/images/destinations/kabini-backwaters.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kabani_River.jpg/1280px-Kabani_River.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kabani_River.jpg/1280px-Kabani_River.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Harangi_Reservoir%2C_Coorg.jpg/1280px-Harangi_Reservoir%2C_Coorg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Tusker-KabiniBackwaters.jpg/1280px-Tusker-KabiniBackwaters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Antarasante_Kabini_Backwaters.jpg/1280px-Antarasante_Kabini_Backwaters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (65 km).",
       "rail": "Mysuru Junction (75 km).",
@@ -809,7 +1321,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Kabini Backwaters (ಕಬಿನಿ ಹಿನ್ನೀರು) in Mysuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kabani_River.jpg/1280px-Kabani_River.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kabini%20River",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Harangi_Reservoir%2C_Coorg.jpg/1280px-Harangi_Reservoir%2C_Coorg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Harangi%20Dam",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Tusker-KabiniBackwaters.jpg/1280px-Tusker-KabiniBackwaters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manu gangadhar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tusker-KabiniBackwaters.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Antarasante_Kabini_Backwaters.jpg/1280px-Antarasante_Kabini_Backwaters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Arron Menezes",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antarasante_Kabini_Backwaters.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Chamundi Hills",
@@ -820,17 +1360,22 @@
     ],
     "district": "Mysuru",
     "taluk": "Mysuru",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.2753,
     "longitude": 76.6701,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1600,
     "short_description": "Sacred 1,000-step hilltop temple overlooking Mysuru city with a monumental 17th-century granite Nandi.",
     "detailed_description": "Guardian deity of the Mysuru Wadiyars, Sri Chamundeshwari Temple crowns the 1,065m hill with sweeping views of Karanji Lake and Mysore Palace.",
-    "image": "/images/destinations/chamundi-hills.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/J.C.Nagar_Welcome_Board_to_Chamundi_Hills.jpg/1280px-J.C.Nagar_Welcome_Board_to_Chamundi_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/J.C.Nagar_Welcome_Board_to_Chamundi_Hills.jpg/1280px-J.C.Nagar_Welcome_Board_to_Chamundi_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Chamundeshwari_Temple_Mysore.jpg/1280px-Chamundeshwari_Temple_Mysore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/55/Chamundi_Hills_Mysore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Brahna_kumaris_Museum_Chamundi_Hills.jpg/1280px-Brahna_kumaris_Museum_Chamundi_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (15 km).",
       "rail": "Mysuru Junction (13 km).",
@@ -855,7 +1400,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Chamundi Hills (ಚಾಮುಂಡಿ ಬೆಟ್ಟ) in Mysuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/J.C.Nagar_Welcome_Board_to_Chamundi_Hills.jpg/1280px-J.C.Nagar_Welcome_Board_to_Chamundi_Hills.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chamundi%20Hills",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Chamundeshwari_Temple_Mysore.jpg/1280px-Chamundeshwari_Temple_Mysore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chamundeshwari%20Temple",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Chamundi_Hills_Mysore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Amarrg at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chamundi_Hills_Mysore.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Brahna_kumaris_Museum_Chamundi_Hills.jpg/1280px-Brahna_kumaris_Museum_Chamundi_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Prof tpms",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brahna_kumaris_Museum_Chamundi_Hills.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Talakadu",
@@ -867,7 +1440,7 @@
     ],
     "district": "Mysuru",
     "taluk": "Tirumakudal Narsipur",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.1897,
     "longitude": 77.0287,
     "category": "Heritage",
@@ -876,8 +1449,13 @@
     "estimatedDailyCostInr": 1900,
     "short_description": "Mystical buried-in-sand Panchalinga temples on a sweeping bend of the Kaveri River.",
     "detailed_description": "Over 30 ancient Ganga and Chola temples—including Vaidyanatheswara and Keerthi Narayana—rest amidst rolling golden river dunes and coracle rides.",
-    "image": "/images/destinations/talakadu.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Vaidyeshvara_Temple_%281000_AD%29_at_Talakad.JPG/1280px-Vaidyeshvara_Temple_%281000_AD%29_at_Talakad.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Vaidyeshvara_Temple_%281000_AD%29_at_Talakad.JPG/1280px-Vaidyeshvara_Temple_%281000_AD%29_at_Talakad.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Jhal_mudhi_%28Bhelpuri%29%2C_Talakadu%2C_Karnataka.jpg/1280px-Jhal_mudhi_%28Bhelpuri%29%2C_Talakadu%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/A_Temple_in_Talakadu.jpg/1280px-A_Temple_in_Talakadu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/TalakaduTemple1.jpg/1280px-TalakaduTemple1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Mysuru Airport (48 km).",
       "rail": "Mysuru Junction (50 km).",
@@ -902,7 +1480,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Talakadu (ತಲಕಾಡು) in Mysuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Vaidyeshvara_Temple_%281000_AD%29_at_Talakad.JPG/1280px-Vaidyeshvara_Temple_%281000_AD%29_at_Talakad.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Talakadu",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Jhal_mudhi_%28Bhelpuri%29%2C_Talakadu%2C_Karnataka.jpg/1280px-Jhal_mudhi_%28Bhelpuri%29%2C_Talakadu%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "psubhashish",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jhal_mudhi_(Bhelpuri),_Talakadu,_Karnataka.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/A_Temple_in_Talakadu.jpg/1280px-A_Temple_in_Talakadu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "రవిచంద్ర",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Temple_in_Talakadu.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/TalakaduTemple1.jpg/1280px-TalakaduTemple1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "రవిచంద్ర",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:TalakaduTemple1.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Devarayanadurga",
@@ -915,7 +1521,7 @@
     ],
     "district": "Tumakuru",
     "taluk": "Tumakuru",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.3749,
     "longitude": 77.2116,
     "category": "Hill Stations",
@@ -924,8 +1530,13 @@
     "estimatedDailyCostInr": 1700,
     "short_description": "Breezy rocky hill station near Tumakuru famous for twin Narasimha temples and Namada Chilume spring.",
     "detailed_description": "Elevated at 1,204 meters amidst scrub forest, Devarayanadurga offers misty hairpin drives, ancient fort gates, and a natural rock spring.",
-    "image": "/images/destinations/devarayanadurga.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Yoga_Narasimha_Temple_Devarayanadurga.JPG/1280px-Yoga_Narasimha_Temple_Devarayanadurga.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Yoga_Narasimha_Temple_Devarayanadurga.JPG/1280px-Yoga_Narasimha_Temple_Devarayanadurga.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1b/Rising_Sun_-_Devarayanadurga%2C_Karnataka%2C_South_West_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rhesus_macaques_in_Devarayanadurga%2C_July_2013.jpg/1280px-Rhesus_macaques_in_Devarayanadurga%2C_July_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Rhesus_macaques_in_Devarayanadurga%2C_July_2013_%281%29.jpg/1280px-Rhesus_macaques_in_Devarayanadurga%2C_July_2013_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (80 km).",
       "rail": "Tumakuru Railway Station (16 km).",
@@ -950,7 +1561,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Devarayanadurga (ದೇವರಾಯನದುರ್ಗ) in Tumakuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Yoga_Narasimha_Temple_Devarayanadurga.JPG/1280px-Yoga_Narasimha_Temple_Devarayanadurga.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Devarayanadurga",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Rising_Sun_-_Devarayanadurga%2C_Karnataka%2C_South_West_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Pradeep Kumbhashi from Bangalore, INDIA",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rising_Sun_-_Devarayanadurga,_Karnataka,_South_West_India.jpg",
+        "license": "CC BY 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rhesus_macaques_in_Devarayanadurga%2C_July_2013.jpg/1280px-Rhesus_macaques_in_Devarayanadurga%2C_July_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sunnya343",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhesus_macaques_in_Devarayanadurga,_July_2013.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Rhesus_macaques_in_Devarayanadurga%2C_July_2013_%281%29.jpg/1280px-Rhesus_macaques_in_Devarayanadurga%2C_July_2013_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sunnya343",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhesus_macaques_in_Devarayanadurga,_July_2013_(1).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Madhugiri Monolith",
@@ -962,7 +1601,7 @@
     ],
     "district": "Tumakuru",
     "taluk": "Madhugiri",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.6587,
     "longitude": 77.2073,
     "category": "Adventure",
@@ -971,8 +1610,13 @@
     "estimatedDailyCostInr": 1700,
     "short_description": "Asia's second-largest monolithic granite rock crowned by a 17th-century steep fort trek.",
     "detailed_description": "Rising 3,930 feet above sea level, Madhugiri Fort challenges trekkers with exhilarating rock-cut steps, stone bastions, and sweeping Deccan vistas.",
-    "image": "/images/destinations/madhugiri-monolith.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/012_035_Ile_Mingan_Niapiscau.jpg/1280px-012_035_Ile_Mingan_Niapiscau.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/012_035_Ile_Mingan_Niapiscau.jpg/1280px-012_035_Ile_Mingan_Niapiscau.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/63/Madhugiri_Fort_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Beat_the_vertigo%2CMadhugiri.jpg/1280px-Beat_the_vertigo%2CMadhugiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Madhugiri_Hills.jpg/1280px-Madhugiri_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (95 km).",
       "rail": "Tumakuru Railway Station (43 km).",
@@ -997,7 +1641,35 @@
         "category": "Wildlife"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Madhugiri Monolith (ಮಧುಗಿರಿ ಏಕಶಿಲಾ ಬೆಟ್ಟ) in Tumakuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/012_035_Ile_Mingan_Niapiscau.jpg/1280px-012_035_Ile_Mingan_Niapiscau.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Monolith",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Madhugiri_Fort_1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Madhugiri",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Beat_the_vertigo%2CMadhugiri.jpg/1280px-Beat_the_vertigo%2CMadhugiri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manoj M Shenoy",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beat_the_vertigo,Madhugiri.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Madhugiri_Hills.jpg/1280px-Madhugiri_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Thymitesh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madhugiri_Hills.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Chitradurga Fort",
@@ -1010,17 +1682,22 @@
     ],
     "district": "Chitradurga",
     "taluk": "Chitradurga",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 14.2194,
     "longitude": 76.3959,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2100,
     "short_description": "Seven-ringed granite hill fortress of the Nayakas celebrated for Onake Obavva's legendary courage.",
     "detailed_description": "Built across boulder-strewn hills between the 11th and 18th centuries, Chitradurga Fort features 19 gateways, ingenious rainwater harvesting tanks, and 18 temples.",
-    "image": "/images/destinations/chitradurga-fort.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg/1280px-1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg/1280px-1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/GALIMANTAPA.jpg/1280px-GALIMANTAPA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ramparts_of_the_Fort%2C_Chitradurga.jpg/1280px-Ramparts_of_the_Fort%2C_Chitradurga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ancient_pillar_in_Chitradurga_fort_Image_%286%29%2C_Karnataka%2C_India.jpg/1280px-Ancient_pillar_in_Chitradurga_fort_Image_%286%29%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Shivamogga Airport (105 km) or Bengaluru Airport (225 km).",
       "rail": "Chitradurga Railway Station (CTA, 3 km).",
@@ -1045,7 +1722,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "Old Mysore",
+    "imageAlt": "Chitradurga Fort (ಚಿತ್ರದುರ್ಗ ಕೋಟೆ) in Chitradurga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg/1280px-1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chitradurga%20Fort",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/GALIMANTAPA.jpg/1280px-GALIMANTAPA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chitradurga",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ramparts_of_the_Fort%2C_Chitradurga.jpg/1280px-Ramparts_of_the_Fort%2C_Chitradurga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dixon, Henry",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramparts_of_the_Fort,_Chitradurga.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Ancient_pillar_in_Chitradurga_fort_Image_%286%29%2C_Karnataka%2C_India.jpg/1280px-Ancient_pillar_in_Chitradurga_fort_Image_%286%29%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancient_pillar_in_Chitradurga_fort_Image_(6),_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Namdroling Monastery (Bylakuppe)",
@@ -1058,16 +1763,21 @@
     ],
     "district": "Mysuru",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.4307,
     "longitude": 75.9675,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Major Tibetan Buddhist monastery and Golden Temple complex located near Kushalnagar in Bylakuppe.",
     "detailed_description": "Founded by Penor Rinpoche, Namdroling Monastery showcases ornate Tibetan murals, prayer wheels, and golden Buddha statues in the Bylakuppe settlement.",
-    "image": "/images/destinations/namdroling-monastery-bylakuppe.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Namrodoling_Monastery_Bylakuppe2.jpg/1280px-Namrodoling_Monastery_Bylakuppe2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Namrodoling_Monastery_Bylakuppe2.jpg/1280px-Namrodoling_Monastery_Bylakuppe2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3e/Zangdopelri_Temple_of_Namdroling_Monastery_in_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Namrodoling_Monastery_Bylakuppe2.jpg/1280px-Namrodoling_Monastery_Bylakuppe2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fe/Namdroling_Monastery_dome.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1088,6 +1798,34 @@
         "distanceKm": 6,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Namdroling Monastery (Bylakuppe) (ನಾಮ್‌ಡ್ರೋಲಿಂಗ್ ಮಠ (ಬೈಲಕುಪ್ಪೆ)) in Mysuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Namrodoling_Monastery_Bylakuppe2.jpg/1280px-Namrodoling_Monastery_Bylakuppe2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Namdroling%20Monastery",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Zangdopelri_Temple_of_Namdroling_Monastery_in_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bylakuppe",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Namrodoling_Monastery_Bylakuppe2.jpg/1280px-Namrodoling_Monastery_Bylakuppe2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Namrodoling_Monastery_Bylakuppe2.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Namdroling_Monastery_dome.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Fameleaf",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Namdroling_Monastery_dome.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1101,16 +1839,21 @@
     ],
     "district": "Mandya",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.4217,
     "longitude": 76.5728,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Symmetrical terrace gardens constructed below the historic Krishna Raja Sagara dam across the Kaveri.",
     "detailed_description": "Laid out across terraced lawns and illuminated fountain channels beside the KRS reservoir, Brindavan Gardens sits northwest of Mysuru.",
-    "image": "/images/destinations/brindavan-gardens.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Brindavan_Gardens.JPG/1280px-Brindavan_Gardens.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Brindavan_Gardens.JPG/1280px-Brindavan_Gardens.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Krishna_raja_sagara_dam.JPG/1280px-Krishna_raja_sagara_dam.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Brindavan_Gardens_%28Image_1%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg/1280px-Brindavan_Gardens_%28Image_1%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Brindavan_Gardens_%28Image_2%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg/1280px-Brindavan_Gardens_%28Image_2%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1131,6 +1874,34 @@
         "distanceKm": 15,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Brindavan Gardens (KRS) (ಬೃಂದಾವನ ಉದ್ಯಾನವನ (ಕೆಆರ್‌ಎಸ್)) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Brindavan_Gardens.JPG/1280px-Brindavan_Gardens.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Brindavan%20Gardens",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Krishna_raja_sagara_dam.JPG/1280px-Krishna_raja_sagara_dam.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Krishna%20Raja%20Sagara",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Brindavan_Gardens_%28Image_1%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg/1280px-Brindavan_Gardens_%28Image_1%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brindavan_Gardens_(Image_1),_Krishna_Raja_Sagara,_Mandya,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Brindavan_Gardens_%28Image_2%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg/1280px-Brindavan_Gardens_%28Image_2%29%2C_Krishna_Raja_Sagara%2C_Mandya%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brindavan_Gardens_(Image_2),_Krishna_Raja_Sagara,_Mandya,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1143,16 +1914,21 @@
     ],
     "district": "Mysuru",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.1199,
     "longitude": 76.6836,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Ancient temple town on the Kapila river bank known for the historic Srikanteshwara Temple.",
     "detailed_description": "Revered as Dakshina Kashi, Nanjangud features a Dravidian temple complex with towering gopurams beside the Kabini-Kapila confluence.",
-    "image": "/images/destinations/nanjangud.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Nanjangud_Taluk_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/98/Nanjangud_Taluk_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Srikanteshvara_Temple%2C_Nanjangud.JPG/1280px-Srikanteshvara_Temple%2C_Nanjangud.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/214-Nanjangud_constituency.svg/1280px-214-Nanjangud_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Sri_Srikanteswara_Swamy_Temple%2CNanjangud%2C_Karnataka_02.jpg/1280px-Sri_Srikanteswara_Swamy_Temple%2CNanjangud%2C_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1173,6 +1949,34 @@
         "distanceKm": 23,
         "category": "Temples"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Nanjangud (ನಂಜನಗೂಡು) in Mysuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Nanjangud_Taluk_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nanjangud",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Srikanteshvara_Temple%2C_Nanjangud.JPG/1280px-Srikanteshvara_Temple%2C_Nanjangud.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Srikanteshwara%20Temple%2C%20Nanjangud",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/214-Nanjangud_constituency.svg/1280px-214-Nanjangud_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nanjangud%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Sri_Srikanteswara_Swamy_Temple%2CNanjangud%2C_Karnataka_02.jpg/1280px-Sri_Srikanteswara_Swamy_Temple%2CNanjangud%2C_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Srikanteswara_Swamy_Temple,Nanjangud,_Karnataka_02.jpg",
+        "license": "CC0"
+      }
     ]
   },
   {
@@ -1185,16 +1989,21 @@
     ],
     "district": "Mandya",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.2155,
     "longitude": 77.0819,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Quiet Mandya village celebrated as a community-protected nesting sanctuary for painted storks and pelicans.",
     "detailed_description": "Located near Maddur along the Shimsha river basin, villagers in Kokkrebellur shelter migratory spot-billed pelicans and painted storks among courtyard trees.",
-    "image": "/images/destinations/kokkrebellur.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kokkare_Bellur_Pelicans.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kokkare_Bellur_Pelicans.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Painted_storks_resting.jpg/1280px-Painted_storks_resting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Indian_Myna.JPG/1280px-Indian_Myna.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Painted_Stork_%40_Kokkrebellur.jpg/1280px-Painted_Stork_%40_Kokkrebellur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1215,6 +2024,34 @@
         "distanceKm": 32,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Kokkrebellur (ಕೊಕ್ಕರೆಬೆಳ್ಳೂರು) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kokkare_Bellur_Pelicans.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kokrebellur",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Painted_storks_resting.jpg/1280px-Painted_storks_resting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Siddharthsrinivasan87",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Painted_storks_resting.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Indian_Myna.JPG/1280px-Indian_Myna.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "T G Santosh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Myna.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Painted_Stork_%40_Kokkrebellur.jpg/1280px-Painted_Stork_%40_Kokkrebellur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ss2787",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Painted_Stork_@_Kokkrebellur.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1227,16 +2064,21 @@
     ],
     "district": "Chamarajanagar",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.0365,
     "longitude": 77.5931,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Sacred forested hill range and pilgrimage center dedicated to Lord Male Mahadeshwara.",
     "detailed_description": "Surrounded by deciduous Eastern Ghats forest in Chamarajanagar district, MM Hills draws pilgrims and nature lovers alike.",
-    "image": "/images/destinations/male-mahadeshwara-hills.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Male_Mahadeswara_temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/90/Male_Mahadeswara_temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/A_view_of_M_M_Hills_Wildlife_Sanctuary.jpg/1280px-A_view_of_M_M_Hills_Wildlife_Sanctuary.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/da/A_forested_valley_adjoining_MM_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Malai_Mahadeshwara_Hills%2C_2.jpg/1280px-Malai_Mahadeshwara_Hills%2C_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1252,6 +2094,34 @@
         "distanceKm": 65,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Male Mahadeshwara Hills (ಮಲೆ ಮಹದೇಶ್ವರ ಬೆಟ್ಟ) in Chamarajanagar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Male_Mahadeswara_temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Male%20Mahadeshwara%20Hills",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/A_view_of_M_M_Hills_Wildlife_Sanctuary.jpg/1280px-A_view_of_M_M_Hills_Wildlife_Sanctuary.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Male%20Mahadeshwara%20Wildlife%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/A_forested_valley_adjoining_MM_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Tumkurameen",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_forested_valley_adjoining_MM_Hills.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Malai_Mahadeshwara_Hills%2C_2.jpg/1280px-Malai_Mahadeshwara_Hills%2C_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Prof tpms",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malai_Mahadeshwara_Hills,_2.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1264,7 +2134,7 @@
     ],
     "district": "Chamarajanagar",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 11.7166,
     "longitude": 76.8199,
     "category": "Hill Stations",
@@ -1272,8 +2142,13 @@
     "budget_level": "budget",
     "short_description": "Mist-draped peak inside Bandipur National Park topped by the ancient Venugopalaswamy Temple.",
     "detailed_description": "The highest peak in the Bandipur core zone, known for cool hill winds, rolling grasslands, and frequent morning fog.",
-    "image": "/images/destinations/himavad-gopalaswamy-betta.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gopalswamy_Betta.jpg/1280px-Gopalswamy_Betta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gopalswamy_Betta.jpg/1280px-Gopalswamy_Betta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/14/Kudremukh_TheHorseFace.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sri_Himavad_Gopalaswamy_Hill%2C_Bandipur%2C_Gundalpet%2C_Karnataka%2C_South_India%2C_South_Asia.jpg/1280px-Sri_Himavad_Gopalaswamy_Hill%2C_Bandipur%2C_Gundalpet%2C_Karnataka%2C_South_India%2C_South_Asia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Himavad_Gopalaswamy_Betta_%28Gopalaswamy_Hills%29.jpg/1280px-Himavad_Gopalaswamy_Betta_%28Gopalaswamy_Hills%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1289,6 +2164,34 @@
         "distanceKm": 18,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Himavad Gopalaswamy Betta (ಹಿಮವದ್ ಗೋಪಾಲಸ್ವಾಮಿ ಬೆಟ್ಟ) in Chamarajanagar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gopalswamy_Betta.jpg/1280px-Gopalswamy_Betta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gopalaswamy%20Hills",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Kudremukh_TheHorseFace.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/List%20of%20peaks%20in%20the%20Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sri_Himavad_Gopalaswamy_Hill%2C_Bandipur%2C_Gundalpet%2C_Karnataka%2C_South_India%2C_South_Asia.jpg/1280px-Sri_Himavad_Gopalaswamy_Hill%2C_Bandipur%2C_Gundalpet%2C_Karnataka%2C_South_India%2C_South_Asia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "User: (WT-shared) Jobycv2k3 at  wts wikivoyage",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Himavad_Gopalaswamy_Hill,_Bandipur,_Gundalpet,_Karnataka,_South_India,_South_Asia.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Himavad_Gopalaswamy_Betta_%28Gopalaswamy_Hills%29.jpg/1280px-Himavad_Gopalaswamy_Betta_%28Gopalaswamy_Hills%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "athulvis",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Himavad_Gopalaswamy_Betta_(Gopalaswamy_Hills).jpg",
+        "license": "CC0"
+      }
     ]
   },
   {
@@ -1302,16 +2205,21 @@
     ],
     "district": "Hassan",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.8204,
     "longitude": 76.0604,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Expansive reservoir across the Hemavathi river at Gorur near Hassan, offering serene lakeside sunsets.",
     "detailed_description": "Located near Hassan town and adjacent to Shettihalli submerged church backwaters during monsoon season.",
-    "image": "/images/destinations/hemavathi-dam.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Hemavathi_water_suppy_canal.JPG/1280px-Hemavathi_water_suppy_canal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Hemavathi_water_suppy_canal.JPG/1280px-Hemavathi_water_suppy_canal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Hemavathi_Dam%2CArakalagud._Hassan.jpg/1280px-Hemavathi_Dam%2CArakalagud._Hassan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/View_from_the_Hemavathi_Reservoir_%2C_Shettihalli_Rosary_Church_%2C_Hassan_03.jpg/1280px-View_from_the_Hemavathi_Reservoir_%2C_Shettihalli_Rosary_Church_%2C_Hassan_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/In_the_reflections_of_Hemavathi_-_Shettihalli_Rosary_Church_%2C_Hassan_06.jpg/1280px-In_the_reflections_of_Hemavathi_-_Shettihalli_Rosary_Church_%2C_Hassan_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1332,6 +2240,34 @@
         "distanceKm": 38,
         "category": "Hill Stations"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Hemavathi Dam (Gorur) (ಹೇಮಾವತಿ ಅಣೆಕಟ್ಟು (ಗೊರೂರು)) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Hemavathi_water_suppy_canal.JPG/1280px-Hemavathi_water_suppy_canal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Siddarth.P.Raj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hemavathi_water_suppy_canal.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Hemavathi_Dam%2CArakalagud._Hassan.jpg/1280px-Hemavathi_Dam%2CArakalagud._Hassan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "PP Yoonus",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hemavathi_Dam,Arakalagud._Hassan.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/View_from_the_Hemavathi_Reservoir_%2C_Shettihalli_Rosary_Church_%2C_Hassan_03.jpg/1280px-View_from_the_Hemavathi_Reservoir_%2C_Shettihalli_Rosary_Church_%2C_Hassan_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Bikashrd",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_the_Hemavathi_Reservoir_,_Shettihalli_Rosary_Church_,_Hassan_03.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/In_the_reflections_of_Hemavathi_-_Shettihalli_Rosary_Church_%2C_Hassan_06.jpg/1280px-In_the_reflections_of_Hemavathi_-_Shettihalli_Rosary_Church_%2C_Hassan_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Bikashrd",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:In_the_reflections_of_Hemavathi_-_Shettihalli_Rosary_Church_,_Hassan_06.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1343,7 +2279,7 @@
     ],
     "district": "Hassan",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.0956,
     "longitude": 76.0209,
     "category": "Heritage",
@@ -1351,8 +2287,13 @@
     "budget_level": "budget",
     "short_description": "12th-century Hoysala Chatushkuta stone temple dedicated to Goddess Lakshmi beside a quiet village lake.",
     "detailed_description": "Constructed in 1113 CE under King Vishnuvardhana, Doddagaddavalli represents the rare four-shrine early Hoysala style.",
-    "image": "/images/destinations/doddagaddavalli.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/1113_CE_Lakshmi_Devi_temple%2C_Doddagaddavalli_Karnataka.jpg/1280px-1113_CE_Lakshmi_Devi_temple%2C_Doddagaddavalli_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/1113_CE_Lakshmi_Devi_temple%2C_Doddagaddavalli_Karnataka.jpg/1280px-1113_CE_Lakshmi_Devi_temple%2C_Doddagaddavalli_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Entrance_to_Lakshmi_Devi_Temple_at_Doddagaddavalli.jpg/1280px-Entrance_to_Lakshmi_Devi_Temple_at_Doddagaddavalli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Close_up_view_of_shrines_at_Lakshmi_Devi_temple_complex_at_Doddagaddavalli.JPG/1280px-Close_up_view_of_shrines_at_Lakshmi_Devi_temple_complex_at_Doddagaddavalli.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Primary_Gate_of_Lakshmi_Devi_Temple%2C_Doddagaddavalli.jpg/1280px-Primary_Gate_of_Lakshmi_Devi_Temple%2C_Doddagaddavalli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1373,6 +2314,34 @@
         "distanceKm": 26,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Doddagaddavalli (ದೊಡ್ಡಗದ್ದವಳ್ಳಿ) in Hassan, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/1113_CE_Lakshmi_Devi_temple%2C_Doddagaddavalli_Karnataka.jpg/1280px-1113_CE_Lakshmi_Devi_temple%2C_Doddagaddavalli_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lakshmi%20Devi%20Temple%2C%20Doddagaddavalli",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Entrance_to_Lakshmi_Devi_Temple_at_Doddagaddavalli.jpg/1280px-Entrance_to_Lakshmi_Devi_Temple_at_Doddagaddavalli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shriram Swaminathan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_to_Lakshmi_Devi_Temple_at_Doddagaddavalli.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Close_up_view_of_shrines_at_Lakshmi_Devi_temple_complex_at_Doddagaddavalli.JPG/1280px-Close_up_view_of_shrines_at_Lakshmi_Devi_temple_complex_at_Doddagaddavalli.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Close_up_view_of_shrines_at_Lakshmi_Devi_temple_complex_at_Doddagaddavalli.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Primary_Gate_of_Lakshmi_Devi_Temple%2C_Doddagaddavalli.jpg/1280px-Primary_Gate_of_Lakshmi_Devi_Temple%2C_Doddagaddavalli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Bikashrd",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Primary_Gate_of_Lakshmi_Devi_Temple,_Doddagaddavalli.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1385,16 +2354,21 @@
     ],
     "district": "Chitradurga",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 14.1704,
     "longitude": 76.405,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Breezy hill-station reserve south of Chitradurga featuring wind-swept peaks, forest trails, and wildlife.",
     "detailed_description": "Named after an ancient saint and home to colonial-era forest bungalow remnants high above Chitradurga plateau.",
-    "image": "/images/destinations/jogimatti.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jogimatti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jogimatti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jogimatti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e1/Jogimatti_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Sunset_%40_Jogimatti_Forest_Peak_%2839371609131%29.jpg/1280px-Sunset_%40_Jogimatti_Forest_Peak_%2839371609131%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1410,6 +2384,34 @@
         "distanceKm": 9,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Jogimatti (ಜೋಗಿಮಟ್ಟಿ ವನ್ಯಜೀವಿ ಧಾಮ) in Chitradurga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jogimatti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jogimatti",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jogimatti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Nikhil0000711",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jogimatti.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Jogimatti_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Nikhil0000711",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jogimatti_view.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Sunset_%40_Jogimatti_Forest_Peak_%2839371609131%29.jpg/1280px-Sunset_%40_Jogimatti_Forest_Peak_%2839371609131%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Hari K  Patibanda",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_@_Jogimatti_Forest_Peak_(39371609131).jpg",
+        "license": "CC BY 2.0"
+      }
     ]
   },
   {
@@ -1422,16 +2424,21 @@
     ],
     "district": "Chitradurga",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.8884,
     "longitude": 76.4892,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Century-old dam built across the Vedavathi river between two hills near Hiriyur.",
     "detailed_description": "Constructed by the Wadiyar rulers of Mysuru, forming an emerald reservoir known locally as Mari Kanive.",
-    "image": "/images/destinations/vani-vilas-sagara.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Maharani_Vani_Vilasa_with_grandson_Jayachamarajendra_Wadiyar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/50/Maharani_Vani_Vilasa_with_grandson_Jayachamarajendra_Wadiyar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/2/21/R_Ganesh%2C_Shathavadhani.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Vani_vilas_sagar_dam%2C_hiriyur%2C_Karnataka.jpg/1280px-Vani_vilas_sagar_dam%2C_hiriyur%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Vani_vilas_sagar_dam%2C_hiriyur_Karnataka.jpg/1280px-Vani_vilas_sagar_dam%2C_hiriyur_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1447,6 +2454,34 @@
         "distanceKm": 42,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Vani Vilas Sagara (ವಾಣಿ ವಿಲಾಸ ಸಾಗರ) in Chitradurga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Maharani_Vani_Vilasa_with_grandson_Jayachamarajendra_Wadiyar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kempananjammanni%20Devi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/R_Ganesh%2C_Shathavadhani.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shatavadhani%20Ganesh",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Vani_vilas_sagar_dam%2C_hiriyur%2C_Karnataka.jpg/1280px-Vani_vilas_sagar_dam%2C_hiriyur%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Singhv796",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vani_vilas_sagar_dam,_hiriyur,_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Vani_vilas_sagar_dam%2C_hiriyur_Karnataka.jpg/1280px-Vani_vilas_sagar_dam%2C_hiriyur_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Singhv796",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vani_vilas_sagar_dam,_hiriyur_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1459,16 +2494,20 @@
     ],
     "district": "Chitradurga",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 14.2145,
     "longitude": 76.3948,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Historic hill-slope shrine and subterranean granite cave chambers near Chitradurga.",
     "detailed_description": "Part of the Chandravalli archaeological valley featuring rocky passages and shrines carved beneath boulders.",
-    "image": "/images/destinations/ankali-mutt.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pre-_Historic_Site%2CChitradurga.JPG/1280px-Pre-_Historic_Site%2CChitradurga.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pre-_Historic_Site%2CChitradurga.JPG/1280px-Pre-_Historic_Site%2CChitradurga.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Pillar_in_Chitradurga_Fort%2C_Karnataka%2C_India.jpg/1280px-Pillar_in_Chitradurga_Fort%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hindu_temple_and_market_road_ruins_inside_Chitradurga_fort.jpg/1280px-Hindu_temple_and_market_road_ruins_inside_Chitradurga_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1484,6 +2523,28 @@
         "distanceKm": 3,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Ankali Mutt (ಅಂಕಲಿ ಮಠ (ಚಿತ್ರದುರ್ಗ)) in Chitradurga, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pre-_Historic_Site%2CChitradurga.JPG/1280px-Pre-_Historic_Site%2CChitradurga.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chandravalli",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Pillar_in_Chitradurga_Fort%2C_Karnataka%2C_India.jpg/1280px-Pillar_in_Chitradurga_Fort%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Haneeshkm",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pillar_in_Chitradurga_Fort,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hindu_temple_and_market_road_ruins_inside_Chitradurga_fort.jpg/1280px-Hindu_temple_and_market_road_ruins_inside_Chitradurga_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hindu_temple_and_market_road_ruins_inside_Chitradurga_fort.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1495,7 +2556,7 @@
     ],
     "district": "Tumakuru",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.9522,
     "longitude": 77.1101,
     "category": "Adventure",
@@ -1503,8 +2564,13 @@
     "budget_level": "budget",
     "short_description": "Eight-gated granite hill fort near Kunigal offering arched stone gateways and misty sunrise summits.",
     "detailed_description": "Fortified originally under Kempe Gowda and Tipu Sultan, known popularly as Uttari Betta.",
-    "image": "/images/destinations/hutridurga.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Huthridurga_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Huthridurga_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hutridurga_2.jpg/1280px-Hutridurga_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Hutridurga_3.jpg/1280px-Hutridurga_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Hutridurga_7.jpg/1280px-Hutridurga_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1525,6 +2591,34 @@
         "distanceKm": 28,
         "category": "Temples"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Hutridurga (ಹುತ್ರಿದುರ್ಗ (ಉತ್ತರಿ ಬೆಟ್ಟ)) in Tumakuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Huthridurga_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hutridurga",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hutridurga_2.jpg/1280px-Hutridurga_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gopakumar V R",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hutridurga_2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Hutridurga_3.jpg/1280px-Hutridurga_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gopakumar V R",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hutridurga_3.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Hutridurga_7.jpg/1280px-Hutridurga_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gopakumar V R",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hutridurga_7.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1537,16 +2631,21 @@
     ],
     "district": "Tumakuru",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.976,
     "longitude": 76.8712,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Major Veerashaiva pilgrimage shrine dedicated to saint Tontada Siddalingeshwara in Tumakuru district.",
     "detailed_description": "Located near Kunigal along NH-75 with sculpted temple towers and deep heritage links to Karnataka’s Vachana tradition.",
-    "image": "/images/destinations/yediyur-siddalingeshwara.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Yediyuru_siddhalingeshwara_swamy_trmple_01.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_trmple_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Yediyuru_siddhalingeshwara_swamy_trmple_01.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_trmple_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Yediyuru_siddhalingeshwara_swamy_temple_10.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_temple_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Yediyuru_siddhalingeshwara_swamy_temple_11.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_temple_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Yediyuru_siddhalingeshwara_swamy_temple_16.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_temple_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1562,6 +2661,34 @@
         "distanceKm": 28,
         "category": "Adventure"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Yediyur Siddalingeshwara (ಯಡಿಯೂರು ಶ್ರೀ ಸಿದ್ಧಲಿಂಗೇಶ್ವರ ಸ್ವಾಮಿ ದೇವಸ್ಥಾನ) in Tumakuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Yediyuru_siddhalingeshwara_swamy_trmple_01.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_trmple_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Yediyur%20Siddhalingeshwara%20Swamy%20Temple",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Yediyuru_siddhalingeshwara_swamy_temple_10.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_temple_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Akshatha Inamdar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yediyuru_siddhalingeshwara_swamy_temple_10.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Yediyuru_siddhalingeshwara_swamy_temple_11.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_temple_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Akshatha Inamdar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yediyuru_siddhalingeshwara_swamy_temple_11.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Yediyuru_siddhalingeshwara_swamy_temple_16.jpg/1280px-Yediyuru_siddhalingeshwara_swamy_temple_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Akshatha Inamdar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yediyuru_siddhalingeshwara_swamy_temple_16.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1573,7 +2700,7 @@
     ],
     "district": "Mandya",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 12.5074,
     "longitude": 76.6976,
     "category": "Adventure",
@@ -1581,8 +2708,13 @@
     "budget_level": "budget",
     "short_description": "Twin rocky hillocks rising above sugarcane fields and Tonnur Lake near Pandavapura.",
     "detailed_description": "Popular granite ridge outlook in Mandya district close to the ancient Melkote temple route.",
-    "image": "/images/destinations/kunti-betta.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/KuntiBetta01.jpg/1280px-KuntiBetta01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/KuntiBetta01.jpg/1280px-KuntiBetta01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/59/Pandavapura_lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/KuntiBetta01.jpg/1280px-KuntiBetta01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Stone_Dino.JPG/1280px-Stone_Dino.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1603,6 +2735,34 @@
         "distanceKm": 18,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Kunti Betta (ಕುಂತಿ ಬೆಟ್ಟ) in Mandya, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/KuntiBetta01.jpg/1280px-KuntiBetta01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kunti%20Betta",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Pandavapura_lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pandavapura",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/KuntiBetta01.jpg/1280px-KuntiBetta01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Prashanth shivanna",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KuntiBetta01.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Stone_Dino.JPG/1280px-Stone_Dino.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayraghavendra",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_Dino.JPG",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1614,7 +2774,7 @@
     ],
     "district": "Tumakuru",
     "taluk": "",
-    "region": "Old Mysore",
+    "region": "South Karnataka",
     "latitude": 13.5978,
     "longitude": 77.2072,
     "category": "Adventure",
@@ -1622,8 +2782,13 @@
     "budget_level": "budget",
     "short_description": "17th-century stone fortress overlooking rugged hills and reservoirs near Koratagere.",
     "detailed_description": "Features intact watchtowers, water ponds, and serene temple structures atop granite terraces.",
-    "image": "/images/destinations/channarayana-durga.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Channarayanadurga1.jpg/1280px-Channarayanadurga1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Channarayanadurga1.jpg/1280px-Channarayanadurga1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E0%B2%9A%E0%B3%86%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%B0%E0%B2%BE%E0%B2%AF%E0%B2%A8_%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97.jpg/1280px-%E0%B2%9A%E0%B3%86%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%B0%E0%B2%BE%E0%B2%AF%E0%B2%A8_%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Channarayana_durga2.jpg/1280px-Channarayana_durga2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Channarayana_durga6.jpg/1280px-Channarayana_durga6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1643,6 +2808,34 @@
         "name": "Devarayanadurga",
         "distanceKm": 24,
         "category": "Hill Stations"
+      }
+    ],
+    "subRegion": "Old Mysore",
+    "imageAlt": "Channarayana Durga (ಚನ್ನರಾಯನ ದುರ್ಗ) in Tumakuru, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Channarayanadurga1.jpg/1280px-Channarayanadurga1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Channarayana%20Durga",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E0%B2%9A%E0%B3%86%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%B0%E0%B2%BE%E0%B2%AF%E0%B2%A8_%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97.jpg/1280px-%E0%B2%9A%E0%B3%86%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%B0%E0%B2%BE%E0%B2%AF%E0%B2%A8_%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sheshajoshi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B2%9A%E0%B3%86%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%B0%E0%B2%BE%E0%B2%AF%E0%B2%A8_%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Channarayana_durga2.jpg/1280px-Channarayana_durga2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Channarayana_durga2.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Channarayana_durga6.jpg/1280px-Channarayana_durga6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Channarayana_durga6.jpg",
+        "license": "CC BY-SA 3.0"
       }
     ]
   }

@@ -5,21 +5,13 @@
 // ==============================================================================
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Landmark, Trees, Umbrella, Mountain, Sparkles, Compass, ArrowRight, Quote } from 'lucide-react';
+import { ArrowRight, Quote } from 'lucide-react';
 import api from '../../api/client';
 import SmartSearchBar from '../../components/search/SmartSearchBar';
 import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
-
-const CATEGORIES = [
-  { name: 'Heritage', icon: Landmark, desc: 'Hampi, Badami & Hoysala temples', color: 'bg-amber-50 text-amber-900 border-amber-200' },
-  { name: 'Wildlife', icon: Trees, desc: 'Bandipur, Nagarhole & Kabini', color: 'bg-ghats-50 text-ghats-900 border-ghats-100' },
-  { name: 'Beaches', icon: Umbrella, desc: 'Gokarna, Malpe & Karwar', color: 'bg-sky-50 text-sky-900 border-sky-200' },
-  { name: 'Hill Stations', icon: Mountain, desc: 'Coorg, Chikmagaluru & Agumbe', color: 'bg-emerald-50 text-emerald-900 border-emerald-200' },
-  { name: 'Temples', icon: Sparkles, desc: 'Udupi, Kollur & Shravanabelagola', color: 'bg-orange-50 text-orange-900 border-orange-200' },
-  { name: 'Adventure', icon: Compass, desc: 'Dandeli rafting & Kudremukh treks', color: 'bg-stone-100 text-hampi-900 border-hampi-200' },
-];
+import RegionalExplorer from '../../components/home/RegionalExplorer';
 
 const TESTIMONIALS = [
   {
@@ -122,37 +114,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6 Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="flex items-end justify-between mb-6">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-ghats-700">Curated Themes</p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-hampi-900">
-              Explore by Experience
-            </h2>
-          </div>
-          <Link to="/destinations" className="text-sm font-semibold text-hampi-700 hover:text-hampi-900 flex items-center gap-1">
-            All Places <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {CATEGORIES.map((cat) => {
-            const Icon = cat.icon;
-            return (
-              <Link
-                key={cat.name}
-                to={`/destinations?category=${encodeURIComponent(cat.name)}`}
-                className={`rounded-2xl border p-4 transition hover:-translate-y-1 hover:shadow-md ${cat.color}`}
-              >
-                <Icon className="h-6 w-6" />
-                <h3 className="mt-3 font-serif text-base font-bold">{cat.name}</h3>
-                <p className="mt-1 text-xs opacity-80">{cat.desc}</p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      {/* Regional Explorer: North Karnataka, South Karnataka, All Karnataka + Integrated Categories */}
+      <RegionalExplorer />
 
       {/* Featured Destinations */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">

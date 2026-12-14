@@ -119,6 +119,10 @@ const handleSignup = async (req, res, next, forcedRole = null) => {
     const password = String(req.body.password || '');
     const confirmPassword = String(req.body.confirmPassword || '');
 
+    if (name.length < 2 || !/[A-Za-z\u0C80-\u0CFF]{2,}/.test(name)) {
+      return next(new AppError('Please enter a valid full name (at least 2 letters).', 400));
+    }
+
     if (password !== confirmPassword) {
       return next(new AppError('Password and confirm password do not match.', 400));
     }
@@ -130,7 +134,7 @@ const handleSignup = async (req, res, next, forcedRole = null) => {
 
     const existing = await User.findOne({ email });
     if (existing) {
-      return next(new AppError('An account with this email already exists.', 409));
+      return next(new AppError('You are already registered. Please log in.', 409));
     }
 
     const userPayload = {

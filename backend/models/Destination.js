@@ -6,7 +6,7 @@
 const mongoose = require('mongoose');
 const {
   KARNATAKA_REGIONS,
-  DESTINATION_CATEGORIES,
+  ALL_DESTINATION_CATEGORIES,
   BUDGET_LEVELS,
   SEASONS,
   KARNATAKA_DISTRICTS,
@@ -59,6 +59,11 @@ const destinationSchema = new mongoose.Schema(
       required: [true, 'Karnataka region is required'],
       enum: KARNATAKA_REGIONS,
     },
+    subRegion: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     latitude: {
       type: Number,
       required: [true, 'Latitude is required'],
@@ -82,7 +87,7 @@ const destinationSchema = new mongoose.Schema(
     category: {
       type: String,
       required: [true, 'Category is required'],
-      enum: DESTINATION_CATEGORIES,
+      enum: ALL_DESTINATION_CATEGORIES,
     },
     best_season: {
       type: String,
@@ -121,6 +126,22 @@ const destinationSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    photoCredits: [
+      {
+        url: { type: String, trim: true, default: '' },
+        photographer: { type: String, trim: true, default: '' },
+        sourceUrl: { type: String, trim: true, default: '' },
+        license: { type: String, trim: true, default: '' },
+      },
+    ],
+    videos: [
+      {
+        title: { type: String, trim: true, default: '' },
+        embedUrl: { type: String, trim: true, default: '' },
+        youtubeId: { type: String, trim: true, default: '' },
+        source: { type: String, trim: true, default: 'YouTube' },
+      },
+    ],
     how_to_reach: {
       air: { type: String, default: '' },
       rail: { type: String, default: '' },

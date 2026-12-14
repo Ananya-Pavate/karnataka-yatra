@@ -38,7 +38,7 @@ export default function FestivalsPage() {
           className="rounded-xl border border-hampi-200 bg-white px-4 py-2 text-sm font-semibold text-hampi-900"
         >
           <option value="">All Regions</option>
-          {['Coastal', 'Malnad', 'North Karnataka', 'Old Mysore', 'Bengaluru region'].map((r) => (
+          {['North Karnataka', 'South Karnataka'].map((r) => (
             <option key={r} value={r}>{r}</option>
           ))}
         </select>

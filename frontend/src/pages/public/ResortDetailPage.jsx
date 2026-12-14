@@ -807,7 +807,7 @@ export default function ResortDetailPage() {
                         <span>₹{estTaxes.toLocaleString('en-IN')}</span>
                       </div>
                       <div className="flex justify-between border-t border-hampi-200 pt-1.5 text-sm font-bold text-hampi-900">
-                        <span>Booking Total</span>
+                        <span>Booking Total ({estNights} night{estNights > 1 ? 's' : ''} stay)</span>
                         <span>₹{estTotal.toLocaleString('en-IN')}</span>
                       </div>
                     </div>

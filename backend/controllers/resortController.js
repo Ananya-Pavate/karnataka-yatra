@@ -7,7 +7,7 @@ const Resort = require('../models/Resort');
 const Room = require('../models/Room');
 const Review = require('../models/Review');
 const User = require('../models/User');
-const { RESORT_APPROVAL_STATUS, ROLES } = require('../config/constants');
+const { RESORT_APPROVAL_STATUS, ROLES, normalizeRegionForFilter } = require('../config/constants');
 const { AppError } = require('../middleware/errorHandler');
 const notificationService = require('../services/notificationService');
 const osmDiscoveryService = require('../services/osmDiscoveryService');
@@ -39,6 +39,7 @@ const listResorts = async (req, res, next) => {
       bookable,
       featured,
       q,
+      minPrice,
       maxPrice,
       page = 1,
       limit = 20,
@@ -52,7 +53,8 @@ const listResorts = async (req, res, next) => {
       ],
     };
 
-    if (region) filter.region = region;
+    const regionValues = normalizeRegionForFilter(region);
+    if (regionValues) filter.region = { $in: regionValues };
     if (district) filter.district = district;
     if (budget) filter.budgetLevel = budget;
     if (propertyType) filter.propertyType = propertyType;
@@ -61,7 +63,15 @@ const listResorts = async (req, res, next) => {
     if (bookable === 'true') filter.bookable = true;
     if (bookable === 'false') filter.bookable = false;
     if (featured === 'true') filter.isFeatured = true;
-    if (maxPrice) filter.startingPricePerNight = { $lte: Number(maxPrice), $gt: 0 };
+
+    const hasMin = minPrice !== undefined && String(minPrice).trim() !== '' && Number.isFinite(Number(minPrice));
+    const hasMax = maxPrice !== undefined && String(maxPrice).trim() !== '' && Number.isFinite(Number(maxPrice));
+    if (hasMin || hasMax) {
+      const priceCond = { $gt: 0 };
+      if (hasMin && Number(minPrice) > 0) priceCond.$gte = Number(minPrice);
+      if (hasMax && Number(maxPrice) >= 0) priceCond.$lte = Number(maxPrice);
+      filter.startingPricePerNight = priceCond;
+    }
     if (q) {
       filter.$and.push({
         $or: [
@@ -94,7 +104,8 @@ const listResorts = async (req, res, next) => {
       total === 0 &&
       process.env.NODE_ENV !== 'test' &&
       !budget &&
-      !maxPrice &&
+      !hasMin &&
+      !hasMax &&
       featured !== 'true'
     ) {
       const snapshotMatches = osmDiscoveryService.listSnapshotStays({

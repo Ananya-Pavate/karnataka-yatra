@@ -70,6 +70,9 @@ export default function App() {
               <Route path="/about" element={<AboutContactFaqPage />} />
               <Route path="/contact" element={<AboutContactFaqPage />} />
               <Route path="/faqs" element={<AboutContactFaqPage />} />
+              <Route path="/help" element={<AboutContactFaqPage />} />
+              <Route path="/privacy" element={<AboutContactFaqPage />} />
+              <Route path="/terms" element={<AboutContactFaqPage />} />
               <Route path="/credits" element={<AboutContactFaqPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/signup" element={<SignupPage />} />

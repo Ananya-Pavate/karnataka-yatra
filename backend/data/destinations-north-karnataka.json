@@ -19,8 +19,13 @@
     "estimatedDailyCostInr": 2200,
     "short_description": "UNESCO World Heritage ruined capital of the Vijayanagara Empire amid surreal granite boulder landscapes.",
     "detailed_description": "Hampi stretches across the Tungabhadra river valley with 14th-century stone chariots, Virupaksha Temple, Vittala Temple musical pillars, and royal enclosures.",
-    "image": "/images/destinations/hampi.jpg",
-    "gallery": [],
+    "image": "/images/hero/hampi.jpg",
+    "gallery": [
+      "/images/hero/hampi.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/1280px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Krishna_Pushkarani_-_Hampi_Ruins.jpg/1280px-Krishna_Pushkarani_-_Hampi_Ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Dancing_Girls_Bath_%28Hampi_water_tank%29%2C_Hampi%2C_Vijayanagara%2C_Karnataka%2C_India_%282012%29.jpg/1280px-Dancing_Girls_Bath_%28Hampi_water_tank%29%2C_Hampi%2C_Vijayanagara%2C_Karnataka%2C_India_%282012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Jindal Vijayanagar Airport (VDY, 40 km) or Hubballi Airport (HBX, 165 km).",
       "rail": "Hosapete Junction (HPT, 13 km) connected to Bengaluru, Hubballi, and Hyderabad.",
@@ -51,7 +56,43 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Hampi (ಹಂಪಿ) in Vijayanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "/images/hero/hampi.jpg",
+        "photographer": "Verified Local Hero Photo (Wikimedia Commons)",
+        "sourceUrl": "/credits#photo-credits",
+        "license": "Open Licence"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/1280px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hampi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Krishna_Pushkarani_-_Hampi_Ruins.jpg/1280px-Krishna_Pushkarani_-_Hampi_Ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dey.sandip",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Pushkarani_-_Hampi_Ruins.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Dancing_Girls_Bath_%28Hampi_water_tank%29%2C_Hampi%2C_Vijayanagara%2C_Karnataka%2C_India_%282012%29.jpg/1280px-Dancing_Girls_Bath_%28Hampi_water_tank%29%2C_Hampi%2C_Vijayanagara%2C_Karnataka%2C_India_%282012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dey.sandip",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dancing_Girls_Bath_(Hampi_water_tank),_Hampi,_Vijayanagara,_Karnataka,_India_(2012).jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Hampi Heritage & Wilderness — Karnataka Tourism Official",
+        "youtubeId": "DQ2RGDRTuzU",
+        "embedUrl": "https://www.youtube.com/embed/DQ2RGDRTuzU",
+        "source": "Karnataka Tourism (Official YouTube)"
+      }
+    ]
   },
   {
     "name": "Badami",
@@ -71,8 +112,13 @@
     "estimatedDailyCostInr": 2000,
     "short_description": "6th-century Chalukyan rock-cut sandstone cave temples overlooking emerald Agastya Lake.",
     "detailed_description": "Once the regal capital Vatapi of the Early Chalukyas, Badami showcases four ornate cliffside cave temples, Bhutanatha shrines, and hilltop fort ruins.",
-    "image": "/images/destinations/badami.jpg",
-    "gallery": [],
+    "image": "/images/hero/badami.jpg",
+    "gallery": [
+      "/images/hero/badami.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/BadamiCaves87.JPG/1280px-BadamiCaves87.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sculptures_in_Badami_Cave_Temples%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282016%29.jpg/1280px-Sculptures_in_Badami_Cave_Temples%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roti_Meals_-_Badami%2C_Bagalkot_district_-_Karnataka_-_DSC_4044.jpg/1280px-Roti_Meals_-_Badami%2C_Bagalkot_district_-_Karnataka_-_DSC_4044.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (HBX, 105 km) or Belagavi Airport (IXG, 150 km).",
       "rail": "Badami Railway Station (BDM, 5 km) on the Hubballi-Solapur line.",
@@ -102,7 +148,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Badami (ಬಾದಾಮಿ) in Bagalkot, Karnataka",
+    "photoCredits": [
+      {
+        "url": "/images/hero/badami.jpg",
+        "photographer": "Verified Local Hero Photo (Wikimedia Commons)",
+        "sourceUrl": "/credits#photo-credits",
+        "license": "Open Licence"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/BadamiCaves87.JPG/1280px-BadamiCaves87.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Badami",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sculptures_in_Badami_Cave_Temples%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282016%29.jpg/1280px-Sculptures_in_Badami_Cave_Temples%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282016%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vu2sga",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculptures_in_Badami_Cave_Temples,_Badami,_Bagalkot,_Belgaum,_Karnataka,_India_(2016).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roti_Meals_-_Badami%2C_Bagalkot_district_-_Karnataka_-_DSC_4044.jpg/1280px-Roti_Meals_-_Badami%2C_Bagalkot_district_-_Karnataka_-_DSC_4044.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Basavaraj M",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roti_Meals_-_Badami,_Bagalkot_district_-_Karnataka_-_DSC_4044.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Aihole",
@@ -123,8 +197,13 @@
     "estimatedDailyCostInr": 1800,
     "short_description": "Cradle of Indian temple architecture with over 120 Chalukyan stone shrines along the Malaprabha River.",
     "detailed_description": "Famous for the apsidal Durga Temple, Lad Khan Temple, and Meguti Jain Temple, Aihole was an experimental workshop of early Deccan temple styles.",
-    "image": "/images/destinations/aihole.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/8th_century_Durga_temple_exterior_view%2C_Aihole_Hindu_temples_and_monuments_3.jpg/1280px-8th_century_Durga_temple_exterior_view%2C_Aihole_Hindu_temples_and_monuments_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/8th_century_Durga_temple_exterior_view%2C_Aihole_Hindu_temples_and_monuments_3.jpg/1280px-8th_century_Durga_temple_exterior_view%2C_Aihole_Hindu_temples_and_monuments_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/A-market-at-aihole.JPG/1280px-A-market-at-aihole.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aihole-Pattadakal_road.JPG/1280px-Aihole-Pattadakal_road.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kunti_gudi_temples_group_Aihole_Karnataka.jpg/1280px-Kunti_gudi_temples_group_Aihole_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (135 km).",
       "rail": "Badami Railway Station (35 km) or Bagalkot (45 km).",
@@ -149,7 +228,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Aihole (ಐಹೊಳೆ) in Bagalkot, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/8th_century_Durga_temple_exterior_view%2C_Aihole_Hindu_temples_and_monuments_3.jpg/1280px-8th_century_Durga_temple_exterior_view%2C_Aihole_Hindu_temples_and_monuments_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Aihole",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/A-market-at-aihole.JPG/1280px-A-market-at-aihole.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "rajeshodayanchal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A-market-at-aihole.JPG",
+        "license": "CC BY 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aihole-Pattadakal_road.JPG/1280px-Aihole-Pattadakal_road.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Jonas Buchholz (User:Jbuchholz)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aihole-Pattadakal_road.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kunti_gudi_temples_group_Aihole_Karnataka.jpg/1280px-Kunti_gudi_temples_group_Aihole_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shivajidesai29",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kunti_gudi_temples_group_Aihole_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Pattadakal",
@@ -169,8 +276,13 @@
     "estimatedDailyCostInr": 1900,
     "short_description": "UNESCO World Heritage coronation site of the Chalukyas blending Nagara and Dravida temple forms.",
     "detailed_description": "Set along the Malaprabha River, Pattadakal features the grand Virupaksha, Mallikarjuna, and Sangameshwara temples carved in honey-colored sandstone.",
-    "image": "/images/destinations/pattadakal.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Pattadakal_000.JPG/1280px-Pattadakal_000.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Pattadakal_000.JPG/1280px-Pattadakal_000.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/ce/Sculptures_at_the_Virupaksha_Temple%2C_Pattadakal%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282002%29_1537.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b0/Sculptures_at_the_Virupaksha_Temple%2C_Pattadakal%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282002%29_1498.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d2/Sculptures_at_the_Virupaksha_Temple%2C_Pattadakal%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282002%29_1495.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (125 km).",
       "rail": "Badami Railway Station (22 km).",
@@ -195,7 +307,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Pattadakal (ಪಟ್ಟದಕಲ್ಲು) in Bagalkot, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Pattadakal_000.JPG/1280px-Pattadakal_000.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pattadakal",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Sculptures_at_the_Virupaksha_Temple%2C_Pattadakal%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282002%29_1537.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "G41rn8",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculptures_at_the_Virupaksha_Temple,_Pattadakal,_Badami,_Bagalkot,_Belgaum,_Karnataka,_India_(2002)_1537.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Sculptures_at_the_Virupaksha_Temple%2C_Pattadakal%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282002%29_1498.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "G41rn8",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculptures_at_the_Virupaksha_Temple,_Pattadakal,_Badami,_Bagalkot,_Belgaum,_Karnataka,_India_(2002)_1498.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Sculptures_at_the_Virupaksha_Temple%2C_Pattadakal%2C_Badami%2C_Bagalkot%2C_Belgaum%2C_Karnataka%2C_India_%282002%29_1495.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "G41rn8",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculptures_at_the_Virupaksha_Temple,_Pattadakal,_Badami,_Bagalkot,_Belgaum,_Karnataka,_India_(2002)_1495.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Vijayapura",
@@ -215,8 +355,13 @@
     "estimatedDailyCostInr": 2200,
     "short_description": "Home to the iconic Gol Gumbaz whispering gallery and majestic Adil Shahi monuments.",
     "detailed_description": "Vijayapura preserves Deccan Sultanate architecture including Gol Gumbaz—one of the world's largest unsupported domes—Ibrahim Rauza, Bara Kaman, and Malik-e-Maidan.",
-    "image": "/images/destinations/vijayapura.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Bijapur_Ibrahim_Rouza_100C.jpg/1280px-Bijapur_Ibrahim_Rouza_100C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Bijapur_Ibrahim_Rouza_100C.jpg/1280px-Bijapur_Ibrahim_Rouza_100C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India.jpg/1280px-Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India_04.jpg/1280px-Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ibrahim_rouza%2C_Vijayapura%2C_Karnataka%2C_India.jpg/1280px-Ibrahim_rouza%2C_Vijayapura%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Belagavi Airport (205 km) or Kalaburagi Airport (160 km).",
       "rail": "Vijayapura Railway Station (BJP) with direct trains from Bengaluru and Mumbai.",
@@ -242,7 +387,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Vijayapura (ವಿಜಯಪುರ) in Vijayapura, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Bijapur_Ibrahim_Rouza_100C.jpg/1280px-Bijapur_Ibrahim_Rouza_100C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sanyam Bahga",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bijapur_Ibrahim_Rouza_100C.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India.jpg/1280px-Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Aradhana pradhan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_in_front_of_Gol_Gumbaz,_Vijayapura,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India_04.jpg/1280px-Garden_in_front_of_Gol_Gumbaz%2C_Vijayapura%2C_Karnataka%2C_India_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Aradhana pradhan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_in_front_of_Gol_Gumbaz,_Vijayapura,_Karnataka,_India_04.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Ibrahim_rouza%2C_Vijayapura%2C_Karnataka%2C_India.jpg/1280px-Ibrahim_rouza%2C_Vijayapura%2C_Karnataka%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Siddusajjan1986",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ibrahim_rouza,_Vijayapura,_Karnataka,_India.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Kalaburagi",
@@ -256,14 +429,19 @@
     "region": "North Karnataka",
     "latitude": 17.3297,
     "longitude": 76.8343,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2100,
     "short_description": "Historic Bahmani capital featuring Gulbarga Fort, Jama Masjid, and Sharana Basaveshwara Temple.",
     "detailed_description": "Kalaburagi blends 14th-century Bahmani forts, Persian-inspired domes, Sufi dargahs like Khwaja Bande Nawaz, and revered Veerashaiva heritage.",
-    "image": "/images/destinations/kalaburagi.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/en/1/17/GulbargaPlaces.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/en/1/17/GulbargaPlaces.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/8/82/Karnataka-divisions-Gulbarga.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/A_horse_carriage_in_Ganagapura%2C_Kalaburagi%2C_Karnataka_%282024%29.jpg/1280px-A_horse_carriage_in_Ganagapura%2C_Kalaburagi%2C_Karnataka_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Images_of_Kalaburagi_town_in_Karnataka_02.jpg/1280px-Images_of_Kalaburagi_town_in_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Kalaburagi Airport (GBI, 12 km) with flights from Bengaluru.",
       "rail": "Kalaburagi Junction (KLBG) on the Mumbai-Chennai/Hyderabad trunk line.",
@@ -288,7 +466,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Kalaburagi (ಕಲಬುರಗಿ) in Kalaburagi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/en/1/17/GulbargaPlaces.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kalaburagi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Karnataka-divisions-Gulbarga.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kalaburagi%20division",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/A_horse_carriage_in_Ganagapura%2C_Kalaburagi%2C_Karnataka_%282024%29.jpg/1280px-A_horse_carriage_in_Ganagapura%2C_Kalaburagi%2C_Karnataka_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Gpkp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_horse_carriage_in_Ganagapura,_Kalaburagi,_Karnataka_(2024).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Images_of_Kalaburagi_town_in_Karnataka_02.jpg/1280px-Images_of_Kalaburagi_town_in_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Images_of_Kalaburagi_town_in_Karnataka_02.jpg",
+        "license": "CC BY 4.0"
+      }
+    ]
   },
   {
     "name": "Bidar",
@@ -302,14 +508,19 @@
     "region": "North Karnataka",
     "latitude": 17.9104,
     "longitude": 77.5199,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2300,
     "short_description": "Hilltop laterite fort city famed for Bidriware silver-inlay crafts, karez aqueducts, and Guru Nanak Jhira.",
     "detailed_description": "Perched on a Deccan plateau edge, Bidar boasts the expansive Bidar Fort, Mahmud Gawan Madrasa, Bahmani Tombs at Ashtoor, and Gurudwara Nanak Jhira Sahib.",
-    "image": "/images/destinations/bidar.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Guru_Nanak_Jhira_Sahib_gurdwara_in_Bidar%2C_Jul_2017.jpg/1280px-Guru_Nanak_Jhira_Sahib_gurdwara_in_Bidar%2C_Jul_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Guru_Nanak_Jhira_Sahib_gurdwara_in_Bidar%2C_Jul_2017.jpg/1280px-Guru_Nanak_Jhira_Sahib_gurdwara_in_Bidar%2C_Jul_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Gumbaz_Darwaza_of_the_Bidar_fort_%28cropped%29.jpg/1280px-Gumbaz_Darwaza_of_the_Bidar_fort_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/19/Entrance_to_the_Bidar_Fort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bidar_fort_complex_from_Solah_Khambha_Masjid.jpg/1280px-Bidar_fort_complex_from_Solah_Khambha_Masjid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Bidar Airport (IXX) or Rajiv Gandhi International Airport Hyderabad (145 km).",
       "rail": "Bidar Railway Station (BIDR) connected to Bengaluru and Hyderabad.",
@@ -334,7 +545,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Bidar (ಬೀದರ್) in Bidar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Guru_Nanak_Jhira_Sahib_gurdwara_in_Bidar%2C_Jul_2017.jpg/1280px-Guru_Nanak_Jhira_Sahib_gurdwara_in_Bidar%2C_Jul_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bidar",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Gumbaz_Darwaza_of_the_Bidar_fort_%28cropped%29.jpg/1280px-Gumbaz_Darwaza_of_the_Bidar_fort_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bidar%20Fort",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Entrance_to_the_Bidar_Fort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani, Gajendragad / Hubli, Karnataka(North), India.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_Bidar_Fort.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bidar_fort_complex_from_Solah_Khambha_Masjid.jpg/1280px-Bidar_fort_complex_from_Solah_Khambha_Masjid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "iMahesh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bidar_fort_complex_from_Solah_Khambha_Masjid.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Belagavi",
@@ -349,14 +588,19 @@
     "region": "North Karnataka",
     "latitude": 15.8497,
     "longitude": 74.4977,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "All Year",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 3000,
     "short_description": "Pleasant Sahyadri gateway known for Belgaum Fort, Kamal Basadi, Kunda sweets, and nearby waterfalls.",
     "detailed_description": "Nestled near the Western Ghats escarpment, Belagavi pairs historic fort walls and 12th-century Chalukyan Jain temples with lush monsoon treks.",
-    "image": "/images/destinations/belagavi.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Kamal_Basti_view%2C_Belgaum.jpg/1280px-Kamal_Basti_view%2C_Belgaum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Kamal_Basti_view%2C_Belgaum.jpg/1280px-Kamal_Basti_view%2C_Belgaum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Kamal_Basti%2C_Belgaum.jpg/1280px-Kamal_Basti%2C_Belgaum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Chikka_basadi_belagavi_2.jpg/1280px-Chikka_basadi_belagavi_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Belagavi_Airport.jpg/1280px-Belagavi_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Belagavi Airport (IXG, 12 km) with daily flights to Bengaluru, Mumbai, and Delhi.",
       "rail": "Belagavi Railway Station (BGM) on the Pune-Bengaluru rail corridor.",
@@ -382,7 +626,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Belagavi (ಬೆಳಗಾವಿ) in Belagavi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Kamal_Basti_view%2C_Belgaum.jpg/1280px-Kamal_Basti_view%2C_Belgaum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Belgaum",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Kamal_Basti%2C_Belgaum.jpg/1280px-Kamal_Basti%2C_Belgaum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Belagavi%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Chikka_basadi_belagavi_2.jpg/1280px-Chikka_basadi_belagavi_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chikka_basadi_belagavi_2.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Belagavi_Airport.jpg/1280px-Belagavi_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "@BelagaviAirport - admin",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Belagavi_Airport.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Dharwad",
@@ -396,14 +668,19 @@
     "region": "North Karnataka",
     "latitude": 15.4589,
     "longitude": 75.0078,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "All Year",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2200,
     "short_description": "Cultural and Hindustani classical music capital of Karnataka, celebrated for Dharwad Peda.",
     "detailed_description": "Home to Karnatak University, Sadhankeri Park, and legendary Hindustani vocal gharanas, Dharwad offers serene heritage neighborhoods and Malnad fringes.",
-    "image": "/images/destinations/dharwad.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/IIIT_Dharwad.jpg/1280px-IIIT_Dharwad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/IIIT_Dharwad.jpg/1280px-IIIT_Dharwad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/71-Dharwad_constituency.svg/1280px-71-Dharwad_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/KARNATAK_UNIVERSITY.jpg/1280px-KARNATAK_UNIVERSITY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Karnatak_University%2C_Dharwad%2C_Karnataka%2C_India_%282007%29_1.jpg/1280px-Karnatak_University%2C_Dharwad%2C_Karnataka%2C_India_%282007%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (HBX, 18 km).",
       "rail": "Dharwad Railway Station (DWR) served by Vande Bharat and Shatabdi trains.",
@@ -429,7 +706,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Dharwad (ಧಾರವಾಡ) in Dharwad, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/IIIT_Dharwad.jpg/1280px-IIIT_Dharwad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dharwad",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/71-Dharwad_constituency.svg/1280px-71-Dharwad_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dharwad%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/KARNATAK_UNIVERSITY.jpg/1280px-KARNATAK_UNIVERSITY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Kayceevinay",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KARNATAK_UNIVERSITY.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Karnatak_University%2C_Dharwad%2C_Karnataka%2C_India_%282007%29_1.jpg/1280px-Karnatak_University%2C_Dharwad%2C_Karnataka%2C_India_%282007%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "No machine-readable author provided. Kayceevinay~commonswiki assumed (based on c",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karnatak_University,_Dharwad,_Karnataka,_India_(2007)_1.jpg",
+        "license": "Public domain"
+      }
+    ]
   },
   {
     "name": "Hubballi",
@@ -444,14 +749,19 @@
     "region": "North Karnataka",
     "latitude": 15.3647,
     "longitude": 75.124,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 2800,
     "short_description": "Bustling North Karnataka hub housing the 11th-century Chandramouleshwara Temple and Siddharoodha Math.",
     "detailed_description": "Hubballi combines Chalukyan sculptural heritage at Unkal's Chandramouleshwara Temple, Unkal Lake sunsets, Nrupatunga Betta, and easy access to Hampi and Badami.",
-    "image": "/images/destinations/hubballi.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Hubliwiki.jpg/1280px-Hubliwiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Hubliwiki.jpg/1280px-Hubliwiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Karnataka_University_Clock_Tower%2C_Dharwad%2C_India_240531.jpg/1280px-Karnataka_University_Clock_Tower%2C_Dharwad%2C_India_240531.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ad/Hubli_railway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Hubballi_Airport_new_Terminal.jpg/1280px-Hubballi_Airport_new_Terminal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (HBX, 8 km) connects major Indian metros.",
       "rail": "Hubballi Junction (UBL) is South Western Railway's major hub.",
@@ -476,7 +786,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Hubballi (ಹುಬ್ಬಳ್ಳಿ) in Dharwad, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Hubliwiki.jpg/1280px-Hubliwiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hubli",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Karnataka_University_Clock_Tower%2C_Dharwad%2C_India_240531.jpg/1280px-Karnataka_University_Clock_Tower%2C_Dharwad%2C_India_240531.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hubli%E2%80%93Dharwad",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Hubli_railway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hubballi%20Junction%20railway%20station",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Hubballi_Airport_new_Terminal.jpg/1280px-Hubballi_Airport_new_Terminal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunathk 92",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hubballi_Airport_new_Terminal.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Gadag",
@@ -491,14 +829,19 @@
     "region": "North Karnataka",
     "latitude": 15.4319,
     "longitude": 75.6355,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Home to the intricately carved Kalyani Chalukya Trikuteshwara Temple and Veeranarayana shrine.",
     "detailed_description": "Gadag celebrates the pinnacle of Kalyani Chalukya soapstone artistry alongside Bhishma Lake and the Magadi Bird Sanctuary nearby.",
-    "image": "/images/destinations/gadag.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Veera_Narayana_Temple%2C_Gadag.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Veera_Narayana_Temple%2C_Gadag.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_02.jpg/1280px-Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_22.jpg/1280px-Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_01.jpg/1280px-Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (65 km).",
       "rail": "Gadag Junction (GDG) with frequent trains to Hubballi, Hampi, and Bengaluru.",
@@ -523,7 +866,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Gadag (ಗದಗ) in Gadag, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Veera_Narayana_Temple%2C_Gadag.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gadag-Betageri",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_02.jpg/1280px-Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "P. Madhusudan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veeranarayana_temple,_Gadag,_Karnataka_India_-_02.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_22.jpg/1280px-Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "P. Madhusudan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veeranarayana_temple,_Gadag,_Karnataka_India_-_22.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_01.jpg/1280px-Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "P. Madhusudan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veeranarayana_temple,_Gadag,_Karnataka_India_-_01.jpg",
+        "license": "CC0"
+      }
+    ]
   },
   {
     "name": "Lakkundi",
@@ -543,8 +914,13 @@
     "estimatedDailyCostInr": 1700,
     "short_description": "Historic village of 50 ancient Kalyani Chalukya temples and ornate stepped stone tanks (kalyanis).",
     "detailed_description": "Famous for the Kasivisvesvara Temple, Nanneshwara Temple, and Musukina Bavi stepwell, Lakkundi showcases exquisite lathe-turned soapstone pillars.",
-    "image": "/images/destinations/lakkundi.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/11th_century_Kasivisvesvara_temple%2C_Lakkundi%2C_Karnataka_India_-_03.jpg/1280px-11th_century_Kasivisvesvara_temple%2C_Lakkundi%2C_Karnataka_India_-_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/11th_century_Kasivisvesvara_temple%2C_Lakkundi%2C_Karnataka_India_-_03.jpg/1280px-11th_century_Kasivisvesvara_temple%2C_Lakkundi%2C_Karnataka_India_-_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Jain_temple_at_Lakkundi.jpg/1280px-Jain_temple_at_Lakkundi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Jain_temple_at_Lakkundi_built_in_the_Kalyani_Chalukya_style.jpg/1280px-Jain_temple_at_Lakkundi_built_in_the_Kalyani_Chalukya_style.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Lakkundi_tableau_at_Vishwa_Kannada_sammelana_Belgaum.jpg/1280px-Lakkundi_tableau_at_Vishwa_Kannada_sammelana_Belgaum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (75 km).",
       "rail": "Gadag Junction (12 km).",
@@ -569,7 +945,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Lakkundi (ಲಕ್ಕುಂಡಿ) in Gadag, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/11th_century_Kasivisvesvara_temple%2C_Lakkundi%2C_Karnataka_India_-_03.jpg/1280px-11th_century_Kasivisvesvara_temple%2C_Lakkundi%2C_Karnataka_India_-_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lakkundi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Jain_temple_at_Lakkundi.jpg/1280px-Jain_temple_at_Lakkundi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Brahma%20Jinalaya%2C%20Lakkundi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Jain_temple_at_Lakkundi_built_in_the_Kalyani_Chalukya_style.jpg/1280px-Jain_temple_at_Lakkundi_built_in_the_Kalyani_Chalukya_style.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jain_temple_at_Lakkundi_built_in_the_Kalyani_Chalukya_style.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Lakkundi_tableau_at_Vishwa_Kannada_sammelana_Belgaum.jpg/1280px-Lakkundi_tableau_at_Vishwa_Kannada_sammelana_Belgaum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lakkundi_tableau_at_Vishwa_Kannada_sammelana_Belgaum.jpg",
+        "license": "CC0"
+      }
+    ]
   },
   {
     "name": "Anegundi",
@@ -584,14 +988,19 @@
     "region": "North Karnataka",
     "latitude": 15.3514,
     "longitude": 76.4919,
-    "category": "Heritage",
+    "category": "Culture and Festivals",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2100,
     "short_description": "Older than Hampi across the Tungabhadra River, famed for Anjanadri Hill and banana-fiber crafts.",
     "detailed_description": "Mythological Kishkindha, Anegundi features ancient cave paintings at Onake Kindi, Pampa Sarovar, Chintamani Temple, and quiet heritage village homestays.",
-    "image": "/images/destinations/anegundi.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Gagan_Mahal_palace%2C_Anegundi.jpg/1280px-Gagan_Mahal_palace%2C_Anegundi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Gagan_Mahal_palace%2C_Anegundi.jpg/1280px-Gagan_Mahal_palace%2C_Anegundi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anegundi_-_Anjaneya_Hill_-_Cow_-_1.jpg/1280px-Anegundi_-_Anjaneya_Hill_-_Cow_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Anegundi_-_Sri_Krishnadevaraya_Statue.jpg/1280px-Anegundi_-_Sri_Krishnadevaraya_Statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Anegundi_-_Rice_Farmers_-_1.jpg/1280px-Anegundi_-_Rice_Farmers_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Jindal Vijayanagar Airport (45 km).",
       "rail": "Hosapete Junction (18 km) or Gangavathi.",
@@ -616,7 +1025,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Anegundi (ಆನೆಗುಂದಿ) in Koppal, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Gagan_Mahal_palace%2C_Anegundi.jpg/1280px-Gagan_Mahal_palace%2C_Anegundi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Anegundi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anegundi_-_Anjaneya_Hill_-_Cow_-_1.jpg/1280px-Anegundi_-_Anjaneya_Hill_-_Cow_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ingo Mehling",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anegundi_-_Anjaneya_Hill_-_Cow_-_1.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Anegundi_-_Sri_Krishnadevaraya_Statue.jpg/1280px-Anegundi_-_Sri_Krishnadevaraya_Statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ingo Mehling",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anegundi_-_Sri_Krishnadevaraya_Statue.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Anegundi_-_Rice_Farmers_-_1.jpg/1280px-Anegundi_-_Rice_Farmers_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ingo Mehling",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anegundi_-_Rice_Farmers_-_1.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Koppal",
@@ -630,14 +1067,19 @@
     "region": "North Karnataka",
     "latitude": 15.3474,
     "longitude": 76.1548,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1900,
     "short_description": "Ancient Jain pilgrimage center featuring Ashokan rock edicts, Koppal Fort, and Kinhal wooden toys.",
     "detailed_description": "Koppal houses the Gavimath and Palkigundu Ashokan edicts from 3rd century BCE, a dramatic granite hill fort, and nearby Kinhal toy-making artisans.",
-    "image": "/images/destinations/koppal.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Koppal_Fort.jpg/1280px-Koppal_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Koppal_Fort.jpg/1280px-Koppal_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Vittala_temple_charriot_and_gopuram%2C_Hampi.JPG/1280px-Vittala_temple_charriot_and_gopuram%2C_Hampi.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/64-Koppal_constituency.svg/1280px-64-Koppal_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/58/Karnataka-districts-Koppal.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (115 km).",
       "rail": "Koppal Railway Station (KBL) on the Hubballi-Ballari line.",
@@ -662,7 +1104,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Koppal (ಕೊಪ್ಪಳ) in Koppal, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Koppal_Fort.jpg/1280px-Koppal_Fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Koppal",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Vittala_temple_charriot_and_gopuram%2C_Hampi.JPG/1280px-Vittala_temple_charriot_and_gopuram%2C_Hampi.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Koppal%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/64-Koppal_constituency.svg/1280px-64-Koppal_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Koppal%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Karnataka-districts-Koppal.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Original files: Nichalp; derivative work: BishkekRocks",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karnataka-districts-Koppal.png",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Raichur",
@@ -676,14 +1146,19 @@
     "region": "North Karnataka",
     "latitude": 16.2076,
     "longitude": 77.3463,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 2000,
     "short_description": "Historic Doab fort city between the Krishna and Tungabhadra rivers with Kakatiya and Bahmani forts.",
     "detailed_description": "Raichur Fort built in 1294 CE commands panoramic views from Balaha Hissar hill, complemented by Maski Ashokan inscriptions and Ek Minar Mosque.",
-    "image": "/images/destinations/raichur.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Lake_Aam_Talab%2C_Raichur.jpg/1280px-Lake_Aam_Talab%2C_Raichur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Lake_Aam_Talab%2C_Raichur.jpg/1280px-Lake_Aam_Talab%2C_Raichur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Raichur_Junction_Railway_Station_Board.JPG/1280px-Raichur_Junction_Railway_Station_Board.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mechanical_and_Civil_Engineering_Block%2C_Government_Engineering_College%2C_Raichur%2C_Karnataka%2C_India_%282022%29.jpg/1280px-Mechanical_and_Civil_Engineering_Block%2C_Government_Engineering_College%2C_Raichur%2C_Karnataka%2C_India_%282022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a3/CS_and_EC_Block%2C_Government_Engineering_college_Raichur%2C_Karnataka%2C_India_%282022%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Hyderabad Airport (195 km) or Kalaburagi Airport (155 km).",
       "rail": "Raichur Junction (RC) on the Bengaluru-Mumbai main rail route.",
@@ -708,7 +1183,35 @@
         "category": "Temples"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Raichur (ರಾಯಚೂರು) in Raichur, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Lake_Aam_Talab%2C_Raichur.jpg/1280px-Lake_Aam_Talab%2C_Raichur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Raichur",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Raichur_Junction_Railway_Station_Board.JPG/1280px-Raichur_Junction_Railway_Station_Board.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Raichur%20railway%20station",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mechanical_and_Civil_Engineering_Block%2C_Government_Engineering_College%2C_Raichur%2C_Karnataka%2C_India_%282022%29.jpg/1280px-Mechanical_and_Civil_Engineering_Block%2C_Government_Engineering_College%2C_Raichur%2C_Karnataka%2C_India_%282022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "N0madicSaint",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mechanical_and_Civil_Engineering_Block,_Government_Engineering_College,_Raichur,_Karnataka,_India_(2022).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/CS_and_EC_Block%2C_Government_Engineering_college_Raichur%2C_Karnataka%2C_India_%282022%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "N0madicSaint",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CS_and_EC_Block,_Government_Engineering_college_Raichur,_Karnataka,_India_(2022).png",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Daroji Bear Sanctuary",
@@ -722,14 +1225,19 @@
     "region": "North Karnataka",
     "latitude": 15.2764,
     "longitude": 76.5418,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "mid-range",
     "estimatedDailyCostInr": 3200,
     "short_description": "Asia's first sloth bear sanctuary spread across rugged rocky scrubland near Hampi.",
     "detailed_description": "Established to conserve Indian sloth bears, Daroji offers elevated watchtowers at Karadikallu Gudda where bears, leopards, and star tortoises emerge in late afternoon.",
-    "image": "/images/destinations/daroji-bear-sanctuary.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/MelursusUrsinusFemaleCub.jpg/1280px-MelursusUrsinusFemaleCub.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/MelursusUrsinusFemaleCub.jpg/1280px-MelursusUrsinusFemaleCub.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Painted_Spurfowl%28NageshKamath%29.jpg/1280px-Painted_Spurfowl%28NageshKamath%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Painted_Spurfowl_%28NageshKamath%29.jpg/1280px-Painted_Spurfowl_%28NageshKamath%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/52/Indian_Sloth_Bear_with_cubs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Jindal Vijayanagar Airport (25 km).",
       "rail": "Hosapete Junction (26 km) or Ballari Junction (45 km).",
@@ -753,7 +1261,35 @@
         "category": "Hill Stations"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Daroji Bear Sanctuary (ದರೋಜಿ ಕರಡಿ ಧಾಮ) in Ballari, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/MelursusUrsinusFemaleCub.jpg/1280px-MelursusUrsinusFemaleCub.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Daroji%20Sloth%20Bear%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Painted_Spurfowl%28NageshKamath%29.jpg/1280px-Painted_Spurfowl%28NageshKamath%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nagesh.kamath",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Painted_Spurfowl(NageshKamath).jpg",
+        "license": "CC BY 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Painted_Spurfowl_%28NageshKamath%29.jpg/1280px-Painted_Spurfowl_%28NageshKamath%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nagesh.kamath",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Painted_Spurfowl_(NageshKamath).jpg",
+        "license": "CC BY 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Indian_Sloth_Bear_with_cubs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Samadkottur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Sloth_Bear_with_cubs.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Gokak Falls",
@@ -767,14 +1303,19 @@
     "region": "North Karnataka",
     "latitude": 16.1912,
     "longitude": 74.7776,
-    "category": "Adventure",
+    "category": "Waterfalls",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1900,
     "short_description": "Dramatic 52-meter horseshoe waterfall on the Ghataprabha River with a historic suspension bridge.",
     "detailed_description": "Often nicknamed the Niagara of India during monsoon, Gokak Falls plunges over sandstone cliffs beside a 201-meter pedestrian hanging bridge and an 1887 hydroelectric station.",
-    "image": "/images/destinations/gokak-falls.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Gokak_Falls_During_Night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/dd/Gokak_Falls_During_Night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a7/Gokak_Falls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a7/Gokak_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/7/77/Gokak_Water_falls_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Belagavi Airport (70 km).",
       "rail": "Gokak Road Railway Station (10 km).",
@@ -799,7 +1340,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Gokak Falls (ಗೋಕಾಕ್ ಜಲಪಾತ) in Belagavi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Gokak_Falls_During_Night.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gokak%20Falls",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Gokak_Falls.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gokak",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Gokak_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Shishirmk at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gokak_Falls.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Gokak_Water_falls_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gokak_Water_falls_1.JPG",
+        "license": "Public domain"
+      }
+    ]
   },
   {
     "name": "Kudala Sangama",
@@ -813,14 +1382,18 @@
     "region": "North Karnataka",
     "latitude": 16.2039,
     "longitude": 76.0695,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1600,
     "short_description": "Sacred confluence of the Krishna and Malaprabha rivers and final resting place of Saint Basavanna.",
     "detailed_description": "Kudala Sangama is a revered spiritual center of the Lingayat tradition featuring the Aikya Mantapa submerged under a conical concrete dome and Chalukyan Sangameshwara temple.",
-    "image": "/images/destinations/kudala-sangama.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/NorthIndiaCircuit_250.jpg/1280px-NorthIndiaCircuit_250.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/NorthIndiaCircuit_250.jpg/1280px-NorthIndiaCircuit_250.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kudalasangama.jpg/1280px-Kudalasangama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kudala_Sangama.jpg/1280px-Kudala_Sangama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (155 km).",
       "rail": "Almatti Railway Station (25 km) or Bagalkot (55 km).",
@@ -845,7 +1418,29 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Kudala Sangama (ಕೂಡಲ ಸಂಗಮ) in Bagalkot, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/NorthIndiaCircuit_250.jpg/1280px-NorthIndiaCircuit_250.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Triveni%20Sangam",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kudalasangama.jpg/1280px-Kudalasangama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kudalasangama",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kudala_Sangama.jpg/1280px-Kudala_Sangama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mankalmadhu at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kudala_Sangama.jpg",
+        "license": "Public domain"
+      }
+    ]
   },
   {
     "name": "Kittur Fort",
@@ -860,14 +1455,19 @@
     "region": "North Karnataka",
     "latitude": 15.6012,
     "longitude": 74.7897,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "17th-century citadel of Rani Chennamma, hero of Karnataka's earliest resistance against colonial rule.",
     "detailed_description": "Located along the Dharwad-Belagavi highway, Kittur Fort preserves palace foundations, watchtowers, and an archaeological museum honoring Kittur Rani Chennamma.",
-    "image": "/images/destinations/kittur-fort.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kittur_fort.jpeg/1280px-Kittur_fort.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kittur_fort.jpeg/1280px-Kittur_fort.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ad/Kittur_Chenamma.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kittur_fort.jpeg/1280px-Kittur_fort.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Kittur_04.jpg/1280px-Kittur_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Belagavi Airport (42 km) or Hubballi Airport (45 km).",
       "rail": "Dharwad Railway Station (32 km).",
@@ -892,7 +1492,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": true
+    "isOffbeat": true,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Kittur Fort (ಕಿತ್ತೂರು ಕೋಟೆ) in Belagavi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kittur_fort.jpeg/1280px-Kittur_fort.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kittur%20Fort",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Kittur_Chenamma.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kittur%20Chennamma",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kittur_fort.jpeg/1280px-Kittur_fort.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sarangib",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kittur_fort.jpeg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Kittur_04.jpg/1280px-Kittur_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Akshatha Inamdar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kittur_04.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
   },
   {
     "name": "Basavakalyan",
@@ -906,14 +1534,19 @@
     "region": "North Karnataka",
     "latitude": 17.8744,
     "longitude": 76.9502,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1800,
     "short_description": "Medieval Kalyani Chalukya capital and birthplace of the 12th-century Anubhava Mantapa reform movement.",
     "detailed_description": "Known historically as Kalyani, Basavakalyan houses a grand red-stone fort, the towering 108-foot Basaveshwara statue, and reconstructed Anubhava Mantapa.",
-    "image": "/images/destinations/basavakalyan.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Basava_Gaint_Statue_108_feet%2C_Basava_Kalyana.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/2e/Basava_Gaint_Statue_108_feet%2C_Basava_Kalyana.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/47-Basavakalyan_constituency.svg/1280px-47-Basavakalyan_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2e/Basava_Gaint_Statue_108_feet%2C_Basava_Kalyana.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c9/Basavakalyan_TALUKA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Kalaburagi Airport (85 km).",
       "rail": "Bidar (80 km) or Kalaburagi (80 km).",
@@ -938,7 +1571,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Basavakalyan (ಬಸವಕಲ್ಯಾಣ) in Bidar, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Basava_Gaint_Statue_108_feet%2C_Basava_Kalyana.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Basavakalyan",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/47-Basavakalyan_constituency.svg/1280px-47-Basavakalyan_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Basavakalyan%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Basava_Gaint_Statue_108_feet%2C_Basava_Kalyana.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Sscheral",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basava_Gaint_Statue_108_feet,_Basava_Kalyana.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Basavakalyan_TALUKA.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Anand2202",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basavakalyan_TALUKA.png",
+        "license": "CC0"
+      }
+    ]
   },
   {
     "name": "Almatti Dam",
@@ -958,8 +1619,13 @@
     "estimatedDailyCostInr": 1800,
     "short_description": "Massive hydroelectric dam across the Krishna River surrounded by Rock Garden, Mughal Gardens, and fountains.",
     "detailed_description": "Almatti Dam bursts into full splendor post-monsoon with illuminated musical fountains, manicured terraced gardens, and panoramic reservoir views.",
-    "image": "/images/destinations/almatti-dam.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Almatti_Dam_26.jpg/1280px-Almatti_Dam_26.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Almatti_Dam_26.jpg/1280px-Almatti_Dam_26.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ed/Tungabhadra_dam_all_gates_open.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Almatti_Powerhouse_on_the_right_bank.JPG/1280px-Almatti_Powerhouse_on_the_right_bank.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Another_view_of_Almatti_dam.JPG/1280px-Another_view_of_Almatti_dam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (145 km).",
       "rail": "Almatti Railway Station (4 km).",
@@ -984,7 +1650,35 @@
         "category": "Heritage"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Almatti Dam (ಆಲಮಟ್ಟಿ ಅಣೆಕಟ್ಟು) in Vijayapura, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Almatti_Dam_26.jpg/1280px-Almatti_Dam_26.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Almatti%20Dam",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Tungabhadra_dam_all_gates_open.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tungabhadra%20Dam",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Almatti_Powerhouse_on_the_right_bank.JPG/1280px-Almatti_Powerhouse_on_the_right_bank.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nvvchar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Almatti_Powerhouse_on_the_right_bank.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Another_view_of_Almatti_dam.JPG/1280px-Another_view_of_Almatti_dam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nvvchar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Another_view_of_Almatti_dam.JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    ]
   },
   {
     "name": "Savadatti Yellamma Temple",
@@ -999,14 +1693,19 @@
     "region": "North Karnataka",
     "latitude": 15.7445,
     "longitude": 75.1181,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "Winter",
     "budget_level": "budget",
     "estimatedDailyCostInr": 1500,
     "short_description": "Revered hilltop Shakti pilgrimage shrine perched atop Siddhachal Hill overlooking Malaprabha Reservoir.",
     "detailed_description": "Built in classic Chalukya-Rashtrakuta style on Siddhachal Parvata, Savadatti attracts devotees across Karnataka and Maharashtra alongside Parasgad Fort.",
-    "image": "/images/destinations/savadatti-yellamma.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Savadatti_Fort.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/cc/Savadatti_Fort.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Savadatti_Renuka_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Savadatti_Renuka_temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c9/Renuka_temple_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Hubballi Airport (52 km).",
       "rail": "Dharwad (38 km) or Hubballi (52 km).",
@@ -1031,7 +1730,35 @@
         "category": "Adventure"
       }
     ],
-    "isOffbeat": false
+    "isOffbeat": false,
+    "subRegion": "North Karnataka",
+    "imageAlt": "Savadatti Yellamma Temple (ಸವದತ್ತಿ ಯಲ್ಲಮ್ಮ ದೇವಸ್ಥಾನ) in Belagavi, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Savadatti_Fort.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Saundatti",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Savadatti_Renuka_temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Yellamma%20Temple%2C%20Saundatti",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Savadatti_Renuka_temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Savadatti_Renuka_temple.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Renuka_temple_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani Gajendragad at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renuka_temple_2.JPG",
+        "license": "Public domain"
+      }
+    ]
   },
   {
     "name": "Gol Gumbaz",
@@ -1051,8 +1778,13 @@
     "budget_level": "budget",
     "short_description": "17th-century Adil Shahi mausoleum famous for its vast unsupported dome and acoustic whispering gallery.",
     "detailed_description": "Monument of Mohammed Adil Shah completed in 1656 CE, standing as the signature architectural marvel of Vijayapura.",
-    "image": "/images/destinations/gol-gumbaz.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gol_Gumbaz_-4%2C_Bijapur%2C_Karnataka.jpg/1280px-Gol_Gumbaz_-4%2C_Bijapur%2C_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gol_Gumbaz_-4%2C_Bijapur%2C_Karnataka.jpg/1280px-Gol_Gumbaz_-4%2C_Bijapur%2C_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ministry_of_Railways_India.svg/1280px-Ministry_of_Railways_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_01.jpg/1280px-Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_02.jpg/1280px-Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1073,6 +1805,34 @@
         "distanceKm": 4,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Gol Gumbaz (ಗೋಲ್ ಗುಂಬಜ್) in Vijayapura, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gol_Gumbaz_-4%2C_Bijapur%2C_Karnataka.jpg/1280px-Gol_Gumbaz_-4%2C_Bijapur%2C_Karnataka.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gol%20Gumbaz",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Ministry_of_Railways_India.svg/1280px-Ministry_of_Railways_India.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gol%20Gumbaz%20Express",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_01.jpg/1280px-Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naqqarkhana_in_Gol_Gumbaz,_Bijapur,_Karnataka_01.jpg",
+        "license": "CC BY 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_02.jpg/1280px-Naqqarkhana_in_Gol_Gumbaz%2C_Bijapur%2C_Karnataka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naqqarkhana_in_Gol_Gumbaz,_Bijapur,_Karnataka_02.jpg",
+        "license": "CC BY 4.0"
+      }
     ]
   },
   {
@@ -1092,8 +1852,13 @@
     "budget_level": "budget",
     "short_description": "Finely proportioned twin tomb-and-mosque complex commissioned by Ibrahim Adil Shah II.",
     "detailed_description": "Celebrated for carved stone lattices, minarets, and symmetrical sandstone gardens on the western edge of Vijayapura.",
-    "image": "/images/destinations/ibrahim-rauza.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ibrahim_Roza.jpg/1280px-Ibrahim_Roza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ibrahim_Roza.jpg/1280px-Ibrahim_Roza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Hampi_virupaksha_temple.jpg/1280px-Hampi_virupaksha_temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ibrahim_Rauza%2C_Bijapur%2C_Karnataka.jpg/1280px-Ibrahim_Rauza%2C_Bijapur%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ibrahim_roja_04.jpg/1280px-Ibrahim_roja_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1114,6 +1879,34 @@
         "distanceKm": 3,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Ibrahim Rauza (ಇಬ್ರಾಹಿಂ ರೋಜಾ) in Vijayapura, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ibrahim_Roza.jpg/1280px-Ibrahim_Roza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ibrahim%20Rauza",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Hampi_virupaksha_temple.jpg/1280px-Hampi_virupaksha_temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Ibrahim_Rauza%2C_Bijapur%2C_Karnataka.jpg/1280px-Ibrahim_Rauza%2C_Bijapur%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mukul Banerjee",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ibrahim_Rauza,_Bijapur,_Karnataka.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ibrahim_roja_04.jpg/1280px-Ibrahim_roja_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Akshatha",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ibrahim_roja_04.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1128,13 +1921,18 @@
     "region": "North Karnataka",
     "latitude": 15.3792,
     "longitude": 75.1103,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Peaceful lake and garden promenade in Hubballi with a Swami Vivekananda island monument.",
     "detailed_description": "Century-old reservoir supplying Hubballi’s skyline with pleasant sunset walkways along PB Road.",
-    "image": "/images/destinations/unkal-lake.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chandramouleshware_Temple.JPG/1280px-Chandramouleshware_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chandramouleshware_Temple.JPG/1280px-Chandramouleshware_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hubli_unkal_sv.JPG/1280px-Hubli_unkal_sv.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Unkal_lake_8.jpg/1280px-Unkal_lake_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d0/Unakal_Lake_in_Hubli%2C_Karnataka%2C_India..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1155,6 +1953,34 @@
         "distanceKm": 17,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Unkal Lake (ಉಣಕಲ್ ಕೆರೆ) in Dharwad, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chandramouleshware_Temple.JPG/1280px-Chandramouleshware_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chandramauleshwara%20Temple%2C%20Unkal",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hubli_unkal_sv.JPG/1280px-Hubli_unkal_sv.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ramashray",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hubli_unkal_sv.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Unkal_lake_8.jpg/1280px-Unkal_lake_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unkal_lake_8.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Unakal_Lake_in_Hubli%2C_Karnataka%2C_India..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "GuruAngadi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unakal_Lake_in_Hubli,_Karnataka,_India..jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1170,13 +1996,18 @@
     "region": "North Karnataka",
     "latitude": 15.466,
     "longitude": 76.008,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Historic village near Kuknur famed for the Chalukyan Mahadeva Temple and revered Bhimambika shrine.",
     "detailed_description": "Preserves ornate Kalyani Chalukya soapstone carvings celebrated by inscriptions as Devalaya Chakravarti.",
-    "image": "/images/destinations/itagi-bhimambika.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sudi_twin_tower_shiva_temple_1.jpg/1280px-Sudi_twin_tower_shiva_temple_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sudi_twin_tower_shiva_temple_1.jpg/1280px-Sudi_twin_tower_shiva_temple_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Itagi_bhimambika_temple_1.jpg/1280px-Itagi_bhimambika_temple_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Itagi_historical_Shiva_temple_2.jpg/1280px-Itagi_historical_Shiva_temple_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Itagi_historical_Shiva_temple_1.jpg/1280px-Itagi_historical_Shiva_temple_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1197,6 +2028,34 @@
         "distanceKm": 28,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Itagi Bhimambika Temple (ಇಟಗಿ ಭೀಮಾಂಬಿಕಾ ದೇವಸ್ಥಾನ) in Koppal, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sudi_twin_tower_shiva_temple_1.jpg/1280px-Sudi_twin_tower_shiva_temple_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ron%2C%20Karnataka",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Itagi_bhimambika_temple_1.jpg/1280px-Itagi_bhimambika_temple_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bhimambika%20temple%2C%20Itagi",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Itagi_historical_Shiva_temple_2.jpg/1280px-Itagi_historical_Shiva_temple_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itagi_historical_Shiva_temple_2.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Itagi_historical_Shiva_temple_1.jpg/1280px-Itagi_historical_Shiva_temple_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itagi_historical_Shiva_temple_1.jpg",
+        "license": "Public domain"
+      }
     ]
   },
   {
@@ -1216,8 +2075,13 @@
     "budget_level": "budget",
     "short_description": "Home to the 12th-century stellate Doddabasappa Temple featuring a 24-pointed star plan.",
     "detailed_description": "Masterpiece of Kalyani Chalukya geometry located southeast of Gadag near Lakkundi.",
-    "image": "/images/destinations/dambal.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Dodda_Basappa_Temple.JPG/1280px-Dodda_Basappa_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Dodda_Basappa_Temple.JPG/1280px-Dodda_Basappa_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_05.jpg/1280px-11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_12.jpg/1280px-11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_02.jpg/1280px-11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1238,6 +2102,34 @@
         "distanceKm": 22,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Dambal (ಡಂಬಳ) in Gadag, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Dodda_Basappa_Temple.JPG/1280px-Dodda_Basappa_Temple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dambal",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_05.jpg/1280px-11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "P. Madhusudan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:11th_century_Somesvara_temple,_Dambal,_Karnataka_India_-_05.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_12.jpg/1280px-11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "P. Madhusudan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:11th_century_Somesvara_temple,_Dambal,_Karnataka_India_-_12.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_02.jpg/1280px-11th_century_Somesvara_temple%2C_Dambal%2C_Karnataka_India_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "P. Madhusudan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:11th_century_Somesvara_temple,_Dambal,_Karnataka_India_-_02.jpg",
+        "license": "CC0"
+      }
     ]
   },
   {
@@ -1257,8 +2149,12 @@
     "budget_level": "budget",
     "short_description": "Cultural gateway town in Haveri district near Gotagodi’s rural sculpture park and saint heritage sites.",
     "detailed_description": "Known for Utsav Rock Garden’s open-air folk art installations along the Pune-Bengaluru corridor.",
-    "image": "/images/destinations/shiggaon.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/83-Shiggaon_constituency.svg/1280px-83-Shiggaon_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/83-Shiggaon_constituency.svg/1280px-83-Shiggaon_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Chaudayyadanapura_Mukteshwara_temple_11.jpg/1280px-Chaudayyadanapura_Mukteshwara_temple_11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6c/Kanakadasa_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1279,6 +2175,28 @@
         "distanceKm": 42,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Shiggaon (ಶಿಗ್ಗಾಂವ) in Haveri, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/83-Shiggaon_constituency.svg/1280px-83-Shiggaon_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shiggaon%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Chaudayyadanapura_Mukteshwara_temple_11.jpg/1280px-Chaudayyadanapura_Mukteshwara_temple_11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Haveri%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Kanakadasa_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Unknown authorUnknown author",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanakadasa_Palace.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1293,13 +2211,18 @@
     "region": "North Karnataka",
     "latitude": 14.8722,
     "longitude": 75.6303,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "11th-century Kalyani Chalukya Galageshwara Temple at the Varada-Tungabhadra river confluence.",
     "detailed_description": "Built beside calm riverbanks in Haveri district with tiered stepped shikharas and carved Nandi mandapa.",
-    "image": "/images/destinations/galaganath.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Galagnath_temple_Pattadkal_Bagalkot_Kar.jpg/1280px-Galagnath_temple_Pattadkal_Bagalkot_Kar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Galagnath_temple_Pattadkal_Bagalkot_Kar.jpg/1280px-Galagnath_temple_Pattadkal_Bagalkot_Kar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2a/Uma_Maheshwar_Sculpture%2C_circa_7th_century_CE%2C_Galaganath_Temple%2C_Aihole%2C_Karnataka_housed_in_the_Chatrapati_Shivaji_Maharaj_Vastu_Sanghralaya%2C_Mumbai%2C_Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Temple_of_Galaganath%2C_Badami.jpg/1280px-Temple_of_Galaganath%2C_Badami.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Temple_of_Galaganath.jpg/1280px-Temple_of_Galaganath.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1314,6 +2237,34 @@
         "name": "Bankapura",
         "distanceKm": 42,
         "category": "Wildlife"
+      }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Galaganath (ಗಳಗನಾಥ) in Haveri, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Galagnath_temple_Pattadkal_Bagalkot_Kar.jpg/1280px-Galagnath_temple_Pattadkal_Bagalkot_Kar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ktksmarak999",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galagnath_temple_Pattadkal_Bagalkot_Kar.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Uma_Maheshwar_Sculpture%2C_circa_7th_century_CE%2C_Galaganath_Temple%2C_Aihole%2C_Karnataka_housed_in_the_Chatrapati_Shivaji_Maharaj_Vastu_Sanghralaya%2C_Mumbai%2C_Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "SpeakingArch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Uma_Maheshwar_Sculpture,_circa_7th_century_CE,_Galaganath_Temple,_Aihole,_Karnataka_housed_in_the_Chatrapati_Shivaji_Maharaj_Vastu_Sanghralaya,_Mumbai,_Maharashtra.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Temple_of_Galaganath%2C_Badami.jpg/1280px-Temple_of_Galaganath%2C_Badami.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "IPavankumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Galaganath,_Badami.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Temple_of_Galaganath.jpg/1280px-Temple_of_Galaganath.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "IPavankumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Galaganath.jpg",
+        "license": "CC BY-SA 4.0"
       }
     ]
   },
@@ -1330,13 +2281,18 @@
     "region": "North Karnataka",
     "latitude": 14.9183,
     "longitude": 75.2636,
-    "category": "Wildlife",
+    "category": "Nature and Wildlife",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Protected peacock sanctuary inside historic Bankapura Fort ruins alongside the carved Nagareshwara Temple.",
     "detailed_description": "Combines hundreds of free-roaming Indian peafowls with 12th-century 60-pillared Chalukyan stone halls.",
-    "image": "/images/destinations/bankapura.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/Peacock_sanctuary_in_Bankapur.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/3/34/Peacock_sanctuary_in_Bankapur.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/4/45/Bankapura_Nagareswara_temple_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fc/Bankapura_Nagareswara_temple_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ornate_porch_entrance_in_Nagaresvara_Temple_at_Bankapura.jpg/1280px-Ornate_porch_entrance_in_Nagaresvara_Temple_at_Bankapura.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1357,6 +2313,34 @@
         "distanceKm": 23,
         "category": "Temples"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Bankapura (ಬಂಕಾಪುರ) in Haveri, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Peacock_sanctuary_in_Bankapur.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bankapura%20Peacock%20Sanctuary",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Bankapura_Nagareswara_temple_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bankapura_Nagareswara_temple_2.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Bankapura_Nagareswara_temple_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani Gajendragad at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bankapura_Nagareswara_temple_1.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ornate_porch_entrance_in_Nagaresvara_Temple_at_Bankapura.jpg/1280px-Ornate_porch_entrance_in_Nagaresvara_Temple_at_Bankapura.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi at English Wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ornate_porch_entrance_in_Nagaresvara_Temple_at_Bankapura.jpg",
+        "license": "CC BY-SA 3.0"
+      }
     ]
   },
   {
@@ -1372,13 +2356,18 @@
     "region": "North Karnataka",
     "latitude": 14.7706,
     "longitude": 75.1277,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "12th-century Kadamba-Chalukya stone temple in Hanagal celebrated for its stepped lotus ceiling.",
     "detailed_description": "Massive granite and soapstone sanctuary near the Dharma river showcasing finely carved octagonal domes.",
-    "image": "/images/destinations/tarakeshwara-temple-hanagal.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/KITLV_88225_-_Unknown_-_Tarakeshvara_temple_at_Hangal_in_British_India_-_1897.tif/lossy-page1-1280px-KITLV_88225_-_Unknown_-_Tarakeshvara_temple_at_Hangal_in_British_India_-_1897.tif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/KITLV_88225_-_Unknown_-_Tarakeshvara_temple_at_Hangal_in_British_India_-_1897.tif/lossy-page1-1280px-KITLV_88225_-_Unknown_-_Tarakeshvara_temple_at_Hangal_in_British_India_-_1897.tif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bd/Hangal_Tarakeshwara_temple_half_%28back%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Hangal_Tarakeshwara_photo7.jpg/1280px-Hangal_Tarakeshwara_photo7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e4/Tarakeshwara_temple_Hangal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1399,6 +2388,34 @@
         "distanceKm": 32,
         "category": "Offbeat"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Tarakeshwara Temple (Hanagal) (ತಾರಕೇಶ್ವರ ದೇವಸ್ಥಾನ (ಹಾನಗಲ್)) in Haveri, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/KITLV_88225_-_Unknown_-_Tarakeshvara_temple_at_Hangal_in_British_India_-_1897.tif/lossy-page1-1280px-KITLV_88225_-_Unknown_-_Tarakeshvara_temple_at_Hangal_in_British_India_-_1897.tif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tarakeshwara%20Temple%2C%20Hangal",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Hangal_Tarakeshwara_temple_half_%28back%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hangal",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Hangal_Tarakeshwara_photo7.jpg/1280px-Hangal_Tarakeshwara_photo7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjunath Doddamani, Gajendragad, North Karnataka, India",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hangal_Tarakeshwara_photo7.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Tarakeshwara_temple_Hangal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tarakeshwara_temple_Hangal.JPG",
+        "license": "Public domain"
+      }
     ]
   },
   {
@@ -1413,13 +2430,18 @@
     "region": "North Karnataka",
     "latitude": 15.5681,
     "longitude": 76.4252,
-    "category": "Temples",
+    "category": "Temples and Pilgrimage",
     "best_season": "All Year",
     "budget_level": "budget",
     "short_description": "Historic temple town north of Gangavathi famed for the Kanakachalapathi Temple and stepwell.",
     "detailed_description": "Built by local rulers in the Vijayanagara tradition with tall sculpted pillars and royal water tanks.",
-    "image": "/images/destinations/kanakagiri.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/View_of_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG/1280px-View_of_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/View_of_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG/1280px-View_of_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/61-Kanakagiri_constituency.svg/1280px-61-Kanakagiri_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gopura_over_entrance_to_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG/1280px-Gopura_over_entrance_to_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Kannada_inscription_in_the_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG/1280px-Kannada_inscription_in_the_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1440,6 +2462,34 @@
         "distanceKm": 39,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Kanakagiri (ಕನಕಗಿರಿ) in Koppal, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/View_of_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG/1280px-View_of_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kanakagiri",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/61-Kanakagiri_constituency.svg/1280px-61-Kanakagiri_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kanakagiri%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Gopura_over_entrance_to_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG/1280px-Gopura_over_entrance_to_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gopura_over_entrance_to_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Kannada_inscription_in_the_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG/1280px-Kannada_inscription_in_the_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dineshkannambadi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kannada_inscription_in_the_Kanakachalapathi_temple_at_Kanakagiri_in_the_Koppal_district.JPG",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1454,13 +2504,18 @@
     "region": "North Karnataka",
     "latitude": 16.7745,
     "longitude": 77.1376,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Granite monolith hill fort rising above Yadgir town with Yadavas, Bahmani, and Adil Shahi ramparts.",
     "detailed_description": "Features rock cisterns, bastions, cannons, and wide views across northeastern Karnataka’s rocky plains.",
-    "image": "/images/destinations/yadgir-fort.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yadgir_Fort.png/1280px-Yadgir_Fort.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yadgir_Fort.png/1280px-Yadgir_Fort.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Yadgir_town_view_from_fort.jpg/1280px-Yadgir_town_view_from_fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/05/Taylor-Manzil-Yadgir.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yadgir_Fort.png/1280px-Yadgir_Fort.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1475,6 +2530,34 @@
         "name": "Kalaburagi",
         "distanceKm": 80,
         "category": "Heritage"
+      }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Yadgir Fort (ಯಾದಗಿರಿ ಕೋಟೆ) in Yadgir, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yadgir_Fort.png/1280px-Yadgir_Fort.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Yadgir%20Fort",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Yadgir_town_view_from_fort.jpg/1280px-Yadgir_town_view_from_fort.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Yadgir",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Taylor-Manzil-Yadgir.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Yadgir%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yadgir_Fort.png/1280px-Yadgir_Fort.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Asim Rasool",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yadgir_Fort.png",
+        "license": "CC BY-SA 4.0"
       }
     ]
   },
@@ -1495,8 +2578,13 @@
     "budget_level": "budget",
     "short_description": "Bowl-shaped iron-rich green valley near Hampi housing the forested Kumaraswamy Temple.",
     "detailed_description": "Historically ruled by the Ghorpade family, Sandur valleys feature dry-deciduous hill forests south of Hospet.",
-    "image": "/images/destinations/sandur.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/95-Sandur_constituency.svg/1280px-95-Sandur_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/95-Sandur_constituency.svg/1280px-95-Sandur_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/BELLARY_FORT_2.jpg/1280px-BELLARY_FORT_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sandur_rocks.jpg/1280px-Sandur_rocks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sandur_gorge.jpg/1280px-Sandur_gorge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1517,6 +2605,34 @@
         "distanceKm": 26,
         "category": "Wildlife"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Sandur (ಸಂಡೂರು) in Ballari, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/95-Sandur_constituency.svg/1280px-95-Sandur_constituency.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sandur%20Assembly%20constituency",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/BELLARY_FORT_2.jpg/1280px-BELLARY_FORT_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ballari%20district",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sandur_rocks.jpg/1280px-Sandur_rocks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandur_rocks.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sandur_gorge.jpg/1280px-Sandur_gorge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sandur_gorge.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1531,13 +2647,18 @@
     "region": "North Karnataka",
     "latitude": 15.1973,
     "longitude": 76.6708,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Winter",
     "budget_level": "mid-range",
     "short_description": "Deccan rocky settlement positioned between Ballari and Hampi overlooking Daroji’s boulder hills.",
     "detailed_description": "Gateway town linking Vidyanagar airport, Daroji Bear Sanctuary, and Hampi’s heritage plains.",
-    "image": "/images/destinations/toranagallu.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg/1280px-Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg/1280px-Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Hampi%2C_India%2C_View_of_Hampi_Bazaar_from_Matanga_Hill.jpg/1280px-Hampi%2C_India%2C_View_of_Hampi_Bazaar_from_Matanga_Hill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg/1280px-Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Itarsi_based_WDM-3D_twins_standing_at_Toranagallu_Junction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1558,6 +2679,34 @@
         "distanceKm": 32,
         "category": "Heritage"
       }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Toranagallu (ತೋರಣಗಲ್ಲು) in Ballari, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg/1280px-Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jindal%20Vijayanagar%20Airport",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Hampi%2C_India%2C_View_of_Hampi_Bazaar_from_Matanga_Hill.jpg/1280px-Hampi%2C_India%2C_View_of_Hampi_Bazaar_from_Matanga_Hill.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hampi%20(town)",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg/1280px-Jindal_Vijaynagar_Airport_terminal%2C_Jan_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ankit Singh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jindal_Vijaynagar_Airport_terminal,_Jan_2007.jpg",
+        "license": "CC0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Itarsi_based_WDM-3D_twins_standing_at_Toranagallu_Junction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "S2003C",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Itarsi_based_WDM-3D_twins_standing_at_Toranagallu_Junction.jpg",
+        "license": "CC BY-SA 4.0"
+      }
     ]
   },
   {
@@ -1573,13 +2722,18 @@
     "region": "North Karnataka",
     "latitude": 15.1489,
     "longitude": 76.9125,
-    "category": "Heritage",
+    "category": "Historical Places",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Two-tiered fort atop granite Bellary Gudda originally built by Hanumappa Nayaka and reinforced by Hyder Ali.",
     "detailed_description": "Crowning the massive rocky hill in central Ballari with upper citadel gates, cisterns, and bastion walls.",
-    "image": "/images/destinations/ballari-fort.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ballari-Fort-03.JPG/1280px-Ballari-Fort-03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ballari-Fort-03.JPG/1280px-Ballari-Fort-03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ballari_gudda.jpg/1280px-Ballari_gudda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ballari_banner_Ballari_Fort.jpg/1280px-Ballari_banner_Ballari_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Bellary_Fort3.jpg/1280px-Bellary_Fort3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1594,6 +2748,34 @@
         "name": "Daroji Bear Sanctuary",
         "distanceKm": 32,
         "category": "Wildlife"
+      }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Ballari Fort (ಬಳ್ಳಾರಿ ಕೋಟೆ) in Ballari, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ballari-Fort-03.JPG/1280px-Ballari-Fort-03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vikashegde",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballari-Fort-03.JPG",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ballari_gudda.jpg/1280px-Ballari_gudda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Arvind rahul",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballari_gudda.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ballari_banner_Ballari_Fort.jpg/1280px-Ballari_banner_Ballari_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Marc Roberts",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ballari_banner_Ballari_Fort.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Bellary_Fort3.jpg/1280px-Bellary_Fort3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Marc Roberts",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellary_Fort3.jpg",
+        "license": "CC BY-SA 2.0"
       }
     ]
   },
@@ -1611,13 +2793,18 @@
     "region": "North Karnataka",
     "latitude": 15.2634,
     "longitude": 76.3324,
-    "category": "Heritage",
+    "category": "Offbeat Destinations",
     "best_season": "Monsoon",
     "budget_level": "budget",
     "short_description": "Massive stone dam built across the Tungabhadra river near Hosapete with landscaped gardens.",
     "detailed_description": "One of South India’s premier irrigation projects creating the vast Pampa Sagar reservoir just southwest of Hampi.",
-    "image": "/images/destinations/tungabhadra-dam.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Hampi%2C_Tungabhadra_River%2C_India.jpg/1280px-Hampi%2C_Tungabhadra_River%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Hampi%2C_Tungabhadra_River%2C_India.jpg/1280px-Hampi%2C_Tungabhadra_River%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_01.jpg/1280px-Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_03.jpg/1280px-Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_02.jpg/1280px-Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1632,6 +2819,34 @@
         "name": "Hampi",
         "distanceKm": 16,
         "category": "Heritage"
+      }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Tungabhadra Dam (ತುಂಗಭದ್ರಾ ಅಣೆಕಟ್ಟು) in Vijayanagara, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Hampi%2C_Tungabhadra_River%2C_India.jpg/1280px-Hampi%2C_Tungabhadra_River%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tungabhadra%20River",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_01.jpg/1280px-Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tungabhadra_Dam,_Hosur,_Karnataka_state_01.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_03.jpg/1280px-Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tungabhadra_Dam,_Hosur,_Karnataka_state_03.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_02.jpg/1280px-Tungabhadra_Dam%2C_Hosur%2C_Karnataka_state_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A.Murali",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tungabhadra_Dam,_Hosur,_Karnataka_state_02.jpg",
+        "license": "CC BY-SA 4.0"
       }
     ]
   },
@@ -1648,13 +2863,16 @@
     "region": "North Karnataka",
     "latitude": 15.3446,
     "longitude": 76.4622,
-    "category": "Offbeat",
+    "category": "Offbeat Destinations",
     "best_season": "Winter",
     "budget_level": "budget",
     "short_description": "Rustic river island north of the Tungabhadra river surrounded by paddy fields and giant granite boulders.",
     "detailed_description": "Facing Hampi bazaar across the Tungabhadra near Anegundi and Sanapur Lake, noted for sunset boulder views.",
-    "image": "/images/destinations/virupapur-gadde.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1674,6 +2892,22 @@
         "name": "Anegundi",
         "distanceKm": 6,
         "category": "Heritage"
+      }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Virupapur Gadde (ವಿರೂಪಾಪುರ ಗಡ್ಡೆ) in Koppal, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dr Murali Mohan Gurram",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_(3).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dr Murali Mohan Gurram",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_(2).jpg",
+        "license": "CC BY-SA 3.0"
       }
     ]
   },
@@ -1695,8 +2929,13 @@
     "budget_level": "budget",
     "short_description": "Monumental Nayaka-era stepped temple tank with eight carved stone pavilions in Davanagere district.",
     "detailed_description": "Built in the late 16th century with granite steps and central Vasanta Mantapa beside historic mosques and shrines.",
-    "image": "/images/destinations/santhebennur-pushkarani.jpg",
-    "gallery": [],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Pushkarani.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c2/Pushkarani.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Santhebennur_Pushkarani_1.jpg/1280px-Santhebennur_Pushkarani_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Santhebennur_Pushkarani.jpg/1280px-Santhebennur_Pushkarani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Santhebennur_Pushkarani_and_Vasanta_Mantapa%2C_Karnataka.jpg/1280px-Santhebennur_Pushkarani_and_Vasanta_Mantapa%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -1711,6 +2950,34 @@
         "name": "Chitradurga Fort",
         "distanceKm": 44,
         "category": "Heritage"
+      }
+    ],
+    "subRegion": "North Karnataka",
+    "imageAlt": "Santhebennur Pushkarani (ಸಂತೆಬೆನ್ನೂರು ಪುಷ್ಕರಿಣಿ) in Davanagere, Karnataka",
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Pushkarani.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "photographer": "Wikipedia / Wikimedia Commons",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Santhebennur%20Pushkarini",
+        "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Santhebennur_Pushkarani_1.jpg/1280px-Santhebennur_Pushkarani_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Basavaraj M",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santhebennur_Pushkarani_1.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Santhebennur_Pushkarani.jpg/1280px-Santhebennur_Pushkarani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Basavaraj M",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santhebennur_Pushkarani.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Santhebennur_Pushkarani_and_Vasanta_Mantapa%2C_Karnataka.jpg/1280px-Santhebennur_Pushkarani_and_Vasanta_Mantapa%2C_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Basavaraj M",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santhebennur_Pushkarani_and_Vasanta_Mantapa,_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
       }
     ]
   }

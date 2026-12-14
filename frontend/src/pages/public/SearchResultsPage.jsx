@@ -11,18 +11,21 @@ import SmartSearchBar from '../../components/search/SmartSearchBar';
 import SearchMap from '../../components/search/SearchMap';
 import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
+import CustomBudgetFilter from '../../components/filters/CustomBudgetFilter';
+import { REGIONAL_CATEGORIES } from '../../components/home/RegionalExplorer';
 
-const CATEGORIES = ['Heritage', 'Wildlife', 'Beaches', 'Hill Stations', 'Temples', 'Adventure', 'Offbeat'];
+const REGIONS = ['', 'North Karnataka', 'South Karnataka'];
 const DISTANCES = [50, 100, 150];
-const BUDGETS = ['budget', 'mid-range', 'luxury'];
 const SEASONS = ['Winter', 'Summer', 'Monsoon', 'All Year'];
 
 export default function SearchResultsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const q = searchParams.get('q') || '';
+  const [region, setRegion] = useState(searchParams.get('region') || '');
   const [category, setCategory] = useState(searchParams.get('category') || '');
   const [distance, setDistance] = useState(Number(searchParams.get('distance')) || 100);
-  const [budget, setBudget] = useState(searchParams.get('budget') || '');
+  const [minBudget, setMinBudget] = useState('');
+  const [maxBudget, setMaxBudget] = useState('');
   const [season, setSeason] = useState(searchParams.get('season') || '');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -33,9 +36,11 @@ export default function SearchResultsPage() {
       try {
         const params = new URLSearchParams();
         if (q) params.set('q', q);
+        if (region) params.set('region', region);
         if (category) params.set('category', category);
         if (distance) params.set('distance', String(distance));
-        if (budget) params.set('budget', budget);
+        if (minBudget !== '') params.set('minPrice', minBudget);
+        if (maxBudget !== '') params.set('maxPrice', maxBudget);
         if (season) params.set('season', season);
 
         const res = await api.get(`/search?${params.toString()}`);
@@ -47,7 +52,7 @@ export default function SearchResultsPage() {
       }
     };
     runSearch();
-  }, [q, category, distance, budget, season]);
+  }, [q, region, category, distance, minBudget, maxBudget, season]);
 
   const handleNewSearch = (newQuery) => {
     const next = new URLSearchParams(searchParams);
@@ -68,60 +73,90 @@ export default function SearchResultsPage() {
         <SmartSearchBar initialQuery={q} onSearchSubmit={handleNewSearch} compact />
 
         {/* Filter Chips */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-bold text-hampi-700 mr-1">Category:</span>
-          {CATEGORIES.map((c) => (
+        <div className="mt-4 space-y-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-hampi-700 mr-1">Region:</span>
             <button
-              key={c}
               type="button"
-              onClick={() => setCategory(category === c ? '' : c)}
+              onClick={() => setRegion('')}
               className={`rounded-full px-3 py-1 font-semibold border transition ${
-                category === c
+                region === ''
                   ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
                   : 'bg-white text-hampi-700 border-hampi-200 hover:bg-hampi-100'
               }`}
             >
-              {c}
+              All Karnataka
             </button>
-          ))}
+            {REGIONS.filter(Boolean).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRegion(region === r ? '' : r)}
+                className={`rounded-full px-3 py-1 font-semibold border transition ${
+                  region === r
+                    ? 'bg-hampi-900 text-mysore-400 border-hampi-900'
+                    : 'bg-white text-hampi-700 border-hampi-200 hover:bg-hampi-100'
+                }`}
+              >
+                {r}
+              </button>
+            ))}
 
-          <span className="ml-2 font-bold text-hampi-700">Radius:</span>
-          {DISTANCES.map((d) => (
-            <button
-              key={d}
-              type="button"
-              onClick={() => setDistance(d)}
-              className={`rounded-full px-3 py-1 font-semibold border transition ${
-                distance === d
-                  ? 'bg-ghats-700 text-white border-ghats-700'
-                  : 'bg-white text-hampi-700 border-hampi-200'
-              }`}
+            <span className="ml-2 font-bold text-hampi-700">Radius:</span>
+            {DISTANCES.map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setDistance(d)}
+                className={`rounded-full px-3 py-1 font-semibold border transition ${
+                  distance === d
+                    ? 'bg-ghats-700 text-white border-ghats-700'
+                    : 'bg-white text-hampi-700 border-hampi-200'
+                }`}
+              >
+                {d} km
+              </button>
+            ))}
+
+            <select
+              value={season}
+              onChange={(e) => setSeason(e.target.value)}
+              className="ml-auto rounded-full border border-hampi-200 bg-white px-3 py-1 font-semibold text-hampi-900"
             >
-              {d} km
-            </button>
-          ))}
+              <option value="">Season: Any</option>
+              {SEASONS.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
 
-          <select
-            value={budget}
-            onChange={(e) => setBudget(e.target.value)}
-            className="ml-auto rounded-full border border-hampi-200 bg-white px-3 py-1 font-semibold text-hampi-900 capitalize"
-          >
-            <option value="">Budget: Any</option>
-            {BUDGETS.map((b) => (
-              <option key={b} value={b}>{b}</option>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-hampi-700 mr-1">Category:</span>
+            {REGIONAL_CATEGORIES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setCategory(category === c ? '' : c)}
+                className={`rounded-full px-3 py-1 font-semibold border transition ${
+                  category === c
+                    ? 'bg-ghats-700 text-white border-ghats-700'
+                    : 'bg-white text-hampi-700 border-hampi-200 hover:bg-hampi-100'
+                }`}
+              >
+                {c}
+              </button>
             ))}
-          </select>
+          </div>
 
-          <select
-            value={season}
-            onChange={(e) => setSeason(e.target.value)}
-            className="rounded-full border border-hampi-200 bg-white px-3 py-1 font-semibold text-hampi-900"
-          >
-            <option value="">Season: Any</option>
-            {SEASONS.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
+          <CustomBudgetFilter
+            minBudget={minBudget}
+            maxBudget={maxBudget}
+            onChange={({ minBudget: nextMin, maxBudget: nextMax }) => {
+              setMinBudget(nextMin);
+              setMaxBudget(nextMax);
+            }}
+            compact
+          />
         </div>
       </div>
 
