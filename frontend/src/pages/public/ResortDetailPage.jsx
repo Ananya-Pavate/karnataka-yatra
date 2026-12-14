@@ -821,7 +821,7 @@ export default function ResortDetailPage() {
                           </div>
                         ) : (
                           <img
-                            src="/payment-qr.png"
+                            src="/payment-qr.jpg"
                             alt="UPI payment QR code"
                             onError={() => setQrMissing(true)}
                             className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
@@ -854,7 +854,7 @@ export default function ResortDetailPage() {
                           </div>
                         ) : (
                           <img
-                            src="/payment-qr.png"
+                            src="/payment-qr.jpg"
                             alt="UPI payment QR code"
                             onError={() => setQrMissing(true)}
                             className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
