@@ -4,11 +4,12 @@
 // Haversine distance, price per night, rating, amenities, photo/gradient,
 // wishlist toggle, and "Book now" CTA.
 // ==============================================================================
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Star, Heart, ShieldCheck, Navigation } from 'lucide-react';
-import ImageWithFallback from '../common/ImageWithFallback';
 import { useAuth } from '../../context/AuthContext';
 import { formatDisplayName } from '../../utils/formatters';
+import { resolveStayImagery } from '../../utils/stayRepresentativeImages';
 
 export default function ResortCard({ resort, budgetMatchLabel = '' }) {
   const { isWishlisted, toggleWishlist } = useAuth();
@@ -31,6 +32,9 @@ export default function ResortCard({ resort, budgetMatchLabel = '' }) {
     Number(resort.priceMax) > 0;
   const hasRating = Number(resort.averageRating) > 0;
 
+  const [imgFailed, setImgFailed] = useState(false);
+  const imagery = resolveStayImagery(resort);
+
   const handleWishlist = async (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -43,15 +47,29 @@ export default function ResortCard({ resort, budgetMatchLabel = '' }) {
       to={`/resorts/${resort.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hampi-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
     >
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-stone-100">
-        <ImageWithFallback
-          src={resort.images?.[0]?.url}
-          title={resort.name}
-          subtitle={`${resort.district} • ${resort.propertyType}`}
-          region={resort.region}
-          alt={resort.images?.[0]?.alt || `${resort.name} in ${resort.district}, Karnataka`}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
+      <div className="relative h-48 w-full shrink-0 overflow-hidden bg-stone-100">
+        {!imgFailed && imagery.primaryUrl ? (
+          <img
+            src={imagery.primaryUrl}
+            alt={imagery.alt}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div
+            role="img"
+            aria-label={imagery.alt}
+            className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-hampi-800 via-ghats-800 to-hampi-900 p-4 text-center text-white"
+          >
+            <span className="font-serif text-base font-bold leading-snug">{resort.name}</span>
+            <span className="mt-1 text-[11px] text-white/80">
+              {resort.propertyType} • {resort.district}
+            </span>
+          </div>
+        )}
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           <span className="rounded-full bg-hampi-900/85 px-2.5 py-0.5 text-[11px] font-semibold text-mysore-400">
             {resort.propertyType}
@@ -70,6 +88,24 @@ export default function ResortCard({ resort, budgetMatchLabel = '' }) {
             </span>
           )}
         </div>
+
+        {!imgFailed && imagery.isRepresentative && (
+          <span className="absolute bottom-2.5 right-3 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-white">
+            Representative image
+          </span>
+        )}
+        {!imgFailed && imagery.tier === 'real' && imagery.credit && (
+          <a
+            href={imagery.sourceUrl || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="absolute bottom-2.5 right-3 max-w-[55%] truncate rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white underline hover:bg-black/85"
+            title={`Photo: ${imagery.credit} (${imagery.license})`}
+          >
+            Photo: {imagery.credit} ({imagery.license})
+          </a>
+        )}
 
         {canWishlist && (
           <button

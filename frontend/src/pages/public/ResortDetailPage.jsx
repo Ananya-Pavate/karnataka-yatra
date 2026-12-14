@@ -22,6 +22,7 @@ import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
 import SearchMap from '../../components/search/SearchMap';
+import { resolveStayImagery } from '../../utils/stayRepresentativeImages';
 
 const addDaysIso = (days) => {
   const d = new Date();
@@ -347,7 +348,8 @@ export default function ResortDetailPage() {
   const estTaxes = Math.round((estSubtotal * (selectedRoom?.taxPercent || 12)) / 100);
   const estTotal = estSubtotal + estTaxes;
 
-  const galleryImages = (resort.images || []).filter((img) => img && img.url);
+  const imagery = resolveStayImagery(resort);
+  const galleryImages = imagery.gallery;
   const primaryPhoto = galleryImages[activePhotoIndex] || galleryImages[0] || null;
 
   return (
@@ -368,10 +370,25 @@ export default function ResortDetailPage() {
                 title={resort.name}
                 subtitle={`${resort.district} • ${resort.propertyType}`}
                 region={resort.region}
-                alt={primaryPhoto?.alt || `${resort.name} in ${resort.district}`}
+                alt={primaryPhoto?.alt || imagery.alt}
                 className="h-full w-full object-cover"
               />
             </button>
+            {imagery.isRepresentative && (
+              <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-white">
+                Representative image
+              </span>
+            )}
+            {imagery.tier === 'real' && imagery.credit && (
+              <a
+                href={imagery.sourceUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute bottom-3 left-3 max-w-[75%] truncate rounded-full bg-black/75 px-3 py-1 text-[11px] font-medium text-white underline hover:bg-black/90"
+              >
+                Photo: {imagery.credit} ({imagery.license})
+              </a>
+            )}
             {galleryImages.length > 1 && (
               <button
                 type="button"

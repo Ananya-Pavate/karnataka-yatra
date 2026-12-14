@@ -4,6 +4,8 @@
 // commission & policy settings, and CRUD management for destinations, packages,
 // blogs, reviews, and enquiries.
 // ==============================================================================
+const fs = require('fs');
+const path = require('path');
 const User = require('../models/User');
 const Destination = require('../models/Destination');
 const Resort = require('../models/Resort');
@@ -203,6 +205,8 @@ const listAllResorts = async (req, res, next) => {
     if (req.query.claimStatus) filter['claimRequest.status'] = req.query.claimStatus;
     if (req.query.isActive === 'true') filter.isActive = true;
     else if (req.query.isActive === 'false') filter.isActive = false;
+    if (req.query.hidden === 'true') filter.hiddenByAdmin = true;
+    else if (req.query.hidden === 'false') filter.hiddenByAdmin = { $ne: true };
 
     if (req.query.includeArchived !== 'true') {
       filter.$and = filter.$and || [];
@@ -246,6 +250,83 @@ const listAllResorts = async (req, res, next) => {
       total,
       page: pageNum,
       totalPages: Math.ceil(total / limitNum),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const HIDDEN_STAYS_PATH = path.join(__dirname, '..', 'data', 'hidden-stays.json');
+
+const readHiddenBlocklist = () => {
+  try {
+    if (!fs.existsSync(HIDDEN_STAYS_PATH)) return [];
+    const parsed = JSON.parse(fs.readFileSync(HIDDEN_STAYS_PATH, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeHiddenBlocklist = (entries) => {
+  try {
+    if (process.env.NODE_ENV === 'test') return;
+    fs.writeFileSync(HIDDEN_STAYS_PATH, JSON.stringify(entries, null, 2));
+  } catch {
+    // non-fatal on read-only filesystems
+  }
+};
+
+const hideResort = async (req, res, next) => {
+  try {
+    const resort = await Resort.findById(req.params.id);
+    if (!resort) return next(new AppError('Stay not found.', 404));
+    const reason = String(req.body?.reason || '').trim() || 'Hidden by admin';
+    resort.hiddenByAdmin = true;
+    resort.hiddenReason = reason;
+    resort.isActive = false;
+    await resort.save();
+
+    if (resort.sourceId) {
+      const list = readHiddenBlocklist().filter((e) => e.sourceId !== resort.sourceId);
+      list.push({
+        sourceId: resort.sourceId,
+        name: resort.name,
+        district: resort.district,
+        reason,
+        hiddenAt: new Date().toISOString().slice(0, 10),
+      });
+      writeHiddenBlocklist(list);
+    }
+
+    res.status(200).json({
+      success: true,
+      message: `"${resort.name}" has been hidden (${reason}).`,
+      resort,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const unhideResort = async (req, res, next) => {
+  try {
+    const resort = await Resort.findById(req.params.id);
+    if (!resort) return next(new AppError('Stay not found.', 404));
+    resort.hiddenByAdmin = false;
+    resort.hiddenReason = '';
+    resort.isActive = true;
+    await resort.save();
+
+    if (resort.sourceId) {
+      const list = readHiddenBlocklist().filter((e) => e.sourceId !== resort.sourceId);
+      writeHiddenBlocklist(list);
+    }
+
+    res.status(200).json({
+      success: true,
+      message: `"${resort.name}" is visible again.`,
+      resort,
     });
   } catch (error) {
     next(error);
@@ -940,6 +1021,8 @@ module.exports = {
   toggleUserActive,
   listAllResorts,
   toggleResortActive,
+  hideResort,
+  unhideResort,
   markResortVerified,
   listAllBookings,
   approvePendingBooking,

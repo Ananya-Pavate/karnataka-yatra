@@ -865,7 +865,21 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region"
+    "subRegion": "Bengaluru region",
+    "imageTier": "real",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/JW_Marriott_near_UB_city%2C_Bengaluru_%28January_2019%29.jpg/960px-JW_Marriott_near_UB_city%2C_Bengaluru_%28January_2019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "IM3847",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:JW_Marriott_near_UB_city,_Bengaluru_(January_2019).jpg",
+    "images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/JW_Marriott_near_UB_city%2C_Bengaluru_%28January_2019%29.jpg/960px-JW_Marriott_near_UB_city%2C_Bengaluru_%28January_2019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "JW Marriott Bengakuru Prestige Golfshire Resort & Spa — resort",
+        "credit": "IM3847",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:JW_Marriott_near_UB_city,_Bengaluru_(January_2019).jpg"
+      }
+    ]
   },
   {
     "name": "JW Marriott Bengaluru Prestige Golfshire Resort & Spa",
@@ -5160,30 +5174,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/casa-cottage---heritage-hotel-in-bangalore/Casa-Cottage-Heritage-Hotel-Bangalore-City-Center-Garden-Relaxing-Quiet_14_oxydyo_mbprmd",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/casa-cottage---heritage-hotel-in-bangalore/Casa-Cottage-Heritage-Hotel-Bangalore-City-Center-Garden-Relaxing-Quiet_14_oxydyo_mbprmd",
-        "alt": "Casa Cottage — view 1",
-        "source": "https://www.casacottage.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/casa-cottage---heritage-hotel-in-bangalore/Casa-Cottage-Heritage-Hotel-Bangalore-City-Center-Garden-Relaxing-Quiet_10_lryfhl_dgillf",
-        "alt": "Casa Cottage — view 2",
-        "source": "https://www.casacottage.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/casa-cottage---heritage-hotel-in-bangalore/Casa-Cottage-Room-with-Kitchen-Bright-Garden-Family-Friendly-In-room-Sitin_othlby_yngfke",
-        "alt": "Casa Cottage — view 3",
-        "source": "https://www.casacottage.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/casa-cottage---heritage-hotel-in-bangalore/Casa-Cottage-Room-with-Kitchen-Bright-Garden-Family-Friendly-_10_mmkkrj_1_jcpmur",
-        "alt": "Casa Cottage — view 4",
-        "source": "https://www.casacottage.com/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Casa De Bengaluru",
@@ -6169,7 +6160,21 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region"
+    "subRegion": "Bengaluru region",
+    "imageTier": "real",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Conrad_Bengaluru.jpg/960px-Conrad_Bengaluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Soumendrak",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Conrad_Bengaluru.jpg",
+    "images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Conrad_Bengaluru.jpg/960px-Conrad_Bengaluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Conrad Bengaluru — hotel",
+        "credit": "Soumendrak",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conrad_Bengaluru.jpg"
+      }
+    ]
   },
   {
     "name": "Coral Tree by Goldfinch",
@@ -7619,8 +7624,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://gokulamhotels.com/gokulamgrandbangalore/images/twitter.png"
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Golden Lotus",
@@ -7794,30 +7798,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_131,w_2560,h_1441,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/goldfinch-goa/hotel-exterior-evening-view",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_131,w_2560,h_1441,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/goldfinch-goa/hotel-exterior-evening-view",
-        "alt": "Goldfinch Hotel — view 1",
-        "source": "https://www.goldfinchhotels.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_1920,h_872/q_30/goldfinch-hotels-private-limited/testmonial-bg_79d0fcd5.jpg",
-        "alt": "Goldfinch Hotel — view 2",
-        "source": "https://www.goldfinchhotels.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_208,w_2560,h_1287,r_0,c_crop/q_80,w_1600,dpr_1,f_auto,fl_progressive,c_limit/goldfinch-goa/hotel-exterior-evening-view",
-        "alt": "Goldfinch Hotel — view 3",
-        "source": "https://www.goldfinchhotels.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_466,y_0,w_1628,h_1703,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/goldfinch-goa/hotel-exterior-evening-view",
-        "alt": "Goldfinch Hotel — view 4",
-        "source": "https://www.goldfinchhotels.com/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "goSTOPS Bengaluru",
@@ -9035,30 +9016,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/hotel-bangalore-gate/exterior_day_2.jpg",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/hotel-bangalore-gate/exterior_day_2.jpg",
-        "alt": "Hotel Bangalore Gate — view 1",
-        "source": "https://www.hotelbangaloregate.com"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/q_80,w_2560,dpr_1,f_auto,fl_progressive,c_limit/hotel-bangalore-gate/room_gold_3.jpg",
-        "alt": "Hotel Bangalore Gate — view 2",
-        "source": "https://www.hotelbangaloregate.com"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/f_auto,q_auto,c_fill,g_auto,w_800,h_600/hotel-bangalore-gate/vidhana-soudha_1c9c839c.jpg",
-        "alt": "Hotel Bangalore Gate — view 3",
-        "source": "https://www.hotelbangaloregate.com"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/f_auto,q_auto,c_fill,g_auto,w_800,h_600/hotel-bangalore-gate/cubbon-park_fb7c1cb5.jpg",
-        "alt": "Hotel Bangalore Gate — view 4",
-        "source": "https://www.hotelbangaloregate.com"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Hotel Banyan Tree",
@@ -10682,30 +10640,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_376,w_3200,h_1802,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/maurya-hotel-bangalore/Deluxe_Room_Hotel_Maurya_Bangalore_3_f9wk0q",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_376,w_3200,h_1802,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/maurya-hotel-bangalore/Deluxe_Room_Hotel_Maurya_Bangalore_3_f9wk0q",
-        "alt": "Hotel Maurya — view 1",
-        "source": "https://www.hotelmaurya.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_205,w_2045,h_1151,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/hotel-maurya-bangalore/Special_Suite_Hotel_Maurya_Bangalore_dltp6c",
-        "alt": "Hotel Maurya — view 2",
-        "source": "https://www.hotelmaurya.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3338/x_0,y_261,w_5000,h_2817,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/maurya-hotel-bangalore/DSC_3647_ixfdmo",
-        "alt": "Hotel Maurya — view 3",
-        "source": "https://www.hotelmaurya.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3338/x_0,y_261,w_5000,h_2817,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/maurya-hotel-bangalore/DSC_3797_wlyji0",
-        "alt": "Hotel Maurya — view 4",
-        "source": "https://www.hotelmaurya.com/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Hotel Mayflower",
@@ -10879,30 +10814,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/hotel-pai-comforts-jp-nagar-bangalore/PRMxPM_PBPLR-7_jsfwrk",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/hotel-pai-comforts-jp-nagar-bangalore/PRMxPM_PBPLR-7_jsfwrk",
-        "alt": "Hotel Pai Comforts, JP Nagar — view 1",
-        "source": "https://www.paihotels.com/comforts-jp-nagar-bangalore/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop/q_80,w_1600,dpr_1,f_auto,fl_progressive,c_limit/hotel-pai-comforts-jp-nagar-bangalore/PRMxPM_PBPLR-3_b6vagj",
-        "alt": "Hotel Pai Comforts, JP Nagar — view 2",
-        "source": "https://www.paihotels.com/comforts-jp-nagar-bangalore/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2814,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/hotel-pai-comforts-jp-nagar-bangalore/PRMxPM_PBPLR-3_b6vagj",
-        "alt": "Hotel Pai Comforts, JP Nagar — view 3",
-        "source": "https://www.paihotels.com/comforts-jp-nagar-bangalore/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/q_30/hotel-pai-comforts-jp-nagar-bangalore/PRMxPM_PBPLR-3_b6vagj",
-        "alt": "Hotel Pai Comforts, JP Nagar — view 4",
-        "source": "https://www.paihotels.com/comforts-jp-nagar-bangalore/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Hotel Paraag",
@@ -12584,30 +12496,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/hotel-ivory-tower-bangalore/PS_05697-HDR_1_outrab",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/hotel-ivory-tower-bangalore/PS_05697-HDR_1_outrab",
-        "alt": "Ivory Tower — view 1",
-        "source": "https://www.ivorytowerhotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/hotel-ivory-tower-bangalore/PS_05517-HDR_1_somp4g",
-        "alt": "Ivory Tower — view 2",
-        "source": "https://www.ivorytowerhotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/hotel-ivory-tower-bangalore/PS_05672-HDR_1_jlutis",
-        "alt": "Ivory Tower — view 3",
-        "source": "https://www.ivorytowerhotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_228,w_4368,h_2457,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/hotel-ivory-tower-bangalore/home_4_metro_ff3kbk",
-        "alt": "Ivory Tower — view 4",
-        "source": "https://www.ivorytowerhotel.com/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Jagadish Hotel",
@@ -16763,8 +16652,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://www.nextdoorlivinn.com/images/Home.webp"
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Oberoi Hotel",
@@ -16823,7 +16711,20 @@
     ],
     "region": "South Karnataka",
     "subRegion": "Bengaluru region",
-    "imageUrl": "https://www.oberoihotels.com/-/media/oberoi-hotels/website-images/offers/2022/best-in-the-world-overviewbanner/best-in-the-world-1920x819-new.jpg"
+    "imageTier": "real",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Lobby_of_The_Oberoi%2C_Bangalore.jpg/960px-Lobby_of_The_Oberoi%2C_Bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Andrew Plumb from Ottawa, Ontario, Canada",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Lobby_of_The_Oberoi,_Bangalore.jpg",
+    "images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Lobby_of_The_Oberoi%2C_Bangalore.jpg/960px-Lobby_of_The_Oberoi%2C_Bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Oberoi Hotel — hotel",
+        "credit": "Andrew Plumb from Ottawa, Ontario, Canada",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lobby_of_The_Oberoi,_Bangalore.jpg"
+      }
+    ]
   },
   {
     "name": "Ocea International",
@@ -19201,30 +19102,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_110,w_2142,h_1205,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/ramanashree-richmond/ramanashree-richmond-hotel-facade",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_110,w_2142,h_1205,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/ramanashree-richmond/ramanashree-richmond-hotel-facade",
-        "alt": "Ramanashree Richmond — view 1",
-        "source": "https://www.ramanashree.com/richmond-raja-ram-mohan-roy-road/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_68,w_1375,h_773,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/ramanashree-richmond/Suite2_dye5yh",
-        "alt": "Ramanashree Richmond — view 2",
-        "source": "https://www.ramanashree.com/richmond-raja-ram-mohan-roy-road/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3305/x_0,y_246,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/ramanashree-richmond/hrb_lobby_madqgn",
-        "alt": "Ramanashree Richmond — view 3",
-        "source": "https://www.ramanashree.com/richmond-raja-ram-mohan-roy-road/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_68,w_1375,h_773,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/ramanashree-richmond/Lobby3_nluxre",
-        "alt": "Ramanashree Richmond — view 4",
-        "source": "https://www.ramanashree.com/richmond-raja-ram-mohan-roy-road/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Ramee Guestline",
@@ -19358,30 +19236,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_2809/x_3,y_0,w_4994,h_2809,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/rds-nature-retreat-bangalore/Gaia_Cottages_2_2958ffab",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_2809/x_3,y_0,w_4994,h_2809,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/rds-nature-retreat-bangalore/Gaia_Cottages_2_2958ffab",
-        "alt": "RD's nature retreat — view 1",
-        "source": "https://www.rdsnatureretreat.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/q_90,fl_progressive,w_220,f_auto,c_limit/summit--revamp/Layer_1",
-        "alt": "RD's nature retreat — view 2",
-        "source": "https://www.rdsnatureretreat.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/q_90,fl_progressive,w_220,f_auto,c_limit/summit--revamp/Isolation_Mode",
-        "alt": "RD's nature retreat — view 3",
-        "source": "https://www.rdsnatureretreat.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/q_90,fl_progressive,w_220,f_auto,c_limit/summit--revamp/Group_zfidzy",
-        "alt": "RD's nature retreat — view 4",
-        "source": "https://www.rdsnatureretreat.com/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Regal Business Suites",
@@ -23209,8 +23064,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://stopoverbp.in/images/uploads/427/3757_239slider__2_.jpg"
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Stylotel",
@@ -23965,7 +23819,20 @@
     ],
     "region": "South Karnataka",
     "subRegion": "Bengaluru region",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Heritage_Block%2C_the_Taj_West_End%2C_Bangalore.jpg/960px-Heritage_Block%2C_the_Taj_West_End%2C_Bangalore.jpg"
+    "imageTier": "real",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Heritage_Block%2C_the_Taj_West_End%2C_Bangalore.jpg/960px-Heritage_Block%2C_the_Taj_West_End%2C_Bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Taj Hotels, Resorts and Palaces",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Heritage_Block,_the_Taj_West_End,_Bangalore.jpg",
+    "images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Heritage_Block%2C_the_Taj_West_End%2C_Bangalore.jpg/960px-Heritage_Block%2C_the_Taj_West_End%2C_Bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Taj West End — hotel",
+        "credit": "Taj Hotels, Resorts and Palaces",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heritage_Block,_the_Taj_West_End,_Bangalore.jpg"
+      }
+    ]
   },
   {
     "name": "Taj Yeshwantpur",
@@ -25357,8 +25224,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://www.thelalit.com/wp-content/themes/lalit/images/the-lalit-og-image.jpeg"
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "The Lark",
@@ -27446,30 +27312,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/w_1200,h_630,c_fill,g_auto,q_auto,f_jpg/vividus-hotel-bangalore/hotel-entrance-in-daylight",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_1200,h_630,c_fill,g_auto,q_auto,f_jpg/vividus-hotel-bangalore/hotel-entrance-in-daylight",
-        "alt": "Vividus Hotel Bangalore — view 1",
-        "source": "https://vividushotels.com"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_0,w_1728,h_1600,c_crop,q_60,fl_progressive/w_920/vividus-hotel-bangalore/vividus-gold-v",
-        "alt": "Vividus Hotel Bangalore — view 2",
-        "source": "https://vividushotels.com"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_600,h_400,c_fill,g_auto,q_auto,f_auto/vividus-hotel-bangalore/hotel-entrance-in-daylight",
-        "alt": "Vividus Hotel Bangalore — view 3",
-        "source": "https://vividushotels.com"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_600,h_400,c_fill,q_auto,f_auto/cn-windsor/Facade3_29bf5c77",
-        "alt": "Vividus Hotel Bangalore — view 4",
-        "source": "https://vividushotels.com"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Vovo premier hotel",
@@ -27643,30 +27486,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_0,w_900,h_506,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/west-fort-hotel-rajajinagar-bangalore/Facade_West_Fort_Hotel_Rajajinagar_Bangalore_2_uk4hvi_mqskbd",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_0,w_900,h_506,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/west-fort-hotel-rajajinagar-bangalore/Facade_West_Fort_Hotel_Rajajinagar_Bangalore_2_uk4hvi_mqskbd",
-        "alt": "West Fort Hotel — view 1",
-        "source": "https://www.westforthotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_261,w_5000,h_2812,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/west-fort-hotel-rajajinagar-bangalore/Olive_Tree_Restaurant_West_Fort_Hotel_Rajajinagar_Bangalore_2_asqbxd",
-        "alt": "West Fort Hotel — view 2",
-        "source": "https://www.westforthotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/west-fort-hotel-rajajinagar-bangalore/Boardroom_West_Fort_Hotel_Rajajinagar_Bangalore_2_hwk4z5",
-        "alt": "West Fort Hotel — view 3",
-        "source": "https://www.westforthotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_522,w_4996,h_2810,r_0,c_crop,q_80,fl_progressive/w_1366,c_fit,f_auto/west-fort-hotel-rajajinagar-bangalore/Restaurant_West_Fort_Hotel_Rajajinagar_Bangalore_4_huqix4",
-        "alt": "West Fort Hotel — view 4",
-        "source": "https://www.westforthotel.com/"
-      }
-    ]
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Woodlands",
@@ -28924,8 +28744,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Bengaluru region",
-    "imageUrl": "https://media.radissonhotels.net/image/radisson-hotel-group/miscellaneous/16256-115890-f71580228_3XL.jpg?impolicy=CustomCrop&cwidth=670&cheight=384"
+    "subRegion": "Bengaluru region"
   },
   {
     "name": "Baevu the Village",
@@ -36093,8 +35912,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://yathraathithya.in/images/uploads/s_4497/ext_athithya__9489.jpg"
+    "subRegion": "Coastal"
   },
   {
     "name": "Yenepoya Gents Hostel",
@@ -37903,8 +37721,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://balajiinn.com/wp-content/uploads/2022/12/hotel-balaji-inn-karkala-thumb-1200×628.jpg"
+    "subRegion": "Coastal"
   },
   {
     "name": "Hotel Janardhana",
@@ -41426,8 +41243,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://asset-cdn.stanzaliving.com/stanza-living/image/upload/f_auto,q_auto/v1641208268/Website/CMS-Uploads/ixjn9e2tmie8bjlfvppf.jpg"
+    "subRegion": "Coastal"
   },
   {
     "name": "Swayambhoo Guest House",
@@ -44595,8 +44411,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://img1.wsimg.com/isteam/videos/uA41GmyyG8IMaxXdb"
+    "subRegion": "Coastal"
   },
   {
     "name": "Gokarna International",
@@ -47638,8 +47453,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://lopezparadise.in/wp-content/uploads/2026/09/premium-room-hero-1.png"
+    "subRegion": "Coastal"
   },
   {
     "name": "Maa Santoshi Garden house",
@@ -48509,8 +48323,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://namastegokarna.com/wp-content/uploads/2024/06/Sudhir-Home-Page-Slider2-min-550x825.jpg"
+    "subRegion": "Coastal"
   },
   {
     "name": "Namaste Sanjevi",
@@ -52036,30 +51849,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/stone-wood-resorts-hotels/View_from_the_balcony_of_our_resort_in_Vagator_",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/stone-wood-resorts-hotels/View_from_the_balcony_of_our_resort_in_Vagator_",
-        "alt": "Stone Wood — view 1",
-        "source": "https://www.stonewoodresorts.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/stone-wood-hotels-resorts/Opening_shot_of_the_Hero_video.jpg",
-        "alt": "Stone Wood — view 2",
-        "source": "https://www.stonewoodresorts.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_243,y_0,w_3882,h_2912,r_0,c_crop,q_80,fl_progressive/w_1350,f_auto,c_fit/stone-wood-riverfront-resort-siolim/PROPERTY_VIEW_h4rp5s",
-        "alt": "Stone Wood — view 3",
-        "source": "https://www.stonewoodresorts.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_278,y_0,w_4444,h_3333,r_0,c_crop,q_80,fl_progressive/w_1350,f_auto,c_fit/stone-wood-beach-resort-vagator/Our_resort_in_Vagator,_Goa_",
-        "alt": "Stone Wood — view 4",
-        "source": "https://www.stonewoodresorts.com/"
-      }
-    ]
+    "subRegion": "Coastal"
   },
   {
     "name": "Storks's House",
@@ -52349,8 +52139,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://www.swaswara.com/312"
+    "subRegion": "Coastal"
   },
   {
     "name": "Tanchu Stay",
@@ -52756,8 +52545,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "Coastal",
-    "imageUrl": "https://tripprworld.com/images/gokarna-coast.jpg"
+    "subRegion": "Coastal"
   },
   {
     "name": "Trishula Guesthouse",
@@ -54629,8 +54417,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Malnad",
-    "imageUrl": "https://www.karnataka.com/wp-content/uploads/2009/09/tiger-bhadra-wildlife-sanctuary-wiki.jpg"
+    "subRegion": "Malnad"
   },
   {
     "name": "Purli Homestay",
@@ -61591,30 +61378,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "North Karnataka",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_26,w_1064,h_598,r_0,c_crop/q_95,w_900,dpr_1,f_auto,fl_progressive,c_limit/evolve-back/Artboard_2_copy_2_9f667882.jpg",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_26,w_1064,h_598,r_0,c_crop/q_95,w_900,dpr_1,f_auto,fl_progressive,c_limit/evolve-back/Artboard_2_copy_2_9f667882.jpg",
-        "alt": "Evolve Back — view 1",
-        "source": "https://www.evolveback.com/hampi/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/q_60,fl_progressive/w_200,h_150,c_pad,b_rgb:eeeeee/evolve-back/bg-1_m6fz4r",
-        "alt": "Evolve Back — view 2",
-        "source": "https://www.evolveback.com/hampi/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_0,w_900,h_675,r_0,c_crop/q_95,w_1920,dpr_1,f_auto,fl_progressive,c_limit/evolve-back/home_coorg_banner_1_of_1_mparui_wrvc0d",
-        "alt": "Evolve Back — view 3",
-        "source": "https://www.evolveback.com/hampi/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_242,y_0,w_658,h_675,r_0,c_crop/q_95,w_900,dpr_1,f_auto,fl_progressive,c_limit/evolve-back/home_coorg_banner_1_of_1_mparui_wrvc0d",
-        "alt": "Evolve Back — view 4",
-        "source": "https://www.evolveback.com/hampi/"
-      }
-    ]
+    "subRegion": "North Karnataka"
   },
   {
     "name": "Grande Idhanta",
@@ -65300,30 +65064,7 @@
       }
     ],
     "region": "North Karnataka",
-    "subRegion": "North Karnataka",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/x_11,y_0,w_1262,h_710,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/the-hans-hotel-hubli/Hans_facade_new_feb2d595",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_11,y_0,w_1262,h_710,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/the-hans-hotel-hubli/Hans_facade_new_feb2d595",
-        "alt": "The Hans Hotel Hubballi — view 1",
-        "source": "https://www.thehanshotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_378,w_4032,h_2268,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/the-hans-hotel-hubli/Premium_3_519dca5f",
-        "alt": "The Hans Hotel Hubballi — view 2",
-        "source": "https://www.thehanshotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3206/x_0,y_197,w_5000,h_2812,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/the-hans-hotel-hubli/Masala_Room-_The_Hans_Hotel_Hubli_4_valdvn",
-        "alt": "The Hans Hotel Hubballi — view 3",
-        "source": "https://www.thehanshotel.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_1870,w_2340,h_1318,r_0,c_crop,q_80,fl_progressive/w_1650,c_fit,f_auto/the-hans-hotel-hubli/The_Hans_Hotel_Hubli_1_lff9mo",
-        "alt": "The Hans Hotel Hubballi — view 4",
-        "source": "https://www.thehanshotel.com/"
-      }
-    ]
+    "subRegion": "North Karnataka"
   },
   {
     "name": "The President Hotel",
@@ -72415,30 +72156,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Old Mysore",
-    "imageUrl": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/hoysala-village-resort/bedroom-1",
-    "images": [
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/w_5000,h_3333/x_0,y_260,w_5000,h_2813,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/hoysala-village-resort/bedroom-1",
-        "alt": "Hoysala Village Resort — view 1",
-        "source": "https://hoysalavillageresorts.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_13,w_270,h_78,r_0,c_crop,q_80,dpr_1,f_auto,fl_progressive/hoysala-village-resort/Layer_2_wl113j",
-        "alt": "Hoysala Village Resort — view 2",
-        "source": "https://hoysalavillageresorts.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_12,y_12,w_261,h_261,c_crop/w_32,h_32,c_scale/hoysala-village-resort/image_2_dzyd58",
-        "alt": "Hoysala Village Resort — view 3",
-        "source": "https://hoysalavillageresorts.com/"
-      },
-      {
-        "url": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_341,w_1600,h_904,r_0/q_80,w_1600,dpr_1,f_auto,fl_progressive,c_limit/hoysala-village-resort/food-3",
-        "alt": "Hoysala Village Resort — view 4",
-        "source": "https://hoysalavillageresorts.com/"
-      }
-    ]
+    "subRegion": "Old Mysore"
   },
   {
     "name": "Kadamba Hotel",
@@ -73849,8 +73567,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Old Mysore",
-    "imageUrl": "https://atmaveda.in/wp-content/uploads/2022/07/Sunset-1.jpeg"
+    "subRegion": "Old Mysore"
   },
   {
     "name": "Chandra Elite Lodge",
@@ -78498,7 +78215,21 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Old Mysore"
+    "subRegion": "Old Mysore",
+    "imageTier": "real",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Lalitha_Mahal_Palace_Hotel%2C_Mysore.jpg/960px-Lalitha_Mahal_Palace_Hotel%2C_Mysore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "Curt Smith",
+    "imageLicense": "CC BY 2.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Lalitha_Mahal_Palace_Hotel,_Mysore.jpg",
+    "images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Lalitha_Mahal_Palace_Hotel%2C_Mysore.jpg/960px-Lalitha_Mahal_Palace_Hotel%2C_Mysore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Lalitha Mahal — hotel",
+        "credit": "Curt Smith",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lalitha_Mahal_Palace_Hotel,_Mysore.jpg"
+      }
+    ]
   },
   {
     "name": "Lokaranjan Guest House",
@@ -81860,8 +81591,7 @@
       }
     ],
     "region": "South Karnataka",
-    "subRegion": "Old Mysore",
-    "imageUrl": "https://www.waterwoods.in/wp-content/uploads/2026/07/Waterwoods-Resort-Near-Kabini-River.webp"
+    "subRegion": "Old Mysore"
   },
   {
     "name": "White Parrot",
@@ -83131,26 +82861,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2020/09/resize-1602762160609955072MAYURAKRISHNA45.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2020/09/resize-1602762160609955072MAYURAKRISHNA45.jpg",
-        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2020/09/1.jpg",
-        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2020/09/2.jpg",
-        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2020/09/3.jpg",
-        "alt": "Hotel Mayura Krishna Almatti (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Adil Shahi (KSTDC)",
@@ -83177,26 +82888,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-1603195341675585779MAYURAADILSHAHI6.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-1603195341675585779MAYURAADILSHAHI6.jpg",
-        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-15.jpg",
-        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-32.jpg",
-        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-28.jpg",
-        "alt": "Hotel Mayura Adil Shahi (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Chalukya (KSTDC)",
@@ -83223,26 +82915,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/1-19.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-19.jpg",
-        "alt": "Hotel Mayura Chalukya (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-20-scaled.jpg",
-        "alt": "Hotel Mayura Chalukya (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-16-scaled.jpg",
-        "alt": "Hotel Mayura Chalukya (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-13-scaled.jpg",
-        "alt": "Hotel Mayura Chalukya (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Bhuvaneshwari (KSTDC)",
@@ -83269,26 +82942,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/m6.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/m6.jpg",
-        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-7.jpg",
-        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-6.jpg",
-        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-6.jpg",
-        "alt": "Hotel Mayura Bhuvaneshwari (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hampi Heritage & Wilderness Resort (JLR)",
@@ -83315,26 +82969,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2021/02/01-1.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2021/02/01-1.jpg",
-        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2021/02/02-1.jpg",
-        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2021/02/03-1.jpg",
-        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2021/12/wellness-menu.jpg",
-        "alt": "Hampi Heritage & Wilderness Resort (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Om Beach Resort Gokarna (JLR)",
@@ -83361,26 +82996,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2022/03/wildlife.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2022/03/wildlife.jpg",
-        "alt": "Om Beach Resort Gokarna (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/07/safari.jpg",
-        "alt": "Om Beach Resort Gokarna (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/07/elephant.jpg",
-        "alt": "Om Beach Resort Gokarna (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/07/rafting.jpg",
-        "alt": "Om Beach Resort Gokarna (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Sadashivgad Sea View Resort (JLR)",
@@ -83407,26 +83023,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2022/03/jetski.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2022/03/jetski.jpg",
-        "alt": "Sadashivgad Sea View Resort (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/07/photo.jpg",
-        "alt": "Sadashivgad Sea View Resort (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/07/video.jpg",
-        "alt": "Sadashivgad Sea View Resort (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/03/slider2-1.jpeg",
-        "alt": "Sadashivgad Sea View Resort (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Kali Adventure Camp (JLR)",
@@ -83453,26 +83050,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5296-scaled_935x518_acf_cropped.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5296-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kali Adventure Camp (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG6169-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kali Adventure Camp (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5542-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kali Adventure Camp (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2023/05/JLR-Kali-_ANG5509-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kali Adventure Camp (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Empire Gokak",
@@ -83553,8 +83131,7 @@
       "region": "North Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://the-fern-alpha.vercel.app/images/splash.jpg"
+    }
   },
   {
     "name": "Hotel Mayura Valley View Madikeri (KSTDC)",
@@ -83581,26 +83158,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/1-10.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-10.jpg",
-        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-1.jpg",
-        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-1.jpg",
-        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-1.jpg",
-        "alt": "Hotel Mayura Valley View Madikeri (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Gerusoppa Jog Falls (KSTDC)",
@@ -83627,26 +83185,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-16033686591585662406MAYURAJOGFALLS12.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-16033686591585662406MAYURAJOGFALLS12.jpg",
-        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-6.jpg",
-        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-5.jpg",
-        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-5.jpg",
-        "alt": "Hotel Mayura Gerusoppa Jog Falls (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Hoysala Mysuru (KSTDC)",
@@ -83673,26 +83212,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602138895621052124MayuraHoysala1.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602138895621052124MayuraHoysala1.jpg",
-        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-18.jpg",
-        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-15.jpg",
-        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-12.jpg",
-        "alt": "Hotel Mayura Hoysala Mysuru (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Riverview Srirangapatna (KSTDC)",
@@ -83719,26 +83239,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602827841858811890Mayurariverview38.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/resize-1602827841858811890Mayurariverview38.jpg",
-        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-3.jpg",
-        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-3.jpg",
-        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/3-3.jpg",
-        "alt": "Hotel Mayura Riverview Srirangapatna (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Pine Top Nandi Hills (KSTDC)",
@@ -83765,26 +83266,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/2-13.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-13.jpg",
-        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1.jpeg",
-        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2.jpeg",
-        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/3.jpeg",
-        "alt": "Hotel Mayura Pine Top Nandi Hills (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Hotel Mayura Velapuri Belur (KSTDC)",
@@ -83811,26 +83293,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://kstdc.co/wp-content/uploads/2019/08/sd.jpg",
-    "images": [
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/sd.jpg",
-        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 1"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/2-10.jpg",
-        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 2"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/4-6.jpg",
-        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 3"
-      },
-      {
-        "url": "https://kstdc.co/wp-content/uploads/2019/08/1-34.jpg",
-        "alt": "Hotel Mayura Velapuri Belur (KSTDC) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Kemmannugundi Hill Resort (JLR)",
@@ -83857,26 +83320,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2025/03/Building-Full-View-KHR-4-scaled_935x518_acf_cropped.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2025/03/Building-Full-View-KHR-4-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kemmannugundi Hill Resort (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2025/03/Hebbe-Falls-2-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kemmannugundi Hill Resort (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2025/03/Watchtower-View-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kemmannugundi Hill Resort (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2025/03/Z-Point-Sunrise-2-scaled_935x518_acf_cropped.jpg",
-        "alt": "Kemmannugundi Hill Resort (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Bhagawathi Nature Camp Kudremukh (JLR)",
@@ -83903,26 +83347,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/04/1-4.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/04/1-4.jpg",
-        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/04/1-14.jpg",
-        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/03/1-42.jpg",
-        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/04/bhagawathi-1.jpg",
-        "alt": "Bhagawathi Nature Camp Kudremukh (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Sakrebyle Elephant Camp Stay (JLR)",
@@ -83949,26 +83374,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/04/other-bhagavathi.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/04/other-bhagavathi.jpg",
-        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/04/1-9.jpg",
-        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/04/sakkrebailu-elephant-camp-blog.jpg",
-        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/12/12_303x211_acf_cropped.jpg",
-        "alt": "Sakrebyle Elephant Camp Stay (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Bandipur Safari Lodge (JLR)",
@@ -83995,26 +83401,7 @@
       "region": "South Karnataka",
       "distanceKm": 1,
       "searchRadiusKm": 5
-    },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/03/safari.jpg",
-    "images": [
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/03/safari.jpg",
-        "alt": "Bandipur Safari Lodge (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/03/slider-5.jpg",
-        "alt": "Bandipur Safari Lodge (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/03/bandipur-slider.jpg",
-        "alt": "Bandipur Safari Lodge (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/03/1-83.jpg",
-        "alt": "Bandipur Safari Lodge (JLR) property view 4"
-      }
-    ]
+    }
   },
   {
     "name": "Kabini River Lodge (JLR)",
@@ -84042,23 +83429,18 @@
       "distanceKm": 1,
       "searchRadiusKm": 5
     },
-    "imageUrl": "https://cdn.junglelodges.com/uploads/2020/07/bugalow_935x518_acf_cropped.jpg",
+    "imageTier": "real",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kabini_Lodge_Jetty_Reservoir_Bandipur_Apr22_R16_06008.jpg/960px-Kabini_Lodge_Jetty_Reservoir_Bandipur_Apr22_R16_06008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageCredit": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but pl",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Kabini_Lodge_Jetty_Reservoir_Bandipur_Apr22_R16_06008.jpg",
     "images": [
       {
-        "url": "https://cdn.junglelodges.com/uploads/2020/07/bugalow_935x518_acf_cropped.jpg",
-        "alt": "Kabini River Lodge (JLR) property view 1"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2020/07/tiger-sighting_935x518_acf_cropped.jpg",
-        "alt": "Kabini River Lodge (JLR) property view 2"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2021/02/Kabini_935x518_acf_cropped.jpg",
-        "alt": "Kabini River Lodge (JLR) property view 3"
-      },
-      {
-        "url": "https://cdn.junglelodges.com/uploads/2023/06/Sp-C-2_249x96_acf_cropped.jpg",
-        "alt": "Kabini River Lodge (JLR) property view 4"
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kabini_Lodge_Jetty_Reservoir_Bandipur_Apr22_R16_06008.jpg/960px-Kabini_Lodge_Jetty_Reservoir_Bandipur_Apr22_R16_06008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "alt": "Kabini River Lodge (JLR) — resort",
+        "credit": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but pl",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kabini_Lodge_Jetty_Reservoir_Bandipur_Apr22_R16_06008.jpg"
       }
     ]
   },
@@ -84120,7 +83502,6 @@
     "startingPricePerNight": 637,
     "priceSourceUrl": "https://www.zostel.com/zostel/bangalore/",
     "priceSourceNote": "Official Zostel published dorm starting tariff",
-    "imageUrl": "https://proxy.cdn.zostel.com/destination/4CA2U/cover/image/bangalore-20261118114121.jpg?format=jpg",
     "district": "Bengaluru Urban"
   },
   {
@@ -84181,7 +83562,6 @@
     "startingPricePerNight": 849,
     "priceSourceUrl": "https://www.zostel.com/zostel/coorg/",
     "priceSourceNote": "Official Zostel published dorm starting tariff",
-    "imageUrl": "https://proxy.cdn.zostel.com/destination/CMO96/cover/image/coorg-20261118114134.jpg?format=jpg",
     "district": "Kodagu"
   },
   {
@@ -84242,7 +83622,6 @@
     "startingPricePerNight": 1299,
     "priceSourceUrl": "https://www.zostel.com/zostel/gokarna/",
     "priceSourceNote": "Official Zostel published dorm starting tariff",
-    "imageUrl": "https://proxy.cdn.zostel.com/destination/3BG87/cover/image/gokarna-20261118114148.jpg?format=jpg",
     "district": "Uttara Kannada"
   },
   {
@@ -84272,7 +83651,6 @@
     "startingPricePerNight": 1600,
     "priceSourceUrl": "https://www.zostel.com/zostel/hampi/",
     "priceSourceNote": "Official Zostel published dorm starting tariff",
-    "imageUrl": "https://proxy.cdn.zostel.com/destination/124QK/cover/image/hampi-20261118114151.jpg?format=jpg",
     "district": "Koppal"
   }
 ]

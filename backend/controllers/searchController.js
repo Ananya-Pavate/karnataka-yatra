@@ -112,7 +112,7 @@ const autocomplete = async (req, res, next) => {
 
     const [destinations, resorts] = await Promise.all([
       Destination.find().select('name name_kn alternateNames slug district taluk region category image'),
-      Resort.find({ approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true }).select(
+      Resort.find({ approvalStatus: RESORT_APPROVAL_STATUS.APPROVED, isActive: true, hiddenByAdmin: { $ne: true } }).select(
         'name slug district region propertyType startingPricePerNight'
       ),
     ]);
@@ -256,6 +256,7 @@ const smartSearch = async (req, res, next) => {
       Resort.find({
         approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
         isActive: true,
+        hiddenByAdmin: { $ne: true },
         $or: [{ isSampleListing: { $ne: true } }, { bookable: true }],
       }).lean(),
     ]);

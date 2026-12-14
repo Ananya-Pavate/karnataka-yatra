@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BarChart3, ShieldCheck, Settings, RotateCcw, Check, X, Trash2 } from 'lucide-react';
 import api from '../../api/client';
+import StayPhotoUploader from '../../components/common/StayPhotoUploader';
 import NotificationPanel from '../../components/common/NotificationPanel';
 
 export default function AdminDashboard() {
@@ -167,7 +168,7 @@ export default function AdminDashboard() {
       params.set('limit', '30');
       if (queryStr.trim()) params.set('q', queryStr.trim());
       if (activeFilter === 'active') params.set('isActive', 'true');
-      if (activeFilter === 'hidden') params.set('isActive', 'false');
+      if (activeFilter === 'hidden') params.set('hidden', 'true');
 
       const { data } = await api.get(`/admin/resorts?${params.toString()}`);
       setListedStays(data.resorts || []);
@@ -186,8 +187,18 @@ export default function AdminDashboard() {
   }, [tab, listedPage, listedActiveFilter]);
 
   const toggleStayVisibility = async (r) => {
-    const { data } = await api.patch(`/admin/resorts/${r._id}/toggle-active`);
-    setMsg(data.message);
+    if (r.isActive && !r.hiddenByAdmin) {
+      const reason = window.prompt(
+        `Reason for hiding "${r.name}" (e.g. Not a public stay / staff quarters):`,
+        'Not a public stay'
+      );
+      if (reason === null) return;
+      const { data } = await api.post(`/admin/resorts/${r._id}/hide`, { reason });
+      setMsg(data.message);
+    } else {
+      const { data } = await api.post(`/admin/resorts/${r._id}/unhide`);
+      setMsg(data.message);
+    }
     loadListedStays(listedPage, listedSearch, listedActiveFilter);
     loadAll();
   };
@@ -821,11 +832,16 @@ export default function AdminDashboard() {
                       </span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                          r.isActive ? 'bg-ghats-100 text-ghats-900' : 'bg-red-100 text-red-700'
+                          r.isActive && !r.hiddenByAdmin ? 'bg-ghats-100 text-ghats-900' : 'bg-red-100 text-red-700'
                         }`}
                       >
-                        {r.isActive ? 'Visible' : 'Hidden'}
+                        {r.isActive && !r.hiddenByAdmin ? 'Visible' : 'Hidden'}
                       </span>
+                      {r.hiddenReason && (
+                        <span className="rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-medium text-red-800 border border-red-200">
+                          {r.hiddenReason}
+                        </span>
+                      )}
                       {r.verifiedByAdmin && (
                         <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-900">
                           Verified
@@ -880,7 +896,7 @@ export default function AdminDashboard() {
                       onClick={() => toggleStayVisibility(r)}
                       className="rounded-lg border border-hampi-300 bg-white px-2.5 py-1.5 font-bold text-hampi-900"
                     >
-                      {r.isActive ? 'Hide' : 'Show'}
+                      {r.isActive && !r.hiddenByAdmin ? 'Hide' : 'Unhide'}
                     </button>
                     <button
                       type="button"
@@ -900,6 +916,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {editingListed?._id === r._id && (
+                  <div className="space-y-2">
                   <form onSubmit={saveListedStayEdit} className="grid gap-2 rounded-xl border border-hampi-200 bg-white p-3 sm:grid-cols-2">
                     <input
                       required
@@ -945,6 +962,12 @@ export default function AdminDashboard() {
                       </button>
                     </div>
                   </form>
+                  <StayPhotoUploader
+                    resortId={r._id}
+                    resortName={r.name}
+                    onUploaded={() => loadListedStays(listedPage, listedSearch, listedActiveFilter)}
+                  />
+                  </div>
                 )}
               </div>
             ))}

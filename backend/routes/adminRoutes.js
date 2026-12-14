@@ -19,6 +19,8 @@ router.patch('/users/:id/toggle-active', [param('id').isMongoId()], validateRequ
 
 router.get('/resorts', adminController.listAllResorts);
 router.patch('/resorts/:id/toggle-active', [param('id').isMongoId()], validateRequest, adminController.toggleResortActive);
+router.post('/resorts/:id/hide', [param('id').isMongoId()], validateRequest, adminController.hideResort);
+router.post('/resorts/:id/unhide', [param('id').isMongoId()], validateRequest, adminController.unhideResort);
 router.patch('/resorts/:id/verify', [param('id').isMongoId()], validateRequest, adminController.markResortVerified);
 router.get('/bookings', adminController.listAllBookings);
 router.post('/bookings/:id/approve', [param('id').isMongoId()], validateRequest, adminController.approvePendingBooking);

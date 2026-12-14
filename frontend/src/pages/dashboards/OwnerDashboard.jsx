@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { IndianRupee, PlusCircle, CalendarOff, CheckCircle, Trash2, Pencil, Clock } from 'lucide-react';
 import api from '../../api/client';
+import StayPhotoUploader from '../../components/common/StayPhotoUploader';
 import { useAuth } from '../../context/AuthContext';
 import NotificationPanel from '../../components/common/NotificationPanel';
 
@@ -535,6 +536,11 @@ export default function OwnerDashboard() {
                   {r.approvalStatus === 'rejected' && r.rejectionReason && (
                     <p className="mt-1 text-xs font-semibold text-red-700">Reason: {r.rejectionReason}</p>
                   )}
+                  <StayPhotoUploader
+                    resortId={r._id}
+                    resortName={r.name}
+                    onUploaded={() => loadData()}
+                  />
 
                   {editingResort?._id === r._id && (
                     <form onSubmit={handleUpdateResort} className="mt-3 space-y-2 rounded-xl border border-hampi-200 bg-white p-3 text-xs">

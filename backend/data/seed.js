@@ -31,6 +31,7 @@ const { DEMO_RESTORE_SLUGS, restoreDemoSampleStays } = require('./restoreDemoSta
 const { PACKAGES_SEED, BLOGS_SEED, FESTIVALS_SEED } = require('./content.seed');
 const env = require('../config/env');
 const { computeStayPriceEstimate } = require('../config/priceEstimates');
+const { getRepresentativeImageForStay } = require('../utils/stayRepresentativeImages');
 
 const BATCH_FILES = [
   'destinations-north-karnataka.json',
@@ -252,9 +253,19 @@ const seedRealStays = async () => {
   );
 
   const rawStays = JSON.parse(fs.readFileSync(realStaysPath, 'utf8'));
+  const hiddenStaysPath = path.join(__dirname, 'hidden-stays.json');
+  const hiddenBlocklist = fs.existsSync(hiddenStaysPath)
+    ? JSON.parse(fs.readFileSync(hiddenStaysPath, 'utf8'))
+    : [];
+  const hiddenBySourceId = new Map(
+    (Array.isArray(hiddenBlocklist) ? hiddenBlocklist : [])
+      .filter((h) => h && h.sourceId)
+      .map((h) => [String(h.sourceId), h])
+  );
+
   const [destinations, existingResorts] = await Promise.all([
     Destination.find().select('_id slug district region subRegion').lean(),
-    Resort.find().select('_id slug sourceId listingStatus').lean(),
+    Resort.find().select('_id slug sourceId listingStatus hiddenByAdmin hiddenReason isActive imageTier').lean(),
   ]);
 
   const destBySlug = new Map(destinations.map((d) => [d.slug, d]));
@@ -338,25 +349,41 @@ const seedRealStays = async () => {
         ? 'mid-range'
         : 'luxury'
       : null;
-    const stayImages =
-      Array.isArray(item.images) && item.images.length > 0
-        ? item.images
-            .filter((img) => img && typeof img.url === 'string' && img.url.trim())
-            .slice(0, 6)
-            .map((img, idx) => ({
-              url: img.url.trim(),
-              alt:
-                img.alt ||
-                `${item.name} (${typeInfo.propertyType}) in ${districtName}, Karnataka — view ${idx + 1}`,
-            }))
-        : item.imageUrl
-        ? [
-            {
-              url: item.imageUrl,
-              alt: `${item.name} (${typeInfo.propertyType}) in ${districtName}, Karnataka`,
-            },
-          ]
-        : [];
+    const isExistingOwnerPhotos = existing && existing.imageTier === 'owner';
+    const isRealPhoto = !isExistingOwnerPhotos && item.imageTier === 'real' && Boolean(item.imageUrl);
+    const repUrl =
+      !isExistingOwnerPhotos && !isRealPhoto
+        ? getRepresentativeImageForStay({
+            sourceId: item.sourceId,
+            slug,
+            name: item.name,
+            propertyType: typeInfo.propertyType,
+          })
+        : '';
+
+    const resolvedImageTier = isRealPhoto ? 'real' : repUrl ? 'stock' : 'none';
+    const resolvedImageUrl = isRealPhoto ? item.imageUrl : repUrl;
+    const stayImages = isRealPhoto
+      ? [
+          {
+            url: item.imageUrl,
+            alt: `${item.name} — ${typeInfo.propertyType}`,
+            credit: item.imageCredit || '',
+            license: item.imageLicense || '',
+            sourceUrl: item.imageSourceUrl || '',
+          },
+        ]
+      : repUrl
+      ? [
+          {
+            url: repUrl,
+            alt: `${item.name} — ${typeInfo.propertyType} (representative image)`,
+          },
+        ]
+      : [];
+
+    const blockEntry = hiddenBySourceId.get(String(item.sourceId));
+    const preserveAdminHidden = Boolean(existing && existing.hiddenByAdmin === true);
 
     const doc = {
       name: item.name,
@@ -387,7 +414,6 @@ const seedRealStays = async () => {
       priceSourceUrl: isVerifiedPrice ? item.priceSourceUrl || item.verifiedUrl || item.website || '' : '',
       priceSourceNote: isVerifiedPrice ? item.priceSourceNote || '' : '',
       amenities: [],
-      images: stayImages,
       contactPhone: item.phone || '',
       contactEmail: '',
       website: item.website || '',
@@ -402,10 +428,27 @@ const seedRealStays = async () => {
       supportsPayAtProperty: false,
       approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
       isFeatured: false,
-      isActive: true,
       averageRating: null,
       reviewCount: 0,
     };
+
+    if (!isExistingOwnerPhotos) {
+      doc.images = stayImages;
+      doc.imageTier = resolvedImageTier;
+      doc.imageUrl = resolvedImageUrl;
+      doc.imageCredit = isRealPhoto ? item.imageCredit || '' : '';
+      doc.imageLicense = isRealPhoto ? item.imageLicense || '' : '';
+      doc.imageSourceUrl = isRealPhoto ? item.imageSourceUrl || '' : '';
+    }
+
+    // Never unhide a stay that was hidden by admin or is on the persistent blocklist
+    if (blockEntry) {
+      doc.hiddenByAdmin = true;
+      doc.hiddenReason = blockEntry.reason || 'Not a public stay';
+      doc.isActive = false;
+    } else if (!preserveAdminHidden) {
+      doc.isActive = true;
+    }
 
     operations.push({
       updateOne: {

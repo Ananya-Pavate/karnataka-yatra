@@ -27,8 +27,8 @@ const syncCuratedDestinationsIfNeeded = async () => {
         source: { $in: ['KSTDC (Public Tariff)', 'Jungle Lodges & Resorts'] },
       }),
       Resort.countDocuments({
-        priceSource: 'estimate',
-        priceMin: { $gt: 0 },
+        sourceId: 'node/14233285444',
+        hiddenByAdmin: true,
       }),
     ]);
     if (totalCount < 224 || incompleteCount > 0) {

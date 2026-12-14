@@ -8,6 +8,7 @@ const { protect, optionalAuth } = require('../middleware/auth');
 const { authorize, requireApprovedOwner } = require('../middleware/roles');
 const { ROLES, RESORT_APPROVAL_STATUS, KARNATAKA_DISTRICTS, KARNATAKA_REGIONS } = require('../config/constants');
 const resortController = require('../controllers/resortController');
+const { uploadMiddleware } = require('../services/cloudinaryUploadService');
 
 const router = express.Router();
 
@@ -111,6 +112,16 @@ router.patch(
   ],
   validateRequest,
   resortController.reviewClaimApproval
+);
+
+router.post(
+  '/:id/photos',
+  protect,
+  authorize(ROLES.RESORT_OWNER, ROLES.ADMIN),
+  [param('id').isMongoId().withMessage('Invalid resort ID')],
+  validateRequest,
+  uploadMiddleware.array('photos', 10),
+  resortController.uploadResortPhotos
 );
 
 router.post(

@@ -211,6 +211,7 @@ const getDestinationBySlug = async (req, res, next) => {
       Resort.find({
         approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
         isActive: true,
+        hiddenByAdmin: { $ne: true },
         $or: [{ isSampleListing: { $ne: true } }, { bookable: true }],
       })
         .populate('destination', 'name slug')

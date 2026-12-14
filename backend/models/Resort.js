@@ -183,9 +183,50 @@ const resortSchema = new mongoose.Schema(
       {
         url: { type: String, required: true },
         alt: { type: String, default: 'Karnataka stay view' },
+        credit: { type: String, default: '' },
+        license: { type: String, default: '' },
         sourceUrl: { type: String, default: '' },
       },
     ],
+    // Four-tier stay imagery: owner > real (Wikimedia Commons) > stock (representative) > none
+    imageTier: {
+      type: String,
+      enum: ['owner', 'real', 'stock', 'none'],
+      default: 'none',
+    },
+    imageUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    imageCredit: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    imageLicense: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    imageSourceUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    ownerPhotosRightsConfirmed: {
+      type: Boolean,
+      default: false,
+    },
+    hiddenByAdmin: {
+      type: Boolean,
+      default: false,
+    },
+    hiddenReason: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     contactPhone: {
       type: String,
       trim: true,

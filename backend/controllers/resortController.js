@@ -17,6 +17,7 @@ const { checkStayRequestAvailability } = require('../services/availabilityServic
 const { getStayNightKeys, toUtcMidnight } = require('../utils/priceCalculator');
 const { resolveStayReadOnly, extractSourceId, isValidObjectId } = require('../services/resortResolver');
 const { releaseExpiredPendingBookings } = require('../services/bookingCleanupJob');
+const { processAndUploadOwnerPhotos, MAX_PHOTOS_PER_STAY } = require('../services/cloudinaryUploadService');
 
 const slugify = (text) =>
   String(text)
@@ -55,6 +56,7 @@ const listResorts = async (req, res, next) => {
     const filter = {
       approvalStatus: RESORT_APPROVAL_STATUS.APPROVED,
       isActive: true,
+      hiddenByAdmin: { $ne: true },
       $and: [
         { $or: [{ isSampleListing: { $ne: true } }, { bookable: true }] },
       ],
@@ -808,11 +810,78 @@ const getStayRequestAvailability = async (req, res, next) => {
   }
 };
 
+/**
+ * POST /api/resorts/:id/photos
+ * Owner (of this stay) or Admin multi-photo upload (JPG/PNG/WebP, max 5 MB each, up to 10).
+ * Resizes to 1600 px & uploads to Cloudinary; sets imageTier: 'owner' replacing lower tiers.
+ */
+const uploadResortPhotos = async (req, res, next) => {
+  try {
+    const resort = await Resort.findById(req.params.id);
+    if (!resort) return next(new AppError('Stay not found.', 404));
+
+    const isAdmin = req.user.role === ROLES.ADMIN;
+    const isOwner = resort.owner && String(resort.owner) === String(req.user._id);
+    if (!isAdmin && !isOwner) {
+      return next(new AppError('Only the stay owner or an admin can upload property photos.', 403));
+    }
+
+    const rightsConfirmed =
+      req.body?.rightsConfirmed === true ||
+      String(req.body?.rightsConfirmed || '').toLowerCase() === 'true';
+    if (!rightsConfirmed) {
+      return next(
+        new AppError('Please confirm "I own the rights to these photos" before uploading.', 400)
+      );
+    }
+
+    const existingOwnerPhotos =
+      resort.imageTier === 'owner' && Array.isArray(resort.images) ? resort.images : [];
+    const incomingFiles = Array.isArray(req.files) ? req.files : [];
+    if (existingOwnerPhotos.length + incomingFiles.length > MAX_PHOTOS_PER_STAY) {
+      return next(
+        new AppError(
+          `Maximum ${MAX_PHOTOS_PER_STAY} photos per stay. You already have ${existingOwnerPhotos.length}.`,
+          400
+        )
+      );
+    }
+
+    const uploaded = await processAndUploadOwnerPhotos(incomingFiles, resort.slug);
+    const newImageDocs = uploaded.map((item, idx) => ({
+      url: item.url,
+      alt: `${resort.name} — ${resort.propertyType} (photo ${existingOwnerPhotos.length + idx + 1})`,
+      credit: 'Property owner',
+      license: 'Owner-uploaded',
+      sourceUrl: '',
+    }));
+
+    const combined = [...existingOwnerPhotos, ...newImageDocs].slice(0, MAX_PHOTOS_PER_STAY);
+    resort.images = combined;
+    resort.imageTier = 'owner';
+    resort.imageUrl = combined[0]?.url || '';
+    resort.imageCredit = 'Property owner';
+    resort.imageLicense = 'Owner-uploaded';
+    resort.imageSourceUrl = '';
+    resort.ownerPhotosRightsConfirmed = true;
+    await resort.save();
+
+    res.status(200).json({
+      success: true,
+      message: `Uploaded ${newImageDocs.length} photo(s) for ${resort.name}.`,
+      resort,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   listResorts,
   getResortDetail,
   getStayRequestAvailability,
   getMyResorts,
+  uploadResortPhotos,
   createResort,
   updateResort,
   reviewResortApproval,

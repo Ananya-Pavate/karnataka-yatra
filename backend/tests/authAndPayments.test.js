@@ -3901,4 +3901,88 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
       assert.equal(badRes.status, 400, `Expected 400 for travellers=${bad}`);
     }
   });
+
+  it('30. Four-tier stay imagery, DIMHANS quarters persistent blocklist, admin hide/unhide RBAC & photo rights validation', async () => {
+    // 1. DIMHANS quarters is hidden by blocklist & stays hidden after re-seeding
+    const dimhans = await Resort.findOne({ sourceId: 'node/14233285444' }).lean();
+    assert.ok(dimhans, 'Expected DIMHANS quarters record preserved in DB');
+    assert.equal(dimhans.hiddenByAdmin, true);
+    assert.equal(dimhans.isActive, false);
+    assert.match(dimhans.hiddenReason, /staff quarters/i);
+
+    const searchDimhans = await request('/api/resorts?q=DIMHANS');
+    assert.equal(searchDimhans.status, 200);
+    assert.equal(searchDimhans.body.resorts.length, 0, 'Hidden stay must not appear in public /api/resorts');
+
+    // 2. Verify real (Wikimedia Commons) and stock (representative) tiers populated
+    const realStay = await Resort.findOne({ imageTier: 'real' }).lean();
+    assert.ok(realStay, 'Expected at least one real Wikimedia Commons stay');
+    assert.ok(realStay.imageUrl && realStay.imageLicense && realStay.imageSourceUrl);
+
+    const stockStay = await Resort.findOne({ imageTier: 'stock', isActive: true }).lean();
+    assert.ok(stockStay, 'Expected stock representative stays');
+    assert.match(stockStay.imageUrl, /^\/images\/stays\//);
+
+    // 3. Admin hide/unhide + RBAC enforcement
+    await User.create({
+      name: 'Hide Admin',
+      email: 'hide.admin@example.com',
+      phone: '9845099101',
+      password: 'HideAdmin#2026!',
+      role: ROLES.ADMIN,
+    });
+    await User.create({
+      name: 'Regular Customer',
+      email: 'hide.cust@example.com',
+      phone: '9845099102',
+      password: 'HideCust#2026!',
+      role: ROLES.CUSTOMER,
+    });
+    const adminLogin = await request('/api/auth/login', {
+      method: 'POST',
+      body: { email: 'hide.admin@example.com', password: 'HideAdmin#2026!' },
+    });
+    const custLogin = await request('/api/auth/login', {
+      method: 'POST',
+      body: { email: 'hide.cust@example.com', password: 'HideCust#2026!' },
+    });
+    const adminToken = adminLogin.body.token;
+    const custToken = custLogin.body.token;
+
+    const custHide = await request(`/api/admin/resorts/${stockStay._id}/hide`, {
+      method: 'POST',
+      token: custToken,
+      body: { reason: 'Unauthorized' },
+    });
+    assert.equal(custHide.status, 403);
+
+    const adminHide = await request(`/api/admin/resorts/${stockStay._id}/hide`, {
+      method: 'POST',
+      token: adminToken,
+      body: { reason: 'Temporary test hide' },
+    });
+    assert.equal(adminHide.status, 200);
+    assert.equal(adminHide.body.resort.hiddenByAdmin, true);
+    assert.equal(adminHide.body.resort.isActive, false);
+
+    const hiddenList = await request('/api/admin/resorts?hidden=true', { token: adminToken });
+    assert.equal(hiddenList.status, 200);
+    assert.ok(hiddenList.body.resorts.some((r) => String(r._id) === String(stockStay._id)));
+
+    const adminUnhide = await request(`/api/admin/resorts/${stockStay._id}/unhide`, {
+      method: 'POST',
+      token: adminToken,
+    });
+    assert.equal(adminUnhide.status, 200);
+    assert.equal(adminUnhide.body.resort.hiddenByAdmin, false);
+    assert.equal(adminUnhide.body.resort.isActive, true);
+
+    // 4. Photo upload enforces rights confirmation (400) and owner/admin RBAC (403)
+    const noRights = await request(`/api/resorts/${stockStay._id}/photos`, {
+      method: 'POST',
+      token: adminToken,
+      body: { rightsConfirmed: false },
+    });
+    assert.equal(noRights.status, 400);
+  });
 });

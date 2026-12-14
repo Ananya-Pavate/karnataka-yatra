@@ -1,0 +1,598 @@
+{
+  "manifest": {
+    "resort": [
+      "/images/stays/resort/resort-1.jpg",
+      "/images/stays/resort/resort-2.jpg",
+      "/images/stays/resort/resort-3.jpg",
+      "/images/stays/resort/resort-4.jpg",
+      "/images/stays/resort/resort-5.jpg",
+      "/images/stays/resort/resort-6.jpg",
+      "/images/stays/resort/resort-7.jpg",
+      "/images/stays/resort/resort-8.jpg"
+    ],
+    "hotel": [
+      "/images/stays/hotel/hotel-1.jpg",
+      "/images/stays/hotel/hotel-2.jpg",
+      "/images/stays/hotel/hotel-3.jpg",
+      "/images/stays/hotel/hotel-4.jpg",
+      "/images/stays/hotel/hotel-5.jpg",
+      "/images/stays/hotel/hotel-6.jpg",
+      "/images/stays/hotel/hotel-7.jpg",
+      "/images/stays/hotel/hotel-8.jpg"
+    ],
+    "homestay": [
+      "/images/stays/homestay/homestay-1.jpg",
+      "/images/stays/homestay/homestay-2.jpg",
+      "/images/stays/homestay/homestay-3.jpg",
+      "/images/stays/homestay/homestay-4.jpg",
+      "/images/stays/homestay/homestay-5.jpg",
+      "/images/stays/homestay/homestay-6.jpg",
+      "/images/stays/homestay/homestay-7.jpg",
+      "/images/stays/homestay/homestay-8.jpg"
+    ],
+    "guest-house": [
+      "/images/stays/guest-house/guest-house-1.jpg",
+      "/images/stays/guest-house/guest-house-2.jpg",
+      "/images/stays/guest-house/guest-house-3.jpg",
+      "/images/stays/guest-house/guest-house-4.jpg",
+      "/images/stays/guest-house/guest-house-5.jpg",
+      "/images/stays/guest-house/guest-house-6.jpg",
+      "/images/stays/guest-house/guest-house-7.jpg",
+      "/images/stays/guest-house/guest-house-8.jpg"
+    ],
+    "hostel": [
+      "/images/stays/hostel/hostel-1.jpg",
+      "/images/stays/hostel/hostel-2.jpg",
+      "/images/stays/hostel/hostel-3.jpg",
+      "/images/stays/hostel/hostel-4.jpg",
+      "/images/stays/hostel/hostel-5.jpg",
+      "/images/stays/hostel/hostel-6.jpg",
+      "/images/stays/hostel/hostel-7.jpg",
+      "/images/stays/hostel/hostel-8.jpg"
+    ],
+    "camp": [
+      "/images/stays/camp/camp-1.jpg",
+      "/images/stays/camp/camp-2.jpg",
+      "/images/stays/camp/camp-3.jpg",
+      "/images/stays/camp/camp-4.jpg",
+      "/images/stays/camp/camp-5.jpg",
+      "/images/stays/camp/camp-6.jpg",
+      "/images/stays/camp/camp-7.jpg",
+      "/images/stays/camp/camp-8.jpg"
+    ],
+    "heritage": [
+      "/images/stays/heritage/heritage-1.jpg",
+      "/images/stays/heritage/heritage-2.jpg",
+      "/images/stays/heritage/heritage-3.jpg",
+      "/images/stays/heritage/heritage-4.jpg",
+      "/images/stays/heritage/heritage-5.jpg",
+      "/images/stays/heritage/heritage-6.jpg",
+      "/images/stays/heritage/heritage-7.jpg",
+      "/images/stays/heritage/heritage-8.jpg"
+    ],
+    "government-bungalow": [
+      "/images/stays/government-bungalow/government-bungalow-1.jpg",
+      "/images/stays/government-bungalow/government-bungalow-2.jpg",
+      "/images/stays/government-bungalow/government-bungalow-3.jpg",
+      "/images/stays/government-bungalow/government-bungalow-4.jpg",
+      "/images/stays/government-bungalow/government-bungalow-5.jpg",
+      "/images/stays/government-bungalow/government-bungalow-6.jpg",
+      "/images/stays/government-bungalow/government-bungalow-7.jpg",
+      "/images/stays/government-bungalow/government-bungalow-8.jpg"
+    ]
+  },
+  "credits": [
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-1.jpg",
+      "sizeKb": "111.7 KB",
+      "author": "Prof tpms",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Payyambalam_Resort.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-2.jpg",
+      "sizeKb": "180.8 KB",
+      "author": "Dennis G. Jarvis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:DGJ_4712_-_Ingonish_Beach_(6333164332).jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-3.jpg",
+      "sizeKb": "142.1 KB",
+      "author": "Prayitno / Thank you for (12 millions +) view from Los Angeles, USA",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Villa_Club_(8478500037).jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-4.jpg",
+      "sizeKb": "182.5 KB",
+      "author": "Dennis G. Jarvis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ingonish_Beach_(35744232522).jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-5.jpg",
+      "sizeKb": "155.1 KB",
+      "author": "Dennis G. Jarvis",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atlantic_Ocean_(35744235792).jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-1.jpg",
+      "sizeKb": "154.8 KB",
+      "author": "Deror avi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Zion_Hotel_IMG_1694.JPG",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-2.jpg",
+      "sizeKb": "75.9 KB",
+      "author": "Prayitno from Los Angeles, USA",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HI_CC_Standard_Double_Bed.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-3.jpg",
+      "sizeKb": "70.6 KB",
+      "author": "Prayitno from Los Angeles, USA",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HI_CC_Standard_Double_Bed_2.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-4.jpg",
+      "sizeKb": "81.4 KB",
+      "author": "Gary Bembridge from London, UK",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Lutetia_Paris_Room_419.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-5.jpg",
+      "sizeKb": "54.3 KB",
+      "author": "Jakehutai",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Hyatt_Taipei_bedroom_in_Grand_Premier_Room.JPG",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-6.jpg",
+      "sizeKb": "75.1 KB",
+      "author": "Deans Charbal",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Conrad_Indianapolis_hotel,_room.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-7.jpg",
+      "sizeKb": "92.3 KB",
+      "author": "Basile Morin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "hotel",
+      "file": "frontend/public/images/stays/hotel/hotel-8.jpg",
+      "sizeKb": "116.6 KB",
+      "author": "Basile Morin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reception_lounge_of_the_spa_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-1.jpg",
+      "sizeKb": "57.1 KB",
+      "author": "Ciacho5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schronisko_Magurka_A_871.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-2.jpg",
+      "sizeKb": "86.5 KB",
+      "author": "Sgroey",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hostel_6-bed_dorm_room,_Kuching,_Malaysia.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-1.jpg",
+      "sizeKb": "184.7 KB",
+      "author": "ForestWander",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camp_-_West_Virginia_-_ForestWander.jpg",
+      "license": "CC BY-SA 3.0 us"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-2.jpg",
+      "sizeKb": "172.2 KB",
+      "author": "ShavPS",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camp_in_the_burnt_forest,_Kalna_mountain._(%D0%9B%D0%B0%D0%B3%D0%B5%D1%80%D1%8C_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B5._(%D0%B3%D0%BE%D1%80%D0%B0_%D0%9A%D0%B0%D0%BB%D0%BD%D0%B0))_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-3.jpg",
+      "sizeKb": "164.8 KB",
+      "author": "Friedemann Vetter",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minziro-bos,_kampeer_op_ekotoon,_Tanzani%C3%AB,_b.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-4.jpg",
+      "sizeKb": "178.8 KB",
+      "author": "Tailor Hartman",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:500px_photo_(181152005).jpeg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-5.jpg",
+      "sizeKb": "162.9 KB",
+      "author": "LBM1948",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoyos_del_Espino_1975_04.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-6.jpg",
+      "sizeKb": "186.5 KB",
+      "author": "Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ergaki,_Camping_tent_in_the_wild,_Sayan_Mountains,_Siberia,_Russia.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-7.jpg",
+      "sizeKb": "149.7 KB",
+      "author": "Dorothea Lange",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marysville,_Yuba_County,_California._Marysville_Auto_Park,_a_private_auto_camp,_just_outside_of_town_._._._-_NARA_-_521796.jpg",
+      "license": "Public domain"
+    },
+    {
+      "type": "camp",
+      "file": "frontend/public/images/stays/camp/camp-8.jpg",
+      "sizeKb": "175.3 KB",
+      "author": "Dorothea Lange",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marysville,_Yuba_County,_California._Another_view_of_Marysville_Auto_Park_near_the_D_Street_Bridge._-_NARA_-_521797.jpg",
+      "license": "Public domain"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-1.jpg",
+      "sizeKb": "80.5 KB",
+      "author": "KenWalker kgw@lunar.ca",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_palace_hotel_and_india_gate.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-2.jpg",
+      "sizeKb": "140.5 KB",
+      "author": "Henrik Bennetsen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lounge_at_Lake_Palace,_Udaipur.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-3.jpg",
+      "sizeKb": "133.0 KB",
+      "author": "Worldchoiceseo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Lallgarh_Palace-A_Heritage_Hotel,_Bikaner,_Rajasthan,_India.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-4.jpg",
+      "sizeKb": "58.2 KB",
+      "author": "Worldchoiceseo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Lallgarh_Palace-A_Heritage_Hotel,_Bikaner,_Rajasthan.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-5.jpg",
+      "sizeKb": "57.5 KB",
+      "author": "Worldchoiceseo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lallgarh_Palace-A_Heritage_Hotel,_Bikaner,_Rajasthan,_India.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-6.jpg",
+      "sizeKb": "101.0 KB",
+      "author": "Vyacheslav Argenberg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mumbai,_India,_Taj_Mahal_Palace_Hotel_and_Gateway_of_India.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-7.jpg",
+      "sizeKb": "77.5 KB",
+      "author": "Arnav1703",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_Palace_Hotel,_Mumbai.png",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "heritage",
+      "file": "frontend/public/images/stays/heritage/heritage-8.jpg",
+      "sizeKb": "177.1 KB",
+      "author": "Augustus Binu : flickr : Instagram : Contact",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bolgatty_Palace_Hotel_by_Augustus.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-1.jpg",
+      "sizeKb": "76.5 KB",
+      "author": "Jainpankaj009",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landor_Bungalow.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-2.jpg",
+      "sizeKb": "159.5 KB",
+      "author": "A. J. T. Johnsingh, WWF-India and NCF",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lohachaur_forest_bungalow_Corbett_Tiger_Reserve,_AJT_Johnsingh.JPG",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-6.jpg",
+      "sizeKb": "94.3 KB",
+      "author": "Pjotr Mahhonin",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Filerimos_Hill_270_m_high_and_2,3_km_from_Labranda_Blue_Bay_Garden_Rhodes_24_August_2018.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-7.jpg",
+      "sizeKb": "176.6 KB",
+      "author": "w_lemay",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC_-_51852199367.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "resort",
+      "file": "frontend/public/images/stays/resort/resort-8.jpg",
+      "sizeKb": "178.3 KB",
+      "author": "w_lemay",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_Drive,_Grove_Park_Inn,_Grove_Park-Sunset,_Asheville,_NC_-_51853242058.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-1.jpg",
+      "sizeKb": "179.1 KB",
+      "author": "Acabashi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cottage_garden_border_at_Boreham,_Essex,_England.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-2.jpg",
+      "sizeKb": "190.8 KB",
+      "author": "Eric Jones",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxuriant_Shrubs_and_Trees_at_Garden_Cottage,_Boduan_-_geograph.org.uk_-_1989808.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-3.jpg",
+      "sizeKb": "172.4 KB",
+      "author": "Paul Gillett",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trees_near_Queen_Charlotte%27s_cottage_-_geograph.org.uk_-_2138710.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-4.jpg",
+      "sizeKb": "169.3 KB",
+      "author": "Peter Barr",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_Wall,_Yew_Tree_Cottage,_Bakewell.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-5.jpg",
+      "sizeKb": "159.0 KB",
+      "author": "M J Richardson",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Botanic_Cottage,_Royal_Botanic_Garden_Edinburgh_-_geograph.org.uk_-_7591743.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-6.jpg",
+      "sizeKb": "176.4 KB",
+      "author": "Mattnad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gamble_Porch.jpg",
+      "license": "Public domain"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-7.jpg",
+      "sizeKb": "167.9 KB",
+      "author": "FOTO:Fortepan — ID 2849: Adományozó/Donor: Unknown. archive copy at the Wayback ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holiday_house,_porch,_garden_Fortepan_2849.jpg",
+      "license": "Public domain"
+    },
+    {
+      "type": "homestay",
+      "file": "frontend/public/images/stays/homestay/homestay-8.jpg",
+      "sizeKb": "168.8 KB",
+      "author": "BFS Man from Webster, TX, USA",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auld_House_Front_Porch_(5179810417).jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-1.jpg",
+      "sizeKb": "144.6 KB",
+      "author": "Robert Graham",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Garden_House_Inn_-_geograph.org.uk_-_3414000.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-2.jpg",
+      "sizeKb": "160.6 KB",
+      "author": "Stanley Howe",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Garden_House_Inn_-_geograph.org.uk_-_3670391.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-3.jpg",
+      "sizeKb": "134.6 KB",
+      "author": "Mat Fascione",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Coach_House_Inn,_South_Luffenham_-_geograph.org.uk_-_4872960.jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-4.jpg",
+      "sizeKb": "178.4 KB",
+      "author": "Acabashi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beer_garden_bench_The_Cock_Inn_Henham_Essex_England_01.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-5.jpg",
+      "sizeKb": "176.4 KB",
+      "author": "Acabashi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beer_garden_mixed_hedge_The_Cock_Inn_Henham_Essex_England_02.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-6.jpg",
+      "sizeKb": "202.2 KB",
+      "author": "Acabashi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beer_garden_mixed_hedge_The_Cock_Inn_Henham_Essex_England_01.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-7.jpg",
+      "sizeKb": "147.6 KB",
+      "author": "Infrogmation of New Orleans",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PensacolaVictorianBnBPort.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "guest-house",
+      "file": "frontend/public/images/stays/guest-house/guest-house-8.jpg",
+      "sizeKb": "115.1 KB",
+      "author": "Infrogmation of New Orleans",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PensacolaVictorianBnBBed.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-3.jpg",
+      "sizeKb": "85.5 KB",
+      "author": "Wjwalrus",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SS_Stevens_room_view_04_bunk_beds_ladder.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-4.jpg",
+      "sizeKb": "95.9 KB",
+      "author": "Taylor201",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Room_02.JPG",
+      "license": "Public domain"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-5.jpg",
+      "sizeKb": "131.4 KB",
+      "author": "benuski from Richmond, VA, USA",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dorm_room_(3859180139).jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-6.jpg",
+      "sizeKb": "78.1 KB",
+      "author": "Prayitno/ more than 2 millions views: thank you! from Los Angeles, USA",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montana_Bunk_Bed_(4801372525).jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-7.jpg",
+      "sizeKb": "100.1 KB",
+      "author": "Albinfo",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BunkArt2_Bed_of_interior_minister_(WPWTR16).JPG",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "type": "hostel",
+      "file": "frontend/public/images/stays/hostel/hostel-8.jpg",
+      "sizeKb": "114.5 KB",
+      "author": "marsupium photography",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bed_is_still_there_(22433818157).jpg",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-3.jpg",
+      "sizeKb": "189.3 KB",
+      "author": "Marcus334",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MNP_Forest_Rest_House-Theppakadu.JPG",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-4.jpg",
+      "sizeKb": "121.0 KB",
+      "author": "നിരക്ഷരൻ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pwd_rest_house_ernakulam.JPG",
+      "license": "CC BY 3.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-5.jpg",
+      "sizeKb": "184.9 KB",
+      "author": "Schulerst",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steinen_Haus_Herrengasse_11_1.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-6.jpg",
+      "sizeKb": "179.5 KB",
+      "author": "www.f64.ch",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langfeldweg_14_www.f64.ch-3.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-7.jpg",
+      "sizeKb": "196.3 KB",
+      "author": "Ranjithsiji",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PWD_Rest_House_Angamaly.JPG",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "type": "government-bungalow",
+      "file": "frontend/public/images/stays/government-bungalow/government-bungalow-8.jpg",
+      "sizeKb": "186.0 KB",
+      "author": "ARM REDDY IFS",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forest_Rest_House_Chattrari.JPG",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

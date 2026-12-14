@@ -449,8 +449,22 @@ const discoverStaysForCoordinates = async (
     }
   }
 
+const getHiddenSourceIds = () => {
+  try {
+    const p = path.join(__dirname, '..', 'data', 'hidden-stays.json');
+    if (!fs.existsSync(p)) return new Set();
+    const list = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return new Set((Array.isArray(list) ? list : []).map((x) => String(x?.sourceId || '')).filter(Boolean));
+  } catch {
+    return new Set();
+  }
+};
+
   // Prefer DB stays first (preserving owner-managed & partnered listings cleanly)
-  const merged = deduplicateStays([...genuineDbWithinRadius, ...osmDiscovered]).map((stay) => {
+  const hiddenSourceIds = getHiddenSourceIds();
+  const merged = deduplicateStays([...genuineDbWithinRadius, ...osmDiscovered])
+    .filter((stay) => !stay.hiddenByAdmin && (!stay.sourceId || !hiddenSourceIds.has(String(stay.sourceId))))
+    .map((stay) => {
     const enriched =
       stay.source === 'OpenStreetMap' && !stay.osmUrl
         ? { ...stay, osmUrl: buildOsmUrl(stay.osmType, stay.osmId, stay.sourceId) }
