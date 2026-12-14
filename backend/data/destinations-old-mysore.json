@@ -3592,5 +3592,351 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Channarayana_Durga",
       "sourceName": "Wikipedia"
     }
+  },
+  {
+    "name": "Mysore Palace",
+    "name_kn": "ಮೈಸೂರು ಅರಮನೆ",
+    "slug": "mysore-palace",
+    "alternateNames": [
+      "Amba Vilas Palace",
+      "Mysuru Palace"
+    ],
+    "district": "Mysuru",
+    "taluk": "Mysuru",
+    "region": "South Karnataka",
+    "subRegion": "Old Mysore",
+    "latitude": 12.3052,
+    "longitude": 76.6552,
+    "category": "Historical Places and Forts",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2600,
+    "short_description": "Iconic Indo-Saracenic royal residence of the Wadiyar dynasty featuring stained-glass halls, carved teak doors, and illuminated domes.",
+    "detailed_description": "Mysore Palace (Amba Vilas Palace), designed by Henry Irwin and completed in 1912 for the Wadiyar rulers of Mysuru, blends Hindu, Rajput, Mughal, and Gothic architectural styles with gilded domes, Durbar Hall, and Kalyana Mantapa.",
+    "how_to_reach": {
+      "air": "Mysuru Airport (MYQ, 12 km) or Kempegowda International Airport, Bengaluru (175 km).",
+      "rail": "Mysuru Junction (MYS, 3 km).",
+      "road": "Located in central Mysuru, 145 km from Bengaluru via the Bengaluru–Mysuru Expressway."
+    },
+    "local_food": [
+      "Mysore Pak",
+      "Mysore Masala Dosa",
+      "Mylari Dosa",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "October to March is pleasant; evening palace illumination is a highlight on Sundays and festival evenings.",
+    "isFeatured": true,
+    "isOffbeat": false,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Illuminated_Mysore_palace_at_night.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageAlt": "Mysore Palace (ಮೈಸೂರು ಅರಮನೆ) in Mysuru, Karnataka",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/5a/Illuminated_Mysore_palace_at_night.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Mysore_palace_at_night_05.jpg/1280px-Mysore_palace_at_night_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mysore_palace_at_night_08.jpg/1280px-Mysore_palace_at_night_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mysore_palace_at_night_16.jpg/1280px-Mysore_palace_at_night_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Illuminated_Mysore_palace_at_night.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Subhashish Panigrahi",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illuminated_Mysore_palace_at_night.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Mysore_palace_at_night_05.jpg/1280px-Mysore_palace_at_night_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_palace_at_night_05.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mysore_palace_at_night_08.jpg/1280px-Mysore_palace_at_night_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_palace_at_night_08.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mysore_palace_at_night_16.jpg/1280px-Mysore_palace_at_night_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pinakpani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_palace_at_night_16.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Mysore Palace, also known as Amba Vilas Palace, is a historic palace and royal residence located in Mysore, Karnataka, India. It served as the official residence of the Wadiyar dynasty and the seat of the Kingdom of Mysore, and was commissioned by Krishnaraja Wodeyar IV in August 1897 following the destruction of the previous structure in a fire. The design of the palace is attributed to Henry Irwin, a British architect who had earlier designed the Madras High Court, and Edwin Wolleston Fritchley, who would later design the Lalitha Mahal. Construction of the current structure began in 1897 and was completed in 1912.",
+      "historyAndOrigin": "Mysore Palace (Amba Vilas Palace), designed by Henry Irwin and completed in 1912 for the Wadiyar rulers of Mysuru, blends Hindu, Rajput, Mughal, and Gothic architectural styles with gilded domes, Durbar Hall, and Kalyana Mantapa.",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "Explore the historic fortifications, courtyards, and heritage architecture of Mysore Palace in Mysuru.",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Explore the historic ramparts, architecture, and landmarks of Mysore Palace.",
+        "Sample regional Mysuru cuisine such as Mysore Pak, Mysore Masala Dosa, Mylari Dosa."
+      ],
+      "recommendedDuration": "2 to 4 hours (suggested)",
+      "visitorTips": [
+        "Visit early in the morning or late afternoon for comfortable temperatures and clear lighting.",
+        "Carry drinking water and check local access advisories in Mysuru."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mysore_Palace",
+      "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Mysuru Dasara",
+    "name_kn": "ಮೈಸೂರು ದಸರಾ",
+    "slug": "mysuru-dasara",
+    "alternateNames": [
+      "Nada Habba",
+      "Mysore Dasara Festival"
+    ],
+    "district": "Mysuru",
+    "taluk": "Mysuru",
+    "region": "South Karnataka",
+    "subRegion": "Old Mysore",
+    "latitude": 12.3052,
+    "longitude": 76.6552,
+    "category": "Culture and Festivals",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 3000,
+    "short_description": "Karnataka’s ten-day state festival (Nada Habba) culminating in the royal Jumboo Savari procession and illuminated palace evenings.",
+    "detailed_description": "Celebrated over nine nights and Vijayadashami in Mysuru during Ashwayuja (September–October; exact dates change annually based on the Hindu lunar calendar), Mysuru Dasara features classical concerts, exhibition grounds, cultural parades, and the iconic Jumboo Savari.",
+    "how_to_reach": {
+      "air": "Mysuru Airport (MYQ, 12 km).",
+      "rail": "Mysuru Junction (MYS, 3 km).",
+      "road": "Well connected via Bengaluru–Mysuru Expressway (NH-275)."
+    },
+    "local_food": [
+      "Mysore Pak",
+      "Chiroti",
+      "Mysore Masala Dosa"
+    ],
+    "best_time_notes": "Celebrated for 10 days in September/October (Ashwayuja); exact dates change every year by the lunar calendar.",
+    "isFeatured": true,
+    "isOffbeat": false,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Mysore_Dasara_procession.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageAlt": "Mysuru Dasara (ಮೈಸೂರು ದಸರಾ) in Mysuru, Karnataka",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c5/Mysore_Dasara_procession.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Mysore_Dasara_women.jpg/1280px-Mysore_Dasara_women.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mysore_Dasara_women2.jpg/1280px-Mysore_Dasara_women2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Mysore_Dasara_crowds.jpg/1280px-Mysore_Dasara_crowds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Mysore_Dasara_procession.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Kalyan Kumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_Dasara_procession.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Mysore_Dasara_women.jpg/1280px-Mysore_Dasara_women.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Kalyan Kumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_Dasara_women.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mysore_Dasara_women2.jpg/1280px-Mysore_Dasara_women2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Kalyan Kumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_Dasara_women2.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Mysore_Dasara_crowds.jpg/1280px-Mysore_Dasara_crowds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Kalyan Kumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mysore_Dasara_crowds.jpg",
+        "license": "CC BY-SA 2.0"
+      }
+    ],
+    "details": {
+      "overview": "Mysore Dasara is the state festival in the state of Karnataka in India. It is a 10 day festival, starting with nine nights called Navaratri and the last day being Vijayadashami. The festival is observed on the tenth day in the Hindu calendar month of Ashvina, which typically falls in the Gregorian months of September and October. The Hindu festival of Navaratri and its occasion of Vijayadashami celebrates the victory of good over evil. According to Hindu mythology, it commemorates the day the goddess Chamundeshwari (Durga) slew the demon Mahishasura. Mahishasura is also believed to be the demon whose slaying by the goddess gave the city the name Mysuru.",
+      "historyAndOrigin": "Mysuru Dasara is an established cultural tradition of Mysuru (South Karnataka). Celebrated over nine nights and Vijayadashami in Mysuru during Ashwayuja (September–October; exact dates change annually based on the Hindu lunar calendar), Mysuru Dasara features classical concerts, exhibition grounds, cultural parades, and the iconic Jumboo Savari.",
+      "culturalSignificance": "Celebrated across Mysuru and South Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Mysuru Dasara.",
+        "Explore local handicrafts and sample regional specialties such as Mysore Pak, Chiroti, Mysore Masala Dosa."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mysore_Dasara",
+      "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Ugadi Celebrations",
+    "name_kn": "ಯುಗಾದಿ ಹಬ್ಬ",
+    "slug": "ugadi-celebrations",
+    "alternateNames": [
+      "Yugadi",
+      "Karnataka New Year"
+    ],
+    "district": "Mysuru",
+    "taluk": "Mysuru",
+    "region": "South Karnataka",
+    "subRegion": "Old Mysore",
+    "latitude": 12.2958,
+    "longitude": 76.6394,
+    "category": "Culture and Festivals",
+    "best_season": "Summer",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Traditional Karnataka New Year festival welcoming spring with Bevu-Bella (neem and jaggery), mango-leaf toranas, and temple music.",
+    "detailed_description": "Ugadi (Yugadi) marks the first day of the Chaitra lunar month (typically March–April; exact date changes annually by the Hindu lunar calendar), celebrated across South Karnataka homes and heritage temple towns with Panchanga Shravana, Bevu-Bella, and festive Obbattu meals.",
+    "how_to_reach": {
+      "air": "Mysuru Airport (MYQ, 12 km) or Bengaluru Airport (BLR).",
+      "rail": "Mysuru Junction (MYS) or KSR Bengaluru City Junction.",
+      "road": "Celebrated statewide across Mysuru, Bengaluru, Mandya, Hassan, and Kodagu."
+    },
+    "local_food": [
+      "Bevu-Bella",
+      "Bele Obbattu (Holige)",
+      "Mavinakayi Chitranna",
+      "Kosambari"
+    ],
+    "best_time_notes": "Celebrated on Chaitra Shukla Pratipada (March/April); exact date changes annually by the lunar calendar.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg/1280px-A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Ugadi Celebrations (ಯುಗಾದಿ ಹಬ್ಬ) in Mysuru, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg/1280px-A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra_2.jpg/1280px-A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kalghatgi_Dargah_Hazarat_Peer_Rustum_Shaheed_%28R.A%29.jpg/1280px-Kalghatgi_Dargah_Hazarat_Peer_Rustum_Shaheed_%28R.A%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Holige_%28Sweet_Stuffed_Indian_Flatbread%29.jpg/1280px-Holige_%28Sweet_Stuffed_Indian_Flatbread%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg/1280px-A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Abhijit Tembhekar from Pune, INDIA",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_new_year_procession_on_Gudi_Padwa_festival,_Dombivli_Maharashtra.jpg",
+        "license": "CC BY 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra_2.jpg/1280px-A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Abhijit Tembhekar from Pune, INDIA",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_new_year_procession_on_Gudi_Padwa_festival,_Dombivli_Maharashtra_2.jpg",
+        "license": "CC BY 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kalghatgi_Dargah_Hazarat_Peer_Rustum_Shaheed_%28R.A%29.jpg/1280px-Kalghatgi_Dargah_Hazarat_Peer_Rustum_Shaheed_%28R.A%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Khwaja mahaboob",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kalghatgi_Dargah_Hazarat_Peer_Rustum_Shaheed_(R.A).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Holige_%28Sweet_Stuffed_Indian_Flatbread%29.jpg/1280px-Holige_%28Sweet_Stuffed_Indian_Flatbread%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sannidhishetty",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holige_(Sweet_Stuffed_Indian_Flatbread).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Ugādi (Telugu: ఉగాది, romanized: Ugādi), Yugādi (Sanskrit: युगादि, romanized: Yugādi, lit. 'beginning of the era. Yuga, meaning “era,” and Adi, meaning “beginning”', Kannada: ಯುಗಾದಿ, romanized: Yugādi) or also known as Saṁvatsarādi (Sanskrit: संवत्सरादि, romanized: Saṁvatsarādi, lit. 'beginning of the year. Samvat, meaning “era,” and Adi, meaning “beginning”'), is the first day of the year on the Hindu calendar. It is traditionally celebrated by the Kannadigas and Telugu people in the Indian states of Andhra Pradesh, Karnataka and Telangana, in some parts of Tamil Nadu and Kerala, as well as by diaspora communities elsewhere.",
+      "historyAndOrigin": "Ugadi Celebrations is an established cultural tradition of Mysuru (South Karnataka). Ugadi (Yugadi) marks the first day of the Chaitra lunar month (typically March–April; exact date changes annually by the Hindu lunar calendar), celebrated across South Karnataka homes and heritage temple towns with Panchanga Shravana, Bevu-Bella, and festive Obbattu meals.",
+      "culturalSignificance": "Celebrated across Mysuru and South Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Ugadi Celebrations.",
+        "Explore local handicrafts and sample regional specialties such as Bevu-Bella, Bele Obbattu (Holige), Mavinakayi Chitranna."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ugadi",
+      "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "KRS Reservoir",
+    "name_kn": "ಕೆಆರ್‌ಎಸ್ ಜಲಾಶಯ",
+    "slug": "krs-reservoir",
+    "alternateNames": [
+      "Krishna Raja Sagara Dam",
+      "KRS Backwaters"
+    ],
+    "district": "Mandya",
+    "taluk": "Srirangapatna",
+    "region": "South Karnataka",
+    "subRegion": "Old Mysore",
+    "latitude": 12.4244,
+    "longitude": 76.5761,
+    "category": "Lakes and Backwaters",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Historic stone masonry reservoir across the Kaveri River engineered by Sir M. Visvesvaraya with tranquil backwater views.",
+    "detailed_description": "Krishna Raja Sagara (KRS) Reservoir sits at the confluence of the Kaveri, Hemavathi, and Lakshmana Tirtha rivers in Mandya district, famed for its historic gravity dam, bird-rich backwaters near Venugopala Swamy Temple, and adjoining Brindavan Gardens.",
+    "how_to_reach": {
+      "air": "Mysuru Airport (MYQ, 32 km).",
+      "rail": "Mysuru Junction (20 km) or Srirangapatna (16 km).",
+      "road": "20 km northwest of Mysuru via KRS Road."
+    },
+    "local_food": [
+      "Ragi Mudde",
+      "Maddur Vada",
+      "Mysore Filter Coffee"
+    ],
+    "best_time_notes": "August to February offers full water levels and pleasant sunset views along the backwaters.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Krishna_Raja_Sagara_Dam_%283%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "KRS Reservoir (ಕೆಆರ್‌ಎಸ್ ಜಲಾಶಯ) in Mandya, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Krishna_Raja_Sagara_Dam_%283%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Krishna_Raja_Sagara_Dam_%282%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Krishna_Raja_Sagara_Dam_%286%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Krishna_Raja_Sagara_Dam_%287%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Krishna_Raja_Sagara_Dam_%283%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "YVSREDDY",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Raja_Sagara_Dam_(3).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Krishna_Raja_Sagara_Dam_%282%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "YVSREDDY",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Raja_Sagara_Dam_(2).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Krishna_Raja_Sagara_Dam_%286%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "YVSREDDY",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Raja_Sagara_Dam_(6).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Krishna_Raja_Sagara_Dam_%287%29.jpg/1280px-Krishna_Raja_Sagara_Dam_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "YVSREDDY",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_Raja_Sagara_Dam_(7).jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "details": {
+      "overview": "Krishna Raja Sagara, also popularly known as KRS, is a lake and the dam that creates it. They are close to the settlement of Krishna Raja Sagara in the Indian State of Karnataka. The gravity dam made of surki mortar is below the confluence of river Kaveri with its tributaries Hemavati and Lakshmana Tirtha, in the district of Mandya. Krishna Raja Wadiyar IV Maharaj of Mysore constructed the dam during the famine despite the critical financial condition of State. It was after him that the dam was named. There is an ornamental garden, Brindavan Gardens, attached to the dam.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "KRS Reservoir is situated in the natural landscape of Mandya (South Karnataka), offering scenic riverine and valley views.",
+      "thingsToDo": [
+        "Enjoy calm shoreline views, birdwatching, and golden-hour photography around KRS Reservoir.",
+        "Pair your visit with nearby temples, forts, or viewpoints in Mandya."
+      ],
+      "recommendedDuration": "2 to 4 hours (suggested)",
+      "visitorTips": [
+        "Visit early in the morning or late afternoon for comfortable temperatures and clear lighting.",
+        "Carry drinking water and check local access advisories in Mandya."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Krishna_Raja_Sagara",
+      "sourceName": "Wikipedia"
+    }
   }
 ]

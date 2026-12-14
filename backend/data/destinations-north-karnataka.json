@@ -216,7 +216,10 @@
       ],
       "sourceUrl": "https://en.wikipedia.org/wiki/Badami",
       "sourceName": "Wikipedia"
-    }
+    },
+    "secondaryCategories": [
+      "Historical Places and Forts"
+    ]
   },
   {
     "name": "Aihole",
@@ -316,7 +319,10 @@
       ],
       "sourceUrl": "https://en.wikipedia.org/wiki/Aihole",
       "sourceName": "Wikipedia"
-    }
+    },
+    "secondaryCategories": [
+      "Historical Places and Forts"
+    ]
   },
   {
     "name": "Pattadakal",
@@ -415,7 +421,10 @@
       ],
       "sourceUrl": "https://en.wikipedia.org/wiki/Pattadakal",
       "sourceName": "Wikipedia"
-    }
+    },
+    "secondaryCategories": [
+      "Historical Places and Forts"
+    ]
   },
   {
     "name": "Vijayapura",
@@ -3844,6 +3853,866 @@
       ],
       "sourceUrl": "",
       "sourceName": ""
+    }
+  },
+  {
+    "name": "Godachinmalki Falls",
+    "name_kn": "ಗೋಡಚಿನಮಲ್ಕಿ ಜಲಪಾತ",
+    "slug": "godachinmalki-falls",
+    "alternateNames": [
+      "Markandeya Falls",
+      "Godchinmalki"
+    ],
+    "district": "Belagavi",
+    "taluk": "Gokak",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 16.1782,
+    "longitude": 74.8435,
+    "category": "Waterfalls",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1500,
+    "short_description": "Two-tiered rocky cascade on the Markandeya River tucked inside a forested valley near Gokak in Belagavi district.",
+    "detailed_description": "Godachinmalki Falls (also known as Markandeya Falls) plunges in two picturesque tiers across rugged sandstone terrain near Gokak in Belagavi district, surrounded by green valley trails.",
+    "how_to_reach": {
+      "air": "Belagavi Airport (IXG, 62 km).",
+      "rail": "Gokak Road Railway Station (15 km).",
+      "road": "About 15 km from Gokak town via Godachinmalki village road."
+    },
+    "local_food": [
+      "Gokak Karadantu",
+      "Jolada Rotti",
+      "Belagavi Kunda"
+    ],
+    "best_time_notes": "July to November offers peak monsoon and post-monsoon flow.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Godachinmalki_falls.jpg/1280px-Godachinmalki_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Godachinmalki Falls (ಗೋಡಚಿನಮಲ್ಕಿ ಜಲಪಾತ) in Belagavi, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Godachinmalki_falls.jpg/1280px-Godachinmalki_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gokak_falls.jpg/1280px-Gokak_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Gokak_falls_far_view.jpg/1280px-Gokak_falls_far_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/R_L_Law_College_Belagavi_Main_Building.jpg/1280px-R_L_Law_College_Belagavi_Main_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Godachinmalki_falls.jpg/1280px-Godachinmalki_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rishi Muni",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Godachinmalki_falls.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gokak_falls.jpg/1280px-Gokak_falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rohan P. Shahapurkar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gokak_falls.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Gokak_falls_far_view.jpg/1280px-Gokak_falls_far_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rohan P. Shahapurkar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gokak_falls_far_view.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/R_L_Law_College_Belagavi_Main_Building.jpg/1280px-R_L_Law_College_Belagavi_Main_Building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anandkulkarni2006",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:R_L_Law_College_Belagavi_Main_Building.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Godachinmalki Falls (also known as Markandeya Falls) plunges in two picturesque tiers across rugged sandstone terrain near Gokak in Belagavi district, surrounded by green valley trails.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Godachinmalki Falls is situated in the natural landscape of Belagavi (North Karnataka), offering scenic riverine and valley views.",
+      "thingsToDo": [
+        "View Godachinmalki Falls from designated viewpoints and enjoy the surrounding valley scenery.",
+        "Combine the trip with nearby natural and heritage attractions in Belagavi."
+      ],
+      "recommendedDuration": "2 to 4 hours (suggested)",
+      "visitorTips": [
+        "Wear footwear with strong grip as rocks and trails can be slippery, especially in monsoon months.",
+        "Stay behind safety railings and avoid entering fast-flowing water."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Vibhuti Falls",
+    "name_kn": "ವಿಭೂತಿ ಜಲಪಾತ",
+    "slug": "vibhuti-falls",
+    "alternateNames": [
+      "Vibhooti Falls",
+      "Yana Waterfall"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Ankola",
+    "region": "North Karnataka",
+    "subRegion": "Malnad",
+    "latitude": 14.5579,
+    "longitude": 74.5446,
+    "category": "Waterfalls",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Forest-ringed waterfall near Yana in Uttara Kannada named after the limestone formations in the surrounding Sahyadri hills.",
+    "detailed_description": "Vibhuti Falls is a scenic multi-step cascade in the Western Ghats of Uttara Kannada, easily combined with Yana Rocks and Gokarna, accessed via a short shaded forest walk.",
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 130 km) or Dabolim Airport, Goa (155 km).",
+      "rail": "Kumta Railway Station (36 km) or Gokarna Road (42 km).",
+      "road": "Accessible via Sirsi–Kumta road and the Yana turnoff."
+    },
+    "local_food": [
+      "Malnad Akki Rotti",
+      "Kotte Kadubu",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "July to January offers lush forest trails and clear flowing streams.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vibhuti_Falls.jpg/1280px-Vibhuti_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Vibhuti Falls (ವಿಭೂತಿ ಜಲಪಾತ) in Uttara Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vibhuti_Falls.jpg/1280px-Vibhuti_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/98/VIBHUTI_FALLS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Vibhooti_Falls_-_Ankola.jpg/1280px-Vibhooti_Falls_-_Ankola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/92/Yellapur_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vibhuti_Falls.jpg/1280px-Vibhuti_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "SachinRM",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vibhuti_Falls.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/VIBHUTI_FALLS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Keshu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:VIBHUTI_FALLS.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Vibhooti_Falls_-_Ankola.jpg/1280px-Vibhooti_Falls_-_Ankola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Rohan Dhule",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vibhooti_Falls_-_Ankola.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Yellapur_banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Hema Priyadharshini",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yellapur_banner.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "details": {
+      "overview": "Vibhuti Falls is a scenic multi-step cascade in the Western Ghats of Uttara Kannada, easily combined with Yana Rocks and Gokarna, accessed via a short shaded forest walk.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Vibhuti Falls is situated in the natural landscape of Uttara Kannada (North Karnataka), offering scenic riverine and valley views.",
+      "thingsToDo": [
+        "View Vibhuti Falls from designated viewpoints and enjoy the surrounding valley scenery.",
+        "Combine the trip with nearby natural and heritage attractions in Uttara Kannada."
+      ],
+      "recommendedDuration": "2 to 4 hours (suggested)",
+      "visitorTips": [
+        "Wear footwear with strong grip as rocks and trails can be slippery, especially in monsoon months.",
+        "Stay behind safety railings and avoid entering fast-flowing water."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Gulbarga Fort",
+    "name_kn": "ಕಲಬುರಗಿ ಕೋಟೆ",
+    "slug": "gulbarga-fort",
+    "alternateNames": [
+      "Kalaburagi Fort"
+    ],
+    "district": "Kalaburagi",
+    "taluk": "Kalaburagi",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 17.3266,
+    "longitude": 76.8351,
+    "category": "Historical Places and Forts",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Historic 14th-century Bahmani Sultanate citadel housing the distinctive domed Jama Masjid and massive stone ramparts.",
+    "detailed_description": "Gulbarga Fort in Kalaburagi was fortified as the early capital of the Bahmani Sultanate in 1347 CE, featuring double fortification walls, historic cannons, and the renowned Jama Masjid built in 1367 CE.",
+    "how_to_reach": {
+      "air": "Kalaburagi Airport (GBI, 15 km).",
+      "rail": "Kalaburagi Junction (KLBG, 4 km).",
+      "road": "Located in central Kalaburagi with highway links to Bidar, Vijayapura, and Hyderabad."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Tahari",
+      "Shenga Chutney",
+      "Khara Mandakki"
+    ],
+    "best_time_notes": "October to February brings comfortable temperatures for exploring the ramparts.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Gulbarga_Fort_%26_Mosque.JPG/1280px-Gulbarga_Fort_%26_Mosque.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Gulbarga Fort (ಕಲಬುರಗಿ ಕೋಟೆ) in Kalaburagi, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Gulbarga_Fort_%26_Mosque.JPG/1280px-Gulbarga_Fort_%26_Mosque.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Fort_of_Gulbarga.JPG/1280px-Fort_of_Gulbarga.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Gulbarga_Fort_-_the_main_entrance.jpg/1280px-Gulbarga_Fort_-_the_main_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Gulbarga_fort.jpg/1280px-Gulbarga_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Gulbarga_Fort_%26_Mosque.JPG/1280px-Gulbarga_Fort_%26_Mosque.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ramanimenon",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulbarga_Fort_%26_Mosque.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Fort_of_Gulbarga.JPG/1280px-Fort_of_Gulbarga.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shashank stark",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_of_Gulbarga.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Gulbarga_Fort_-_the_main_entrance.jpg/1280px-Gulbarga_Fort_-_the_main_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Itsmalay~commonswiki",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulbarga_Fort_-_the_main_entrance.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Gulbarga_fort.jpg/1280px-Gulbarga_fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Abdul sohail",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gulbarga_fort.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "The Gulbarga Fort is located in Kalaburagi in the Kalaburagi district of North Karnataka. The fort was originally constructed by the Hindu monarch Raja Gulchand, and it was subsequently significantly enlarged in 1347 by Ala-ud-Din Bahman Shah of the Bahmani Kingdom after he cut off his ties with the Delhi Sultanate. Islamic monuments such as mosques, palaces, tombs, and other structures were also built later within the refurbished fort. The Jama Masjid, built later within the fort in 1367, is a unique structure built in the Persian architectural style, fully enclosed with elegant domes and arched columns.",
+      "historyAndOrigin": "Gulbarga Fort in Kalaburagi was fortified as the early capital of the Bahmani Sultanate in 1347 CE, featuring double fortification walls, historic cannons, and the renowned Jama Masjid built in 1367 CE.",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "Explore the historic fortifications, courtyards, and heritage architecture of Gulbarga Fort in Kalaburagi.",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Explore the historic ramparts, architecture, and landmarks of Gulbarga Fort.",
+        "Sample regional Kalaburagi cuisine such as Jolada Rotti, Tahari, Shenga Chutney."
+      ],
+      "recommendedDuration": "2 to 4 hours (suggested)",
+      "visitorTips": [
+        "Visit early in the morning or late afternoon for comfortable temperatures and clear lighting.",
+        "Carry drinking water and check local access advisories in Kalaburagi."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gulbarga_Fort",
+      "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Pattadakal Dance Festival",
+    "name_kn": "ಪಟ್ಟದಕಲ್ಲು ನೃತ್ಯೋತ್ಸವ",
+    "slug": "pattadakal-dance-festival",
+    "alternateNames": [
+      "Chalukya Utsav",
+      "Pattadakal Nrityotsava"
+    ],
+    "district": "Bagalkot",
+    "taluk": "Badami",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 15.9483,
+    "longitude": 75.8161,
+    "category": "Culture and Festivals",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2000,
+    "short_description": "Annual classical dance and music festival celebrating Chalukyan heritage against the floodlit UNESCO temples of Pattadakal.",
+    "detailed_description": "Organised annually by Karnataka Tourism (typically in January; exact dates change annually and are announced each season), the Pattadakal Dance Festival (Chalukya Utsav) brings Bharatanatyam, Kuchipudi, Odissi, and folk ensembles to the UNESCO sandstone temple complex.",
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 125 km) or Belagavi Airport (150 km).",
+      "rail": "Badami Railway Station (22 km).",
+      "road": "Connected by road from Badami, Bagalkot, and Aihole."
+    },
+    "local_food": [
+      "Jolada Rotti Meal",
+      "Holige",
+      "Ennegayi",
+      "Sajjaka"
+    ],
+    "best_time_notes": "Typically held in January; exact festival dates vary annually—confirm with Karnataka Tourism before travel.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_1.jpg/1280px-7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Pattadakal Dance Festival (ಪಟ್ಟದಕಲ್ಲು ನೃತ್ಯೋತ್ಸವ) in Bagalkot, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_1.jpg/1280px-7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/7th_-_8th_century_pillars_and_mandapa_with_Nandi_facing_the_Shivalinga_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka.jpg/1280px-7th_-_8th_century_pillars_and_mandapa_with_Nandi_facing_the_Shivalinga_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_2.jpg/1280px-7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_5.jpg/1280px-7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_1.jpg/1280px-7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:7th_-_8th_century_reliefs_at_the_Sangameswara_temple,_Pattadakal_Hindu_monuments_Karnataka_1.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/7th_-_8th_century_pillars_and_mandapa_with_Nandi_facing_the_Shivalinga_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka.jpg/1280px-7th_-_8th_century_pillars_and_mandapa_with_Nandi_facing_the_Shivalinga_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:7th_-_8th_century_pillars_and_mandapa_with_Nandi_facing_the_Shivalinga_at_the_Sangameswara_temple,_Pattadakal_Hindu_monuments_Karnataka.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_2.jpg/1280px-7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:7th_-_8th_century_reliefs_at_the_Sangameswara_temple,_Pattadakal_Hindu_monuments_Karnataka_2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_5.jpg/1280px-7th_-_8th_century_reliefs_at_the_Sangameswara_temple%2C_Pattadakal_Hindu_monuments_Karnataka_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ms Sarah Welch",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:7th_-_8th_century_reliefs_at_the_Sangameswara_temple,_Pattadakal_Hindu_monuments_Karnataka_5.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Pattadakal (Pattadakallu), also called Raktapura, is a complex of 7th and 8th century CE Hindu and Jain temples in northern Karnataka, India. Located on the west bank of the Malaprabha River in Bagalkot district, this UNESCO World Heritage Site is 23 kilometres (14 mi) from Badami and about 9.7 kilometres (6 mi) from Aihole, both of which are historically significant centres of Chalukya monuments. The monument is a protected site under Indian law. It is managed by the Archaeological Survey of India (ASI). UNESCO has described Pattadakal as \"a harmonious blend of architectural forms from northern and southern India\" and an illustration of \"eclectic art\" at its height.",
+      "historyAndOrigin": "Pattadakal Dance Festival is an established cultural tradition of Bagalkot (North Karnataka). Organised annually by Karnataka Tourism (typically in January; exact dates change annually and are announced each season), the Pattadakal Dance Festival (Chalukya Utsav) brings Bharatanatyam, Kuchipudi, Odissi, and folk ensembles to the UNESCO sandstone temple complex.",
+      "culturalSignificance": "Celebrated across Bagalkot and North Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Pattadakal Dance Festival.",
+        "Explore local handicrafts and sample regional specialties such as Jolada Rotti Meal, Holige, Ennegayi."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pattadakal",
+      "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Kittur Utsav",
+    "name_kn": "ಕಿತ್ತೂರು ಉತ್ಸವ",
+    "slug": "kittur-utsav",
+    "alternateNames": [
+      "Kittur Chennamma Utsav"
+    ],
+    "district": "Belagavi",
+    "taluk": "Kittur",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 15.6033,
+    "longitude": 74.7945,
+    "category": "Culture and Festivals",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1800,
+    "short_description": "Annual state-celebrated cultural festival at Kittur Fort honouring Queen Kittur Rani Chennamma’s historic 1824 victory.",
+    "detailed_description": "Kittur Utsav is held annually in Belagavi district (typically in October; exact dates are announced each year) with traditional folk processions, Dollu Kunitha, Veeragase, historical theatre, and cultural programmes around Kittur Fort.",
+    "how_to_reach": {
+      "air": "Belagavi Airport (IXG, 45 km) or Hubballi Airport (HBX, 55 km).",
+      "rail": "Dharwad Railway Station (34 km) or Belagavi Railway Station (46 km).",
+      "road": "Directly on NH-48 (Pune–Bengaluru highway) between Dharwad and Belagavi."
+    },
+    "local_food": [
+      "Belagavi Kunda",
+      "Dharwad Peda",
+      "Jolada Rotti"
+    ],
+    "best_time_notes": "Typically held in late October; exact annual dates are announced by the Belagavi district administration.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Kittur_Rani_chennamma_stadium_sign-_panoramio.jpg/1280px-Kittur_Rani_chennamma_stadium_sign-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Kittur Utsav (ಕಿತ್ತೂರು ಉತ್ಸವ) in Belagavi, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Kittur_Rani_chennamma_stadium_sign-_panoramio.jpg/1280px-Kittur_Rani_chennamma_stadium_sign-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/GOVERNMENT_MUSEUM_KITTUR_01.jpg/1280px-GOVERNMENT_MUSEUM_KITTUR_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/GOVERNMENT_MUSEUM_KITTUR_02.jpg/1280px-GOVERNMENT_MUSEUM_KITTUR_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/GOVERNMENT_MUSEUM_KITTUR_06.jpg/1280px-GOVERNMENT_MUSEUM_KITTUR_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Kittur_Rani_chennamma_stadium_sign-_panoramio.jpg/1280px-Kittur_Rani_chennamma_stadium_sign-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Pramath",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kittur_Rani_chennamma_stadium_sign-_panoramio.jpg",
+        "license": "CC BY 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/GOVERNMENT_MUSEUM_KITTUR_01.jpg/1280px-GOVERNMENT_MUSEUM_KITTUR_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Balajijagadesh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GOVERNMENT_MUSEUM_KITTUR_01.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/GOVERNMENT_MUSEUM_KITTUR_02.jpg/1280px-GOVERNMENT_MUSEUM_KITTUR_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Balajijagadesh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GOVERNMENT_MUSEUM_KITTUR_02.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/GOVERNMENT_MUSEUM_KITTUR_06.jpg/1280px-GOVERNMENT_MUSEUM_KITTUR_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Balajijagadesh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GOVERNMENT_MUSEUM_KITTUR_06.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Kittur or Kitturu, historically known as Kittoor or Kittore, is a town and a taluk in the Belagavi district of the Indian state of Karnataka. It was part of Bailhongal taluka but was declared as an independent taluka on 23 October 2012 by the Chief Minister of Karnataka on the inauguration of Kittur Utsav. It is 177th Taluk of Karnataka State. It is a place of historical importance because of the armed rebellion of Kittur Chennamma (1778–1829), Rani of the State of Kittur against the British East India Company, during which a British Commissioner, St John Thackeray was killed. At the 2011 census, it was a village under Sampagaon C D Block with a location code number 598110.",
+      "historyAndOrigin": "Kittur Utsav is an established cultural tradition of Belagavi (North Karnataka). Kittur Utsav is held annually in Belagavi district (typically in October; exact dates are announced each year) with traditional folk processions, Dollu Kunitha, Veeragase, historical theatre, and cultural programmes around Kittur Fort.",
+      "culturalSignificance": "Celebrated across Belagavi and North Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Kittur Utsav.",
+        "Explore local handicrafts and sample regional specialties such as Belagavi Kunda, Dharwad Peda, Jolada Rotti."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kittur",
+      "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Banashankari Jatre",
+    "name_kn": "ಬನಶಂಕರಿ ಜಾತ್ರೆ",
+    "slug": "banashankari-jatre",
+    "alternateNames": [
+      "Banashankari Car Festival",
+      "Banashankari Temple Fair"
+    ],
+    "district": "Bagalkot",
+    "taluk": "Badami",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 15.8878,
+    "longitude": 75.6997,
+    "category": "Culture and Festivals",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Centuries-old month-long temple fair and chariot festival at Banashankari Amma Temple near Badami in Bagalkot.",
+    "detailed_description": "Banashankari Jatre takes place annually at Cholachagudda near Badami beginning around Pushya Purnima (typically January; dates vary annually by the Hindu lunar calendar), featuring the grand Rathotsava chariot procession, folk theatre, and rural craft markets.",
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 105 km).",
+      "rail": "Badami Railway Station (5 km).",
+      "road": "5 km south of Badami town along the Badami–Gadag road."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Holige",
+      "Shenga Holige",
+      "Mirchi Bajji"
+    ],
+    "best_time_notes": "Held around Pushya Purnima (typically January); exact dates vary annually by the lunar calendar.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Banashankari_Car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageAlt": "Banashankari Jatre (ಬನಶಂಕರಿ ಜಾತ್ರೆ) in Bagalkot, Karnataka",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/98/Banashankari_Car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Shakambari_temple_near_Badami.JPG/1280px-Shakambari_temple_near_Badami.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5b/Banashankari_Temple_tank.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Enne_Kambha%2C_Badami_Banashankari_Temple.jpg/1280px-Enne_Kambha%2C_Badami_Banashankari_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Banashankari_Car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Biggs, Thomas",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banashankari_Car.jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Shakambari_temple_near_Badami.JPG/1280px-Shakambari_temple_near_Badami.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Nvvchar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shakambari_temple_near_Badami.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Banashankari_Temple_tank.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Manjunath Doddamani Gajendragad at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banashankari_Temple_tank.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Enne_Kambha%2C_Badami_Banashankari_Temple.jpg/1280px-Enne_Kambha%2C_Badami_Banashankari_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mallikarjunasj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enne_Kambha,_Badami_Banashankari_Temple.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "details": {
+      "overview": "Banashankari Devi Temple (or Banashankari temple) is a Hindu shrine located at Cholachagudda near Badami, in Bagalkot district, Karnataka, India. The temple is popularly called 'Shakambhari' 'Banashankari or Vanashankari' since it is located in the Tilakaaranya forest. The temple deity is also called the Shakambhari (Kannada: ಶಾಕoಭರಿ), an incarnation of the goddess Parvati. The temple attracts devotees from Karnataka as well as the neighbouring state of Maharashtra. The original temple was built by the 7th-century Badami Chalukya kings, who worshipped goddess Banashankari as their tutelary deity. The temple celebrates its annual festival called Banashankari jatre, in the months of January or February.",
+      "historyAndOrigin": "Banashankari Jatre is an established cultural tradition of Bagalkot (North Karnataka). Banashankari Jatre takes place annually at Cholachagudda near Badami beginning around Pushya Purnima (typically January; dates vary annually by the Hindu lunar calendar), featuring the grand Rathotsava chariot procession, folk theatre, and rural craft markets.",
+      "culturalSignificance": "Celebrated across Bagalkot and North Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Banashankari Jatre.",
+        "Explore local handicrafts and sample regional specialties such as Jolada Rotti, Holige, Shenga Holige."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Banashankari_Amma_Temple",
+      "sourceName": "Wikipedia"
+    }
+  },
+  {
+    "name": "Yellamma Devi Fair (Saundatti)",
+    "name_kn": "ಸವದತ್ತಿ ಯಲ್ಲಮ್ಮ ಜಾತ್ರೆ",
+    "slug": "yellamma-devi-fair-saundatti",
+    "alternateNames": [
+      "Saundatti Yellamma Jatre",
+      "Renuka Yellamma Fair"
+    ],
+    "district": "Belagavi",
+    "taluk": "Saundatti",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 15.7745,
+    "longitude": 75.1189,
+    "category": "Culture and Festivals",
+    "best_season": "Winter",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1600,
+    "short_description": "Major annual pilgrimage gathering at Yellamma Gudda in Saundatti drawing devotees across North Karnataka and Maharashtra.",
+    "detailed_description": "Centred on the historic Renuka Yellamma Hill Temple in Saundatti (Belagavi district), the Yellamma Devi Fair gathers pilgrims during major lunar full-moon occasions such as Bharat Hunnime and Banada Hunnime (dates vary annually according to the lunar calendar).",
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 45 km) or Belagavi Airport (70 km).",
+      "rail": "Dharwad Railway Station (40 km) or Hubballi Junction (50 km).",
+      "road": "Connected by state highway via Dharwad, Navalgund, and Saundatti."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Puran Poli",
+      "Dharwad Peda"
+    ],
+    "best_time_notes": "Major fair days follow the Hindu lunar calendar (typically winter/early spring); exact dates change annually.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Renuka_Mandir_Chandwad.jpg/1280px-Renuka_Mandir_Chandwad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Yellamma Devi Fair (Saundatti) (ಸವದತ್ತಿ ಯಲ್ಲಮ್ಮ ಜಾತ್ರೆ) in Belagavi, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Renuka_Mandir_Chandwad.jpg/1280px-Renuka_Mandir_Chandwad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Renuka_Temple_Chandwad.jpg/1280px-Renuka_Temple_Chandwad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Renuka_Temple_Gate%2C_Chandwad.jpg/1280px-Renuka_Temple_Gate%2C_Chandwad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Renuka_Temple_in_Renuka_Lake.JPG/1280px-Renuka_Temple_in_Renuka_Lake.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Renuka_Mandir_Chandwad.jpg/1280px-Renuka_Mandir_Chandwad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Upadhye Guruji",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renuka_Mandir_Chandwad.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Renuka_Temple_Chandwad.jpg/1280px-Renuka_Temple_Chandwad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Upadhye Guruji",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renuka_Temple_Chandwad.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Renuka_Temple_Gate%2C_Chandwad.jpg/1280px-Renuka_Temple_Gate%2C_Chandwad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Upadhye Guruji",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renuka_Temple_Gate,_Chandwad.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Renuka_Temple_in_Renuka_Lake.JPG/1280px-Renuka_Temple_in_Renuka_Lake.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Harvinder Chandigarh",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Renuka_Temple_in_Renuka_Lake.JPG",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Centred on the historic Renuka Yellamma Hill Temple in Saundatti (Belagavi district), the Yellamma Devi Fair gathers pilgrims during major lunar full-moon occasions such as Bharat Hunnime and Banada Hunnime (dates vary annually according to the lunar calendar).",
+      "historyAndOrigin": "Yellamma Devi Fair (Saundatti) is an established cultural tradition of Belagavi (North Karnataka). Centred on the historic Renuka Yellamma Hill Temple in Saundatti (Belagavi district), the Yellamma Devi Fair gathers pilgrims during major lunar full-moon occasions such as Bharat Hunnime and Banada Hunnime (dates vary annually according to the lunar calendar).",
+      "culturalSignificance": "Celebrated across Belagavi and North Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Yellamma Devi Fair (Saundatti).",
+        "Explore local handicrafts and sample regional specialties such as Jolada Rotti, Puran Poli, Dharwad Peda."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Hampi Utsav",
+    "name_kn": "ಹಂಪಿ ಉತ್ಸವ",
+    "slug": "hampi-utsav",
+    "alternateNames": [
+      "Vijaya Utsav"
+    ],
+    "district": "Vijayanagara",
+    "taluk": "Hosapete",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 15.335,
+    "longitude": 76.46,
+    "category": "Culture and Festivals",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2400,
+    "short_description": "Grand cultural festival amid floodlit Vijayanagara monuments celebrating classical music, folk dance, and heritage walks.",
+    "detailed_description": "Hampi Utsav (Vijaya Utsav) in Vijayanagara district (North Karnataka) celebrates the cultural legacy of the Vijayanagara Empire with illuminated stone stages, Janapada folk processions, puppetry, and classical recitals. Exact dates change annually (typically scheduled in November or January–February).",
+    "how_to_reach": {
+      "air": "Jindal Vijayanagar Airport (VDY, 40 km) or Hubballi Airport (HBX, 165 km).",
+      "rail": "Hosapete Junction (HPT, 13 km).",
+      "road": "Connected via NH-50 and NH-67 through Hosapete."
+    },
+    "local_food": [
+      "Jolada Rotti",
+      "Ennegayi",
+      "Bisi Bele Bath"
+    ],
+    "best_time_notes": "Held annually in winter (typically November or January–February); exact dates are announced each year by the state government.",
+    "isFeatured": true,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Hampiutsav.jpg/1280px-Hampiutsav.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Hampi Utsav (ಹಂಪಿ ಉತ್ಸವ) in Vijayanagara, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Hampiutsav.jpg/1280px-Hampiutsav.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Jaltarang_music_concert_by_Vidushi_Shashikala_Dani_at_Hampi_Utsav.jpg/1280px-Jaltarang_music_concert_by_Vidushi_Shashikala_Dani_at_Hampi_Utsav.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Dekho_apna_desh.jpg/1280px-Dekho_apna_desh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hampi_-_Elephant_Stables.jpg/1280px-Hampi_-_Elephant_Stables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Hampiutsav.jpg/1280px-Hampiutsav.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shabuddin shaik",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampiutsav.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Jaltarang_music_concert_by_Vidushi_Shashikala_Dani_at_Hampi_Utsav.jpg/1280px-Jaltarang_music_concert_by_Vidushi_Shashikala_Dani_at_Hampi_Utsav.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sugnandani",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaltarang_music_concert_by_Vidushi_Shashikala_Dani_at_Hampi_Utsav.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Dekho_apna_desh.jpg/1280px-Dekho_apna_desh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sclickp",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dekho_apna_desh.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hampi_-_Elephant_Stables.jpg/1280px-Hampi_-_Elephant_Stables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Ingo Mehling",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hampi_-_Elephant_Stables.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Hampi Utsav (Vijaya Utsav) in Vijayanagara district (North Karnataka) celebrates the cultural legacy of the Vijayanagara Empire with illuminated stone stages, Janapada folk processions, puppetry, and classical recitals. Exact dates change annually (typically scheduled in November or January–February).",
+      "historyAndOrigin": "Hampi Utsav is an established cultural tradition of Vijayanagara (North Karnataka). Hampi Utsav (Vijaya Utsav) in Vijayanagara district (North Karnataka) celebrates the cultural legacy of the Vijayanagara Empire with illuminated stone stages, Janapada folk processions, puppetry, and classical recitals. Exact dates change annually (typically scheduled in November or January–February).",
+      "culturalSignificance": "Celebrated across Vijayanagara and North Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Hampi Utsav.",
+        "Explore local handicrafts and sample regional specialties such as Jolada Rotti, Ennegayi, Bisi Bele Bath."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Hidkal Reservoir",
+    "name_kn": "ಹಿಡಕಲ್ ಜಲಾಶಯ",
+    "slug": "hidkal-reservoir",
+    "alternateNames": [
+      "Hidkal Dam",
+      "Raja Lakhamagouda Dam"
+    ],
+    "district": "Belagavi",
+    "taluk": "Hukkeri",
+    "region": "North Karnataka",
+    "subRegion": "North Karnataka",
+    "latitude": 16.1436,
+    "longitude": 74.6392,
+    "category": "Lakes and Backwaters",
+    "best_season": "Monsoon",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 1500,
+    "short_description": "Expansive reservoir across the Ghataprabha River in Belagavi district offering wide water vistas and calm backwater hills.",
+    "detailed_description": "Hidkal Reservoir (Raja Lakhamagouda Dam) impounds the Ghataprabha River in Hukkeri taluk of Belagavi district, creating a broad scenic backwater close to Gokak Falls.",
+    "how_to_reach": {
+      "air": "Belagavi Airport (IXG, 50 km).",
+      "rail": "Ghataprabha Railway Station (14 km) or Belagavi (48 km).",
+      "road": "Connected via NH-48 near Hattargi and Yamakanmardi."
+    },
+    "local_food": [
+      "Belagavi Kunda",
+      "Jolada Rotti",
+      "Gokak Karadantu"
+    ],
+    "best_time_notes": "August to January offers high water levels and green surrounding hills.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Hidkal_Dam1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "imageAlt": "Hidkal Reservoir (ಹಿಡಕಲ್ ಜಲಾಶಯ) in Belagavi, Karnataka",
+    "gallery": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/58/Hidkal_Dam1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8e/Hidkal_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/0/07/Mahalingeshwara_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gokak_Falls_2017.jpg/1280px-Gokak_Falls_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Hidkal_Dam1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Shil.4349",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hidkal_Dam1.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Hidkal_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "GurunathSK",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hidkal_Dam.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Mahalingeshwara_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Shil.4349",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahalingeshwara_Temple.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gokak_Falls_2017.jpg/1280px-Gokak_Falls_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Anil VIJI",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gokak_Falls_2017.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Hidkal Reservoir (Raja Lakhamagouda Dam) impounds the Ghataprabha River in Hukkeri taluk of Belagavi district, creating a broad scenic backwater close to Gokak Falls.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Hidkal Reservoir is situated in the natural landscape of Belagavi (North Karnataka), offering scenic riverine and valley views.",
+      "thingsToDo": [
+        "Enjoy calm shoreline views, birdwatching, and golden-hour photography around Hidkal Reservoir.",
+        "Pair your visit with nearby temples, forts, or viewpoints in Belagavi."
+      ],
+      "recommendedDuration": "2 to 4 hours (suggested)",
+      "visitorTips": [
+        "Visit early in the morning or late afternoon for comfortable temperatures and clear lighting.",
+        "Carry drinking water and check local access advisories in Belagavi."
+      ],
+      "sourceUrl": "",
+      "sourceName": ""
+    }
+  },
+  {
+    "name": "Supa Reservoir",
+    "name_kn": "ಸೂಪಾ ಜಲಾಶಯ",
+    "slug": "supa-reservoir",
+    "alternateNames": [
+      "Supa Dam",
+      "Supa Backwaters"
+    ],
+    "district": "Uttara Kannada",
+    "taluk": "Joida",
+    "region": "North Karnataka",
+    "subRegion": "Malnad",
+    "latitude": 15.2768,
+    "longitude": 74.5256,
+    "category": "Lakes and Backwaters",
+    "best_season": "Winter",
+    "budget_level": "mid-range",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Scenic Western Ghats reservoir and forested backwaters on the Kali River near Dandeli and Ganeshgudi in Uttara Kannada.",
+    "detailed_description": "Supa Dam creates a vast emerald-green reservoir across the Kali River in Joida taluk of Uttara Kannada, framed by dense Western Ghats hills near Dandeli and Kali Tiger Reserve.",
+    "how_to_reach": {
+      "air": "Hubballi Airport (HBX, 82 km) or Belagavi Airport (IXG, 95 km).",
+      "rail": "Londa Junction (32 km) or Alnavar (42 km).",
+      "road": "Located near Ganeshgudi, 22 km from Dandeli town."
+    },
+    "local_food": [
+      "Malnad Meals",
+      "Bamboo Shoot Curry (seasonal)",
+      "Filter Coffee"
+    ],
+    "best_time_notes": "September to February provides misty mornings and full reservoir views.",
+    "isFeatured": false,
+    "isOffbeat": true,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Supa_dam_back_waters.JPG/1280px-Supa_dam_back_waters.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Supa Reservoir (ಸೂಪಾ ಜಲಾಶಯ) in Uttara Kannada, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Supa_dam_back_waters.JPG/1280px-Supa_dam_back_waters.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c8/Kali_River_Karwar_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Supa_Dam.jpg/1280px-Supa_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/KAD012-Supa_Dam-Kali_River-near_Dandeli.jpg/1280px-KAD012-Supa_Dam-Kali_River-near_Dandeli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Supa_dam_back_waters.JPG/1280px-Supa_dam_back_waters.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chinmayisk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Supa_dam_back_waters.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Kali_River_Karwar_Karnataka_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "solarisgirl from pune, india",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kali_River_Karwar_Karnataka_India.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Supa_Dam.jpg/1280px-Supa_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Greet2ankit",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Supa_Dam.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/KAD012-Supa_Dam-Kali_River-near_Dandeli.jpg/1280px-KAD012-Supa_Dam-Kali_River-near_Dandeli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "VasuVR",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:KAD012-Supa_Dam-Kali_River-near_Dandeli.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "details": {
+      "overview": "Supa Dam is built across Kalinadi (Kannada) or Kali river in the state of Karnataka in India and is the tallest dam in Karnataka. The 101 meters high and 332 meters long dam has 3 gates of 15x10 meters. The dam's gross capacity is 4.178 cubic km or 147 tmc ft. It is situated at GaneshaGudi, which is in Joida taluk of Uttara Kannada district. The dam forms the main storage reservoir to all the power houses in Kalinadi hydro power project of total installed capacity of 1180MW, which includes the main 810-MW Nagzari power house. The power house at the foot of the dam has two 50-MW electricity generators. The electricity generated is supplied to different parts of Karnataka.",
+      "historyAndOrigin": "",
+      "culturalSignificance": "",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "Supa Reservoir is situated in the natural landscape of Uttara Kannada (North Karnataka), offering scenic riverine and valley views.",
+      "thingsToDo": [
+        "Enjoy calm shoreline views, birdwatching, and golden-hour photography around Supa Reservoir.",
+        "Pair your visit with nearby temples, forts, or viewpoints in Uttara Kannada."
+      ],
+      "recommendedDuration": "2 to 4 hours (suggested)",
+      "visitorTips": [
+        "Visit early in the morning or late afternoon for comfortable temperatures and clear lighting.",
+        "Carry drinking water and check local access advisories in Uttara Kannada."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Supa_Dam",
+      "sourceName": "Wikipedia"
     }
   }
 ]

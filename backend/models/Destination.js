@@ -89,6 +89,10 @@ const destinationSchema = new mongoose.Schema(
       required: [true, 'Category is required'],
       enum: ALL_DESTINATION_CATEGORIES,
     },
+    secondaryCategories: {
+      type: [String],
+      default: [],
+    },
     best_season: {
       type: String,
       required: true,

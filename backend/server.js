@@ -23,7 +23,7 @@ const syncCuratedDestinationsIfNeeded = async () => {
         ],
       }),
     ]);
-    if (totalCount < 207 || incompleteCount > 0) {
+    if (totalCount < 224 || incompleteCount > 0) {
       console.log(
         `[StartupSync] Detected ${incompleteCount} destination(s) needing gallery/detail sync (total: ${totalCount}); upserting curated destination records...`
       );

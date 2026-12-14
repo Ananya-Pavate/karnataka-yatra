@@ -2616,5 +2616,92 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Kurudumale",
       "sourceName": "Wikipedia"
     }
+  },
+  {
+    "name": "Bengaluru Karaga Festival",
+    "name_kn": "ಬೆಂಗಳೂರು ಕರಗ",
+    "slug": "bengaluru-karaga-festival",
+    "alternateNames": [
+      "Karaga Shaktyotsava",
+      "Dharmaraya Swamy Karaga"
+    ],
+    "district": "Bengaluru Urban",
+    "taluk": "Bengaluru",
+    "region": "South Karnataka",
+    "subRegion": "Bengaluru region",
+    "latitude": 12.9634,
+    "longitude": 77.5855,
+    "category": "Culture and Festivals",
+    "best_season": "Summer",
+    "budget_level": "budget",
+    "estimatedDailyCostInr": 2200,
+    "short_description": "Centuries-old midnight floral procession in Old Bengaluru beginning from Sri Dharmaraya Swamy Temple on Chaitra Purnima.",
+    "detailed_description": "One of Bengaluru’s oldest living folk festivals, the Bengaluru Karaga is observed annually on Chaitra Purnima (March–April; exact dates vary annually by the lunar calendar) by the Thigala community around Tigalarapete and Old Bengaluru.",
+    "how_to_reach": {
+      "air": "Kempegowda International Airport (BLR, 35 km).",
+      "rail": "KSR Bengaluru City Junction (3 km) or KR Market Metro Station (1 km).",
+      "road": "Located in Tigalarapete / Old Bengaluru, accessible via Namma Metro Green Line."
+    },
+    "local_food": [
+      "Benne Masala Dosa",
+      "Rava Idli",
+      "Filter Coffee",
+      "OBBattu / Holige"
+    ],
+    "best_time_notes": "Observed annually on Chaitra Purnima (March/April); exact dates change each year by the lunar calendar.",
+    "isFeatured": false,
+    "isOffbeat": false,
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kara_Devots2.JPG/1280px-Kara_Devots2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "imageAlt": "Bengaluru Karaga Festival (ಬೆಂಗಳೂರು ಕರಗ) in Bengaluru Urban, Karnataka",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kara_Devots2.JPG/1280px-Kara_Devots2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pachu_Kargu_aka_Hase_Karaga.JPG/1280px-Pachu_Kargu_aka_Hase_Karaga.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Shri_C.M_Lokesh_Karaga_Carrier_for_the_year_2009.JPG/1280px-Shri_C.M_Lokesh_Karaga_Carrier_for_the_year_2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Pache_Kargu_aka_Hasi_Karaga.JPG/1280px-Pache_Kargu_aka_Hasi_Karaga.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kara_Devots2.JPG/1280px-Kara_Devots2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "thigala4u alias shri",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kara_Devots2.JPG",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pachu_Kargu_aka_Hase_Karaga.JPG/1280px-Pachu_Kargu_aka_Hase_Karaga.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Author &amp; Photographer Source:Thigala4u alias Shri from Thigalarapete, Bangal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pachu_Kargu_aka_Hase_Karaga.JPG",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Shri_C.M_Lokesh_Karaga_Carrier_for_the_year_2009.JPG/1280px-Shri_C.M_Lokesh_Karaga_Carrier_for_the_year_2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Author &amp; Photographer Source:Thigala4u alias Shri from Thigalarapete, Bangal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shri_C.M_Lokesh_Karaga_Carrier_for_the_year_2009.JPG",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Pache_Kargu_aka_Hasi_Karaga.JPG/1280px-Pache_Kargu_aka_Hasi_Karaga.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Author &amp; Photographer Source:Thigala4u alias Shri from Thigalarapete, Bangal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pache_Kargu_aka_Hasi_Karaga.JPG",
+        "license": "CC BY-SA 2.0"
+      }
+    ],
+    "details": {
+      "overview": "Karaga is a folk festival of Karnataka which originated as a ritual dedicated to Draupadi as known in these parts as Droupadmma. The ritual is performed on a full moon day. The ritual pot filled with water and adorned with decorations several feet high is carried by the priest. The dancers perform various acrobatic feats while following the procession accompanied by a number of musical instruments like 'Thavi', \"Nadaswaram\", \"Muni\", \"Udukka\", \"Pamba\", etc. The most famous places where karaga festival is celebrated is in Dharmaraya Temple, also known as Bengaluru Karaga and in Sri Renuka Yellamma Temple, Chunchaghatta.",
+      "historyAndOrigin": "Bengaluru Karaga Festival is an established cultural tradition of Bengaluru Urban (South Karnataka). One of Bengaluru’s oldest living folk festivals, the Bengaluru Karaga is observed annually on Chaitra Purnima (March–April; exact dates vary annually by the lunar calendar) by the Thigala community around Tigalarapete and Old Bengaluru.",
+      "culturalSignificance": "Celebrated across Bengaluru Urban and South Karnataka, bringing together traditional performances, community gatherings, and regional crafts. Because exact festival dates change annually, confirm the official calendar prior to travel.",
+      "architectureAndLandmarks": "",
+      "naturalFeatures": "",
+      "thingsToDo": [
+        "Attend cultural performances, folk processions, and evening programmes at Bengaluru Karaga Festival.",
+        "Explore local handicrafts and sample regional specialties such as Benne Masala Dosa, Rava Idli, Filter Coffee."
+      ],
+      "recommendedDuration": "1 to 2 days during festival window (suggested)",
+      "visitorTips": [
+        "Exact festival dates change every year; verify the official schedule and book accommodation early.",
+        "Expect larger crowds near main venues and use local public transport where possible."
+      ],
+      "sourceUrl": "https://en.wikipedia.org/wiki/Karaga_(festival)",
+      "sourceName": "Wikipedia"
+    }
   }
 ]

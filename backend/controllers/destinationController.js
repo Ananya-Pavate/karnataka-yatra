@@ -61,7 +61,12 @@ const listDestinations = async (req, res, next) => {
         $or: [{ isOffbeat: true }, { category: { $in: ['Offbeat Destinations', 'Offbeat'] } }],
       });
     } else if (categoryFilterValues) {
-      filter.category = { $in: categoryFilterValues };
+      andConditions.push({
+        $or: [
+          { category: { $in: categoryFilterValues } },
+          { secondaryCategories: { $in: categoryFilterValues } },
+        ],
+      });
     }
 
     if (q) {
@@ -129,13 +134,23 @@ const listDestinations = async (req, res, next) => {
 
     const countMatch = {};
     if (regionFilterValues) countMatch.region = { $in: regionFilterValues };
-    const rawCatCounts = await Destination.aggregate([
-      { $match: countMatch },
-      { $group: { _id: '$category', count: { $sum: 1 } } },
+    const [rawPrimaryCounts, rawSecondaryCounts] = await Promise.all([
+      Destination.aggregate([
+        { $match: countMatch },
+        { $group: { _id: '$category', count: { $sum: 1 } } },
+      ]),
+      Destination.aggregate([
+        { $match: countMatch },
+        { $unwind: '$secondaryCategories' },
+        { $group: { _id: '$secondaryCategories', count: { $sum: 1 } } },
+      ]),
     ]);
     const categoryCounts = {};
-    for (const row of rawCatCounts) {
+    for (const row of rawPrimaryCounts) {
       if (row._id) categoryCounts[row._id] = row.count;
+    }
+    for (const row of rawSecondaryCounts) {
+      if (row._id) categoryCounts[row._id] = (categoryCounts[row._id] || 0) + row.count;
     }
 
     res.status(200).json({

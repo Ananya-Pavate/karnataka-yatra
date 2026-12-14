@@ -3653,4 +3653,62 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.ok(Array.isArray(detail.body.destination.photoCredits));
     assert.ok(detail.body.destination.photoCredits.length >= 3);
   });
+
+  it('26. Tests all 4 expanded categories (Waterfalls, Historical Places and Forts, Culture and Festivals, Lakes and Backwaters) separately under North and South Karnataka', async () => {
+    const { seedDestinations } = require('../data/seed');
+    await seedDestinations();
+
+    const fourCategories = [
+      'Waterfalls',
+      'Historical Places and Forts',
+      'Culture and Festivals',
+      'Lakes and Backwaters',
+    ];
+
+    for (const region of ['North Karnataka', 'South Karnataka']) {
+      for (const cat of fourCategories) {
+        const res = await request(
+          `/api/destinations?region=${encodeURIComponent(region)}&category=${encodeURIComponent(cat)}&limit=50`
+        );
+        assert.equal(res.status, 200);
+        const list = res.body.destinations || [];
+        assert.ok(list.length >= 4, `Expected >= 4 destinations for ${region} / ${cat}, got ${list.length}`);
+        assert.ok(
+          list.every((d) => d.region === region),
+          `Cross-region leak in ${region} / ${cat}`
+        );
+        assert.ok(
+          list.every(
+            (d) =>
+              d.category === cat ||
+              (Array.isArray(d.secondaryCategories) && d.secondaryCategories.includes(cat))
+          ),
+          `Wrong category returned in ${region} / ${cat}`
+        );
+        const slugSet = new Set(list.map((d) => d.slug));
+        assert.equal(slugSet.size, list.length, `Duplicate destination in ${region} / ${cat}`);
+      }
+    }
+
+    // Spot-check key requested destinations in their exact regions & categories
+    const nkWaterfalls = await request('/api/destinations?region=North%20Karnataka&category=Waterfalls&limit=50');
+    const nkWfSlugs = nkWaterfalls.body.destinations.map((d) => d.slug);
+    assert.ok(nkWfSlugs.includes('gokak-falls') && nkWfSlugs.includes('godachinmalki-falls') && nkWfSlugs.includes('magod-falls') && nkWfSlugs.includes('sathodi-falls'));
+
+    const nkHist = await request('/api/destinations?region=North%20Karnataka&category=Historical%20Places%20and%20Forts&limit=50');
+    const nkHistSlugs = nkHist.body.destinations.map((d) => d.slug);
+    assert.ok(nkHistSlugs.includes('gulbarga-fort') && nkHistSlugs.includes('badami') && nkHistSlugs.includes('aihole') && nkHistSlugs.includes('pattadakal'));
+
+    const skHist = await request('/api/destinations?region=South%20Karnataka&category=Historical%20Places%20and%20Forts&limit=50');
+    const skHistSlugs = skHist.body.destinations.map((d) => d.slug);
+    assert.ok(skHistSlugs.includes('srirangapatna') && skHistSlugs.includes('madikeri-fort') && skHistSlugs.includes('mysore-palace') && skHistSlugs.includes('bangalore-palace'));
+
+    const nkLakes = await request('/api/destinations?region=North%20Karnataka&category=Lakes%20and%20Backwaters&limit=50');
+    const nkLakeSlugs = nkLakes.body.destinations.map((d) => d.slug);
+    assert.ok(nkLakeSlugs.includes('almatti-dam') && nkLakeSlugs.includes('hidkal-reservoir') && nkLakeSlugs.includes('supa-reservoir'));
+
+    const skLakes = await request('/api/destinations?region=South%20Karnataka&category=Lakes%20and%20Backwaters&limit=50');
+    const skLakeSlugs = skLakes.body.destinations.map((d) => d.slug);
+    assert.ok(skLakeSlugs.includes('krs-reservoir') && skLakeSlugs.includes('kabini-backwaters') && skLakeSlugs.includes('bhadra-reservoir') && skLakeSlugs.includes('honnemaradu'));
+  });
 });
