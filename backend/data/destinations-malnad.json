@@ -2055,7 +2055,9 @@
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Scenic_1.jpg/1280px-Scenic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "gallery": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Scenic_1.jpg/1280px-Scenic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Scenic_2.jpg/1280px-Scenic_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Scenic_2.jpg/1280px-Scenic_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Captive_elephants_Sakrebyle_Elephant_camp_DSCN9290.JPG/1280px-Captive_elephants_Sakrebyle_Elephant_camp_DSCN9290.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Elephant_Sanctuary.jpg/1280px-Elephant_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "how_to_reach": {
       "air": "Shivamogga Airport (24 km).",
@@ -2095,6 +2097,18 @@
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Scenic_2.jpg/1280px-Scenic_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "photographer": "KathyayiniPrabhu",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scenic_2.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Captive_elephants_Sakrebyle_Elephant_camp_DSCN9290.JPG/1280px-Captive_elephants_Sakrebyle_Elephant_camp_DSCN9290.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "A. J. T. Johnsingh, WWF-India and NCF",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Captive_elephants_Sakrebyle_Elephant_camp_DSCN9290.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Elephant_Sanctuary.jpg/1280px-Elephant_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "KathyayiniPrabhu",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_Sanctuary.jpg",
         "license": "CC BY-SA 4.0"
       }
     ],
@@ -3171,7 +3185,9 @@
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sunset_Ayyankere.jpg/1280px-Sunset_Ayyankere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "gallery": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sunset_Ayyankere.jpg/1280px-Sunset_Ayyankere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayyanakere.jpg/1280px-Ayyanakere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayyanakere.jpg/1280px-Ayyanakere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/A_view_of_Ayyanakere_Lake_from_Southeast..jpg/1280px-A_view_of_Ayyanakere_Lake_from_Southeast..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ayyankere.jpg/1280px-Ayyankere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "how_to_reach": {
       "air": "",
@@ -3207,6 +3223,18 @@
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayyanakere.jpg/1280px-Ayyanakere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "photographer": "Shyamal",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayyanakere.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/A_view_of_Ayyanakere_Lake_from_Southeast..jpg/1280px-A_view_of_Ayyanakere_Lake_from_Southeast..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinay Kumar C Unicor",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_Ayyanakere_Lake_from_Southeast..jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ayyankere.jpg/1280px-Ayyankere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Shyamal",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayyankere.jpg",
         "license": "CC BY-SA 4.0"
       }
     ],
@@ -3343,7 +3371,9 @@
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ferry_carrying_people_and_vehicles.jpg/1280px-Ferry_carrying_people_and_vehicles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "gallery": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ferry_carrying_people_and_vehicles.jpg/1280px-Ferry_carrying_people_and_vehicles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg/1280px-61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg/1280px-61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Krishna_raja_sagara_dam.JPG/1280px-Krishna_raja_sagara_dam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Sikandur12.JPG/1280px-Sikandur12.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "how_to_reach": {
       "air": "",
@@ -3380,6 +3410,18 @@
         "photographer": "National Aeronautics and Space Administration. Lyndon B. Johnson Space Center. 2",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:61B-44-065_-_STS-61B_-_STS-61B_earth_observations_-_DPLA_-_e53673e2632499a14d58a38a7092d95c.jpg",
         "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Krishna_raja_sagara_dam.JPG/1280px-Krishna_raja_sagara_dam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vaishu2",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krishna_raja_sagara_dam.JPG",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Sikandur12.JPG/1280px-Sikandur12.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chitra sivakumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikandur12.JPG",
+        "license": "CC BY-SA 3.0"
       }
     ],
     "details": {
@@ -3421,7 +3463,10 @@
     "detailed_description": "Stretching across thick Malnad canopy near Jog Falls, Sharavathi Valley preserves rare rainforest flora and endemic wildlife.",
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Raccoon_Mountain_Pumped-Storage_Plant.svg/1280px-Raccoon_Mountain_Pumped-Storage_Plant.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "gallery": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Raccoon_Mountain_Pumped-Storage_Plant.svg/1280px-Raccoon_Mountain_Pumped-Storage_Plant.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Raccoon_Mountain_Pumped-Storage_Plant.svg/1280px-Raccoon_Mountain_Pumped-Storage_Plant.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b8/Sharavathi_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Grass_at_Sharavathi_Wildlife_Sanctuary.jpg/1280px-Grass_at_Sharavathi_Wildlife_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Panoramic_view_of_Sharavathi_Wildlife_Sanctuary.jpg/1280px-Panoramic_view_of_Sharavathi_Wildlife_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "how_to_reach": {
       "air": "",
@@ -3447,6 +3492,24 @@
         "photographer": "Wikipedia / Wikimedia Commons",
         "sourceUrl": "https://en.wikipedia.org/wiki/Sharavathi%20Pumped%20Storage%20Hydropower%20Project",
         "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Sharavathi_Valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Prakashmatada",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sharavathi_Valley.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Grass_at_Sharavathi_Wildlife_Sanctuary.jpg/1280px-Grass_at_Sharavathi_Wildlife_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chidambara",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grass_at_Sharavathi_Wildlife_Sanctuary.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Panoramic_view_of_Sharavathi_Wildlife_Sanctuary.jpg/1280px-Panoramic_view_of_Sharavathi_Wildlife_Sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chidambara",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Sharavathi_Wildlife_Sanctuary.jpg",
+        "license": "CC BY-SA 4.0"
       }
     ],
     "videos": [
@@ -3676,8 +3739,13 @@
     "budget_level": "budget",
     "short_description": "Monolithic stone hilltop near Agumbe crowned by a serene 17th-century Parshwanatha Jain temple.",
     "detailed_description": "Famous for sunrise mist rolling across emerald Western Ghats forests and twin natural rock-cut ponds beside the temple.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kundadri_Jain_Temple.jpg/1280px-Kundadri_Jain_Temple.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kundadri_Jain_Temple.jpg/1280px-Kundadri_Jain_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kundadri_Jain_Temple.jpg/1280px-Kundadri_Jain_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Kundadri_Jain_Temple_Sunset_View.JPG/1280px-Kundadri_Jain_Temple_Sunset_View.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Sculpture_in_Kundadri_Jain_Temple.JPG/1280px-Sculpture_in_Kundadri_Jain_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Kundadri_Jain_Temple_Flowers.JPG/1280px-Kundadri_Jain_Temple_Flowers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -3701,7 +3769,32 @@
     ],
     "subRegion": "Malnad",
     "imageAlt": "Kundadri Hills (ಕುಂದಾದ್ರಿ ಬೆಟ್ಟ) in Shivamogga, Karnataka",
-    "photoCredits": [],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kundadri_Jain_Temple.jpg/1280px-Kundadri_Jain_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kundadri_Jain_Temple.jpg",
+        "license": "CC BY 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Kundadri_Jain_Temple_Sunset_View.JPG/1280px-Kundadri_Jain_Temple_Sunset_View.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kundadri_Jain_Temple_Sunset_View.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Sculpture_in_Kundadri_Jain_Temple.JPG/1280px-Sculpture_in_Kundadri_Jain_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sculpture_in_Kundadri_Jain_Temple.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Kundadri_Jain_Temple_Flowers.JPG/1280px-Kundadri_Jain_Temple_Flowers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kundadri_Jain_Temple_Flowers.JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
     "details": {
       "overview": "Kundadri is a hill (826 mt) with dense forests in the Western Ghats located in Shimoga District, Karnataka State, India. It is 70 km from Udupi city. This hill is known for a 17th-century Jain temple dedicated to Parshwanath tirthankara and the place is known to have given shelter to Acharya Kundakunda during earlier centuries. The main deity of this temple is Parshwanatha, the 23rd Tirthankara. Two small ponds formed by the rock on one side of this temple provided water to earlier sages. The government of Karnataka joined hands with a philanthropist from Mumbai to construct an all-weather road to the top of the hill.",
       "historyAndOrigin": "More than two thousand years ago, the greatest Digambar Jain muni named Kundakunda Acharya stayed here and prompted the birth of this jain holy place. A temple is constructed with stone statues of jain sages. As the place is secluded, there has been efforts to damage stone statues to find hidden treasure.",
@@ -3739,8 +3832,13 @@
     "budget_level": "budget",
     "short_description": "Revered Sri Chowdeshwari Temple reached across the scenic Linganamakki backwaters near Sagara.",
     "detailed_description": "Set amidst lush Malnad backwaters, Sigandur combines spiritual heritage with ferry crossings over calm waters.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statue_of_Unity.jpg/1280px-Statue_of_Unity.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sikandur2.JPG/1280px-Sikandur2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sikandur2.JPG/1280px-Sikandur2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sikandur4.JPG/1280px-Sikandur4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Sikandur3.JPG/1280px-Sikandur3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sikandur5.JPG/1280px-Sikandur5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -3764,7 +3862,32 @@
     ],
     "subRegion": "Malnad",
     "imageAlt": "Sigandur (ಸಿಗಂದೂರು) in Shivamogga, Karnataka",
-    "photoCredits": [],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sikandur2.JPG/1280px-Sikandur2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chitra sivakumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikandur2.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sikandur4.JPG/1280px-Sikandur4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chitra sivakumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikandur4.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Sikandur3.JPG/1280px-Sikandur3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chitra sivakumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikandur3.JPG",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sikandur5.JPG/1280px-Sikandur5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Chitra sivakumar",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikandur5.JPG",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
     "details": {
       "overview": "Sigandur or Sigandooru is a village near Tumari, located in the Indian state of Karnataka. The village is known for the Sigandur Chowdeshwari Temple, a Hindu pilgrimage site that attracts hundreds daily.",
       "historyAndOrigin": "",
@@ -3802,8 +3925,13 @@
     "budget_level": "budget",
     "short_description": "9th-century forested hill fort fortified by the Keladi Nayakas near Thirthahalli.",
     "detailed_description": "Multi-walled laterite and granite citadel climbing through Malnad woods to an ancient Shikhara-topped Shiva shrine.",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg/1280px-Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg/1280px-Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg/1280px-Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kavaledurga_Fort_-_Shimoga_%28126%29.jpg/1280px-Kavaledurga_Fort_-_Shimoga_%28126%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Kavaledurga_Fort_-_Shimoga_%2818%29.jpg/1280px-Kavaledurga_Fort_-_Shimoga_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kavaledurga_Fort_-_Shimoga_%2831%29.jpg/1280px-Kavaledurga_Fort_-_Shimoga_%2831%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    ],
     "how_to_reach": {
       "air": "",
       "rail": "",
@@ -3822,7 +3950,32 @@
     ],
     "subRegion": "Malnad",
     "imageAlt": "Kavaledurga (ಕವಲೇದುರ್ಗ ಕೋಟೆ) in Shivamogga, Karnataka",
-    "photoCredits": [],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg/1280px-Aerial_view_of_Kavale_Durga_Fort%2C_Thirthahalli%2C_Shimoga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Manjeshpv",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Kavale_Durga_Fort,_Thirthahalli,_Shimoga.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Kavaledurga_Fort_-_Shimoga_%28126%29.jpg/1280px-Kavaledurga_Fort_-_Shimoga_%28126%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kavaledurga_Fort_-_Shimoga_(126).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Kavaledurga_Fort_-_Shimoga_%2818%29.jpg/1280px-Kavaledurga_Fort_-_Shimoga_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kavaledurga_Fort_-_Shimoga_(18).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Kavaledurga_Fort_-_Shimoga_%2831%29.jpg/1280px-Kavaledurga_Fort_-_Shimoga_%2831%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kavaledurga_Fort_-_Shimoga_(31).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
     "details": {
       "overview": "Multi-walled laterite and granite citadel climbing through Malnad woods to an ancient Shikhara-topped Shiva shrine.",
       "historyAndOrigin": "",

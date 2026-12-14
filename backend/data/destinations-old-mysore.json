@@ -725,7 +725,10 @@
     "detailed_description": "Historically frequented by Siddha sages, Siddara Betta combines steep stone steps, narrow cave passages, and panoramic views of Koratagere plains.",
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Arsikere_%285%29.jpg/1280px-Arsikere_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "gallery": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Arsikere_%285%29.jpg/1280px-Arsikere_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Arsikere_%285%29.jpg/1280px-Arsikere_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Siddarabetta-tumkur-panorama.jpg/1280px-Siddarabetta-tumkur-panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Flora%40tumkur.jpg/1280px-Flora%40tumkur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Devarayanadurga2.jpg/1280px-Devarayanadurga2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "how_to_reach": {
       "air": "Bengaluru Airport (90 km).",
@@ -760,6 +763,24 @@
         "photographer": "Wikipedia / Wikimedia Commons",
         "sourceUrl": "https://en.wikipedia.org/wiki/Arsikere",
         "license": "Wikimedia Commons"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Siddarabetta-tumkur-panorama.jpg/1280px-Siddarabetta-tumkur-panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "HPNadig",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siddarabetta-tumkur-panorama.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Flora%40tumkur.jpg/1280px-Flora%40tumkur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Madhusudhan vasudeva rao",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flora@tumkur.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Devarayanadurga2.jpg/1280px-Devarayanadurga2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Mishrasasmita",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Devarayanadurga2.jpg",
+        "license": "CC BY-SA 4.0"
       }
     ],
     "details": {

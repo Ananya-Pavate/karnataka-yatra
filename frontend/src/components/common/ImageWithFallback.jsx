@@ -1,26 +1,19 @@
 // ==============================================================================
-// Image With Gradient Card Placeholder Fallback
-// Loads local /images/<type>/<slug>.jpg when available; until a real photo
-// is added to frontend/public/images/, displays a rich Karnataka-themed
-// gradient card with the place/item name instead of repeating another photo.
+// Image With Clean Fallback Component
+// Renders destination/stay photographs with lazy loading & no-referrer policy
+// for reliable Wikimedia Commons / external image loading. When an image cannot
+// load or is unavailable, displays a clean neutral "Image unavailable" fallback
+// rather than a misleading brown gradient placeholder.
 // ==============================================================================
 import { useState, useEffect } from 'react';
-
-const REGION_GRADIENTS = {
-  'North Karnataka': 'from-hampi-900 via-amber-800 to-hampi-500',
-  'South Karnataka': 'from-ghats-900 via-ghats-700 to-mysore-700',
-  Coastal: 'from-sky-900 via-teal-800 to-ghats-700',
-  Malnad: 'from-ghats-900 via-ghats-700 to-emerald-600',
-  'Old Mysore': 'from-hampi-900 via-hampi-700 to-mysore-700',
-  'Bengaluru region': 'from-ghats-900 via-hampi-900 to-mysore-700',
-};
+import { ImageOff } from 'lucide-react';
 
 export default function ImageWithFallback({
   src,
   alt,
   title,
-  subtitle,
-  region,
+  subtitle: _subtitle,
+  region: _region,
   className = '',
   isHeroBackground = false,
   ...rest
@@ -30,14 +23,13 @@ export default function ImageWithFallback({
   useEffect(() => {
     setFailed(!src);
   }, [src]);
-  const gradient = REGION_GRADIENTS[region] || 'from-hampi-900 via-hampi-700 to-ghats-700';
 
   if (failed) {
     if (isHeroBackground) {
       return (
         <div
           aria-hidden="true"
-          className={`bg-gradient-to-br ${gradient} ${className}`}
+          className={`bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-800 ${className}`}
         />
       );
     }
@@ -45,15 +37,11 @@ export default function ImageWithFallback({
     return (
       <div
         role="img"
-        aria-label={alt || title || 'Karnataka landmark'}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br ${gradient} p-4 text-center text-white ${className}`}
+        aria-label={alt || title || 'Image unavailable'}
+        className={`flex flex-col items-center justify-center gap-1.5 bg-stone-100 p-4 text-center text-stone-500 ${className}`}
       >
-        <span className="font-serif text-lg sm:text-xl font-bold leading-snug text-mysore-400 drop-shadow">
-          {title || alt || 'One State Many Worlds'}
-        </span>
-        {subtitle && (
-          <span className="mt-1 text-xs font-medium text-hampi-100/90">{subtitle}</span>
-        )}
+        <ImageOff className="h-6 w-6 opacity-70" />
+        <span className="text-xs font-medium tracking-wide">Image unavailable</span>
       </div>
     );
   }
@@ -61,8 +49,10 @@ export default function ImageWithFallback({
   return (
     <img
       src={src}
-      alt={alt || title || 'Karnataka tourism landmark'}
+      alt={alt || title || 'Karnataka destination photograph'}
       loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
       {...rest}

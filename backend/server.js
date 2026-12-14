@@ -6,7 +6,33 @@ const app = require('./app');
 const env = require('./config/env');
 const connectDB = require('./config/db');
 const PlatformSettings = require('./models/PlatformSettings');
+const Destination = require('./models/Destination');
+const { seedDestinations } = require('./data/seed');
 const { startBookingCleanupJob } = require('./services/bookingCleanupJob');
+
+const syncCuratedDestinationsIfNeeded = async () => {
+  if (env.nodeEnv === 'test') return;
+  try {
+    const [totalCount, incompleteCount] = await Promise.all([
+      Destination.countDocuments(),
+      Destination.countDocuments({
+        $or: [
+          { 'gallery.2': { $exists: false } },
+          { image: { $regex: '^/images/destinations/' } },
+          { 'details.overview': { $in: ['', null] } },
+        ],
+      }),
+    ]);
+    if (totalCount < 207 || incompleteCount > 0) {
+      console.log(
+        `[StartupSync] Detected ${incompleteCount} destination(s) needing gallery/detail sync (total: ${totalCount}); upserting curated destination records...`
+      );
+      await seedDestinations();
+    }
+  } catch (err) {
+    console.warn('[StartupSync] Curated destination sync skipped:', err.message);
+  }
+};
 
 const startServer = async () => {
   try {
@@ -21,7 +47,10 @@ const startServer = async () => {
   // Ensure singleton platform settings document exists on startup
   await PlatformSettings.getSettings();
 
-  // Start background sweeper for 15-minute unpaid pending booking expiry
+  // Safely sync curated destination galleries/details/categories if DB is behind (never touches users/bookings/payments)
+  await syncCuratedDestinationsIfNeeded();
+
+  // Start background sweeper for pending booking expiry
   startBookingCleanupJob();
 
   const server = app.listen(env.port, () => {

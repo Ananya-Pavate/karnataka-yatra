@@ -3599,7 +3599,9 @@
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "gallery": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tungabhadra_river_at_Hampi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Tungabhadra_River_and_Coracle_Boats.JPG/1280px-Tungabhadra_River_and_Coracle_Boats.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "how_to_reach": {
       "air": "",
@@ -3635,6 +3637,18 @@
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg/1280px-STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "photographer": "Dr Murali Mohan Gurram",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:STONE_AQUEDUCT-Dr._Murali_Mohan_Gurram_(2).jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tungabhadra_river_at_Hampi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "Original uploader was Dineshkannambadi at en.wikipedia",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tungabhadra_river_at_Hampi.jpg",
+        "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Tungabhadra_River_and_Coracle_Boats.JPG/1280px-Tungabhadra_River_and_Coracle_Boats.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Dey.sandip",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tungabhadra_River_and_Coracle_Boats.JPG",
         "license": "CC BY-SA 3.0"
       }
     ],
@@ -3783,7 +3797,9 @@
     "imageAlt": "Sanapur Lake (ಸಾಣಾಪುರ ಕೆರೆ) in Koppal, Karnataka",
     "gallery": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sanapur_Lake.jpg/1280px-Sanapur_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg/1280px-HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg/1280px-HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sanapur_lake%2C_Hampi.jpg/1280px-Sanapur_lake%2C_Hampi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Theppa.jpg/1280px-Theppa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "photoCredits": [
       {
@@ -3796,6 +3812,18 @@
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg/1280px-HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "photographer": "VasuVR",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:HBPA_S_03130843_Tungabhadra_canal_from_Sanapur_lake.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sanapur_lake%2C_Hampi.jpg/1280px-Sanapur_lake%2C_Hampi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Christopher Soghoian",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sanapur_lake,_Hampi.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Theppa.jpg/1280px-Theppa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Sajeev0101",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Theppa.jpg",
         "license": "CC BY-SA 4.0"
       }
     ],

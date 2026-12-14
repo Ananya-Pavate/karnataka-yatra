@@ -215,7 +215,9 @@
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg/1280px-Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "gallery": [
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg/1280px-Someshwara_WLS_welecom_sign%2C_Agumbe_Ghat_%28top_end%29_%2816043204810%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Onake_Abbi_Falls.JPG/1280px-Onake_Abbi_Falls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Onake_Abbi_Falls.JPG/1280px-Onake_Abbi_Falls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2813%29.jpg/1280px-Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2814%29.jpg/1280px-Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
     ],
     "how_to_reach": {
       "air": "Mangaluru Airport (102 km).",
@@ -255,6 +257,18 @@
         "photographer": "Mylittlefinger",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Onake_Abbi_Falls.JPG",
         "license": "CC BY-SA 3.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2813%29.jpg/1280px-Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_(13).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2814%29.jpg/1280px-Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "Vinayaraj",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koodlu_Theertha_Falls_-_Seetha_Falls_-_Seethanadi_-_Agumbe_(14).jpg",
+        "license": "CC BY-SA 4.0"
       }
     ],
     "details": {
@@ -1594,8 +1608,12 @@
     "estimatedDailyCostInr": 1500,
     "short_description": "Steep granite dome trek south of Bengaluru crowned by Kabbalamma shrine and sweeping Kanakapura hill views.",
     "detailed_description": "Popular for misty dawn climbs, Kabbaladurga features ancient Tipu-era prison fort ruins and rock-cut steps overlooking Channapatna valleys.",
-    "image": "/images/destinations/kabbaladurga.jpg",
-    "gallery": [],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Friends_%2848550439192%29.jpg/1280px-Friends_%2848550439192%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "gallery": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Friends_%2848550439192%29.jpg/1280px-Friends_%2848550439192%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/40/Ramgherry_-_British_Library_X378%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/8/87/Shevangherry_-_British_Library_X378%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    ],
     "how_to_reach": {
       "air": "Bengaluru Airport (110 km).",
       "rail": "Channapatna (22 km).",
@@ -1622,7 +1640,26 @@
     ],
     "subRegion": "Bengaluru region",
     "imageAlt": "Kabbaladurga (ಕಬ್ಬಾಳದುರ್ಗ) in Ramanagara, Karnataka",
-    "photoCredits": [],
+    "photoCredits": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Friends_%2848550439192%29.jpg/1280px-Friends_%2848550439192%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "photographer": "solarisgirl",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Friends_(48550439192).jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Ramgherry_-_British_Library_X378%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "John Wells / After Sir Alexander Allan, 1st Baronet",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ramgherry_-_British_Library_X378(14).jpg",
+        "license": "Public domain"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Shevangherry_-_British_Library_X378%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "photographer": "John Wells / After Sir Alexander Allan, 1st Baronet",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shevangherry_-_British_Library_X378(15).jpg",
+        "license": "Public domain"
+      }
+    ],
     "details": {
       "overview": "Popular for misty dawn climbs, Kabbaladurga features ancient Tipu-era prison fort ruins and rock-cut steps overlooking Channapatna valleys.",
       "historyAndOrigin": "",

@@ -3611,4 +3611,46 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.equal(switchBack.status, 200);
     assert.ok(switchBack.body.resorts.every((r) => r.region === 'North Karnataka' && r.startingPricePerNight >= 1000 && r.startingPricePerNight <= 3000));
   });
+
+  it('25. Verifies all 207 curated destinations have 3-4 distinct non-placeholder gallery photos and API returns complete galleries', async () => {
+    const { loadAllDestinationBatches } = require('../data/seed');
+    const batches = loadAllDestinationBatches();
+    assert.ok(batches.length >= 207, `Expected >= 207 destinations, found ${batches.length}`);
+
+    const globalUrls = new Set();
+    for (const dest of batches) {
+      assert.ok(
+        dest.image && !dest.image.startsWith('/images/destinations/'),
+        `Destination ${dest.slug} still uses broken local placeholder image: ${dest.image}`
+      );
+      assert.ok(
+        Array.isArray(dest.gallery) && dest.gallery.length >= 3,
+        `Destination ${dest.slug} has fewer than 3 gallery photos (${dest.gallery?.length || 0})`
+      );
+      const localSet = new Set(dest.gallery);
+      assert.equal(
+        localSet.size,
+        dest.gallery.length,
+        `Destination ${dest.slug} contains duplicate gallery URLs`
+      );
+      for (const u of dest.gallery) {
+        assert.ok(!globalUrls.has(u), `Duplicate gallery photo reused across destinations: ${u}`);
+        globalUrls.add(u);
+      }
+    }
+
+    // Verify API returns full gallery & photoCredits array on destination detail
+    const sample = batches.find((d) => d.slug === 'hampi') || batches[0];
+    await Destination.updateOne(
+      { slug: sample.slug },
+      { $set: sample },
+      { upsert: true }
+    );
+    const detail = await request(`/api/destinations/${sample.slug}`);
+    assert.equal(detail.status, 200);
+    assert.ok(Array.isArray(detail.body.destination.gallery));
+    assert.ok(detail.body.destination.gallery.length >= 3);
+    assert.ok(Array.isArray(detail.body.destination.photoCredits));
+    assert.ok(detail.body.destination.photoCredits.length >= 3);
+  });
 });
