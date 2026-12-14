@@ -3373,4 +3373,85 @@ describe('One State Many Worlds Auth, RBAC & Booking Integrity Tests', () => {
     assert.ok(!destStaySlugs.includes('mid-stay-bagalkot'));
     assert.ok(!destStaySlugs.includes('luxury-stay-bagalkot'));
   });
+
+  it('23. Location geocoding, Haversine straight-line route distance, sort-by-distance destinations, detailed info & deduplicated nearby attractions', async () => {
+    // 1. Geocode known Karnataka city/district & reject too-short queries
+    const badGeo = await request('/api/location/geocode?q=a');
+    assert.equal(badGeo.status, 400);
+
+    const mysuruGeo = await request('/api/location/geocode?q=Mysuru');
+    assert.equal(mysuruGeo.status, 200);
+    assert.ok(mysuruGeo.body.location);
+    assert.ok(mysuruGeo.body.location.latitude > 12 && mysuruGeo.body.location.latitude < 13);
+
+    // 2. Route distance calculates accurate Haversine straight-line km & rejects invalid coords
+    const badRoute = await request('/api/location/route?fromLat=abc&fromLon=77&toLat=15&toLon=76');
+    assert.equal(badRoute.status, 400);
+
+    // Bengaluru (12.9716, 77.5946) -> Mysuru (12.2958, 76.6394) is ~128 km straight-line
+    const routeRes = await request(
+      '/api/location/route?fromLat=12.9716&fromLon=77.5946&toLat=12.2958&toLon=76.6394'
+    );
+    assert.equal(routeRes.status, 200);
+    assert.ok(
+      routeRes.body.straightLineKm > 120 && routeRes.body.straightLineKm < 136,
+      `Expected ~128 km straight-line, got ${routeRes.body.straightLineKm}`
+    );
+
+    // 3. Destinations sort=distance orders nearest to user coordinates first
+    const sortedRes = await request(
+      '/api/destinations?lat=12.2958&lon=76.6394&sort=distance&limit=10'
+    );
+    assert.equal(sortedRes.status, 200);
+    const list = sortedRes.body.destinations || [];
+    assert.ok(list.length >= 2);
+    for (let i = 1; i < list.length; i++) {
+      assert.ok(
+        list[i - 1].userDistanceKm <= list[i].userDistanceKm,
+        'Expected ascending userDistanceKm order'
+      );
+    }
+
+    // 4. Destination detail preserves structured details & nearby attractions sorted nearest-first without self
+    const detailedDest = await Destination.create({
+      name: 'Aihole Temple Complex',
+      name_kn: 'ಐಹೊಳೆ',
+      slug: 'test-aihole-details',
+      district: 'Bagalkot',
+      region: 'North Karnataka',
+      subRegion: 'North Karnataka',
+      latitude: 16.019,
+      longitude: 75.882,
+      category: 'Heritage',
+      best_season: 'Winter',
+      budget_level: 'budget',
+      short_description: 'Cradle of Chalukyan stone temple architecture.',
+      image: 'https://upload.wikimedia.org/wikipedia/commons/aihole.jpg',
+      details: {
+        overview: 'Aihole is a historic site of ancient and medieval temples along the Malaprabha River.',
+        historyAndOrigin: 'Built primarily under the Early Chalukyas between the 6th and 8th centuries.',
+        culturalSignificance: 'Features Hindu, Jain, and Buddhist monuments side by side.',
+        architectureAndLandmarks: 'Notable shrines include Durga Temple, Lad Khan Temple, and Meguti Jain Temple.',
+        naturalFeatures: 'Set beside sandstone ridges and the Malaprabha River basin.',
+        thingsToDo: ['Walk the Durga Temple complex', 'Climb to Meguti Hill'],
+        recommendedDuration: 'Half day (suggested)',
+        visitorTips: ['Carry drinking water'],
+        sourceUrl: 'https://en.wikipedia.org/wiki/Aihole',
+        sourceName: 'Wikipedia',
+      },
+    });
+
+    const detailRes = await request(`/api/destinations/${detailedDest.slug}`);
+    assert.equal(detailRes.status, 200);
+    assert.equal(detailRes.body.destination.details.sourceName, 'Wikipedia');
+    assert.ok(detailRes.body.destination.details.historyAndOrigin.includes('Chalukyas'));
+
+    const nearby = detailRes.body.nearbyDestinations || [];
+    assert.ok(!nearby.some((n) => n.slug === detailedDest.slug), 'Nearby must never include self');
+    const slugSet = new Set(nearby.map((n) => n.slug));
+    assert.equal(slugSet.size, nearby.length, 'Nearby must not contain duplicate slugs');
+    for (let i = 1; i < nearby.length; i++) {
+      assert.ok(nearby[i - 1].distanceKm <= nearby[i].distanceKm, 'Nearby must be sorted ascending by distance');
+    }
+  });
 });

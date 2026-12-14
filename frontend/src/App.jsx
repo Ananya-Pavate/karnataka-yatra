@@ -3,6 +3,7 @@
 // ==============================================================================
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { LocationProvider } from './context/LocationContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 
@@ -42,7 +43,8 @@ function ProtectedRoute({ roles, children }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <LocationProvider>
+        <BrowserRouter>
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">
@@ -119,6 +121,7 @@ export default function App() {
           <Footer />
         </div>
       </BrowserRouter>
+      </LocationProvider>
     </AuthProvider>
   );
 }

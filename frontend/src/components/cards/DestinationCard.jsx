@@ -4,15 +4,30 @@
 // budget/season tags, and wishlist toggle.
 // ==============================================================================
 import { Link, useNavigate } from 'react-router-dom';
-import { MapPin, Heart, Star, Navigation } from 'lucide-react';
+import { MapPin, Heart, Star, Navigation, LocateFixed } from 'lucide-react';
 import ImageWithFallback from '../common/ImageWithFallback';
 import { useAuth } from '../../context/AuthContext';
+import { useUserLocation } from '../../context/LocationContext';
 import { formatDisplayName } from '../../utils/formatters';
+import { haversineKm, formatDistanceKm } from '../../utils/distance';
 
-export default function DestinationCard({ destination }) {
+export default function DestinationCard({ destination, referencePlaceName = '' }) {
   const { isWishlisted, toggleWishlist } = useAuth();
+  const { userLocation } = useUserLocation();
   const navigate = useNavigate();
   const saved = isWishlisted('destination', destination._id);
+
+  const userDistKm =
+    typeof destination.userDistanceKm === 'number'
+      ? destination.userDistanceKm
+      : userLocation
+      ? haversineKm(
+          userLocation.latitude,
+          userLocation.longitude,
+          destination.latitude,
+          destination.longitude
+        )
+      : null;
 
   const handleWishlist = async (e) => {
     e.preventDefault();
@@ -61,11 +76,22 @@ export default function DestinationCard({ destination }) {
           <Heart className={`h-4 w-4 ${saved ? 'fill-red-500 text-red-500' : ''}`} />
         </button>
 
-        {typeof destination.distanceKm === 'number' && destination.distanceKm > 0 && (
-          <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-full bg-ghats-700/90 px-2.5 py-0.5 text-[11px] font-bold text-white">
-            <Navigation className="h-3 w-3" /> {destination.distanceKm} km away
+        {typeof destination.distanceKm === 'number' && destination.distanceKm > 0 ? (
+          <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-full bg-ghats-700/95 px-2.5 py-0.5 text-[11px] font-bold text-white shadow">
+            <Navigation className="h-3 w-3" />
+            {referencePlaceName
+              ? `${formatDistanceKm(destination.distanceKm)} from ${formatDisplayName(referencePlaceName)}`
+              : `${formatDistanceKm(destination.distanceKm)} away`}
           </span>
-        )}
+        ) : typeof userDistKm === 'number' ? (
+          <span
+            title={`Straight-line distance (Haversine) from ${userLocation?.label || 'your location'}`}
+            className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-full bg-hampi-900/90 px-2.5 py-0.5 text-[11px] font-bold text-mysore-400 shadow backdrop-blur-sm"
+          >
+            <LocateFixed className="h-3 w-3" />
+            {formatDistanceKm(userDistKm)} straight-line
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-4">

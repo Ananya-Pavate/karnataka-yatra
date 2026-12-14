@@ -5,9 +5,11 @@
 // ==============================================================================
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, ArrowRight, Sparkles, MapPin } from 'lucide-react';
+import { Compass, ArrowRight, Sparkles, MapPin, ArrowUpDown } from 'lucide-react';
 import api from '../../api/client';
 import DestinationCard from '../cards/DestinationCard';
+import LocationBar from '../location/LocationBar';
+import { useUserLocation } from '../../context/LocationContext';
 
 export const REGION_CARDS = [
   {
@@ -44,8 +46,10 @@ export const REGIONAL_CATEGORIES = [
 ];
 
 export default function RegionalExplorer({ useThemeVars = false }) {
+  const { userLocation, requestCurrentLocation } = useUserLocation();
   const [selectedRegion, setSelectedRegion] = useState('North Karnataka');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [sortByDistance, setSortByDistance] = useState(false);
   const [destinations, setDestinations] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -61,6 +65,11 @@ export default function RegionalExplorer({ useThemeVars = false }) {
         }
         if (selectedCategory) {
           params.set('category', selectedCategory);
+        }
+        if (userLocation) {
+          params.set('lat', String(userLocation.latitude));
+          params.set('lon', String(userLocation.longitude));
+          if (sortByDistance) params.set('sort', 'distance');
         }
         params.set('limit', '9');
         const { data } = await api.get(`/destinations?${params.toString()}`);
@@ -80,7 +89,16 @@ export default function RegionalExplorer({ useThemeVars = false }) {
     return () => {
       active = false;
     };
-  }, [selectedRegion, selectedCategory]);
+  }, [selectedRegion, selectedCategory, userLocation, sortByDistance]);
+
+  const handleToggleSortDistance = () => {
+    if (!userLocation) {
+      requestCurrentLocation();
+      setSortByDistance(true);
+      return;
+    }
+    setSortByDistance((v) => !v);
+  };
 
   const browseUrl = (() => {
     const p = new URLSearchParams();
@@ -116,6 +134,9 @@ export default function RegionalExplorer({ useThemeVars = false }) {
             View all ({totalCount}) <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
+
+        {/* Current Location & Manual City/PIN Selector */}
+        <LocationBar compact className="mb-5" />
 
         {/* Prominent Region Selectors: North Karnataka | South Karnataka | All Karnataka */}
         <div className="grid gap-4 sm:grid-cols-3">
@@ -221,6 +242,18 @@ export default function RegionalExplorer({ useThemeVars = false }) {
                 </>
               ) : null}
             </span>
+            <button
+              type="button"
+              onClick={handleToggleSortDistance}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                sortByDistance && userLocation
+                  ? 'border-ghats-700 bg-ghats-700 text-white'
+                  : 'border-hampi-200 bg-white text-hampi-800 hover:bg-hampi-100'
+              }`}
+            >
+              <ArrowUpDown className="h-3.5 w-3.5" />
+              {sortByDistance && userLocation ? 'Sorted: Nearest First' : 'Sort by Distance'}
+            </button>
           </div>
 
           {loading ? (

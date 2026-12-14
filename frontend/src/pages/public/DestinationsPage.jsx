@@ -5,18 +5,23 @@
 // ==============================================================================
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { ArrowUpDown } from 'lucide-react';
 import api from '../../api/client';
 import DestinationCard from '../../components/cards/DestinationCard';
+import LocationBar from '../../components/location/LocationBar';
+import { useUserLocation } from '../../context/LocationContext';
 import { REGION_CARDS, REGIONAL_CATEGORIES } from '../../components/home/RegionalExplorer';
 
 const SEASONS = ['', 'Winter', 'Summer', 'Monsoon', 'All Year'];
 
 export default function DestinationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { userLocation, requestCurrentLocation } = useUserLocation();
   const [region, setRegion] = useState(searchParams.get('region') || 'All Karnataka');
   const [category, setCategory] = useState(searchParams.get('category') || '');
   const [season, setSeason] = useState(searchParams.get('season') || '');
   const [offbeatOnly, setOffbeatOnly] = useState(searchParams.get('offbeat') === 'true');
+  const [sortByDistance, setSortByDistance] = useState(false);
   const [destinations, setDestinations] = useState([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -38,6 +43,11 @@ export default function DestinationsPage() {
         if (category) params.set('category', category);
         if (season) params.set('season', season);
         if (offbeatOnly) params.set('offbeat', 'true');
+        if (userLocation) {
+          params.set('lat', String(userLocation.latitude));
+          params.set('lon', String(userLocation.longitude));
+          if (sortByDistance) params.set('sort', 'distance');
+        }
         params.set('limit', '300');
 
         const { data } = await api.get(`/destinations?${params.toString()}`);
@@ -51,7 +61,7 @@ export default function DestinationsPage() {
       }
     };
     fetchDestinations();
-  }, [region, category, season, offbeatOnly]);
+  }, [region, category, season, offbeatOnly, userLocation, sortByDistance]);
 
   const updateFilter = (key, val, setter) => {
     setter(val);
@@ -72,6 +82,9 @@ export default function DestinationsPage() {
           Choose North Karnataka, South Karnataka, or All Karnataka, then combine with category or travel season filters.
         </p>
       </div>
+
+      {/* Current Location & Manual City/PIN Selector */}
+      <LocationBar compact className="mb-5" />
 
       {/* Prominent Region Selector */}
       <div className="mb-5 grid gap-3 sm:grid-cols-3">
@@ -169,10 +182,31 @@ export default function DestinationsPage() {
           <button
             type="button"
             onClick={() => {
+              if (!userLocation) {
+                requestCurrentLocation();
+                setSortByDistance(true);
+              } else {
+                setSortByDistance((v) => !v);
+              }
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold border transition ${
+              sortByDistance && userLocation
+                ? 'bg-ghats-700 text-white border-ghats-700'
+                : 'bg-hampi-50 text-hampi-900 border-hampi-200 hover:bg-hampi-100'
+            }`}
+          >
+            <ArrowUpDown className="h-3.5 w-3.5" />
+            {sortByDistance && userLocation ? 'Sorted: Nearest First' : 'Sort by Distance'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
               setRegion('All Karnataka');
               setCategory('');
               setSeason('');
               setOffbeatOnly(false);
+              setSortByDistance(false);
               setSearchParams({});
             }}
             className="ml-auto rounded-xl border border-hampi-300 px-3.5 py-2 text-xs font-semibold text-hampi-900 hover:bg-hampi-100"

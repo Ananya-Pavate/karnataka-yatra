@@ -26,6 +26,7 @@ const reviewRoutes = require('./routes/reviewRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const contentRoutes = require('./routes/contentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const locationRoutes = require('./routes/locationRoutes');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -86,6 +87,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/destinations', destinationRoutes);
 app.use('/api/districts', districtRoutes);
+app.use('/api/location', locationRoutes);
 app.get('/api/weather', destinationController.getWeather);
 
 // Stage 3 Routes: Resorts, Rooms, Availability, Bookings, Razorpay Payments & Reviews

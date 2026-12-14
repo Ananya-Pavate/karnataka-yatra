@@ -24,8 +24,21 @@ const { AppError } = require('../middleware/errorHandler');
  */
 const listDestinations = async (req, res, next) => {
   try {
-    const { region, category, budget, season, district, featured, offbeat, q, page = 1, limit = 24 } =
-      req.query;
+    const {
+      region,
+      category,
+      budget,
+      season,
+      district,
+      featured,
+      offbeat,
+      q,
+      lat,
+      lon,
+      sort,
+      page = 1,
+      limit = 24,
+    } = req.query;
 
     const filter = {};
     const regionFilterValues = normalizeRegionForFilter(region);
@@ -70,14 +83,49 @@ const listDestinations = async (req, res, next) => {
     const limitNum = Math.min(Math.max(parseInt(limit, 10) || 24, 1), 300);
     const skip = (pageNum - 1) * limitNum;
 
-    const [destinations, total] = await Promise.all([
-      Destination.find(filter)
-        .sort({ isFeatured: -1, averageRating: -1, name: 1 })
-        .skip(skip)
-        .limit(limitNum)
-        .lean(),
-      Destination.countDocuments(filter),
-    ]);
+    const userLat = lat !== undefined && String(lat).trim() !== '' ? Number(lat) : null;
+    const userLon = lon !== undefined && String(lon).trim() !== '' ? Number(lon) : null;
+    const hasUserCoords = hasValidCoordinates(userLat, userLon);
+    const sortByDistance = hasUserCoords && String(sort || '').toLowerCase() === 'distance';
+
+    let destinations = [];
+    let total = 0;
+
+    if (sortByDistance) {
+      const allMatching = await Destination.find(filter).lean();
+      total = allMatching.length;
+      const withDist = allMatching
+        .map((d) => ({
+          ...d,
+          userDistanceKm: hasValidCoordinates(d.latitude, d.longitude)
+            ? haversineDistanceKm(userLat, userLon, d.latitude, d.longitude)
+            : null,
+        }))
+        .sort((a, b) => {
+          const da = a.userDistanceKm ?? Number.MAX_SAFE_INTEGER;
+          const db = b.userDistanceKm ?? Number.MAX_SAFE_INTEGER;
+          return da - db || a.name.localeCompare(b.name);
+        });
+      destinations = withDist.slice(skip, skip + limitNum);
+    } else {
+      const [docs, count] = await Promise.all([
+        Destination.find(filter)
+          .sort({ isFeatured: -1, averageRating: -1, name: 1 })
+          .skip(skip)
+          .limit(limitNum)
+          .lean(),
+        Destination.countDocuments(filter),
+      ]);
+      total = count;
+      destinations = hasUserCoords
+        ? docs.map((d) => ({
+            ...d,
+            userDistanceKm: hasValidCoordinates(d.latitude, d.longitude)
+              ? haversineDistanceKm(userLat, userLon, d.latitude, d.longitude)
+              : null,
+          }))
+        : docs;
+    }
 
     res.status(200).json({
       success: true,
@@ -151,22 +199,30 @@ const getDestinationBySlug = async (req, res, next) => {
         : Promise.resolve(null),
     ]);
 
-    const nearbyDestinations = destHasValidCoords
-      ? allOthers
-          .filter((d) => hasValidCoordinates(d.latitude, d.longitude))
-          .map((d) => ({
-            ...d,
-            distanceKm: haversineDistanceKm(
-              destination.latitude,
-              destination.longitude,
-              d.latitude,
-              d.longitude
-            ),
-          }))
-          .filter((d) => Number.isFinite(d.distanceKm) && d.distanceKm <= 100)
-          .sort((a, b) => a.distanceKm - b.distanceKm)
-          .slice(0, 8)
-      : [];
+    const nearbyDestinations = (() => {
+      if (!destHasValidCoords) return [];
+      const seenSlugs = new Set([destination.slug]);
+      const scored = [];
+      for (const d of allOthers) {
+        if (!d || !d.slug || seenSlugs.has(d.slug) || String(d._id) === String(destination._id)) {
+          continue;
+        }
+        if (!hasValidCoordinates(d.latitude, d.longitude)) continue;
+        const distanceKm = haversineDistanceKm(
+          destination.latitude,
+          destination.longitude,
+          d.latitude,
+          d.longitude
+        );
+        if (!Number.isFinite(distanceKm)) continue;
+        seenSlugs.add(d.slug);
+        scored.push({ ...d, distanceKm });
+      }
+      scored.sort((a, b) => a.distanceKm - b.distanceKm);
+      const within100 = scored.filter((d) => d.distanceKm <= 100);
+      if (within100.length >= 3) return within100.slice(0, 12);
+      return scored.filter((d) => d.distanceKm <= 150).slice(0, 12);
+    })();
 
     const discoveryRadiusKm =
       requestedMaxDistance !== null ? Math.max(requestedMaxDistance, 25) : 25;

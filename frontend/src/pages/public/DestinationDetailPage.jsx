@@ -21,9 +21,19 @@ import {
   X,
   PlayCircle,
   ExternalLink,
+  Clock,
+  Navigation,
+  Route,
+  BookOpen,
+  Landmark,
+  Trees,
+  Sparkles,
+  Compass,
+  ShieldCheck,
 } from 'lucide-react';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
+import { useUserLocation } from '../../context/LocationContext';
 import ImageWithFallback from '../../components/common/ImageWithFallback';
 import WeatherWidget from '../../components/common/WeatherWidget';
 import BudgetEstimator from '../../components/common/BudgetEstimator';
@@ -31,15 +41,20 @@ import SearchMap from '../../components/search/SearchMap';
 import DestinationCard from '../../components/cards/DestinationCard';
 import ResortCard from '../../components/cards/ResortCard';
 import CustomBudgetFilter from '../../components/filters/CustomBudgetFilter';
+import LocationBar from '../../components/location/LocationBar';
 import { formatDisplayName } from '../../utils/formatters';
+import { haversineKm, formatDistanceKm, formatDurationMinutes } from '../../utils/distance';
 
 const STAY_GROUPS = ['All', 'Resorts', 'Hotels', 'Homestays', 'Budget stays'];
 
 export default function DestinationDetailPage() {
   const { slug } = useParams();
   const { user, isWishlisted, toggleWishlist } = useAuth();
+  const { userLocation } = useUserLocation();
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [routeInfo, setRouteInfo] = useState(null);
+  const [routeLoading, setRouteLoading] = useState(false);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [reviewBookingId, setReviewBookingId] = useState('');
@@ -69,6 +84,55 @@ export default function DestinationDetailPage() {
   useEffect(() => {
     loadDetail();
   }, [slug]);
+
+  useEffect(() => {
+    const dest = payload?.destination;
+    if (!userLocation || !dest || !Number.isFinite(dest.latitude) || !Number.isFinite(dest.longitude)) {
+      setRouteInfo(null);
+      return undefined;
+    }
+
+    let active = true;
+    const straightLineKm = haversineKm(
+      userLocation.latitude,
+      userLocation.longitude,
+      dest.latitude,
+      dest.longitude
+    );
+    setRouteInfo({
+      straightLineKm,
+      roadDistanceKm: null,
+      drivingDurationMinutes: null,
+      roadSource: null,
+    });
+    setRouteLoading(true);
+
+    api
+      .get(
+        `/location/route?fromLat=${encodeURIComponent(userLocation.latitude)}&fromLon=${encodeURIComponent(
+          userLocation.longitude
+        )}&toLat=${encodeURIComponent(dest.latitude)}&toLon=${encodeURIComponent(dest.longitude)}`
+      )
+      .then((res) => {
+        if (!active) return;
+        setRouteInfo({
+          straightLineKm: res.data.straightLineKm ?? straightLineKm,
+          roadDistanceKm: res.data.roadDistanceKm ?? null,
+          drivingDurationMinutes: res.data.drivingDurationMinutes ?? null,
+          roadSource: res.data.roadSource || null,
+        });
+      })
+      .catch(() => {
+        // Keep straight-line Haversine distance cleanly if routing service is unavailable
+      })
+      .finally(() => {
+        if (active) setRouteLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [userLocation, payload?.destination?._id]);
 
   useEffect(() => {
     if (lightboxIndex === null) return undefined;
@@ -259,17 +323,24 @@ export default function DestinationDetailPage() {
         </div>
       )}
 
-      {/* Hero Banner */}
+      {/* Hero Banner (Large Main Photograph — Clickable to Open Lightbox) */}
       <div className="relative overflow-hidden rounded-3xl bg-hampi-900 text-white shadow-xl">
-        <ImageWithFallback
-          src={destination.image}
-          title={displayName}
-          subtitle={destination.name_kn}
-          region={destination.region}
-          alt={destination.imageAlt || `${displayName} in ${destination.district}, Karnataka`}
-          className="h-72 sm:h-96 w-full object-cover opacity-80"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-hampi-900 via-hampi-900/30 to-transparent" />
+        <button
+          type="button"
+          onClick={() => setLightboxIndex(0)}
+          aria-label={`Open ${displayName} full photo gallery`}
+          className="block w-full text-left focus:outline-none"
+        >
+          <ImageWithFallback
+            src={destination.image}
+            title={displayName}
+            subtitle={destination.name_kn}
+            region={destination.region}
+            alt={destination.imageAlt || `${displayName} in ${destination.district}, Karnataka`}
+            className="h-80 sm:h-[26rem] lg:h-[30rem] w-full object-cover opacity-85 transition duration-500 hover:scale-[1.01]"
+          />
+        </button>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hampi-900 via-hampi-900/25 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex flex-wrap gap-2 mb-2">
@@ -279,6 +350,15 @@ export default function DestinationDetailPage() {
               <span className="rounded-full bg-white/20 backdrop-blur px-3 py-0.5 text-xs font-semibold">
                 {destination.category}
               </span>
+              {galleryPhotos.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(0)}
+                  className="inline-flex items-center gap-1 rounded-full bg-black/55 px-3 py-0.5 text-xs font-semibold text-white backdrop-blur hover:bg-black/75"
+                >
+                  <Camera className="h-3.5 w-3.5 text-mysore-400" /> {galleryPhotos.length} Photos
+                </button>
+              )}
             </div>
             <h1 className="font-serif text-3xl sm:text-5xl font-bold">
               {displayName}{' '}
@@ -302,14 +382,185 @@ export default function DestinationDetailPage() {
         </div>
       </div>
 
+      {/* Distance from User's Current Location & Location Picker */}
+      <section className="mt-6 space-y-3">
+        <LocationBar compact />
+        {userLocation && routeInfo && (
+          <div className="rounded-2xl border border-ghats-200 bg-emerald-50/70 p-4 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-ghats-800">
+                  Distance from {userLocation.label} to {displayName}
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-4 text-sm text-hampi-900">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Navigation className="h-4 w-4 text-ghats-700" />
+                    Straight-line (Haversine):{' '}
+                    <strong>{formatDistanceKm(routeInfo.straightLineKm)}</strong>
+                  </span>
+                  {routeInfo.roadDistanceKm !== null ? (
+                    <span className="inline-flex items-center gap-1.5 font-semibold">
+                      <Route className="h-4 w-4 text-hampi-800" />
+                      Road distance: <strong>{formatDistanceKm(routeInfo.roadDistanceKm)}</strong>
+                      {routeInfo.drivingDurationMinutes ? (
+                        <span className="text-xs font-normal text-hampi-700">
+                          (approx. {formatDurationMinutes(routeInfo.drivingDurationMinutes)} drive)
+                        </span>
+                      ) : null}
+                    </span>
+                  ) : routeLoading ? (
+                    <span className="text-xs text-hampi-600">Calculating road route...</span>
+                  ) : (
+                    <span className="text-xs text-hampi-600">
+                      Road routing temporarily unavailable — showing accurate straight-line distance.
+                    </span>
+                  )}
+                </div>
+              </div>
+              {routeInfo.roadSource && (
+                <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-hampi-700 border border-hampi-200">
+                  Route: {routeInfo.roadSource}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
+
       {/* Main Content + Sidebar */}
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-8">
-          <section className="rounded-2xl border border-hampi-200 bg-white p-6 shadow-sm">
-            <h2 className="font-serif text-2xl font-bold text-hampi-900">About {displayName}</h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-hampi-700">
-              {destination.detailed_description || destination.short_description}
-            </p>
+          {/* Detailed Destination Information */}
+          <section className="rounded-2xl border border-hampi-200 bg-white p-6 shadow-sm space-y-6">
+            <div>
+              <h2 className="flex items-center gap-2 font-serif text-2xl font-bold text-hampi-900">
+                <BookOpen className="h-5 w-5 text-ghats-700" /> Overview &amp; Introduction
+              </h2>
+              <div className="mt-3 space-y-3 text-sm sm:text-base leading-relaxed text-hampi-700">
+                {String(
+                  destination.details?.overview ||
+                    destination.detailed_description ||
+                    destination.short_description
+                )
+                  .split(/\n\n+/)
+                  .map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+              </div>
+            </div>
+
+            {destination.details?.historyAndOrigin && (
+              <div className="border-t border-hampi-100 pt-5">
+                <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+                  <Landmark className="h-5 w-5 text-mysore-700" /> Historical Background &amp; Origin
+                </h3>
+                <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-hampi-700">
+                  {destination.details.historyAndOrigin.split(/\n\n+/).map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {destination.details?.culturalSignificance && (
+              <div className="border-t border-hampi-100 pt-5">
+                <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+                  <Sparkles className="h-5 w-5 text-mysore-700" /> Cultural &amp; Historical Significance
+                </h3>
+                <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-hampi-700">
+                  {destination.details.culturalSignificance.split(/\n\n+/).map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {destination.details?.architectureAndLandmarks && (
+              <div className="border-t border-hampi-100 pt-5">
+                <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+                  <Landmark className="h-5 w-5 text-ghats-700" /> Architecture &amp; Important Landmarks
+                </h3>
+                <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-hampi-700">
+                  {destination.details.architectureAndLandmarks.split(/\n\n+/).map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {destination.details?.naturalFeatures && (
+              <div className="border-t border-hampi-100 pt-5">
+                <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+                  <Trees className="h-5 w-5 text-ghats-700" /> Natural Features, Landscape &amp; Surroundings
+                </h3>
+                <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-hampi-700">
+                  {destination.details.naturalFeatures.split(/\n\n+/).map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {Array.isArray(destination.details?.thingsToDo) &&
+              destination.details.thingsToDo.length > 0 && (
+                <div className="border-t border-hampi-100 pt-5">
+                  <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+                    <Compass className="h-5 w-5 text-ghats-700" /> Things to Do &amp; Visitor Experiences
+                  </h3>
+                  <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-hampi-700">
+                    {destination.details.thingsToDo.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+            <div className="grid gap-4 border-t border-hampi-100 pt-5 sm:grid-cols-2">
+              <div className="rounded-xl bg-hampi-50 p-4">
+                <h3 className="flex items-center gap-1.5 text-sm font-bold text-hampi-900">
+                  <Clock className="h-4 w-4 text-ghats-700" /> Recommended Visit Duration
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-hampi-700">
+                  {destination.details?.recommendedDuration || 'Half day to 1 day (suggested)'}
+                </p>
+              </div>
+              <div className="rounded-xl bg-hampi-50 p-4">
+                <h3 className="flex items-center gap-1.5 text-sm font-bold text-hampi-900">
+                  <Calendar className="h-4 w-4 text-ghats-700" /> Best Season ({destination.best_season})
+                </h3>
+                <p className="mt-1.5 text-xs sm:text-sm text-hampi-700">
+                  {destination.best_time_notes || `Ideal during ${destination.best_season} season.`}
+                </p>
+              </div>
+            </div>
+
+            {Array.isArray(destination.details?.visitorTips) &&
+              destination.details.visitorTips.length > 0 && (
+                <div className="border-t border-hampi-100 pt-5">
+                  <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-hampi-900">
+                    <ShieldCheck className="h-5 w-5 text-ghats-700" /> Important Visitor Tips &amp; Local Guidelines
+                  </h3>
+                  <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-hampi-700">
+                    {destination.details.visitorTips.map((tip, idx) => (
+                      <li key={idx}>{tip}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+            {destination.details?.sourceUrl && (
+              <p className="border-t border-hampi-100 pt-3 text-[11px] text-hampi-600">
+                Reference source:{' '}
+                <a
+                  href={destination.details.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-ghats-700 underline"
+                >
+                  {destination.details.sourceName || 'Wikipedia'} <ExternalLink className="h-3 w-3" />
+                </a>
+              </p>
+            )}
           </section>
 
           {/* Interactive Photo Gallery Section */}
@@ -757,15 +1008,30 @@ export default function DestinationDetailPage() {
         })()}
       </section>
 
-      {/* Nearby Attractions */}
+      {/* Dedicated Nearby Attractions Section */}
       {nearbyDestinations.length > 0 && (
-        <section className="mt-12">
-          <h2 className="font-serif text-2xl font-bold text-hampi-900 mb-5">
-            Nearby Attractions (Sorted by Distance)
-          </h2>
+        <section id="nearby-attractions" className="mt-12 space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-ghats-700">
+                Explore Around {displayName}
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-hampi-900">
+                Nearby Attractions ({nearbyDestinations.length})
+              </h2>
+              <p className="mt-1 text-xs text-hampi-700">
+                Sorted by straight-line distance calculated from {displayName}&apos;s coordinates. Click any place to view full details.
+              </p>
+            </div>
+          </div>
+
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {nearbyDestinations.map((dest) => (
-              <DestinationCard key={dest._id} destination={dest} />
+              <DestinationCard
+                key={dest._id}
+                destination={dest}
+                referencePlaceName={displayName}
+              />
             ))}
           </div>
         </section>

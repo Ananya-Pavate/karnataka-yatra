@@ -113,6 +113,18 @@ const destinationSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    details: {
+      overview: { type: String, trim: true, default: '' },
+      historyAndOrigin: { type: String, trim: true, default: '' },
+      culturalSignificance: { type: String, trim: true, default: '' },
+      architectureAndLandmarks: { type: String, trim: true, default: '' },
+      naturalFeatures: { type: String, trim: true, default: '' },
+      thingsToDo: { type: [String], default: [] },
+      recommendedDuration: { type: String, trim: true, default: '' },
+      visitorTips: { type: [String], default: [] },
+      sourceUrl: { type: String, trim: true, default: '' },
+      sourceName: { type: String, trim: true, default: '' },
+    },
     // Replace Unsplash placeholder URLs with your own curated/CDN photography
     image: {
       type: String,
