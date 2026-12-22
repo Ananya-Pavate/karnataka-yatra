@@ -930,12 +930,15 @@ export default function ResortDetailPage() {
                           </div>
                         ) : (
                           <img
-                            src="/payment-qr.jpg"
-                            alt="UPI payment QR code"
+                            src="/payment-qr.png"
+                            alt="Sample checkout QR code"
                             onError={() => setQrMissing(true)}
                             className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
                           />
                         )}
+                        <p className="text-[11px] text-hampi-600">
+                          Sample QR for demonstration. No real payment is taken.
+                        </p>
                         <p className="text-xs text-hampi-700">
                           Booking total: <strong className="text-hampi-900">₹{estTotal.toLocaleString('en-IN')}</strong>
                         </p>
@@ -963,12 +966,15 @@ export default function ResortDetailPage() {
                           </div>
                         ) : (
                           <img
-                            src="/payment-qr.jpg"
-                            alt="UPI payment QR code"
+                            src="/payment-qr.png"
+                            alt="Sample checkout QR code"
                             onError={() => setQrMissing(true)}
                             className="mx-auto h-44 w-44 rounded-xl border border-hampi-200 bg-white object-contain p-2 shadow-sm"
                           />
                         )}
+                        <p className="text-[11px] text-hampi-600">
+                          Sample QR for demonstration. No real payment is taken.
+                        </p>
                         <p className="text-[11px] text-hampi-700">
                           Total payable & QR verification are confirmed separately upon admin review.
                         </p>
